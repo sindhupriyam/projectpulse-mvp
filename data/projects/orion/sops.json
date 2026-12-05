@@ -110,7 +110,7 @@
       "steps": [
         "Request via the service portal",
         "Tech Lead approves",
-        "Staging uses the OIDC client registration orion-portal-oidc-client-staging with test identities only",
+        "Staging uses its own OIDC client registration with test identities only, separate from production",
         "Reading this SOP does not grant access"
       ],
       "approver_id": null,

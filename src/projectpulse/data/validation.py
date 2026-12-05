@@ -99,6 +99,12 @@ FORBIDDEN_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("private key", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----")),
     ("storage connection string", re.compile(r"(?i)AccountKey=|SharedAccessSignature=")),
     ("real organisation name", re.compile(r"(?i)rolls[\s\-]?royce|\bairr\b")),
+    # Phase 3 redaction guard: no vault paths, secret-store names, credential-like
+    # identifiers or internal file paths in synthetic content (even simulated ones).
+    ("vault path", re.compile(r"(?i)\b[a-z][\w.+-]*vault://")),
+    ("credential-like identifier", re.compile(
+        r"(?i)\b[a-z0-9]+(?:-[a-z0-9]+)+-(?:kv|key|salt|secret|client|breakglass)(?:-[a-z0-9]+)*\b")),
+    ("internal file path", re.compile(r"(?i)\b[\w-]+/[\w./-]*\.(?:csv|parquet|json|ya?ml|pem|pfx|key)\b")),
 )
 
 ISO_TS = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")

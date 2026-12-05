@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| Version | 0.3 (Phase 2) |
-| Status | Architecture approved. **Permission matrix v1.0 signed off and enforced** by the Phase 2 core (access control, authorised retrieval, PulseSkill facade). The four capabilities are placeholders until Phases 3–6. |
+| Version | 0.4 (Phase 3) |
+| Status | Architecture approved. **Permission matrix v1.0 signed off and enforced.** Phase 2 core implemented. **Phase 3: Export Control & Data Exchange Gatekeeper implemented** (deterministic engine, simulated approval workflow, Streamlit developer preview). Navigator, Sprint Pulse and Handover remain placeholders until Phases 4–6. |
 | Data | Synthetic and fictional only. Policies are fictional demo policies, not real corporate policy or legal guidance. |
 
 ---
@@ -31,7 +31,7 @@ It is built as a **skill for an existing enterprise AI assistant**. The Streamli
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│ UI layer (Streamlit): app.py + ui/            (Phase 7)     │
+│ UI layer (Streamlit): app.py (dev preview, P3) + ui/ (P7)   │
 │  sidebar: history/search/favourites, project + role switch  │
 │  chat, composer, /pulse discovery, status cards, citations  │
 └──────────────────────────┬──────────────────────────────────┘
@@ -45,7 +45,8 @@ It is built as a **skill for an existing enterprise AI assistant**. The Streamli
 │ Core (Phase 2, pure Python, no Streamlit, no network)       │
 │  core/commands · identity · access_control · retrieval      │
 │       intent · aggregates · session · contracts · text      │
-│  services/: compliance · navigator · sprint · handover (3–6)│
+│  services/: compliance ✅ · export_params ✅ · approvals ✅    │
+│             navigator · sprint · handover (Phases 4–6)      │
 │  llm/: TextProvider protocol; OfflineTemplateProvider       │
 └──────────────────────────┬──────────────────────────────────┘
 ┌──────────────────────────▼──────────────────────────────────┐
@@ -372,9 +373,9 @@ Allow-listed fields: `risks` → id, kind, title, status, impact · `releases` �
 |---|---|---|
 | **0. Scaffold** | venv, layout, requirements, docs, placeholder app | ✅ |
 | **1. Data and domain** | Models, schema, three synthetic projects, repository, validator, negative tests | ✅ |
-| **2. Core** | Commands, identity, project context, RBAC enforcement, authorised retrieval, intent routing, citations, offline provider, PulseSkill facade, session isolation | ✅ (awaiting review) |
-| **3. Compliance gatekeeper** | Deterministic decision service, frozen `Decision`, citations, explanations, export approval request (no write-back) | Next |
-| **4. Navigator** | SDLC, SOP, RACI, environment and escalation Q&A with citations; deployment approval request | |
+| **2. Core** | Commands, identity, project context, RBAC enforcement, authorised retrieval, intent routing, citations, offline provider, PulseSkill facade, session isolation | ✅ |
+| **3. Compliance gatekeeper** | Deterministic decision service, frozen `ComplianceDecision`, parameter extraction, role-aware projection, citations, simulated approval workflow, Streamlit developer preview, hybrid-RAG extension points | ✅ (awaiting review) |
+| **4. Navigator** | SDLC, SOP, RACI, environment and escalation Q&A with citations; deployment approval request | Next |
 | **5. Sprint Pulse** | Mock ADO client, blockers, dependency chains, grouping | |
 | **6. Handover** | Walkthrough, gotchas, checklist, quiz, gap ping, KB approval workflow | |
 | **7. Streamlit UI** | Sidebar, history, search, favourites, switches, discovery, cards | |
@@ -410,7 +411,7 @@ session.history(); session.open_citation("OBP-PHX-KARTHIK-S")
 
 Error codes: `INVALID_CONTEXT`, `INVALID_TEXT`, `QUERY_TOO_LONG`, `IDENTITY_UNRESOLVED`, `UNKNOWN_COMMAND`, `PROJECT_NOT_AUTHORISED`, `NO_ACTIVE_PROJECT`, `ACTION_NOT_PERMITTED`, `AMBIGUOUS_INTENT`, `EMPTY_QUESTION`, `SOURCE_UNAVAILABLE`, `NOT_IMPLEMENTED`, `UNSUPPORTED_ACTION`.
 
-Capability placeholders return `NOT_IMPLEMENTED` with authorised citations and say plainly that no analysis was performed and no decision was made. An export check returns its parsed parameters with `decision: null`. Permitted actions return `permitted: true, recorded: false`.
+Capability placeholders return `NOT_IMPLEMENTED` with authorised citations and say plainly that no analysis was performed and no decision was made. Permitted actions typed in chat return `permitted: true, recorded: false`. From Phase 3 the export check is no longer a placeholder (§12).
 
 ### 11.2 Access-control decision flow (`AccessControlService`)
 
@@ -466,3 +467,96 @@ Reason codes are internal. Users see one of a few generic messages, which never 
 ### 11.7 Simulated vs production security
 
 This is in-process enforcement over synthetic fixtures. **It is not authentication.** A persona ID is trusted as-is (no credentials), there is no tamper-proof audit log, and code in the same process could bypass the service layer. In production, identity would come from an identity provider (for example Entra ID claims mapped to project memberships), and the same checks would sit behind an authenticated service boundary with audit logging.
+
+## 12. Phase 3: Export Control & Data Exchange Gatekeeper (implemented)
+
+> Fictional demo decisions over synthetic rules. Not legal, regulatory or export-control guidance. Nothing is ever transferred.
+
+### 12.1 Flow
+
+```
+question ─► PulseSkill.handle ─► identity, membership, intent (EXPORT_GATEKEEPER)
+         ─► export.check:execute_check ............... else generic ACCESS_DENIED
+         ─► parse_export_parameters(text, manifest) .. missing/ambiguous → CLARIFICATION_REQUIRED
+         ─► ComplianceService.decide(project, query) . exact rule lookup → frozen ComplianceDecision
+         ─► project_decision(decision, identity) ..... role-aware user-facing view
+         ─► authorised policy evidence (retrieval, exact ID only) → citations
+         ─► headline (backend) + provider explanation + disclaimer
+```
+
+The decision is complete before any text is rendered. The headline, status, controls, approver, authorisation state and available actions all come from the backend. The provider receives the decided facts and authorised snippets only and can change nothing but the explanatory prose (tested with a hostile provider).
+
+### 12.2 Decision engine (`services/compliance.py`)
+
+- Key: `(data_tier, source_region, target_region)`, normalised (`3`/`t3` → `T3`, regions upper-cased). Only the **active project's** `export_rules` are consulted.
+- Outcomes and bases:
+
+| Situation | Status | Basis |
+|---|---|---|
+| Exactly one rule matches | the rule's decision | `RULE_MATCH` |
+| Tier not defined for the project | BLOCKED | `UNSUPPORTED_TIER` |
+| Region not in the project's regions | BLOCKED | `UNSUPPORTED_REGION` |
+| No rule for the exact combination | BLOCKED | `NO_MATCHING_RULE` |
+| Two identical / conflicting rules | BLOCKED | `CONFIGURATION_ERROR` (`DUPLICATE_RULE` / `CONTRADICTORY_RULES`) |
+| Rule's policy missing or in another project | BLOCKED | `CONFIGURATION_ERROR` (`MISSING_POLICY`) |
+| APPROVAL_REQUIRED without consistent authority, approver, membership or SLA | BLOCKED | `CONFIGURATION_ERROR` (`MISSING_APPROVER`) |
+
+- `ComplianceDecision` (frozen): `decision_id`, `project_id`, normalised tier and regions, `status`, `basis`, `transfer_authorisation` (`PERMITTED_SUBJECT_TO_CONTROLS` / `NOT_AUTHORISED_APPROVAL_REQUIRED` / `PROHIBITED`), `approval_required`, `required_controls`, `rule_id`/`rule_version`, `policy_id`/`policy_version`, `approval_authority_id`, `approver_id`/`approver_name`, `approval_sla_hours`, `rationale`, `ruleset_version`, `evaluated_at` (injectable clock), `configuration_error`.
+- `ruleset_version` is a content hash of the project's rules and the versions of the policies they cite. `decision_id` hashes project, parameters, outcome, rule, policy and ruleset versions (not time), so the same inputs always give the same ID and any rule change invalidates old IDs.
+- Every in-project tier × region × region combination has a rule (Phoenix 64, Atlas 27, Orion 12), so "unsupported" in practice means a tier or region outside the project, or a misconfiguration.
+
+### 12.3 Parameter extraction (`services/export_params.py`)
+
+Explicit aliases only: `Tier 3`, `T3`, `tier three`, a project tier name with a qualifier noun ("Restricted-PII data"); EU / European Union / Europe, IN / India, UK / United Kingdom / Britain, US / USA / United States, NA / North America, APAC / Asia-Pacific. The two-letter codes `IN`, `US` and `NA` match in upper case only ("in", "us" and "na" are ordinary words). Direction comes from prepositions (`from`/`out of` → source; `to`/`into`/`towards`/`with` → target) or the `X to Y` pattern; a single unlabelled region is assigned only in natural word order. Missing, multiple or unrecognised values give a concise clarification question with options; PII alone never sets a tier. The parser never guesses and never produces partial parameters for the engine.
+
+### 12.4 Role-aware disclosure
+
+Everyone with `execute_check` gets the same decision ID, status, controls and authorisation state.
+
+| Field | Shown when |
+|---|---|
+| status, controls, authorisation state, decision ID | `export.check:execute_check` |
+| policy ID | the persona's view of the policy is FULL, or SUMMARY on a non-restricted policy |
+| approver name and SLA | `project.overview:read_full` |
+| rule ID/version, ruleset version, rationale (`detail_level: FULL`) | `export.rules:read_full` |
+| policy citation | FULL readers: policy sections; summary-only readers: the pre-sanitised Summary; otherwise none ("Further policy detail cannot be displayed for your role.") |
+| `request_approval` action | `export.approval:request_approval`, APPROVAL_REQUIRED, and no pending or approved request for this decision |
+
+Phoenix T3 EU→IN: Data Engineer gets the full POL-EXP-09 citation and the request action. Product Owner gets the decision and the SUM-PHX-017 summary, no actions. Compliance Officer gets FULL detail. UI/UX Developer, Factory Lead and People Manager get the generic denial.
+
+### 12.5 Simulated approval workflow (`services/approvals.py`)
+
+```
+check (execute_check) → request (request_approval, controls acknowledged) → approve / reject (designated approver) → transfer: NEVER
+```
+
+- A request binds project, requester, exact parameters, decision ID, rule/policy/ruleset versions, approval authority, designated approver, SLA and controls. IDs are `APR-<code>-NNNN`. States: `PENDING`, `APPROVED`, `REJECTED`.
+- `submit` re-evaluates the decision and refuses: no permission, stale or mismatched decision ID (including changed parameters), BLOCKED, ALLOWED, controls not acknowledged, duplicate (pending or approved for the same decision and requester).
+- `decide` refuses, in order: no `approve` permission, unknown or cross-project request, self-approval, not the designated approver named by the project's governance authority (a role-level grant is not enough), already decided, stale (decision ID, status or controls changed).
+- Chat text never mutates state. "Approve…" or "request approval…" in chat explains the explicit action, lists pending requests assigned to the caller, and records nothing. Waiver requests ("without tokenisation") are refused: controls are bound to every request.
+- Storage: one JSON file, `data/runtime/export_approvals.json` (git-ignored; `PULSE_RUNTIME_DIR` overrides; tests always use a temp dir). Every operation re-reads the file; writes are atomic (temp file, `fsync`, `os.replace`) under a lock. A corrupt store fails safe (`STORE_ERROR`, nothing changed). No notifications are sent; `transfer_executed` is always false.
+
+### 12.6 Developer preview (`app.py`)
+
+A plain Streamlit harness over `PulseSession`, not the Phase 7 UI. Synthetic banner, offline indicator, persona selector, authorised-project selector, `/pulse` hints, example questions, chat, decision cards, citations, clarification options, an explicit request form (controls checkbox) and approve/reject buttons for the designated approver. History is isolated per (persona, project). It never imports the data layer and never shows raw response objects, error codes or denial reasons. Launch: `python -m streamlit run app.py --server.address 0.0.0.0 --server.port 8501`.
+
+### 12.7 Source redaction (Phase 2 follow-up)
+
+The generator no longer emits vault paths, key or salt names, a break-glass group name, an internal staging-file path or client-registration identifiers. Affected SOPs, wiki pages, KT segments and an incident were rewritten generically (for example "a keyed HMAC-SHA256 in an EU-region managed key vault") with their versions bumped. The validator now rejects vault paths, credential-like identifiers and internal file paths anywhere in `data/`.
+
+## 13. Hybrid RAG status
+
+Before Phase 3 none of this existed; retrieval was BM25 only. Phase 3 adds **interfaces only** (no embedding model, no new dependency):
+
+| Item | Status |
+|---|---|
+| Provider-neutral retrieval interface | ✅ `RankingStrategy` protocol (`core/ranking.py`): `rank(units, query, config) → [(unit, score, exact)]` |
+| BM25 baseline | ✅ `BM25Ranker` (unchanged default) |
+| `SemanticRetriever` extension point | ✅ cosine similarity over an injected `Encoder`; refuses to construct without one; none ships |
+| `HybridRetriever` extension point | ✅ Reciprocal Rank Fusion (k = 60) over any strategies; defaults to BM25 only; exact-ID bonus preserved |
+| Authorised relationship traversal | ✅ `RetrievalService.related()`: starts only from a FULL-view record, re-authorises every neighbour, same project only, summary neighbours contribute their summary and are not expanded, at most 3 hops |
+| Shared security boundary | ✅ `RetrievalService.search` builds the authorised corpus first and keeps only units it handed to the strategy, so no strategy can inject, alter or widen results (contract-tested with a malicious strategy) |
+| Embedding model / vector store | ❌ deliberately not implemented |
+
+A future encoder plugs in as `RetrievalService(repo, access, ranker=HybridRetriever([BM25Ranker(), SemanticRetriever(encoder)]))`. Embeddings must be computed over the per-request authorised units (or a per-view index), never over unfiltered content.
+

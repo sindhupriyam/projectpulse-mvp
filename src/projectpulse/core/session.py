@@ -23,7 +23,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from projectpulse.core.contracts import PulseRequest, PulseResponse, RequestContext
+from projectpulse.core.access_control import public_denial_message
+from projectpulse.core.contracts import Intent, PulseRequest, PulseResponse, RequestContext, ResponseStatus
 
 
 @dataclass(frozen=True)
@@ -70,6 +71,31 @@ class PulseSession:
 
     def open_citation(self, record_id: str) -> PulseResponse:
         return self._skill.open_citation(record_id, self.context())
+
+    # -- explicit simulated actions (never triggered by chat text) --------- #
+
+    def select_project(self, project_id: str) -> PulseResponse:
+        """Switch the active project (membership-checked by the skill)."""
+        command = next((p["command"] for p in self._skill.authorised_projects(self._persona_id)
+                        if p["project_id"] == project_id), None)
+        if command is None:
+            # Generic denial (reveals nothing about the project); nothing changes.
+            return PulseResponse(ResponseStatus.ACCESS_DENIED, Intent.PROJECT_HELP, public_denial_message(),
+                                 self.context().request_id, self._active_project_id,
+                                 error_code="PROJECT_NOT_AUTHORISED")
+        resp = self._skill.handle(PulseRequest(command), self.context())
+        if resp.active_project_id != self._active_project_id:
+            self._set_project(resp.active_project_id)
+        return resp
+
+    def submit_export_approval(self, decision_id: str, parameters: dict, acknowledge_controls: bool) -> PulseResponse:
+        return self._skill.submit_export_approval(self.context(), decision_id, parameters, acknowledge_controls)
+
+    def decide_export_approval(self, request_id: str, approve: bool, note: str = "") -> PulseResponse:
+        return self._skill.decide_export_approval(self.context(), request_id, approve, note)
+
+    def export_approval_requests(self) -> PulseResponse:
+        return self._skill.export_approval_requests(self.context())
 
     # -- switching -------------------------------------------------------- #
 

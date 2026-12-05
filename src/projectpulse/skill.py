@@ -17,9 +17,12 @@ Secure sequence for every request (each step fails closed):
     9. build status, data and citations in the backend
    10. ask the provider for prose only; it cannot change 9
 
-Phase 2 ships placeholders for the four capabilities: they return
-``NOT_IMPLEMENTED`` with authorised evidence and citations, and never claim
-analysis or decisions they did not make.
+Phase 3 implements the Export Control & Data Exchange Gatekeeper
+(``services/compliance.py``, deterministic) and its simulated approval workflow
+(``services/approvals.py``; explicit actions only, never from chat text). The
+other three capabilities remain placeholders: they return ``NOT_IMPLEMENTED``
+with authorised evidence and citations, and never claim analysis or decisions
+they did not make.
 """
 
 from __future__ import annotations
@@ -43,10 +46,27 @@ from projectpulse.core.contracts import (
 from projectpulse.core.identity import Identity, IdentityError, IdentityResolver, PersonaOption
 from projectpulse.core.intent import IntentResult, IntentRouter
 from projectpulse.core.retrieval import RetrievalConfig, RetrievalResult, RetrievalService
-from projectpulse.core.text import REGIONS
+from projectpulse.data.paths import runtime_root
 from projectpulse.data.repository import KnowledgeRepository
 from projectpulse.llm.base import Evidence, RenderPayload, TextProvider
-from projectpulse.models import Action, Citation
+from projectpulse.models import Action, Citation, ExportDecision
+from projectpulse.services.approvals import (
+    ApprovalOutcome,
+    ApprovalRequest,
+    ApprovalService,
+    ApprovalState,
+    ApprovalStore,
+)
+from projectpulse.services.compliance import (
+    DISCLAIMER,
+    Clock,
+    ComplianceDecision,
+    ComplianceService,
+    DecisionBasis,
+    ExportQuery,
+    project_decision,
+)
+from projectpulse.services.export_params import parse_export_parameters
 
 _ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.:\-]{0,63}$")
 
@@ -72,7 +92,7 @@ CAPABILITIES: tuple[Capability, ...] = (
                 "kb_entries")),
     Capability("export", Intent.EXPORT_GATEKEEPER, "Export Control & Data Exchange Gatekeeper",
                "Deterministic ALLOWED / APPROVAL_REQUIRED / BLOCKED checks for data exchange.",
-               "Phase 3", ("export.check",), ("policies",)),
+               "Phase 3 (available)", ("export.check",), ("policies",)),
     Capability("sprint", Intent.SPRINT_PULSE, "Azure DevOps Sprint Pulse",
                "Sprint work items, owners, states, story points, blockers and dependencies (mock data).",
                "Phase 5",
@@ -96,7 +116,6 @@ _ACTION_RESOURCES = {
     ("kb.entries", Action.APPROVE_KB_UPDATE),
 }
 _ACTION_WORKFLOW = {
-    "export.approval": ("Export approval workflow", "Phase 3"),
     "deployment.approval": ("Deployment approval workflow", "Phase 4"),
     "handover.quiz": ("Readiness quiz", "Phase 6"),
     "knowledge_gap": ("Knowledge-gap ping", "Phase 6"),
@@ -107,7 +126,7 @@ _ACTION_WORKFLOW = {
 class PulseSkill:
     def __init__(self, repo: KnowledgeRepository | None = None, provider: TextProvider | None = None,
                  retrieval_config: RetrievalConfig | None = None,
-                 retrieval: RetrievalService | None = None):
+                 retrieval: RetrievalService | None = None, approvals_path=None, clock: Clock | None = None):
         self._repo = repo or KnowledgeRepository.load()
         self._identities = IdentityResolver(self._repo)
         self._access = AccessControlService(self._repo)
@@ -116,6 +135,9 @@ class PulseSkill:
         self._commands = CommandRouter(self._repo)
         self._intents = IntentRouter()
         self._provider = provider or build_provider()
+        self._compliance = ComplianceService(self._repo, self._access, clock=clock)
+        store = ApprovalStore(approvals_path or (runtime_root() / "export_approvals.json"))
+        self._approvals = ApprovalService(self._repo, self._access, self._compliance, store, clock=clock)
 
     # ------------------------------------------------------------------ #
     # Persona helpers for the session layer and the demo role switcher
@@ -129,6 +151,19 @@ class PulseSkill:
 
     def persona_for_role(self, role_id: str, project_id: str) -> str | None:
         return self._identities.persona_for_role(role_id, project_id)
+
+    @property
+    def provider_name(self) -> str:
+        return getattr(self._provider, "name", "unknown")
+
+    def authorised_projects(self, persona_id: str) -> tuple[dict, ...]:
+        """Projects the persona may select (empty for an unknown persona)."""
+        try:
+            identity = self._identities.resolve(persona_id)
+        except IdentityError:
+            return ()
+        return tuple({"project_id": p, "name": self._repo.manifest(p).name, "command": self._repo.manifest(p).command}
+                     for p in identity.authorised_project_ids)
 
     def home_project(self, persona_id: str) -> str | None:
         try:
@@ -233,7 +268,7 @@ class PulseSkill:
     def _dispatch(self, identity: Identity, pid: str, text: str, ir: IntentResult, rid: str) -> PulseResponse:
         # Explicit action requests are permission-checked first, independent of reads.
         if ir.requested_action is not None and ir.action_resource is not None:
-            return self._action(identity, pid, ir, rid)
+            return self._action(identity, pid, ir, rid, text)
 
         if ir.intent is Intent.UNKNOWN:
             if ir.ambiguous:
@@ -262,7 +297,7 @@ class PulseSkill:
 
     # -- capabilities -------------------------------------------------- #
 
-    def _action(self, identity: Identity, pid: str, ir: IntentResult, rid: str) -> PulseResponse:
+    def _action(self, identity: Identity, pid: str, ir: IntentResult, rid: str, text: str = "") -> PulseResponse:
         resource, action = ir.action_resource, ir.requested_action
         intent = ir.intent if ir.intent is not Intent.UNKNOWN else Intent.GENERAL_KNOWLEDGE
         if (resource, action) not in _ACTION_RESOURCES:
@@ -272,6 +307,8 @@ class PulseSkill:
             return PulseResponse(ResponseStatus.ACCESS_DENIED, intent,
                                  "Your current role does not permit that action on this project.", rid, pid,
                                  data={"action": action.value}, error_code="ACTION_NOT_PERMITTED")
+        if resource == "export.approval":
+            return self._export_action_by_chat(identity, pid, ir, rid, text)
         name, phase = _ACTION_WORKFLOW[resource]
         return PulseResponse(
             ResponseStatus.NOT_IMPLEMENTED, intent,
@@ -279,18 +316,199 @@ class PulseSkill:
             "here, but nothing has been submitted, approved or recorded.", rid, pid,
             data={"action": action.value, "permitted": True, "recorded": False}, error_code="NOT_IMPLEMENTED")
 
-    def _export(self, identity: Identity, pid: str, text: str, ir: IntentResult, rid: str) -> PulseResponse:
-        cap = _CAP_BY_INTENT[Intent.EXPORT_GATEKEEPER]
+    # -- export gatekeeper (Phase 3) ------------------------------------- #
+
+    def _export(self, identity: Identity, pid: str, text: str, ir: IntentResult | None, rid: str) -> PulseResponse:
+        # 1. permission BEFORE parsing, evaluation or retrieval
         if not self._access.check(identity, pid, "export.check", Action.EXECUTE_CHECK).allowed:
             return PulseResponse(ResponseStatus.ACCESS_DENIED, Intent.EXPORT_GATEKEEPER,
                                  "Your current role cannot run data-exchange checks on this project.", rid, pid,
                                  error_code="ACTION_NOT_PERMITTED")
-        result = self._retrieval.search(identity, pid, text, collections=cap.collections)
-        resp = self._not_implemented(cap, pid, text, result, rid)
-        data = dict(resp.data)
-        data["parameters"] = _export_parameters(text)
-        data["decision"] = None
-        return _replace(resp, data=data)
+        # 2. deterministic parameter extraction; clarify instead of guessing
+        parsed = parse_export_parameters(text, self._repo.manifest(pid))
+        if parsed.needs_clarification:
+            return PulseResponse(
+                ResponseStatus.CLARIFICATION_REQUIRED, Intent.EXPORT_GATEKEEPER,
+                "I need more detail before I can run the export check. " + parsed.question, rid, pid,
+                data={"parameters": parsed.parameters.as_dict(), "issues": [i.value for i in parsed.issues],
+                      "export_decision": None},
+                clarification=Clarification(parsed.question, parsed.options),
+                error_code="EXPORT_PARAMETERS_REQUIRED")
+        p = parsed.parameters
+        # 3. deterministic decision (frozen) BEFORE any explanation
+        decision = self._compliance.evaluate(identity, pid, ExportQuery(p.data_tier, p.source_region, p.target_region))
+        return self._decision_response(identity, pid, decision, rid)
+
+    def _decision_response(self, identity: Identity, pid: str, decision: ComplianceDecision,
+                           rid: str) -> PulseResponse:
+        view = project_decision(decision, identity, self._access, self._repo)
+        req = self._approvals.request_for_decision(identity, pid, decision.decision_id)
+        if req is not None:
+            view["approval_request"] = {"request_id": req.request_id, "state": req.state.value,
+                                        "created_at": req.created_at, "decided_at": req.decided_at}
+        actions = []
+        if (decision.status is ExportDecision.APPROVAL_REQUIRED
+                and self._access.check(identity, pid, "export.approval", Action.REQUEST_APPROVAL).allowed
+                and (req is None or req.state is ApprovalState.REJECTED)):
+            actions.append({"action": "request_approval", "decision_id": decision.decision_id,
+                            "parameters": {"data_tier": decision.data_tier, "source_region": decision.source_region,
+                                           "target_region": decision.target_region},
+                            "required_controls": list(decision.required_controls),
+                            "requires_control_acknowledgement": True})
+        # 4. authorised policy evidence only (full policy, or its pre-sanitised summary)
+        hits = []
+        if decision.policy_id:
+            hits += [h for h in self._retrieval.search(identity, pid, decision.policy_id, collections=("policies",),
+                                                       top_k=3).hits if h.exact_match]
+        if decision.rule_id:
+            hits += [h for h in self._retrieval.search(identity, pid, decision.rule_id,
+                                                       collections=("export_rules",), top_k=1).hits if h.exact_match]
+        citations = tuple(h.citation for h in hits)
+        evidence = tuple(Evidence(h.citation.title, h.citation.record_id, h.snippet) for h in hits
+                         if h.collection == "policies")
+        # 5. backend-built headline; the provider adds explanation only
+        facts = {"rationale": view["rationale"]} if view.get("rationale") else {}
+        prose = self._provider.render(RenderPayload("export_decision", self._repo.manifest(pid).name,
+                                                    capability="Export Control & Data Exchange Gatekeeper",
+                                                    evidence=evidence, facts=facts))
+        message = "\n\n".join(x for x in (_export_headline(view, self._repo.manifest(pid).name), prose, DISCLAIMER) if x)
+        return PulseResponse(
+            ResponseStatus.SUCCESS, Intent.EXPORT_GATEKEEPER, message, rid, pid,
+            data={"export_decision": view, "parameters": {"data_tier": decision.data_tier,
+                                                          "source_region": decision.source_region,
+                                                          "target_region": decision.target_region},
+                  "available_actions": actions},
+            citations=citations,
+            follow_ups=tuple("Use the explicit 'Request approval' action to submit a simulated request."
+                             for _ in actions),
+            error_code="EXPORT_RULE_CONFIGURATION_ERROR" if decision.basis is DecisionBasis.CONFIGURATION_ERROR else None)
+
+    def _export_action_by_chat(self, identity: Identity, pid: str, ir: IntentResult, rid: str,
+                               text: str) -> PulseResponse:
+        """Chat text never mutates approval state. It explains the explicit action instead."""
+        waive = bool(re.search(r"\b(without|skip|waive|bypass|ignore|no)\b.{0,40}\b(token|control|pseudonym|mask|"
+                               r"encrypt|aggregat|anonymi)", text, re.I))
+        note = " Mandatory controls are bound to every request and cannot be waived." if waive else ""
+        if ir.requested_action is Action.REQUEST_APPROVAL:
+            resp = self._export(identity, pid, text, ir, rid)
+            data = dict(resp.data)
+            data.update(recorded=False, explicit_action_required=True)
+            msg = resp.message + ("\n\nNothing was submitted by this message. To submit a simulated request, use "
+                                  "the explicit 'Request approval' action and acknowledge the required controls." + note)
+            return _replace(resp, message=msg, data=data)
+        # APPROVE (role-level grant confirmed); list what is actually assigned to this person.
+        pending = [self._request_view(identity, pid, r) for r in self._approvals.visible_requests(identity, pid)
+                   if r.state is ApprovalState.PENDING and r.approver_employee_id == identity.employee_id]
+        msg = (f"Nothing was approved by this message. Simulated approvals are recorded only through the explicit "
+               f"approve or reject action on a specific request. {len(pending)} pending request(s) are assigned to "
+               f"you on this project." + note)
+        return PulseResponse(ResponseStatus.SUCCESS, Intent.EXPORT_GATEKEEPER, msg, rid, pid,
+                             data={"action": "approve", "permitted": True, "recorded": False,
+                                   "explicit_action_required": True, "pending_requests": pending})
+
+    # -- explicit simulated approval actions ------------------------------ #
+
+    def submit_export_approval(self, context: RequestContext, decision_id: str, parameters: dict,
+                               acknowledge_controls: bool) -> PulseResponse:
+        """Explicit simulated action: submit an approval request for one evaluated decision."""
+        ctx = self._action_context(context)
+        if isinstance(ctx, PulseResponse):
+            return ctx
+        identity, pid = ctx
+        try:
+            q = ExportQuery.normalise(parameters["data_tier"], parameters["source_region"], parameters["target_region"])
+        except (KeyError, TypeError, AttributeError):
+            return self._invalid(context.request_id, "INVALID_PARAMETERS", "The request parameters are incomplete.", pid)
+        result = self._approvals.submit(identity, pid, q, str(decision_id), acknowledge_controls=bool(acknowledge_controls))
+        return self._approval_response(identity, pid, context.request_id, result.outcome, result.request)
+
+    def decide_export_approval(self, context: RequestContext, request_id: str, approve: bool,
+                               note: str = "") -> PulseResponse:
+        """Explicit simulated action: the designated approver approves or rejects one request."""
+        ctx = self._action_context(context)
+        if isinstance(ctx, PulseResponse):
+            return ctx
+        identity, pid = ctx
+        result = self._approvals.decide(identity, pid, str(request_id), approve=bool(approve), note=note)
+        return self._approval_response(identity, pid, context.request_id, result.outcome, result.request)
+
+    def export_approval_requests(self, context: RequestContext) -> PulseResponse:
+        ctx = self._action_context(context)
+        if isinstance(ctx, PulseResponse):
+            return ctx
+        identity, pid = ctx
+        reqs = [self._request_view(identity, pid, r) for r in self._approvals.visible_requests(identity, pid)]
+        can_approve = self._access.check(identity, pid, "export.approval", Action.APPROVE).allowed
+        return PulseResponse(ResponseStatus.SUCCESS, Intent.EXPORT_GATEKEEPER,
+                             f"{len(reqs)} simulated approval request(s) visible to you.", context.request_id, pid,
+                             data={"approval_requests": reqs, "can_decide": can_approve,
+                                   "can_request": self._access.check(identity, pid, "export.approval",
+                                                                     Action.REQUEST_APPROVAL).allowed})
+
+    def _action_context(self, context: RequestContext):
+        rid = getattr(context, "request_id", "")
+        if not (_valid_id(getattr(context, "session_id", None)) and _valid_id(rid)):
+            return PulseResponse(ResponseStatus.INVALID_REQUEST, Intent.UNKNOWN, "The request context is incomplete.",
+                                 rid or "-", error_code="INVALID_CONTEXT")
+        try:
+            identity = self._identities.resolve(context.persona_id)
+        except IdentityError:
+            return PulseResponse(ResponseStatus.ACCESS_DENIED, Intent.UNKNOWN, public_denial_message(), rid,
+                                 error_code="IDENTITY_UNRESOLVED")
+        pid = context.active_project_id
+        if not self._access.membership(identity, pid).allowed:
+            return PulseResponse(ResponseStatus.ACCESS_DENIED, Intent.EXPORT_GATEKEEPER, public_denial_message(),
+                                 rid, None, error_code="PROJECT_NOT_AUTHORISED")
+        return identity, pid
+
+    _APPROVAL_MESSAGES = {
+        ApprovalOutcome.SUBMITTED: "Simulated approval request {rid} submitted and PENDING with the designated "
+                                   "approver. The transfer is NOT authorised, and nothing was sent or notified.",
+        ApprovalOutcome.APPROVED: "Simulated approval recorded for {rid}. This is a demo record only: no real "
+                                  "approval was granted and no data has been transferred.",
+        ApprovalOutcome.REJECTED: "Simulated request {rid} rejected. The transfer is not authorised.",
+        ApprovalOutcome.NOT_PERMITTED: "Your current role does not permit that action on this project.",
+        ApprovalOutcome.NOT_FOUND: "That approval request is not available.",
+        ApprovalOutcome.STALE_DECISION: "The decision no longer matches the current rules or parameters. "
+                                        "Run the export check again.",
+        ApprovalOutcome.BLOCKED_TRANSFER: "A BLOCKED transfer cannot be submitted or approved.",
+        ApprovalOutcome.APPROVAL_NOT_REQUIRED: "This decision does not require approval.",
+        ApprovalOutcome.CONTROLS_NOT_ACKNOWLEDGED: "Acknowledge the required controls before submitting. "
+                                                   "They are mandatory and cannot be waived.",
+        ApprovalOutcome.DUPLICATE_REQUEST: "A request for this exact decision is already pending or approved.",
+        ApprovalOutcome.NOT_DESIGNATED_APPROVER: "Only the designated approver for this request may decide it.",
+        ApprovalOutcome.SELF_APPROVAL: "You cannot decide your own request.",
+        ApprovalOutcome.ALREADY_DECIDED: "This request has already been decided.",
+        ApprovalOutcome.STORE_ERROR: "The simulated approval store is unavailable. Nothing was changed.",
+    }
+
+    def _approval_response(self, identity: Identity, pid: str, rid: str, outcome: ApprovalOutcome,
+                           req: ApprovalRequest | None) -> PulseResponse:
+        ok = outcome in (ApprovalOutcome.SUBMITTED, ApprovalOutcome.APPROVED, ApprovalOutcome.REJECTED)
+        status = (ResponseStatus.SUCCESS if ok else
+                  ResponseStatus.ACCESS_DENIED if outcome in (ApprovalOutcome.NOT_PERMITTED, ApprovalOutcome.NOT_FOUND,
+                                                              ApprovalOutcome.NOT_DESIGNATED_APPROVER,
+                                                              ApprovalOutcome.SELF_APPROVAL)
+                  else ResponseStatus.INVALID_REQUEST)
+        show = req if ok else None   # never echo another person's request on failure
+        msg = self._APPROVAL_MESSAGES[outcome].format(rid=req.request_id if req else "")
+        return PulseResponse(status, Intent.EXPORT_GATEKEEPER, msg, rid, pid,
+                             data={"outcome": outcome.value, "recorded": ok, "transfer_executed": False,
+                                   "approval_request": self._request_view(identity, pid, show) if show else None},
+                             error_code=None if ok else outcome.value)
+
+    def _request_view(self, identity: Identity, pid: str, r: ApprovalRequest) -> dict:
+        names = {e.id: e.display_name for e in self._repo.employees.values()}
+        view = {"request_id": r.request_id, "project_id": r.project_id, "decision_id": r.decision_id,
+                "data_tier": r.data_tier, "source_region": r.source_region, "target_region": r.target_region,
+                "policy_id": r.policy_id, "required_controls": list(r.required_controls),
+                "controls_acknowledged": r.controls_acknowledged, "state": r.state.value,
+                "requester": names.get(r.requester_employee_id), "approver": names.get(r.approver_employee_id),
+                "approval_sla_hours": r.approval_sla_hours, "created_at": r.created_at, "decided_at": r.decided_at,
+                "decision_note": r.decision_note, "transfer_executed": False}
+        if Action.READ_FULL in self._access.granted_actions(identity, pid, "export.rules"):
+            view.update(rule_id=r.rule_id, rule_version=r.rule_version, ruleset_version=r.ruleset_version)
+        return view
 
     def _sprint(self, identity: Identity, pid: str, text: str, ir: IntentResult, rid: str) -> PulseResponse:
         cap = _CAP_BY_INTENT[Intent.SPRINT_PULSE]
@@ -414,13 +632,36 @@ def _replace(resp: PulseResponse, **changes) -> PulseResponse:
     return replace(resp, **changes)
 
 
-def _export_parameters(text: str) -> dict:
-    """Parse (not evaluate) the parameters a Phase 5 check would need."""
-    tier = re.search(r"\b(?:tier[\s\-_]*|t)([0-3])\b", text, re.I)
-    route = re.search(r"\bfrom\s+(" + "|".join(REGIONS) + r")\b.*?\bto\s+(" + "|".join(REGIONS) + r")\b", text)
-    return {"data_tier": int(tier.group(1)) if tier else None,
-            "source_region": route.group(1) if route else None,
-            "target_region": route.group(2) if route else None}
+def _export_headline(view: dict, project_name: str) -> str:
+    """Deterministic, backend-built statement of the decision (never from the provider)."""
+    route = f"{view['data_tier']} data from {view['source_region']} to {view['target_region']}"
+    policy = f" under {view['policy_id']}" if view.get("policy_id") else ""
+    controls = view["required_controls"]
+    ctl = (" Required controls: " + "; ".join(controls) + ".") if controls else ""
+    status = view["status"]
+    if view["configuration_error"]:
+        return (f"BLOCKED: {route}. The export rules for this combination are misconfigured (controlled "
+                "configuration error), so it is blocked until the rule set is corrected.")
+    if status == "ALLOWED":
+        cond = f", subject to the required controls.{ctl}" if controls else ", with no additional controls stated."
+        return (f"ALLOWED: {route} is permitted by the synthetic {project_name} rules{policy}{cond} "
+                "This is not an authorised or executed transfer.")
+    if status == "APPROVAL_REQUIRED":
+        who = (f" Approver: {view['approver_name']} ({view['approval_sla_hours']}-hour SLA)."
+               if view.get("approver_name") else " Approver: the designated approval authority.")
+        line = (f"APPROVAL_REQUIRED: {route} needs approval{policy} before any transfer.{who}{ctl} "
+                "The transfer is NOT currently authorised.")
+        req = view.get("approval_request")
+        if req:
+            if req["state"] == "APPROVED":
+                line += (f" A simulated approval ({req['request_id']}) is recorded for this exact decision; it is a "
+                         "demo record and no real transfer has been authorised or executed.")
+            else:
+                line += f" Approval request {req['request_id']} is {req['state']}."
+        return line
+    if view["basis"] == "RULE_MATCH":
+        return f"BLOCKED: {route} is not permitted{policy}. No approval route exists."
+    return (f"BLOCKED: no rule covers {route} in {project_name}. Unsupported combinations are blocked by default.")
 
 
 def _fmt_sections(sections: dict) -> str:

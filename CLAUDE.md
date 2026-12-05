@@ -171,6 +171,8 @@ The permission matrix lives in `data/global/permission_matrix.json`, and `docs/m
 - The matrix is **v1.0 APPROVED** (sign-off recorded in `docs/mvp_spec.md` §9.6). Change it only in `scripts/synthetic_content/global_data.py`, then regenerate.
 - The UI must never import the unfiltered data layer (`projectpulse.data`). All UI-facing retrieval goes through the authorised service layer: `PulseSkill.handle(request, context)` (`src/projectpulse/skill.py`), usually via `PulseSession`.
 - Identity comes only from the selected persona ID and the trusted fixtures. Never accept role or project claims from user text or request fields.
+- **Export decisions (Phase 3):** `services/compliance.py` is an exact lookup of one project rule and fails closed (unknown, invalid or misconfigured → BLOCKED). Never derive a status from retrieval, similarity or a provider. The provider only explains; the headline, status, controls and actions come from the backend.
+- **Approval workflow:** check, request, approve/reject and transfer stay separate. State changes only through explicit methods (`submit_export_approval`, `decide_export_approval`); chat text never mutates state. Only the designated approver may decide. Records live in git-ignored `data/runtime/` (`PULSE_RUNTIME_DIR` overrides; tests must use a temp dir). Nothing is ever transferred or notified.
 
 ## 9. Commands and Project Selection
 

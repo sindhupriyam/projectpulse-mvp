@@ -169,9 +169,7 @@
       "access": {
         "resource": "incidents",
         "summary_id": "SUM-PHX-050",
-        "restricted_terms": [
-          "landing/in-sandbox/tmp_billing_eu.csv"
-        ]
+        "restricted_terms": []
       },
       "owner_role_id": "ROLE-CO",
       "owner_id": "EMP-ANANYA-RAO",
@@ -192,7 +190,7 @@
         "Use the synthetic sample set for sandbox testing",
         "Report suspected leaks immediately"
       ],
-      "summary": "An engineer copied an untokenised billing extract to landing/in-sandbox/tmp_billing_eu.csv for quick testing; it was detected and deleted within 90 minutes."
+      "summary": "An engineer copied an untokenised billing extract to a temporary file in the IN sandbox landing area for quick testing; it was detected and deleted within 90 minutes."
     },
     {
       "id": "INC-PHX-2026-006",

@@ -1,17 +1,17 @@
 # ProjectPulse
 
-> **Status:** Phase 2 (core intelligence infrastructure: commands, simulated identity, RBAC, authorised retrieval, intent routing, PulseSkill facade). Prototype. The four capabilities are honest placeholders until Phases 3–6. **All demo content is synthetic and fictional. Policies are fictional demo policies, not real corporate policy or legal guidance.**
+> **Status:** Phase 3 (deterministic Export Control & Data Exchange Gatekeeper, simulated approval workflow and a Streamlit developer preview, on top of the Phase 2 core). Prototype. The other three capabilities are honest placeholders until Phases 4–6. **All demo content is synthetic and fictional. Policies are fictional demo policies, not real corporate policy or legal guidance.**
 
 ProjectPulse is a project-aware, role-aware intelligence assistant. It is designed as a modular **skill** for an existing enterprise AI assistant, not as a standalone chatbot. A command such as `/pulse_project_1` selects a project and loads only the context the current (simulated) role is authorised to see.
 
-## Capabilities (planned)
+## Capabilities
 
-| # | Capability | What it does |
-|---|---|---|
-| A | Lifecycle, SOP & RACI Navigator | Answers SDLC, SOP, RACI, environment-access and escalation questions, with source citations |
-| B | Export Control & Data Exchange Gatekeeper | Deterministic rules (Data_Tier, Source_Region, Target_Region) → `ALLOWED`, `APPROVAL_REQUIRED` or `BLOCKED`, with policy citation, anonymisation requirements and approver. An LLM can never override the decision. |
-| C | Azure DevOps Sprint Pulse | Sprint items, owners, states, story points, blockers and dependencies. Mock data by default. |
-| D | Pre-KT & Handover Accelerator | KT transcript → architecture walkthrough, gotchas, Day-1 checklist, 3-question quiz, knowledge-gap ping, approved KB updates |
+| # | Capability | What it does | Status |
+|---|---|---|---|
+| A | Lifecycle, SOP & RACI Navigator | Answers SDLC, SOP, RACI, environment-access and escalation questions, with source citations | Phase 4 |
+| B | Export Control & Data Exchange Gatekeeper | Deterministic rules (Data_Tier, Source_Region, Target_Region) → `ALLOWED`, `APPROVAL_REQUIRED` or `BLOCKED`, with policy citation, anonymisation requirements and approver. An LLM can never override the decision. Simulated approval requests (check → request → designated approver; nothing is ever transferred). | ✅ Phase 3 |
+| C | Azure DevOps Sprint Pulse | Sprint items, owners, states, story points, blockers and dependencies. Mock data by default. | Phase 5 |
+| D | Pre-KT & Handover Accelerator | KT transcript → architecture walkthrough, gotchas, Day-1 checklist, 3-question quiz, knowledge-gap ping, approved KB updates | Phase 6 |
 
 Demo projects (fictional): **Project Phoenix: Customer Churn Analytics** (Sprint 14), **Project Atlas: Supply Chain Forecasting** and **Project Orion: Field Service Portal**.
 
@@ -47,12 +47,30 @@ cp .env.example .env                # optional; defaults already work offline
 ## Run
 
 ```bash
-streamlit run app.py                 # Streamlit placeholder (the chat UI arrives in Phase 7)
-python scripts/pulse_demo.py         # offline Phase 2 core demo: 8 scenarios, no UI
+# Streamlit developer preview (Phase 3; not the final Phase 7 interface)
+python -m streamlit run app.py --server.address 0.0.0.0 --server.port 8501
+
+python scripts/pulse_demo.py           # offline demo: 11 scenarios, no UI
+python scripts/pulse_demo.py 9 10 11   # Phase 3: decisions, approval flow, role-aware disclosure
 python scripts/pulse_demo.py 5 --json  # one scenario, full JSON responses
 ```
 
-Open the URL Streamlit prints (Codespaces forwards port 8501 automatically).
+In Codespaces, open the **Ports** tab and open the forwarded port 8501 (or use the URL Streamlit prints).
+
+The developer preview has a synthetic-data banner, an offline indicator, a simulated persona selector, an authorised-project selector, `/pulse` command hints, example questions, export decision cards, citations and explicit simulated approval controls. It talks only to `PulseSkill` through `PulseSession`.
+
+### Export gatekeeper in one minute
+
+| Ask (as Karthik S., Phoenix) | Decision |
+|---|---|
+| "Can I send T0 data from EU to IN?" | `ALLOWED` under POL-EXP-03 |
+| "Can I transfer Tier 3 data from EU to India?" | `APPROVAL_REQUIRED` under POL-EXP-09: Ananya Rao, 48-hour SLA, tokenisation required |
+| "Is moving Tier 3 data from EU to US allowed?" | `BLOCKED` under POL-EXP-11 |
+| "Can I send PII from EU to IN?" | Clarification: which tier? (PII alone never maps to a tier) |
+
+The decision is an exact lookup of one project rule and is made before any text is generated. Unknown combinations, invalid input and misconfigured rules are `BLOCKED`. `ALLOWED` is not a real authorisation, and `APPROVAL_REQUIRED` is never presented as granted.
+
+Approval requests are **explicit simulated actions** (a button in the preview, or `PulseSession.submit_export_approval` / `decide_export_approval`). Typing "approve" in chat never changes state. Only the designated Compliance Officer for the project can approve or reject. Records are local JSON in the git-ignored `data/runtime/` folder (override with `PULSE_RUNTIME_DIR`). No notifications are sent and no data is transferred.
 
 ## Using the core from Python
 
@@ -92,18 +110,19 @@ It contains 3 projects (Phoenix, Atlas, Orion), 11 roles, 37 fictional employees
 ## Repository layout
 
 ```
-app.py                       Streamlit entry point (placeholder until Phase 7)
+app.py                       Streamlit developer preview (final UI in Phase 7)
 src/projectpulse/models.py   Typed domain models
 src/projectpulse/skill.py    PulseSkill facade: the single entry point for UI / host assistant
 src/projectpulse/core/       Commands, identity, access control, retrieval, intent, aggregates, session
 src/projectpulse/llm/        Provider protocol + deterministic OfflineTemplateProvider (default)
 src/projectpulse/data/       Schema parser, loader, validator, repository (internal, unfiltered)
-src/projectpulse/...         services, integrations (later phases)
+src/projectpulse/services/   compliance.py (export engine), export_params.py (parameter extraction), approvals.py
+src/projectpulse/integrations/  Optional live connectors (later phases)
 ui/                          Streamlit presentation components
 data/global/                 Roles, employees, demo personas, permission matrix (generated)
 data/projects/<slug>/        Per-project synthetic knowledge base (generated)
 data/fixtures/               Knowledge-gap fixtures, NOT searchable (generated)
-data/runtime/                Local chat history, favourites, approved KB updates (git-ignored)
+data/runtime/                Simulated approval records and later local state (git-ignored)
 scripts/                     Data builder, validator, matrix renderer, pulse_demo.py; synthetic_content/ authoring
 tests/                       pytest suite (incl. negative validation tests)
 docs/                        mvp_spec.md (spec and architecture), handoff.md (status)
@@ -111,7 +130,7 @@ docs/                        mvp_spec.md (spec and architecture), handoff.md (st
 
 ## Documentation
 
-- [docs/mvp_spec.md](docs/mvp_spec.md): functionality, architecture, roadmap, RBAC matrix v1.0 and the Phase 2 core design
+- [docs/mvp_spec.md](docs/mvp_spec.md): functionality, architecture, roadmap, RBAC matrix v1.0, the Phase 2 core and the Phase 3 gatekeeper
 - [docs/handoff.md](docs/handoff.md): current status, verification results and next steps
 - [CLAUDE.md](CLAUDE.md): engineering instructions for the AI pair-programmer
 

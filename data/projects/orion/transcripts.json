@@ -18,9 +18,7 @@
       "access": {
         "resource": "handover.transcripts",
         "summary_id": "SUM-ORN-009",
-        "restricted_terms": [
-          "orion-portal-oidc-client-prod"
-        ]
+        "restricted_terms": []
       },
       "owner_role_id": "ROLE-TL",
       "owner_id": "EMP-LIAM-OCONNOR",
@@ -45,7 +43,7 @@
           "timestamp": "00:00:30",
           "speaker_id": "EMP-LIAM-OCONNOR",
           "kind": "EXPLANATION",
-          "text": "The portal uses OIDC; production uses the client registration orion-portal-oidc-client-prod.",
+          "text": "The portal uses OIDC against the simulated identity provider; production and staging have separate client registrations, managed by the platform team.",
           "refs": [
             "WIKI-ORN-02"
           ]

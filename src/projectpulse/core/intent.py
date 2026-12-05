@@ -32,6 +32,7 @@ RULES: dict[Intent, tuple[re.Pattern[str], ...]] = {
         r"\bexport", r"\btransfer", r"\bdata\s+exchange\b", r"\bcross[\s-]?border\b",
         r"\b(send|move|share|copy)\b.*\bdata\b", r"\btier[\s\-_]*[0-3]\b", r"\bt[0-3]\b", r"\bdata[\s_]tier\b",
         r"\bfrom\s+(EU|UK|IN|US|NA|APAC)\s+to\s+(EU|UK|IN|US|NA|APAC)\b",
+        r"\bapr-[a-z]{3}-\d{1,6}\b",                       # simulated export approval-request IDs
     ),
     Intent.NAVIGATOR: _R(
         r"\bsop\b", r"\braci\b", r"\bwho\s+(approves|signs\s+off|is\s+responsible|is\s+accountable)\b",

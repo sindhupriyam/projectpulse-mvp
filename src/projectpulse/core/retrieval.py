@@ -126,6 +126,8 @@ class RetrievalResult:
 class BM25Ranker:
     """Deterministic BM25. Receives only authorised units."""
 
+    name = "bm25"
+
     def rank(self, units: list[Unit], query: str, config: RetrievalConfig) -> list[tuple[Unit, float, bool]]:
         q_terms = list(dict.fromkeys(tokens(query)))[:MAX_QUERY_TOKENS]
         q_ids = identifiers(query)
@@ -197,6 +199,10 @@ class RetrievalService:
         k = max(1, min(top_k or self._config.top_k, MAX_TOP_K))
         units = self.authorised_units(identity, project_id, collections)
         ranked = self._ranker.rank(units, query, self._config)
+        # Shared security boundary for every ranking strategy: keep only the
+        # exact Unit objects that were handed in (no injected or altered units).
+        handed_in = {id(u) for u in units}
+        ranked = [r for r in ranked if id(r[0]) in handed_in]
         hits: list[Hit] = []
         seen_records: set[str] = set()
         seen_text: set[str] = set()
@@ -243,6 +249,54 @@ class RetrievalService:
         first = units[0]
         return Unit(first.key, first.collection, first.view, "\n".join(u.text for u in units),
                     _with_section(first.citation, None), first.identifiers, first.terms)
+
+    def related(self, identity: Identity | None, project_id: str | None, record_id: str, *,
+                max_hops: int = 1, limit: int = 10) -> tuple[Hit, ...]:
+        """Authorised relationship traversal over ``related_ids`` (design, Phase 3).
+
+        * Starts only from a record the caller may read in FULL. Links are never
+          followed out of a SUMMARY or FIELDS view (those views do not include
+          the relationships).
+        * Every neighbour is re-authorised with ``record_access`` and must be in
+          the same project. Unauthorised neighbours are skipped silently, so
+          their existence is not revealed.
+        * Neighbours with a SUMMARY view contribute their summary unit only, and
+          are not expanded further.
+        """
+        if not self._access.membership(identity, project_id).allowed:
+            return ()
+        start = self._repo.get(record_id)
+        if start is None or start.project_id != project_id or isinstance(start, Summary):
+            return ()
+        if self._access.record_access(identity, project_id, start).view is not View.FULL:
+            return ()
+        seen = {start.id}
+        frontier = [start]
+        hits: list[Hit] = []
+        for _hop in range(max(0, min(max_hops, 3))):
+            nxt = []
+            for rec in frontier:
+                for rid in rec.related_ids:
+                    if rid in seen:
+                        continue
+                    seen.add(rid)
+                    nb = self._repo.get(rid)
+                    if nb is None or nb.project_id != project_id or isinstance(nb, Summary):
+                        continue
+                    access = self._access.record_access(identity, project_id, nb)
+                    if access.view is View.NONE:
+                        continue
+                    units = self._units(self._collection_of(nb), nb, access)
+                    if not units:
+                        continue
+                    u = units[0]
+                    hits.append(Hit(u.citation, _clip(u.text), 0.0, u.view, u.collection, False))
+                    if access.view is View.FULL:
+                        nxt.append(nb)
+                    if len(hits) >= limit:
+                        return tuple(hits)
+            frontier = nxt
+        return tuple(hits)
 
     # -- unit construction ------------------------------------------------ #
 

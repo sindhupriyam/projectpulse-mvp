@@ -25,7 +25,6 @@ CD = "EMP-CLARA-DUBOIS"
 
 ROLE_OF = {SK: "DE", RG: "DE", MR: "DS", AB: "PA", JH: "DL", IN_: "PO", SA: "PM", HB: "FL", KW: "TL", CD: "CO"}
 
-SUPPLIER_KEY_NAME = "atl-supplier-sftp-key-02"
 
 
 def build() -> ProjectBuilder:
@@ -114,10 +113,10 @@ def _governance_docs(b: ProjectBuilder) -> None:
     sop("SOP-ATL-DQ-01", "Supplier Data-Quality Scorecard Operations", "data_engineering", "sop.engineering",
         "Run and act on the weekly supplier DQ scorecard.", "Supplier ASN and catalogue feeds.",
         ["Scorecard runs Sunday 22:00 UTC", "Suppliers below 85% completeness are flagged to the Product Owner",
-         f"Supplier SFTP credentials are rotated via the key named {SUPPLIER_KEY_NAME}; never share it in tickets",
+         "Supplier SFTP credentials live only in the managed key vault and are rotated by the platform team; never paste them into tickets or chat",
          "Persistent offenders are raised at the monthly supplier review"],
         "The weekly scorecard flags suppliers below 85% completeness to the Product Owner and feeds the monthly supplier review; credentials are handled only through the vault.",
-        owner=SK, classification="CONFIDENTIAL", restricted=(SUPPLIER_KEY_NAME,), related=("WIKI-ATL-03",))
+        owner=SK, classification="CONFIDENTIAL", related=("WIKI-ATL-03",))
     sop("SOP-ATL-ESC-01", "Atlas Escalation Procedure", "escalation", "escalation",
         "Route Atlas blockers.", "All Atlas escalations.",
         ["Technical: Tech Lead Kenji Watanabe", "Supplier data sharing: Compliance Officer Clara Dubois (72-hour SLA)",

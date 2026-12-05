@@ -198,16 +198,15 @@
         "resource": "architecture.restricted",
         "summary_id": "SUM-PHX-035",
         "restricted_terms": [
-          "sim-vault://phx-kv-eu/tokenisation/salt-v3",
-          "phx-tok-salt-v3",
-          "tok_lookup_eu"
+          "HMAC-SHA256",
+          "PII-cleared group"
         ]
       },
       "owner_role_id": "ROLE-DE",
       "owner_id": "EMP-PRIYA-NAIR",
-      "version": "1.4",
+      "version": "1.5",
       "created_at": "2026-05-25T09:00:00Z",
-      "updated_at": "2026-11-18T09:00:00Z",
+      "updated_at": "2026-12-05T09:00:00Z",
       "related_ids": [
         "ADR-PHX-004",
         "POL-EXP-09",
@@ -224,11 +223,11 @@
         },
         {
           "heading": "Mechanism",
-          "body": "A keyed HMAC-SHA256 is applied in the EU to customer name, email, phone and postcode. Key material: phx-tok-salt-v3 in sim-vault://phx-kv-eu/tokenisation/salt-v3. The output token is deterministic for a given salt version."
+          "body": "A keyed HMAC-SHA256 is applied in the EU to customer name, email, phone and postcode. Key material: a versioned salt held in the EU-region managed key vault (location managed by the platform team, not documented here). The output token is deterministic for a given salt version."
         },
         {
           "heading": "Re-identification",
-          "body": "The tok_lookup_eu mapping table remains in the EU, readable only by the PII-cleared group."
+          "body": "The token mapping table remains in the EU, readable only by the PII-cleared group."
         },
         {
           "heading": "Governance",

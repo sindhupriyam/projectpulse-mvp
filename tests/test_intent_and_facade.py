@@ -6,7 +6,7 @@ import json
 import socket
 
 import pytest
-from conftest import ask
+from conftest import FIXED_NOW, ask
 
 from projectpulse.config import build_provider
 from projectpulse.core.aggregates import ProjectionService
@@ -83,7 +83,6 @@ def test_portfolio_scope():
 
 @pytest.mark.parametrize("text,intent", [
     ("Who approves production deployments?", Intent.NAVIGATOR),
-    ("Can I transfer Tier 3 data from EU to IN?", Intent.EXPORT_GATEKEEPER),
     ("What is blocking Sprint 14?", Intent.SPRINT_PULSE),
     ("What should I learn on my first day?", Intent.HANDOVER),
 ])
@@ -95,11 +94,13 @@ def test_capabilities_are_honest_placeholders(skill, text, intent):
         assert word not in r.message
 
 
-def test_export_placeholder_parses_but_never_decides(skill):
+def test_export_check_is_no_longer_a_placeholder(skill):
+    # Phase 3: the export placeholder was replaced by the deterministic engine.
     r = ask(skill, "Can I transfer Tier 3 data from EU to IN?")
-    assert r.data["parameters"] == {"data_tier": 3, "source_region": "EU", "target_region": "IN"}
-    assert r.data["decision"] is None
-    assert all(c.record_id.startswith(("POL-", "SUM-")) for c in r.citations)
+    assert r.status is ResponseStatus.SUCCESS and r.intent is Intent.EXPORT_GATEKEEPER
+    assert r.data["parameters"] == {"data_tier": "T3", "source_region": "EU", "target_region": "IN"}
+    assert r.data["export_decision"]["status"] == "APPROVAL_REQUIRED"
+    assert all(c.record_id.startswith(("POL-", "SUM-", "EXR-")) for c in r.citations)
 
 
 def test_general_knowledge_success_and_no_evidence(skill):
@@ -127,8 +128,9 @@ def test_response_to_dict_is_json_serialisable(skill):
 @pytest.mark.parametrize("persona,text,status", [
     ("PER-PHX-PO", "Approve this export", ResponseStatus.ACCESS_DENIED),
     ("PER-PHX-DE", "Approve this export", ResponseStatus.ACCESS_DENIED),
-    ("PER-PHX-CO", "Approve this export", ResponseStatus.NOT_IMPLEMENTED),
-    ("PER-PHX-DE", "request approval for the EU to IN transfer", ResponseStatus.NOT_IMPLEMENTED),
+    ("PER-PHX-CO", "Approve this export", ResponseStatus.SUCCESS),           # Phase 3: explains, records nothing
+    ("PER-PHX-DE", "request approval for the EU to IN transfer", ResponseStatus.CLARIFICATION_REQUIRED),
+    ("PER-PHX-DE", "request approval for Tier 3 data from EU to IN", ResponseStatus.SUCCESS),
     ("PER-PHX-PO", "request approval for the EU to IN transfer", ResponseStatus.ACCESS_DENIED),
     ("PER-PHX-TL", "Approve this deployment", ResponseStatus.NOT_IMPLEMENTED),
     ("PER-PHX-PA", "Approve this deployment", ResponseStatus.ACCESS_DENIED),
@@ -147,9 +149,16 @@ def test_actions_are_permission_checked_and_never_recorded(skill, persona, text,
     if status is ResponseStatus.NOT_IMPLEMENTED:
         assert r.data == {"action": r.data["action"], "permitted": True, "recorded": False}
         assert "nothing has been submitted, approved or recorded" in r.message
-    else:
+        assert not r.citations
+    elif status is ResponseStatus.ACCESS_DENIED:
         assert r.error_code == "ACTION_NOT_PERMITTED"
-    assert not r.citations
+        assert not r.citations
+    elif status is ResponseStatus.SUCCESS:
+        # Export approval by chat: explained, never recorded (explicit action required).
+        assert r.data["recorded"] is False and r.data["explicit_action_required"] is True
+        assert "Nothing was" in r.message
+    else:
+        assert r.data["export_decision"] is None and not r.citations
 
 
 def test_export_check_denied_for_roles_without_execute_check(skill):
@@ -194,9 +203,9 @@ def test_provider_receives_only_authorised_content(repo):
             assert s.body not in blob
 
 
-def test_provider_cannot_change_status_data_or_citations(repo):
-    honest = PulseSkill(repo)
-    hostile = PulseSkill(repo, provider=HostileProvider())
+def test_provider_cannot_change_status_data_or_citations(repo, tmp_path):
+    honest = PulseSkill(repo, clock=lambda: FIXED_NOW, approvals_path=tmp_path / "a.json")
+    hostile = PulseSkill(repo, provider=HostileProvider(), clock=lambda: FIXED_NOW, approvals_path=tmp_path / "a.json")
     for persona, text in [("PER-PHX-PO", "Approve this export"), ("PER-PHX-DE", "Can I transfer Tier 3 data from EU to IN?"),
                           ("PER-PHX-DE", "What is churn?"), ("PER-PHX-DE", "/pulse_project_2")]:
         a, b = ask(honest, text, persona=persona), ask(hostile, text, persona=persona)

@@ -132,9 +132,7 @@
       "access": {
         "resource": "sop.engineering",
         "summary_id": "SUM-ATL-004",
-        "restricted_terms": [
-          "atl-supplier-sftp-key-02"
-        ]
+        "restricted_terms": []
       },
       "owner_role_id": "ROLE-DE",
       "owner_id": "EMP-SIOBHAN-KELLY",
@@ -151,7 +149,7 @@
       "steps": [
         "Scorecard runs Sunday 22:00 UTC",
         "Suppliers below 85% completeness are flagged to the Product Owner",
-        "Supplier SFTP credentials are rotated via the key named atl-supplier-sftp-key-02; never share it in tickets",
+        "Supplier SFTP credentials live only in the managed key vault and are rotated by the platform team; never paste them into tickets or chat",
         "Persistent offenders are raised at the monthly supplier review"
       ],
       "approver_id": null,

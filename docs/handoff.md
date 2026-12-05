@@ -5,13 +5,81 @@
 | | |
 |---|---|
 | Date | 2026-12-05 |
-| Branch | `feat/phase-2-core-intelligence` (from `feat/phase-1-synthetic-data`; local commits only, **not pushed**) |
-| Phase | **2: Core intelligence infrastructure: complete, awaiting review.** Phase 3 not started. |
-| Tests | 389 passed (150 Phase 0/1, of which 3 were updated for the sign-off; 6 new sign-off tests; 233 new Phase 2 tests) |
-| Data validator | VALID, 0 issues |
-| Permission matrix | v1.0 **APPROVED** and enforced |
+| Branch | `feat/phase-3-export-gatekeeper` (from `feat/phase-2-core-intelligence` at `78914c8`; local commits only, **not pushed**) |
+| Phase | **3: Export Control & Data Exchange Gatekeeper: complete, awaiting review.** Phase 4 not started. |
+| Tests | 557 passed: the 389 Phase 2 tests (a few updated, explained below), 4 new validator cases and 164 new Phase 3 tests |
+| Data validator | VALID, 0 issues; generator in sync (62 files) |
+| Permission matrix | v1.0 **APPROVED** and enforced (unchanged) |
 
 ---
+
+## Session 4: Phase 3 (export gatekeeper)
+
+### Completed
+
+**Phase 2 follow-ups**
+- **Source redaction** in the generator (`scripts/synthetic_content/phoenix.py`, `atlas.py`, `orion.py`), then regenerated. Removed the vault path, salt and key names, token-lookup table name, break-glass group name, the near-miss staging-file path, the Atlas supplier key name and the Orion client-registration name. SOP-ENV-02, SOP-PII-01, WIKI-PHX-05, TR-PHX-KT-03 (segments 2 and 5), INC-PHX-2026-005, SOP-ATL-DQ-01 and TR-ORN-KT-01 were rewritten generically while keeping the technical meaning ("keyed HMAC-SHA256 in an EU-region managed key vault", "EU-only token mapping table"); versions bumped. The hidden-fixture fingerprint `phx_rekey_backfill` was kept on purpose (it is not a credential and the gap tests depend on it).
+- **Validator** (`data/validation.py`) now rejects vault paths, credential-like identifiers (two or more prefix segments ending in `-kv`, `-key`, `-salt`, `-secret`, `-client` or `-breakglass`, so "re-key" and "signing-key" pass) and internal file paths.
+- Retrieval remains uncached. Summary-only behaviour for non-restricted identifiers is unchanged.
+- **Hybrid RAG readiness:** none of it existed before (retrieval was BM25 only). Added interfaces only: `core/ranking.py` (`RankingStrategy` and `Encoder` protocols, `SemanticRetriever`, `HybridRetriever` with RRF), a shared security boundary in `RetrievalService.search`, and authorised traversal `RetrievalService.related()`. No model or dependency. See spec §13.
+
+**Phase 3**
+- `services/compliance.py`: deterministic fail-closed engine, frozen `ComplianceDecision`, ruleset hashing, stable decision IDs, `project_decision` role-aware projection.
+- `services/export_params.py`: explicit-alias parameter extraction with clarification questions.
+- `services/approvals.py`: simulated approval workflow with an atomic JSON store under `data/runtime/`.
+- `skill.py`: export placeholder replaced; explicit actions `submit_export_approval`, `decide_export_approval`, `export_approval_requests`; `authorised_projects`, `provider_name`; chat "approve"/"request" explains and records nothing.
+- `core/session.py`: `select_project` (membership-checked) and pass-throughs for the explicit actions.
+- `core/intent.py`: approval-request IDs (`APR-XXX-NNNN`) count as export context, so "Approve APR-PHX-0001" in chat reaches the explain-only path.
+- `llm/offline.py`: `export_decision` template (explains only).
+- `app.py`: Streamlit developer preview (spec §12.6).
+- `scripts/pulse_demo.py`: scenario 5 now shows real decisions; new scenarios 9 (three outcomes, Atlas), 10 (Phoenix approval flow) and 11 (role-aware disclosure). The demo writes approvals to a temp dir.
+- New tests: `test_export_gatekeeper.py` (83), `test_export_approvals.py` (52), `test_ranking_and_traversal.py` (15), `test_streamlit_preview.py` (14, headless AppTest).
+
+### Changes to existing tests (necessary, explained)
+
+| Test | Change | Why |
+|---|---|---|
+| `test_intent_and_facade.py::test_capabilities_are_honest_placeholders` | export row removed | export is no longer a placeholder; the other three rows are unchanged |
+| `test_export_placeholder_parses_but_never_decides` | replaced by `test_export_check_is_no_longer_a_placeholder` | the placeholder contract no longer applies; the new test asserts a real decision |
+| action rows in the "actions never record" test | CO "Approve this export" → SUCCESS (explains, records nothing); DE "request approval for the EU to IN transfer" → CLARIFICATION_REQUIRED (no tier); new DE row with full parameters → SUCCESS | the body still asserts `recorded` is never true, so the guarantee is the same or stronger |
+| provider-override test | fixed clock and `tmp_path` store | avoids real-clock flakiness and writing to `data/runtime/` |
+| `test_validation_negative.py` summary-leak case | sample text "Salt is phx-tok-salt-v3." → "Tokens use HMAC-SHA256." | the old sample is now caught by the new credential pattern first; the new text still exercises the summary-leak check |
+| `conftest.py` | shared `skill` uses a temp approvals path and fixed clock; autouse `PULSE_RUNTIME_DIR` → tmp | tests never touch `data/runtime/` |
+
+### Verification results
+
+- `python scripts/build_synthetic_data.py --check` → In sync: 62 files.
+- `python scripts/validate_data.py` → VALID, 0 issues.
+- `pytest` → 557 passed (about 31 s), offline.
+- `python scripts/pulse_demo.py 9 10 11` → ALLOWED (T0 EU→IN, POL-EXP-03), APPROVAL_REQUIRED (T3 EU→IN, POL-EXP-09, Ananya Rao, 48h), BLOCKED (T3 EU→US, POL-EXP-11), clarification for "PII"; Atlas T2 UK→APAC APPROVAL_REQUIRED (Clara Dubois, 72h); approval flow: unacknowledged → refused, submit → PENDING, PO approve → refused, chat approve → nothing recorded, CO approve → APPROVED (no transfer), re-approve → ALREADY_DECIDED.
+- `python -m streamlit run app.py --server.address 0.0.0.0 --server.port 8501` → `/_stcore/health` ok, page HTTP 200.
+
+### Commands (run from `/workspaces/projectpulse-mvp` with `source .venv/bin/activate`)
+
+```bash
+python scripts/build_synthetic_data.py --check
+python scripts/validate_data.py
+pytest
+python scripts/pulse_demo.py 9 10 11
+python -m streamlit run app.py --server.address 0.0.0.0 --server.port 8501   # then open port 8501 in the Ports tab
+```
+
+### Design decisions and deviations
+
+- All in-project tier/region combinations already have rules, so "unsupported combination" tests use out-of-project regions and tiers plus stub-repository misconfigurations (duplicate, contradictory, missing policy, missing or inconsistent approver, missing authority).
+- Full Stack Developer has `export.check:execute_check` under the approved matrix, so it can run checks (with no request action); UI/UX Developer, Factory Lead and People Manager cannot.
+- The approver name and SLA are shown to anyone with `project.overview:read_full` (the governance roster is already visible to them), including the Product Owner.
+- Requests are de-duplicated per (decision, requester). After a rejection a new request may be submitted.
+- `ApprovalRequest` view shows the policy ID to the requester; only roles that can read the policy in full can request, so nothing new is disclosed.
+- The preview shows status, intent and the decision ID but never `error_code`, raw objects or denial reasons.
+- `RankingStrategy` and `Encoder` are `runtime_checkable` so contract tests can check conformance.
+
+### Limitations
+
+- The approval store is a local JSON file with an in-process lock: fine for one Streamlit process, not for multiple workers. No tamper-proof audit trail; a hand-edited file is re-validated (staleness, designated approver, self-approval) but not signed.
+- Parameter extraction is rule-based. Unusual phrasing gets a clarification question rather than a guess, by design.
+- The persona selector is a simulation, not authentication (spec §11.7).
+- The preview is deliberately plain; history, favourites, search and styling arrive in Phase 7.
 
 ## Session 3: Phase 2 (core intelligence infrastructure)
 
@@ -94,13 +162,14 @@ python scripts/pulse_demo.py            # or: python scripts/pulse_demo.py 3 --j
 
 ## Next steps
 
-1. Review the Phase 2 commit on `feat/phase-2-core-intelligence`. Push and open PRs only when approved.
-2. **Phase 3, after approval:** deterministic export compliance service (frozen `Decision` from `export_rules`, policy citation, anonymisation requirements, approver), plugged into the `EXPORT_GATEKEEPER` placeholder. The LLM provider only explains the decision.
+1. Review the Phase 3 commit on `feat/phase-3-export-gatekeeper`. Push and open PRs only when approved.
+2. **Phase 4, after approval:** Lifecycle, SOP & RACI Navigator (SDLC, SOP, RACI, environment access and escalation answers with citations; deployment approval request through the same explicit-action pattern as Phase 3).
 
 ## Open issues
 
-- Possible source redaction of the vault path in TR-PHX-KT-03 (see Limitations): a content decision for the user.
+- Resolved: source redaction of the vault path and other sensitive-looking identifiers (Session 4).
 - Python 3.10 check is deferred to Phase 9.
+- Multi-process safety of the approval store (file lock or database) if the demo is ever served by several workers.
 
 ---
 

@@ -58,10 +58,21 @@ def repo():
     return KnowledgeRepository.load(DATA)
 
 
+FIXED_NOW = __import__("datetime").datetime(2026, 12, 5, 9, 0, tzinfo=__import__("datetime").timezone.utc)
+
+
 @pytest.fixture(scope="session")
-def skill(repo):
+def skill(repo, tmp_path_factory):
+    """Shared facade. Approvals go to a temporary file, never data/runtime/."""
     from projectpulse.skill import PulseSkill
-    return PulseSkill(repo)
+    return PulseSkill(repo, approvals_path=tmp_path_factory.mktemp("runtime") / "approvals.json",
+                      clock=lambda: FIXED_NOW)
+
+
+@pytest.fixture(autouse=True)
+def _isolated_runtime(tmp_path, monkeypatch):
+    """Any PulseSkill built without an explicit path also writes to a temp dir."""
+    monkeypatch.setenv("PULSE_RUNTIME_DIR", str(tmp_path / "runtime"))
 
 
 @pytest.fixture(scope="session")

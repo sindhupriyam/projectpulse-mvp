@@ -26,7 +26,6 @@ ZA = "EMP-ZARA-AHMED"
 
 ROLE_OF = {EP: "FSD", DF: "FSD", HC: "UX", YD: "PA", LB: "DL", PS: "PO", AM: "PM", ML: "FL", LO: "TL", ZA: "CO"}
 
-CLIENT_REG_NAME = "orion-portal-oidc-client-prod"
 
 
 def build() -> ProjectBuilder:
@@ -110,7 +109,7 @@ def _governance_docs(b: ProjectBuilder) -> None:
     sop("SOP-ORN-ENV-01", "Orion Non-Production Access", "environment_access", "env.nonprod",
         "Request dev/staging access.", "Dev and staging.",
         ["Request via the service portal", "Tech Lead approves",
-         f"Staging uses the OIDC client registration {CLIENT_REG_NAME.replace('-prod', '-staging')} with test identities only",
+         "Staging uses its own OIDC client registration with test identities only, separate from production",
          "Reading this SOP does not grant access"],
         "Dev and staging access is requested via the portal with Tech Lead approval; staging uses test identities only.")
     sop("SOP-ORN-TEST-01", "Orion Test Strategy", "engineering_practice", "sop.engineering",
@@ -237,11 +236,11 @@ def _knowledge(b: ProjectBuilder) -> None:
 
     b.add("transcripts", "TR-ORN-KT-01", title="KT: Orion authentication and roles", system=TEAMS,
           resource="handover.transcripts", owner_role="ROLE-TL", owner=LO, classification="RESTRICTED",
-          restricted=(CLIENT_REG_NAME,), created="2026-11-20", related=("WIKI-ORN-02",),
+          created="2026-11-20", related=("WIKI-ORN-02",),
           sanitised="Explains OIDC sign-in against the simulated identity provider, dispatcher and technician role claims, session lifetime on shared devices, and re-authentication for customer sign-off.",
           meeting_date="2026-11-20", duration_minutes=35, participant_ids=[LO, EP, DF], topic="Authentication",
           segments=[
-              seg(1, "00:00:30", LO, "EXPLANATION", f"The portal uses OIDC; production uses the client registration {CLIENT_REG_NAME}.", ["WIKI-ORN-02"]),
+              seg(1, "00:00:30", LO, "EXPLANATION", "The portal uses OIDC against the simulated identity provider; production and staging have separate client registrations, managed by the platform team.", ["WIKI-ORN-02"]),
               seg(2, "00:06:40", LO, "EXPLANATION", "Role claims are dispatcher and technician; the API checks them on every call.", ["POL-ORN-SEC-01"]),
               seg(3, "00:12:15", EP, "GOTCHA", "Sessions expire after 8 hours on shared devices; long jobs need silent refresh, which is bug 8209.", ["WI-8209"]),
               seg(4, "00:20:00", DF, "QUESTION", "Why re-authenticate for sign-off?"),

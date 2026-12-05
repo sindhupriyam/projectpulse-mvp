@@ -42,12 +42,11 @@ ROLE_OF = {
 }
 
 # Restricted terms (must never appear in summary-level content)
-SALT_PATH = "sim-vault://phx-kv-eu/tokenisation/salt-v3"
-SALT_NAME = "phx-tok-salt-v3"
-LOOKUP = "tok_lookup_eu"
-BREAKGLASS = "phx-prod-breakglass"
-NEARMISS_FILE = "landing/in-sandbox/tmp_billing_eu.csv"
-TOKEN_RESTRICTED = (SALT_PATH, SALT_NAME, LOOKUP)
+# Phase 3 redaction: vault paths, secret names, group names and file paths are
+# NOT written into the synthetic sources; the text describes them generically.
+# Restricted terms are now non-credential technical details that must still
+# never appear at summary level (the leak checks keep exercising them).
+TOKEN_RESTRICTED = ("HMAC-SHA256", "PII-cleared group")
 
 
 def build() -> ProjectBuilder:
@@ -193,12 +192,12 @@ def _sops(b: ProjectBuilder) -> None:
         "Control who can access Phoenix production and how emergency access works.",
         "Production lakehouse, feature workspace, API and dashboard.",
         ["Standing production access is read-only and limited to on-call engineers.",
-         f"Emergency write access uses the break-glass group {BREAKGLASS}, activated for 4 hours maximum.",
+         "Emergency write access uses the designated break-glass group (named in the access-management system, not in this SOP), activated for 4 hours maximum.",
          "Break-glass activation requires Tech Lead approval and an open incident reference.",
          "All break-glass sessions are reviewed in the next post-incident review.",
          "Reading this SOP does not grant production access."],
         "Production access is read-only for on-call engineers; time-boxed emergency write access needs Tech Lead approval and an incident reference, and is reviewed afterwards.",
-        classification="CONFIDENTIAL", restricted=(BREAKGLASS,), related=("SOP-INC-01",), version="1.1")
+        classification="CONFIDENTIAL", related=("SOP-INC-01",), version="1.2")
     sop("SOP-REL-04", "Production Deployment Approval", "release", "sop.release",
         "Make sure every Phoenix production deployment is reviewed and approved by the Tech Lead.",
         "Pipelines, model versions, the churn API and the retention dashboard.",
@@ -253,13 +252,13 @@ def _sops(b: ProjectBuilder) -> None:
         "Operate the EU tokenisation step safely.",
         "EU-origin Restricted-PII (T3) in the Phoenix lakehouse.",
         ["Raw PII exists only in the EU bronze and silver zones; never copy it to sandboxes or the IN workspace.",
-         f"The tokenisation job reads its salt from {SALT_PATH} at run time; never export or log the salt.",
-         f"Re-identification uses the {LOOKUP} table, which stays in the EU and is readable only by the PII-cleared group.",
+         "The tokenisation job applies a keyed HMAC-SHA256 and reads its salt from the EU-region managed key vault at run time; never export, copy or log the salt.",
+         "Re-identification uses the EU-only token mapping table, which never leaves the EU and is readable only by the PII-cleared group.",
          "Every transfer batch is logged against an approved POL-EXP-09 reference.",
          "Report any suspected untokenised data outside the EU immediately as an incident (SOP-INC-01)."],
         "Raw PII stays in the EU; tokenisation runs in the EU with protected key material, re-identification never leaves the EU, transfers are logged against an approval, and suspected leaks are raised as incidents.",
         owner=P, owner_role="ROLE-DE", classification="RESTRICTED", sensitivity="PII_RELATED",
-        restricted=TOKEN_RESTRICTED, related=("POL-EXP-09", "WIKI-PHX-05", "INC-PHX-2026-005"), version="1.3", updated="2026-11-18")
+        restricted=TOKEN_RESTRICTED, related=("POL-EXP-09", "WIKI-PHX-05", "INC-PHX-2026-005"), version="1.4", updated="2026-12-05")
     sop("SOP-EXP-01", "Requesting a Cross-Border Data Exchange Approval", "export", "export.policy",
         "Explain how to request approval for a cross-border transfer.",
         "Any transfer whose export rule returns APPROVAL_REQUIRED.",
@@ -642,10 +641,10 @@ def _transcripts(b: ProjectBuilder) -> None:
     tr("TR-PHX-KT-03", "KT 3: EU PII tokenisation pipeline", "2026-12-02", 62, [P, AN, V, K],
        "Tokenisation before cross-border transfer",
        [(1, "00:00:50", P, E, "This is the sensitive one. Before EU behavioural data can be used in the IN feature workspace, direct identifiers are tokenised in the EU.", ["WIKI-PHX-05", "ADR-PHX-004"]),
-        (2, "00:05:30", P, E, f"The tokenisation job applies a keyed HMAC over name, email, phone and postcode. The key material is the salt stored at {SALT_PATH}, called {SALT_NAME}.", ["SOP-PII-01"]),
+        (2, "00:05:30", P, E, "The tokenisation job applies a keyed HMAC-SHA256 over name, email, phone and postcode. The key material is a salt held in the EU-region managed key vault; it is never exported, copied or logged.", ["SOP-PII-01"]),
         (3, "00:12:10", AN, E, "From a compliance view, this is POL-EXP-09. Any EU personal data going to IN needs my approval first, and the SLA is 48 hours. A green check is not an approval.", ["POL-EXP-09", "SOP-EXP-01", "EXR-PHX-T3-EU-IN"]),
         (4, "00:18:45", K, Q, "Where does re-identification happen if the retention team needs the real customer?"),
-        (5, "00:19:05", P, A, f"Only in the EU, through the {LOOKUP} table. It's readable by the PII-cleared group only, and it never leaves the EU.", ["SOP-PII-01"]),
+        (5, "00:19:05", P, A, "Only in the EU, through the EU-only token mapping table. It's readable by the PII-cleared group only, and it never leaves the EU.", ["SOP-PII-01"]),
         (6, "00:26:30", P, G, "Gotcha: never copy bronze files to the IN sandbox to 'test quickly'. We had a near-miss in October. Use the synthetic sample set.", ["INC-PHX-2026-005"]),
         (7, "00:33:00", V, G, "Tokens are deterministic per salt version, so joins work across days. Changing the salt changes every token.", ["ADR-PHX-004"]),
         (8, "00:39:15", K, Q, "How often is the salt rotated, and what happens to historical tokens in the feature store when it is?"),
@@ -760,14 +759,14 @@ def _architecture(b: ProjectBuilder) -> None:
         owner=RA, related=("SOP-DQ-01",))
     doc("WIKI-PHX-05", "EU PII Tokenisation Pipeline",
         [("Purpose", "Allow EU behavioural features to be used in the IN workspace without moving direct identifiers out of the EU."),
-         ("Mechanism", f"A keyed HMAC-SHA256 is applied in the EU to customer name, email, phone and postcode. Key material: {SALT_NAME} in {SALT_PATH}. The output token is deterministic for a given salt version."),
-         ("Re-identification", f"The {LOOKUP} mapping table remains in the EU, readable only by the PII-cleared group."),
+         ("Mechanism", "A keyed HMAC-SHA256 is applied in the EU to customer name, email, phone and postcode. Key material: a versioned salt held in the EU-region managed key vault (location managed by the platform team, not documented here). The output token is deterministic for a given salt version."),
+         ("Re-identification", "The token mapping table remains in the EU, readable only by the PII-cleared group."),
          ("Governance", "Every transfer requires POL-EXP-09 approval from the Compliance Officer and is logged against the approval reference."),
          ("Status", "Production enablement for EU behavioural features is tracked in story 4015 (blocked on compliance sign-off).")],
         "Explains how EU direct identifiers are converted to stable tokens inside the EU before features move to the IN workspace, that re-identification stays in the EU, and that each transfer needs POL-EXP-09 approval.",
         resource="architecture.restricted", owner=P, classification="RESTRICTED", sensitivity="PII_RELATED",
         restricted=TOKEN_RESTRICTED, related=("ADR-PHX-004", "POL-EXP-09", "SOP-PII-01", "WI-4015", "DC-PHX-04"),
-        version="1.4", updated="2026-11-18")
+        version="1.5", updated="2026-12-05")
     doc("WIKI-PHX-06", "Feature Store and Feature Engineering",
         [("Location", "IN analytics workspace, alongside data science compute (ADR-PHX-002)."),
          ("Features", "tenure_months, arpu_3m, usage_decline_30d, support_tickets_90d, payment_failures_6m, plan_downgrade_flag."),
@@ -925,12 +924,12 @@ def _incidents(b: ProjectBuilder) -> None:
         "The churn API failed for 45 minutes after a deployment carried test configuration; it was rolled back and configuration was externalised.",
         owner=TO, related=("SOP-REL-04", "WIKI-PHX-08", "REL-PHX-2026.11.2"))
     inc(5, "Near-miss: untokenised billing extract in IN sandbox", "SEV2", "2026-10-07T08:30:00Z", "2026-10-07T10:00:00Z",
-        f"An engineer copied an untokenised billing extract to {NEARMISS_FILE} for quick testing; it was detected and deleted within 90 minutes.",
+        "An engineer copied an untokenised billing extract to a temporary file in the IN sandbox landing area for quick testing; it was detected and deleted within 90 minutes.",
         "Convenience copy outside the approved path; sandbox lacked a file-type guard.",
         "File deleted, access logs reviewed by the Compliance Officer, and a sandbox upload guard added.",
         ["Use the synthetic sample set for sandbox testing", "Report suspected leaks immediately"],
         "A near-miss where untokenised data briefly reached a sandbox outside the EU; it was removed quickly, reviewed by Compliance, and guard rails were added.",
-        sensitivity="PII_RELATED", restricted=(NEARMISS_FILE,), owner=AN,
+        sensitivity="PII_RELATED", owner=AN,
         related=("SOP-PII-01", "POL-EXP-09"))
     inc(6, "Late billing files dropped from nightly load", "SEV3", "2026-11-05T02:30:00Z", "2026-11-06T09:00:00Z",
         "Billing files arriving after the nightly run were skipped for a day.",

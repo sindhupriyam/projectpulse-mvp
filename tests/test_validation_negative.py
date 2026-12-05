@@ -130,7 +130,7 @@ CASES = {
     "restricted term leaks into summary": ("SUMMARY_LEAK", (
         f"{PHX}/summaries.json",
         lambda d: next(r for r in d["records"] if r["summarises_id"] == "WIKI-PHX-05").update(
-            text="Salt is phx-tok-salt-v3."))),
+            text="Tokens use HMAC-SHA256."))),
     "restricted term in allow-listed field": ("SUMMARY_LEAK", _apply(
         f"{PHX}/work_items.json", "WI-4015",
         lambda r: r.update(classification="CONFIDENTIAL",
@@ -143,6 +143,14 @@ CASES = {
     "email address": ("FORBIDDEN_CONTENT",
                       _set(f"{PHX}/kb_entries.json", "KB-PHX-001", answer="Ask priya.nair@corp.co.uk")),
     "PAT-like token": ("FORBIDDEN_CONTENT", _set(f"{PHX}/kb_entries.json", "KB-PHX-001", answer="a" * 52)),
+    "vault path": ("FORBIDDEN_CONTENT", _set(f"{PHX}/kb_entries.json", "KB-PHX-001",
+                                             answer="Salt lives at sim-vault://kv-eu/tokenisation/salt-v3")),
+    "credential-like identifier": ("FORBIDDEN_CONTENT", _set(f"{PHX}/kb_entries.json", "KB-PHX-001",
+                                                             answer="Use the key named atl-supplier-sftp-key-02")),
+    "break-glass group name": ("FORBIDDEN_CONTENT", _set(f"{PHX}/kb_entries.json", "KB-PHX-001",
+                                                         answer="Join phx-prod-breakglass for emergencies")),
+    "internal file path": ("FORBIDDEN_CONTENT", _set(f"{PHX}/kb_entries.json", "KB-PHX-001",
+                                                     answer="It was copied to landing/in-sandbox/tmp_billing_eu.csv")),
     "real organisation name": ("FORBIDDEN_CONTENT",
                                _set(f"{PHX}/glossary.json", "GLS-PHX-01", definition="As used at Rolls-Royce.")),
     # --- knowledge gap ---

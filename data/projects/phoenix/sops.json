@@ -184,13 +184,11 @@
       "access": {
         "resource": "env.prod",
         "summary_id": "SUM-PHX-005",
-        "restricted_terms": [
-          "phx-prod-breakglass"
-        ]
+        "restricted_terms": []
       },
       "owner_role_id": "ROLE-TL",
       "owner_id": "EMP-VIKRAM-MENON",
-      "version": "1.1",
+      "version": "1.2",
       "created_at": "2026-05-11T09:00:00Z",
       "updated_at": "2026-05-11T09:00:00Z",
       "related_ids": [
@@ -202,7 +200,7 @@
       "scope": "Production lakehouse, feature workspace, API and dashboard.",
       "steps": [
         "Standing production access is read-only and limited to on-call engineers.",
-        "Emergency write access uses the break-glass group phx-prod-breakglass, activated for 4 hours maximum.",
+        "Emergency write access uses the designated break-glass group (named in the access-management system, not in this SOP), activated for 4 hours maximum.",
         "Break-glass activation requires Tech Lead approval and an open incident reference.",
         "All break-glass sessions are reviewed in the next post-incident review.",
         "Reading this SOP does not grant production access."
@@ -435,16 +433,15 @@
         "resource": "sop.data_handling",
         "summary_id": "SUM-PHX-011",
         "restricted_terms": [
-          "sim-vault://phx-kv-eu/tokenisation/salt-v3",
-          "phx-tok-salt-v3",
-          "tok_lookup_eu"
+          "HMAC-SHA256",
+          "PII-cleared group"
         ]
       },
       "owner_role_id": "ROLE-DE",
       "owner_id": "EMP-PRIYA-NAIR",
-      "version": "1.3",
+      "version": "1.4",
       "created_at": "2026-05-11T09:00:00Z",
-      "updated_at": "2026-11-18T09:00:00Z",
+      "updated_at": "2026-12-05T09:00:00Z",
       "related_ids": [
         "POL-EXP-09",
         "WIKI-PHX-05",
@@ -456,8 +453,8 @@
       "scope": "EU-origin Restricted-PII (T3) in the Phoenix lakehouse.",
       "steps": [
         "Raw PII exists only in the EU bronze and silver zones; never copy it to sandboxes or the IN workspace.",
-        "The tokenisation job reads its salt from sim-vault://phx-kv-eu/tokenisation/salt-v3 at run time; never export or log the salt.",
-        "Re-identification uses the tok_lookup_eu table, which stays in the EU and is readable only by the PII-cleared group.",
+        "The tokenisation job applies a keyed HMAC-SHA256 and reads its salt from the EU-region managed key vault at run time; never export, copy or log the salt.",
+        "Re-identification uses the EU-only token mapping table, which never leaves the EU and is readable only by the PII-cleared group.",
         "Every transfer batch is logged against an approved POL-EXP-09 reference.",
         "Report any suspected untokenised data outside the EU immediately as an incident (SOP-INC-01)."
       ],

@@ -24,6 +24,17 @@ class OfflineTemplateProvider:
         if payload.kind == "no_evidence":
             return (f"I could not find authorised content in {proj} that answers this. "
                     "Try rephrasing, or name a document ID such as an SOP or policy reference.")
+        if payload.kind == "export_decision":
+            # Explains a decision that was ALREADY made; it cannot restate or change it.
+            lines = []
+            if payload.facts.get("rationale"):
+                lines.append(f"Rule rationale: {payload.facts['rationale']}")
+            if payload.evidence:
+                lines.append("Authorised policy context:")
+                lines += [f"- {e.title} [{e.record_id}]: {e.snippet}" for e in payload.evidence]
+            else:
+                lines.append("Further policy detail cannot be displayed for your role.")
+            return "\n".join(lines)
         if payload.kind == "facts":
             return "\n".join(f"{k}: {v}" for k, v in payload.facts.items())
         return payload.facts.get("message", "")
