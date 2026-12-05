@@ -1,0 +1,195 @@
+{
+  "collection": "sops",
+  "synthetic": true,
+  "notice": "SYNTHETIC DEMO DATA. All people, projects, systems, policies and documents are fictional and created for the ProjectPulse prototype. This is not real corporate information, policy or legal guidance.",
+  "records": [
+    {
+      "id": "SOP-ORN-GEN-01",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "SOP-ORN-GEN-01",
+        "title": "Orion Delivery Lifecycle",
+        "locator": "sim://sharepoint/orion/sops/SOP-ORN-GEN-01"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sop.general",
+        "summary_id": "SUM-SOP-ORN-GEN-01",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DL",
+      "owner_id": "EMP-LAURA-BIANCHI",
+      "version": "1.0",
+      "created_at": "2026-02-09T09:00:00Z",
+      "updated_at": "2026-02-09T09:00:00Z",
+      "related_ids": [],
+      "title": "Orion Delivery Lifecycle",
+      "category": "lifecycle",
+      "purpose": "Stages for Orion changes.",
+      "scope": "Portal, API and integrations.",
+      "steps": [
+        "Discovery with dispatch and field teams",
+        "UX prototype and usability test",
+        "Build with unit and contract tests",
+        "End-to-end tests in staging (SOP-ORN-TEST-01)",
+        "Blue/green release (SOP-ORN-REL-01)"
+      ],
+      "approver_id": null,
+      "sla_hours": null,
+      "disclaimer": "Fictional demo document for the ProjectPulse prototype. Not a real corporate procedure or policy."
+    },
+    {
+      "id": "SOP-ORN-REL-01",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "SOP-ORN-REL-01",
+        "title": "Orion Blue/Green Release",
+        "locator": "sim://sharepoint/orion/sops/SOP-ORN-REL-01"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sop.release",
+        "summary_id": "SUM-SOP-ORN-REL-01",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-LIAM-OCONNOR",
+      "version": "1.0",
+      "created_at": "2026-02-09T09:00:00Z",
+      "updated_at": "2026-02-09T09:00:00Z",
+      "related_ids": [
+        "SOP-ORN-TEST-01"
+      ],
+      "title": "Orion Blue/Green Release",
+      "category": "release",
+      "purpose": "Release the portal and API with zero downtime.",
+      "scope": "Production portal and API.",
+      "steps": [
+        "Deploy to the idle colour",
+        "Run smoke and end-to-end suites against the idle colour",
+        "Tech Lead (Liam O'Connor) approves the traffic switch within 24 hours",
+        "Switch traffic; keep the previous colour warm for 2 hours for rollback"
+      ],
+      "approver_id": "EMP-LIAM-OCONNOR",
+      "sla_hours": 24,
+      "disclaimer": "Fictional demo document for the ProjectPulse prototype. Not a real corporate procedure or policy."
+    },
+    {
+      "id": "SOP-ORN-ENV-01",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "SOP-ORN-ENV-01",
+        "title": "Orion Non-Production Access",
+        "locator": "sim://sharepoint/orion/sops/SOP-ORN-ENV-01"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "env.nonprod",
+        "summary_id": "SUM-SOP-ORN-ENV-01",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-LIAM-OCONNOR",
+      "version": "1.0",
+      "created_at": "2026-02-09T09:00:00Z",
+      "updated_at": "2026-02-09T09:00:00Z",
+      "related_ids": [],
+      "title": "Orion Non-Production Access",
+      "category": "environment_access",
+      "purpose": "Request dev/staging access.",
+      "scope": "Dev and staging.",
+      "steps": [
+        "Request via the service portal",
+        "Tech Lead approves",
+        "Staging uses the OIDC client registration orion-portal-oidc-client-staging with test identities only",
+        "Reading this SOP does not grant access"
+      ],
+      "approver_id": null,
+      "sla_hours": null,
+      "disclaimer": "Fictional demo document for the ProjectPulse prototype. Not a real corporate procedure or policy."
+    },
+    {
+      "id": "SOP-ORN-TEST-01",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "SOP-ORN-TEST-01",
+        "title": "Orion Test Strategy",
+        "locator": "sim://sharepoint/orion/sops/SOP-ORN-TEST-01"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sop.engineering",
+        "summary_id": "SUM-SOP-ORN-TEST-01",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-FSD",
+      "owner_id": "EMP-ELENA-PETROVA",
+      "version": "1.0",
+      "created_at": "2026-02-09T09:00:00Z",
+      "updated_at": "2026-02-09T09:00:00Z",
+      "related_ids": [],
+      "title": "Orion Test Strategy",
+      "category": "engineering_practice",
+      "purpose": "Define test layers and gates.",
+      "scope": "Portal and API.",
+      "steps": [
+        "Unit tests and API contract tests on every PR",
+        "End-to-end browser tests on staging nightly and before release",
+        "Accessibility checks (WCAG AA) on every UI change",
+        "Flaky tests are quarantined within one day with a bug"
+      ],
+      "approver_id": null,
+      "sla_hours": null,
+      "disclaimer": "Fictional demo document for the ProjectPulse prototype. Not a real corporate procedure or policy."
+    },
+    {
+      "id": "SOP-ORN-ESC-01",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "SOP-ORN-ESC-01",
+        "title": "Orion Escalation Procedure",
+        "locator": "sim://sharepoint/orion/sops/SOP-ORN-ESC-01"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "escalation",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DL",
+      "owner_id": "EMP-LAURA-BIANCHI",
+      "version": "1.0",
+      "created_at": "2026-02-09T09:00:00Z",
+      "updated_at": "2026-02-09T09:00:00Z",
+      "related_ids": [],
+      "title": "Orion Escalation Procedure",
+      "category": "escalation",
+      "purpose": "Route Orion blockers.",
+      "scope": "All Orion escalations.",
+      "steps": [
+        "Technical: Tech Lead Liam O'Connor",
+        "Customer data use: Compliance Officer Zara Ahmed (48-hour SLA)",
+        "Delivery: Delivery Lead Laura Bianchi",
+        "Portfolio: Factory Lead Marcus Lindqvist"
+      ],
+      "approver_id": null,
+      "sla_hours": null,
+      "disclaimer": "Fictional demo document for the ProjectPulse prototype. Not a real corporate procedure or policy."
+    }
+  ]
+}

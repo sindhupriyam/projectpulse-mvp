@@ -1,0 +1,942 @@
+{
+  "collection": "glossary",
+  "synthetic": true,
+  "notice": "SYNTHETIC DEMO DATA. All people, projects, systems, policies and documents are fictional and created for the ProjectPulse prototype. This is not real corporate information, policy or legal guidance.",
+  "records": [
+    {
+      "id": "GLS-PHX-01",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "GLS-PHX-01",
+        "title": "Churn",
+        "locator": "sim://sharepoint/phoenix/glossary/GLS-PHX-01"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "glossary",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-MEERA-IYER",
+      "version": "1.0",
+      "created_at": "2026-06-01T09:00:00Z",
+      "updated_at": "2026-06-01T09:00:00Z",
+      "related_ids": [],
+      "term": "Churn",
+      "definition": "A customer ending their subscription within the prediction horizon (90 days for Phoenix).",
+      "aliases": [
+        "Attrition"
+      ]
+    },
+    {
+      "id": "GLS-PHX-02",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "GLS-PHX-02",
+        "title": "Churn propensity",
+        "locator": "sim://sharepoint/phoenix/glossary/GLS-PHX-02"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "glossary",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-MEERA-IYER",
+      "version": "1.0",
+      "created_at": "2026-06-01T09:00:00Z",
+      "updated_at": "2026-06-01T09:00:00Z",
+      "related_ids": [],
+      "term": "Churn propensity",
+      "definition": "Model-estimated probability that a customer churns within 90 days.",
+      "aliases": [
+        "Churn score"
+      ]
+    },
+    {
+      "id": "GLS-PHX-03",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "GLS-PHX-03",
+        "title": "Tenure",
+        "locator": "sim://sharepoint/phoenix/glossary/GLS-PHX-03"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "glossary",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-MEERA-IYER",
+      "version": "1.0",
+      "created_at": "2026-06-01T09:00:00Z",
+      "updated_at": "2026-06-01T09:00:00Z",
+      "related_ids": [],
+      "term": "Tenure",
+      "definition": "Months since the customer's first active subscription.",
+      "aliases": []
+    },
+    {
+      "id": "GLS-PHX-04",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "GLS-PHX-04",
+        "title": "ARPU",
+        "locator": "sim://sharepoint/phoenix/glossary/GLS-PHX-04"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "glossary",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-MEERA-IYER",
+      "version": "1.0",
+      "created_at": "2026-06-01T09:00:00Z",
+      "updated_at": "2026-06-01T09:00:00Z",
+      "related_ids": [],
+      "term": "ARPU",
+      "definition": "Average revenue per user over a period; Phoenix uses a 3-month window.",
+      "aliases": []
+    },
+    {
+      "id": "GLS-PHX-05",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "GLS-PHX-05",
+        "title": "Customer lifetime value",
+        "locator": "sim://sharepoint/phoenix/glossary/GLS-PHX-05"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "glossary",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-MEERA-IYER",
+      "version": "1.0",
+      "created_at": "2026-06-01T09:00:00Z",
+      "updated_at": "2026-06-01T09:00:00Z",
+      "related_ids": [],
+      "term": "Customer lifetime value",
+      "definition": "Expected net revenue from a customer over the relationship.",
+      "aliases": [
+        "CLV"
+      ]
+    },
+    {
+      "id": "GLS-PHX-06",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "GLS-PHX-06",
+        "title": "Retention offer",
+        "locator": "sim://sharepoint/phoenix/glossary/GLS-PHX-06"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "glossary",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-MEERA-IYER",
+      "version": "1.0",
+      "created_at": "2026-06-01T09:00:00Z",
+      "updated_at": "2026-06-01T09:00:00Z",
+      "related_ids": [],
+      "term": "Retention offer",
+      "definition": "An incentive offered to an at-risk customer to prevent churn.",
+      "aliases": []
+    },
+    {
+      "id": "GLS-PHX-07",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "GLS-PHX-07",
+        "title": "Bronze layer",
+        "locator": "sim://sharepoint/phoenix/glossary/GLS-PHX-07"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "glossary",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-MEERA-IYER",
+      "version": "1.0",
+      "created_at": "2026-06-01T09:00:00Z",
+      "updated_at": "2026-06-01T09:00:00Z",
+      "related_ids": [],
+      "term": "Bronze layer",
+      "definition": "Raw, append-only landing tables preserving source fidelity.",
+      "aliases": []
+    },
+    {
+      "id": "GLS-PHX-08",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "GLS-PHX-08",
+        "title": "Silver layer",
+        "locator": "sim://sharepoint/phoenix/glossary/GLS-PHX-08"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "glossary",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-MEERA-IYER",
+      "version": "1.0",
+      "created_at": "2026-06-01T09:00:00Z",
+      "updated_at": "2026-06-01T09:00:00Z",
+      "related_ids": [],
+      "term": "Silver layer",
+      "definition": "Cleansed, typed and deduplicated tables.",
+      "aliases": []
+    },
+    {
+      "id": "GLS-PHX-09",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "GLS-PHX-09",
+        "title": "Gold layer",
+        "locator": "sim://sharepoint/phoenix/glossary/GLS-PHX-09"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "glossary",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-MEERA-IYER",
+      "version": "1.0",
+      "created_at": "2026-06-01T09:00:00Z",
+      "updated_at": "2026-06-01T09:00:00Z",
+      "related_ids": [],
+      "term": "Gold layer",
+      "definition": "Business-ready, aggregated tables consumed by models and dashboards.",
+      "aliases": []
+    },
+    {
+      "id": "GLS-PHX-10",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "GLS-PHX-10",
+        "title": "Medallion architecture",
+        "locator": "sim://sharepoint/phoenix/glossary/GLS-PHX-10"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "glossary",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-MEERA-IYER",
+      "version": "1.0",
+      "created_at": "2026-06-01T09:00:00Z",
+      "updated_at": "2026-06-01T09:00:00Z",
+      "related_ids": [],
+      "term": "Medallion architecture",
+      "definition": "Layering data as bronze, silver and gold with quality gates between layers.",
+      "aliases": []
+    },
+    {
+      "id": "GLS-PHX-11",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "GLS-PHX-11",
+        "title": "Data contract",
+        "locator": "sim://sharepoint/phoenix/glossary/GLS-PHX-11"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "glossary",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-MEERA-IYER",
+      "version": "1.0",
+      "created_at": "2026-06-01T09:00:00Z",
+      "updated_at": "2026-06-01T09:00:00Z",
+      "related_ids": [],
+      "term": "Data contract",
+      "definition": "An agreed schema, quality and freshness specification between a producer and consumer.",
+      "aliases": []
+    },
+    {
+      "id": "GLS-PHX-12",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "GLS-PHX-12",
+        "title": "Data tier",
+        "locator": "sim://sharepoint/phoenix/glossary/GLS-PHX-12"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "glossary",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-MEERA-IYER",
+      "version": "1.0",
+      "created_at": "2026-06-01T09:00:00Z",
+      "updated_at": "2026-06-01T09:00:00Z",
+      "related_ids": [],
+      "term": "Data tier",
+      "definition": "Phoenix classification T0 Public, T1 Internal, T2 Confidential, T3 Restricted-PII.",
+      "aliases": [
+        "Data_Tier"
+      ]
+    },
+    {
+      "id": "GLS-PHX-13",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "GLS-PHX-13",
+        "title": "Tokenisation",
+        "locator": "sim://sharepoint/phoenix/glossary/GLS-PHX-13"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "glossary",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-MEERA-IYER",
+      "version": "1.0",
+      "created_at": "2026-06-01T09:00:00Z",
+      "updated_at": "2026-06-01T09:00:00Z",
+      "related_ids": [],
+      "term": "Tokenisation",
+      "definition": "Replacing a direct identifier with a stable surrogate token that cannot be reversed outside the controlled environment.",
+      "aliases": []
+    },
+    {
+      "id": "GLS-PHX-14",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "GLS-PHX-14",
+        "title": "Pseudonymisation",
+        "locator": "sim://sharepoint/phoenix/glossary/GLS-PHX-14"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "glossary",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-MEERA-IYER",
+      "version": "1.0",
+      "created_at": "2026-06-01T09:00:00Z",
+      "updated_at": "2026-06-01T09:00:00Z",
+      "related_ids": [],
+      "term": "Pseudonymisation",
+      "definition": "Processing personal data so it cannot be attributed to a person without separately held information.",
+      "aliases": []
+    },
+    {
+      "id": "GLS-PHX-15",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "GLS-PHX-15",
+        "title": "Anonymisation",
+        "locator": "sim://sharepoint/phoenix/glossary/GLS-PHX-15"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "glossary",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-MEERA-IYER",
+      "version": "1.0",
+      "created_at": "2026-06-01T09:00:00Z",
+      "updated_at": "2026-06-01T09:00:00Z",
+      "related_ids": [],
+      "term": "Anonymisation",
+      "definition": "Irreversibly removing the ability to identify a person; anonymised data is no longer personal data.",
+      "aliases": []
+    },
+    {
+      "id": "GLS-PHX-16",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "GLS-PHX-16",
+        "title": "Deterministic tokenisation",
+        "locator": "sim://sharepoint/phoenix/glossary/GLS-PHX-16"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "glossary",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-MEERA-IYER",
+      "version": "1.0",
+      "created_at": "2026-06-01T09:00:00Z",
+      "updated_at": "2026-06-01T09:00:00Z",
+      "related_ids": [],
+      "term": "Deterministic tokenisation",
+      "definition": "Tokenisation where the same input and key always produce the same token, preserving joins.",
+      "aliases": []
+    },
+    {
+      "id": "GLS-PHX-17",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "GLS-PHX-17",
+        "title": "PII",
+        "locator": "sim://sharepoint/phoenix/glossary/GLS-PHX-17"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "glossary",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-MEERA-IYER",
+      "version": "1.0",
+      "created_at": "2026-06-01T09:00:00Z",
+      "updated_at": "2026-06-01T09:00:00Z",
+      "related_ids": [],
+      "term": "PII",
+      "definition": "Personally identifiable information, such as name, email, phone number or postcode.",
+      "aliases": [
+        "Personal data"
+      ]
+    },
+    {
+      "id": "GLS-PHX-18",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "GLS-PHX-18",
+        "title": "Source region / target region",
+        "locator": "sim://sharepoint/phoenix/glossary/GLS-PHX-18"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "glossary",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-MEERA-IYER",
+      "version": "1.0",
+      "created_at": "2026-06-01T09:00:00Z",
+      "updated_at": "2026-06-01T09:00:00Z",
+      "related_ids": [],
+      "term": "Source region / target region",
+      "definition": "Where data originates and where it is being sent, used in export checks.",
+      "aliases": [
+        "Source_Region",
+        "Target_Region"
+      ]
+    },
+    {
+      "id": "GLS-PHX-19",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "GLS-PHX-19",
+        "title": "APPROVAL_REQUIRED",
+        "locator": "sim://sharepoint/phoenix/glossary/GLS-PHX-19"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "glossary",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-MEERA-IYER",
+      "version": "1.0",
+      "created_at": "2026-06-01T09:00:00Z",
+      "updated_at": "2026-06-01T09:00:00Z",
+      "related_ids": [],
+      "term": "APPROVAL_REQUIRED",
+      "definition": "Export outcome meaning a named approver must approve before any transfer. It is not an approval.",
+      "aliases": []
+    },
+    {
+      "id": "GLS-PHX-20",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "GLS-PHX-20",
+        "title": "Data-quality rule",
+        "locator": "sim://sharepoint/phoenix/glossary/GLS-PHX-20"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "glossary",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-MEERA-IYER",
+      "version": "1.0",
+      "created_at": "2026-06-01T09:00:00Z",
+      "updated_at": "2026-06-01T09:00:00Z",
+      "related_ids": [],
+      "term": "Data-quality rule",
+      "definition": "A YAML-defined check on a table with BLOCK or WARN severity.",
+      "aliases": [
+        "DQ rule"
+      ]
+    },
+    {
+      "id": "GLS-PHX-21",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "GLS-PHX-21",
+        "title": "Freshness SLA",
+        "locator": "sim://sharepoint/phoenix/glossary/GLS-PHX-21"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "glossary",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-MEERA-IYER",
+      "version": "1.0",
+      "created_at": "2026-06-01T09:00:00Z",
+      "updated_at": "2026-06-01T09:00:00Z",
+      "related_ids": [],
+      "term": "Freshness SLA",
+      "definition": "Maximum acceptable delay between source event and availability.",
+      "aliases": []
+    },
+    {
+      "id": "GLS-PHX-22",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "GLS-PHX-22",
+        "title": "Feature store",
+        "locator": "sim://sharepoint/phoenix/glossary/GLS-PHX-22"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "glossary",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-MEERA-IYER",
+      "version": "1.0",
+      "created_at": "2026-06-01T09:00:00Z",
+      "updated_at": "2026-06-01T09:00:00Z",
+      "related_ids": [],
+      "term": "Feature store",
+      "definition": "Managed repository of reusable, point-in-time-correct model features.",
+      "aliases": []
+    },
+    {
+      "id": "GLS-PHX-23",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "GLS-PHX-23",
+        "title": "Point-in-time join",
+        "locator": "sim://sharepoint/phoenix/glossary/GLS-PHX-23"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "glossary",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-MEERA-IYER",
+      "version": "1.0",
+      "created_at": "2026-06-01T09:00:00Z",
+      "updated_at": "2026-06-01T09:00:00Z",
+      "related_ids": [],
+      "term": "Point-in-time join",
+      "definition": "Joining features as they were known at the prediction time, preventing leakage.",
+      "aliases": []
+    },
+    {
+      "id": "GLS-PHX-24",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "GLS-PHX-24",
+        "title": "PSI",
+        "locator": "sim://sharepoint/phoenix/glossary/GLS-PHX-24"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "glossary",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-MEERA-IYER",
+      "version": "1.0",
+      "created_at": "2026-06-01T09:00:00Z",
+      "updated_at": "2026-06-01T09:00:00Z",
+      "related_ids": [],
+      "term": "PSI",
+      "definition": "Population Stability Index; measures distribution shift between baseline and current data.",
+      "aliases": []
+    },
+    {
+      "id": "GLS-PHX-25",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "GLS-PHX-25",
+        "title": "Model drift",
+        "locator": "sim://sharepoint/phoenix/glossary/GLS-PHX-25"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "glossary",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-MEERA-IYER",
+      "version": "1.0",
+      "created_at": "2026-06-01T09:00:00Z",
+      "updated_at": "2026-06-01T09:00:00Z",
+      "related_ids": [],
+      "term": "Model drift",
+      "definition": "Degradation in model performance due to changes in data or behaviour.",
+      "aliases": []
+    },
+    {
+      "id": "GLS-PHX-26",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "GLS-PHX-26",
+        "title": "Model card",
+        "locator": "sim://sharepoint/phoenix/glossary/GLS-PHX-26"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "glossary",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-MEERA-IYER",
+      "version": "1.0",
+      "created_at": "2026-06-01T09:00:00Z",
+      "updated_at": "2026-06-01T09:00:00Z",
+      "related_ids": [],
+      "term": "Model card",
+      "definition": "Document describing a model's purpose, data, metrics, fairness and limitations.",
+      "aliases": []
+    },
+    {
+      "id": "GLS-PHX-27",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "GLS-PHX-27",
+        "title": "Champion/challenger",
+        "locator": "sim://sharepoint/phoenix/glossary/GLS-PHX-27"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "glossary",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-MEERA-IYER",
+      "version": "1.0",
+      "created_at": "2026-06-01T09:00:00Z",
+      "updated_at": "2026-06-01T09:00:00Z",
+      "related_ids": [],
+      "term": "Champion/challenger",
+      "definition": "Comparing a candidate model against the production model before promotion.",
+      "aliases": []
+    },
+    {
+      "id": "GLS-PHX-28",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "GLS-PHX-28",
+        "title": "Calibration",
+        "locator": "sim://sharepoint/phoenix/glossary/GLS-PHX-28"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "glossary",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-MEERA-IYER",
+      "version": "1.0",
+      "created_at": "2026-06-01T09:00:00Z",
+      "updated_at": "2026-06-01T09:00:00Z",
+      "related_ids": [],
+      "term": "Calibration",
+      "definition": "Agreement between predicted probabilities and observed outcomes.",
+      "aliases": []
+    },
+    {
+      "id": "GLS-PHX-29",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "GLS-PHX-29",
+        "title": "Iteration path",
+        "locator": "sim://sharepoint/phoenix/glossary/GLS-PHX-29"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "glossary",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-MEERA-IYER",
+      "version": "1.0",
+      "created_at": "2026-06-01T09:00:00Z",
+      "updated_at": "2026-06-01T09:00:00Z",
+      "related_ids": [],
+      "term": "Iteration path",
+      "definition": "Azure DevOps path identifying a sprint, e.g. Phoenix\\Sprint 14.",
+      "aliases": []
+    },
+    {
+      "id": "GLS-PHX-30",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "GLS-PHX-30",
+        "title": "RACI",
+        "locator": "sim://sharepoint/phoenix/glossary/GLS-PHX-30"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "glossary",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-MEERA-IYER",
+      "version": "1.0",
+      "created_at": "2026-06-01T09:00:00Z",
+      "updated_at": "2026-06-01T09:00:00Z",
+      "related_ids": [],
+      "term": "RACI",
+      "definition": "Responsible, Accountable, Consulted, Informed responsibility matrix.",
+      "aliases": []
+    },
+    {
+      "id": "GLS-PHX-31",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "GLS-PHX-31",
+        "title": "Release window",
+        "locator": "sim://sharepoint/phoenix/glossary/GLS-PHX-31"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "glossary",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-MEERA-IYER",
+      "version": "1.0",
+      "created_at": "2026-06-01T09:00:00Z",
+      "updated_at": "2026-06-01T09:00:00Z",
+      "related_ids": [],
+      "term": "Release window",
+      "definition": "Agreed time slots for production deployment (Tuesday and Thursday).",
+      "aliases": []
+    },
+    {
+      "id": "GLS-PHX-32",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "GLS-PHX-32",
+        "title": "KT session",
+        "locator": "sim://sharepoint/phoenix/glossary/GLS-PHX-32"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "glossary",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-MEERA-IYER",
+      "version": "1.0",
+      "created_at": "2026-06-01T09:00:00Z",
+      "updated_at": "2026-06-01T09:00:00Z",
+      "related_ids": [],
+      "term": "KT session",
+      "definition": "Knowledge-transfer session, recorded as a transcript.",
+      "aliases": [
+        "Knowledge transfer"
+      ]
+    },
+    {
+      "id": "GLS-PHX-33",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "GLS-PHX-33",
+        "title": "Break-glass",
+        "locator": "sim://sharepoint/phoenix/glossary/GLS-PHX-33"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "glossary",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-MEERA-IYER",
+      "version": "1.0",
+      "created_at": "2026-06-01T09:00:00Z",
+      "updated_at": "2026-06-01T09:00:00Z",
+      "related_ids": [],
+      "term": "Break-glass",
+      "definition": "Time-boxed emergency elevated access with mandatory review.",
+      "aliases": []
+    },
+    {
+      "id": "GLS-PHX-34",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "GLS-PHX-34",
+        "title": "Fail closed",
+        "locator": "sim://sharepoint/phoenix/glossary/GLS-PHX-34"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "glossary",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-MEERA-IYER",
+      "version": "1.0",
+      "created_at": "2026-06-01T09:00:00Z",
+      "updated_at": "2026-06-01T09:00:00Z",
+      "related_ids": [],
+      "term": "Fail closed",
+      "definition": "Defaulting to deny or BLOCKED when a rule or permission is unknown.",
+      "aliases": []
+    }
+  ]
+}

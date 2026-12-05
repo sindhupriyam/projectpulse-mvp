@@ -1,0 +1,235 @@
+{
+  "collection": "incidents",
+  "synthetic": true,
+  "notice": "SYNTHETIC DEMO DATA. All people, projects, systems, policies and documents are fictional and created for the ProjectPulse prototype. This is not real corporate information, policy or legal guidance.",
+  "records": [
+    {
+      "id": "INC-PHX-2026-001",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "INC-PHX-2026-001",
+        "title": "Bronze ingestion stalled after event checkpoint reset",
+        "locator": "sim://sharepoint/phoenix/incidents/INC-PHX-2026-001"
+      },
+      "classification": "CONFIDENTIAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "incidents",
+        "summary_id": "SUM-INC-PHX-2026-001",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-RAVI-KULKARNI",
+      "version": "1.0",
+      "created_at": "2026-08-14T09:00:00Z",
+      "updated_at": "2026-08-14T09:00:00Z",
+      "related_ids": [
+        "SOP-ING-01",
+        "KB-PHX-006"
+      ],
+      "title": "Bronze ingestion stalled after event checkpoint reset",
+      "severity": "SEV2",
+      "occurred_at": "2026-08-14T03:10:00Z",
+      "resolved_at": "2026-08-14T09:40:00Z",
+      "root_cause": "Checkpoint storage was recreated during a platform change, so consumers restarted from the earliest offset.",
+      "resolution": "Restarted consumers; silver deduplication absorbed the replay; storage alerts tuned.",
+      "lessons": [
+        "Document replay behaviour in the runbook",
+        "Alert on consumer lag, not only failures"
+      ],
+      "summary": "CRM event ingestion stalled for six hours after a checkpoint reset; the replay then caused a bronze storage spike."
+    },
+    {
+      "id": "INC-PHX-2026-002",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "INC-PHX-2026-002",
+        "title": "False-positive DQ rule blocked gold refresh",
+        "locator": "sim://sharepoint/phoenix/incidents/INC-PHX-2026-002"
+      },
+      "classification": "CONFIDENTIAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "incidents",
+        "summary_id": "SUM-INC-PHX-2026-002",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-RAVI-KULKARNI",
+      "version": "1.0",
+      "created_at": "2026-09-22T09:00:00Z",
+      "updated_at": "2026-09-22T09:00:00Z",
+      "related_ids": [
+        "SOP-DQ-01"
+      ],
+      "title": "False-positive DQ rule blocked gold refresh",
+      "severity": "SEV3",
+      "occurred_at": "2026-09-22T05:00:00Z",
+      "resolved_at": "2026-09-22T11:30:00Z",
+      "root_cause": "A threshold had been silently relaxed and then reverted without a bug record, leaving an incorrect BLOCK severity.",
+      "resolution": "Rule set back to WARN after review; holiday calendar added to thresholds.",
+      "lessons": [
+        "Never change thresholds without a bug and PR",
+        "Holiday-aware thresholds"
+      ],
+      "summary": "A completeness rule blocked the gold refresh on a valid low-volume holiday."
+    },
+    {
+      "id": "INC-PHX-2026-003",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "INC-PHX-2026-003",
+        "title": "Drift alert storm from late usage data",
+        "locator": "sim://sharepoint/phoenix/incidents/INC-PHX-2026-003"
+      },
+      "classification": "CONFIDENTIAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "incidents",
+        "summary_id": "SUM-INC-PHX-2026-003",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DS",
+      "owner_id": "EMP-FATIMA-ZAHRA",
+      "version": "1.0",
+      "created_at": "2026-11-04T09:00:00Z",
+      "updated_at": "2026-11-04T09:00:00Z",
+      "related_ids": [
+        "SOP-ML-02",
+        "WI-4022"
+      ],
+      "title": "Drift alert storm from late usage data",
+      "severity": "SEV3",
+      "occurred_at": "2026-11-04T07:00:00Z",
+      "resolved_at": "2026-11-04T12:00:00Z",
+      "root_cause": "Drift job ran before late data landed, so feature distributions looked shifted.",
+      "resolution": "Drift job now waits on the freshness check.",
+      "lessons": [
+        "Check freshness before drift"
+      ],
+      "summary": "Dozens of PSI alerts fired after usage telemetry arrived six hours late."
+    },
+    {
+      "id": "INC-PHX-2026-004",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "INC-PHX-2026-004",
+        "title": "Churn API 5xx errors after configuration drift",
+        "locator": "sim://sharepoint/phoenix/incidents/INC-PHX-2026-004"
+      },
+      "classification": "CONFIDENTIAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "incidents",
+        "summary_id": "SUM-INC-PHX-2026-004",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-FSD",
+      "owner_id": "EMP-TOM-WHITAKER",
+      "version": "1.0",
+      "created_at": "2026-11-12T09:00:00Z",
+      "updated_at": "2026-11-12T09:00:00Z",
+      "related_ids": [
+        "SOP-REL-04",
+        "WIKI-PHX-08",
+        "REL-PHX-2026.11.2"
+      ],
+      "title": "Churn API 5xx errors after configuration drift",
+      "severity": "SEV2",
+      "occurred_at": "2026-11-12T10:20:00Z",
+      "resolved_at": "2026-11-12T11:05:00Z",
+      "root_cause": "A test-environment setting was baked into the container image and promoted to production.",
+      "resolution": "Rolled back under SOP-REL-04; settings moved to environment-specific configuration.",
+      "lessons": [
+        "Keep configuration out of images",
+        "Post-deployment checks within 30 minutes"
+      ],
+      "summary": "The churn API returned errors for 45 minutes after a deployment."
+    },
+    {
+      "id": "INC-PHX-2026-005",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "INC-PHX-2026-005",
+        "title": "Near-miss: untokenised billing extract in IN sandbox",
+        "locator": "sim://sharepoint/phoenix/incidents/INC-PHX-2026-005"
+      },
+      "classification": "CONFIDENTIAL",
+      "sensitivity": "PII_RELATED",
+      "access": {
+        "resource": "incidents",
+        "summary_id": "SUM-INC-PHX-2026-005",
+        "restricted_terms": [
+          "landing/in-sandbox/tmp_billing_eu.csv"
+        ]
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "1.0",
+      "created_at": "2026-10-07T09:00:00Z",
+      "updated_at": "2026-10-07T09:00:00Z",
+      "related_ids": [
+        "SOP-PII-01",
+        "POL-EXP-09"
+      ],
+      "title": "Near-miss: untokenised billing extract in IN sandbox",
+      "severity": "SEV2",
+      "occurred_at": "2026-10-07T08:30:00Z",
+      "resolved_at": "2026-10-07T10:00:00Z",
+      "root_cause": "Convenience copy outside the approved path; sandbox lacked a file-type guard.",
+      "resolution": "File deleted, access logs reviewed by the Compliance Officer, and a sandbox upload guard added.",
+      "lessons": [
+        "Use the synthetic sample set for sandbox testing",
+        "Report suspected leaks immediately"
+      ],
+      "summary": "An engineer copied an untokenised billing extract to landing/in-sandbox/tmp_billing_eu.csv for quick testing; it was detected and deleted within 90 minutes."
+    },
+    {
+      "id": "INC-PHX-2026-006",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "INC-PHX-2026-006",
+        "title": "Late billing files dropped from nightly load",
+        "locator": "sim://sharepoint/phoenix/incidents/INC-PHX-2026-006"
+      },
+      "classification": "CONFIDENTIAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "incidents",
+        "summary_id": "SUM-INC-PHX-2026-006",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-RAVI-KULKARNI",
+      "version": "1.0",
+      "created_at": "2026-11-05T09:00:00Z",
+      "updated_at": "2026-11-06T09:00:00Z",
+      "related_ids": [
+        "WI-4009",
+        "KB-PHX-013"
+      ],
+      "title": "Late billing files dropped from nightly load",
+      "severity": "SEV3",
+      "occurred_at": "2026-11-05T02:30:00Z",
+      "resolved_at": "2026-11-06T09:00:00Z",
+      "root_cause": "No catch-up schedule existed.",
+      "resolution": "Added 06:00 catch-up run (bug 4009).",
+      "lessons": [
+        "Design for late arrivals explicitly"
+      ],
+      "summary": "Billing files arriving after the nightly run were skipped for a day."
+    }
+  ]
+}

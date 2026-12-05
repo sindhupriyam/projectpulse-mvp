@@ -1,0 +1,964 @@
+{
+  "collection": "transcripts",
+  "synthetic": true,
+  "notice": "SYNTHETIC DEMO DATA. All people, projects, systems, policies and documents are fictional and created for the ProjectPulse prototype. This is not real corporate information, policy or legal guidance.",
+  "records": [
+    {
+      "id": "TR-PHX-KT-01",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "TEAMS",
+        "document_id": "TR-PHX-KT-01",
+        "title": "KT 1: Phoenix platform architecture overview",
+        "locator": "sim://teams/phoenix/transcripts/TR-PHX-KT-01"
+      },
+      "classification": "CONFIDENTIAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "handover.transcripts",
+        "summary_id": "SUM-TR-PHX-KT-01",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-VIKRAM-MENON",
+      "version": "1.0",
+      "created_at": "2026-11-30T09:00:00Z",
+      "updated_at": "2026-11-30T09:00:00Z",
+      "related_ids": [
+        "WIKI-PHX-01"
+      ],
+      "title": "KT 1: Phoenix platform architecture overview",
+      "meeting_date": "2026-11-30",
+      "duration_minutes": 55,
+      "participant_ids": [
+        "EMP-VIKRAM-MENON",
+        "EMP-MEERA-IYER",
+        "EMP-PRIYA-NAIR",
+        "EMP-KARTHIK-S"
+      ],
+      "topic": "End-to-end architecture walkthrough",
+      "segments": [
+        {
+          "seq": 1,
+          "timestamp": "00:00:40",
+          "speaker_id": "EMP-VIKRAM-MENON",
+          "kind": "EXPLANATION",
+          "text": "Welcome, Karthik. This is the big-picture session. Phoenix predicts 90-day churn for subscription customers, and the retention team acts on the scores.",
+          "refs": []
+        },
+        {
+          "seq": 2,
+          "timestamp": "00:03:10",
+          "speaker_id": "EMP-MEERA-IYER",
+          "kind": "EXPLANATION",
+          "text": "Data lands in the EU lakehouse: CRM events stream in, billing arrives nightly, and usage telemetry hourly. We follow bronze, silver and gold layers.",
+          "refs": [
+            "WIKI-PHX-01",
+            "ADR-PHX-001"
+          ]
+        },
+        {
+          "seq": 3,
+          "timestamp": "00:09:25",
+          "speaker_id": "EMP-MEERA-IYER",
+          "kind": "EXPLANATION",
+          "text": "The key boundary is regional. Raw personal data never leaves the EU. Features for modelling are built in the IN workspace, so anything crossing over must be tokenised first.",
+          "refs": [
+            "ADR-PHX-004",
+            "POL-EXP-09"
+          ]
+        },
+        {
+          "seq": 4,
+          "timestamp": "00:14:02",
+          "speaker_id": "EMP-KARTHIK-S",
+          "kind": "QUESTION",
+          "text": "So the data scientists never see real customer emails?",
+          "refs": []
+        },
+        {
+          "seq": 5,
+          "timestamp": "00:14:20",
+          "speaker_id": "EMP-PRIYA-NAIR",
+          "kind": "ANSWER",
+          "text": "Correct. They see stable tokens. The same customer always gets the same token, so joins still work, but they can't reverse it.",
+          "refs": []
+        },
+        {
+          "seq": 6,
+          "timestamp": "00:21:45",
+          "speaker_id": "EMP-VIKRAM-MENON",
+          "kind": "EXPLANATION",
+          "text": "On the serving side we do daily batch scoring into gold, a read-only churn API for CRM, and the retention dashboard.",
+          "refs": [
+            "WIKI-PHX-08",
+            "ADR-PHX-005"
+          ]
+        },
+        {
+          "seq": 7,
+          "timestamp": "00:30:10",
+          "speaker_id": "EMP-VIKRAM-MENON",
+          "kind": "GOTCHA",
+          "text": "Production deployments always go through SOP-REL-04 and need my approval. The SLA is 24 hours, so don't leave it until Thursday afternoon.",
+          "refs": [
+            "SOP-REL-04"
+          ]
+        },
+        {
+          "seq": 8,
+          "timestamp": "00:41:30",
+          "speaker_id": "EMP-MEERA-IYER",
+          "kind": "EXPLANATION",
+          "text": "Monitoring covers freshness, DQ and PSI drift on the top features.",
+          "refs": [
+            "WIKI-PHX-09"
+          ]
+        },
+        {
+          "seq": 9,
+          "timestamp": "00:52:00",
+          "speaker_id": "EMP-VIKRAM-MENON",
+          "kind": "ACTION",
+          "text": "Karthik, read the architecture wiki this week and join KT 2 and 3 with Priya.",
+          "refs": [
+            "CHK-PHX-DE"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TR-PHX-KT-02",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "TEAMS",
+        "document_id": "TR-PHX-KT-02",
+        "title": "KT 2: Ingestion pipelines and their gotchas",
+        "locator": "sim://teams/phoenix/transcripts/TR-PHX-KT-02"
+      },
+      "classification": "CONFIDENTIAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "handover.transcripts",
+        "summary_id": "SUM-TR-PHX-KT-02",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-PRIYA-NAIR",
+      "version": "1.0",
+      "created_at": "2026-12-01T09:00:00Z",
+      "updated_at": "2026-12-01T09:00:00Z",
+      "related_ids": [
+        "SOP-ING-01"
+      ],
+      "title": "KT 2: Ingestion pipelines and their gotchas",
+      "meeting_date": "2026-12-01",
+      "duration_minutes": 48,
+      "participant_ids": [
+        "EMP-PRIYA-NAIR",
+        "EMP-NIKHIL-JOSHI",
+        "EMP-KARTHIK-S"
+      ],
+      "topic": "Bronze ingestion operations",
+      "segments": [
+        {
+          "seq": 1,
+          "timestamp": "00:01:05",
+          "speaker_id": "EMP-PRIYA-NAIR",
+          "kind": "EXPLANATION",
+          "text": "Three feeds: CRM events stream, the nightly billing extract, and hourly usage telemetry. The orchestrator runs billing at 01:30 IST.",
+          "refs": [
+            "WIKI-PHX-02"
+          ]
+        },
+        {
+          "seq": 2,
+          "timestamp": "00:06:40",
+          "speaker_id": "EMP-PRIYA-NAIR",
+          "kind": "GOTCHA",
+          "text": "Biggest gotcha: if you re-run the billing pipeline without the reprocess_from parameter, it ignores the watermark and you get duplicate rows in bronze.",
+          "refs": [
+            "SOP-ING-01",
+            "KB-PHX-002"
+          ]
+        },
+        {
+          "seq": 3,
+          "timestamp": "00:11:15",
+          "speaker_id": "EMP-NIKHIL-JOSHI",
+          "kind": "GOTCHA",
+          "text": "Second one: if the event-stream checkpoint resets, it replays up to seven days. Silver dedups on customer_id plus event timestamp, but bronze storage jumps.",
+          "refs": [
+            "INC-PHX-2026-001",
+            "KB-PHX-006"
+          ]
+        },
+        {
+          "seq": 4,
+          "timestamp": "00:17:30",
+          "speaker_id": "EMP-KARTHIK-S",
+          "kind": "QUESTION",
+          "text": "What happens if billing files arrive late?",
+          "refs": []
+        },
+        {
+          "seq": 5,
+          "timestamp": "00:17:52",
+          "speaker_id": "EMP-NIKHIL-JOSHI",
+          "kind": "ANSWER",
+          "text": "There's a 06:00 catch-up run. Before bug 4009 we were dropping them; now they get picked up. Don't trigger manual loads.",
+          "refs": [
+            "WI-4009",
+            "KB-PHX-013"
+          ]
+        },
+        {
+          "seq": 6,
+          "timestamp": "00:25:00",
+          "speaker_id": "EMP-PRIYA-NAIR",
+          "kind": "GOTCHA",
+          "text": "Usage is aggregated per IST day, but DQ freshness checks run in UTC. That mismatch caused bug 4016, so always convert before setting thresholds.",
+          "refs": [
+            "WI-4016",
+            "SOP-DQ-01"
+          ]
+        },
+        {
+          "seq": 7,
+          "timestamp": "00:38:20",
+          "speaker_id": "EMP-PRIYA-NAIR",
+          "kind": "EXPLANATION",
+          "text": "Every manual intervention goes into the ingestion run log; the on-call engineer reviews it in the morning.",
+          "refs": [
+            "SOP-ING-01"
+          ]
+        },
+        {
+          "seq": 8,
+          "timestamp": "00:45:10",
+          "speaker_id": "EMP-PRIYA-NAIR",
+          "kind": "ACTION",
+          "text": "Karthik, shadow Nikhil on the morning run-history check for the rest of the week.",
+          "refs": []
+        }
+      ]
+    },
+    {
+      "id": "TR-PHX-KT-03",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "TEAMS",
+        "document_id": "TR-PHX-KT-03",
+        "title": "KT 3: EU PII tokenisation pipeline",
+        "locator": "sim://teams/phoenix/transcripts/TR-PHX-KT-03"
+      },
+      "classification": "RESTRICTED",
+      "sensitivity": "PII_RELATED",
+      "access": {
+        "resource": "handover.transcripts",
+        "summary_id": "SUM-TR-PHX-KT-03",
+        "restricted_terms": [
+          "sim-vault://phx-kv-eu/tokenisation/salt-v3",
+          "phx-tok-salt-v3",
+          "tok_lookup_eu"
+        ]
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-PRIYA-NAIR",
+      "version": "1.0",
+      "created_at": "2026-12-02T09:00:00Z",
+      "updated_at": "2026-12-02T09:00:00Z",
+      "related_ids": [
+        "WIKI-PHX-05",
+        "WI-4015",
+        "POL-EXP-09"
+      ],
+      "title": "KT 3: EU PII tokenisation pipeline",
+      "meeting_date": "2026-12-02",
+      "duration_minutes": 62,
+      "participant_ids": [
+        "EMP-PRIYA-NAIR",
+        "EMP-ANANYA-RAO",
+        "EMP-VIKRAM-MENON",
+        "EMP-KARTHIK-S"
+      ],
+      "topic": "Tokenisation before cross-border transfer",
+      "segments": [
+        {
+          "seq": 1,
+          "timestamp": "00:00:50",
+          "speaker_id": "EMP-PRIYA-NAIR",
+          "kind": "EXPLANATION",
+          "text": "This is the sensitive one. Before EU behavioural data can be used in the IN feature workspace, direct identifiers are tokenised in the EU.",
+          "refs": [
+            "WIKI-PHX-05",
+            "ADR-PHX-004"
+          ]
+        },
+        {
+          "seq": 2,
+          "timestamp": "00:05:30",
+          "speaker_id": "EMP-PRIYA-NAIR",
+          "kind": "EXPLANATION",
+          "text": "The tokenisation job applies a keyed HMAC over name, email, phone and postcode. The key material is the salt stored at sim-vault://phx-kv-eu/tokenisation/salt-v3, called phx-tok-salt-v3.",
+          "refs": [
+            "SOP-PII-01"
+          ]
+        },
+        {
+          "seq": 3,
+          "timestamp": "00:12:10",
+          "speaker_id": "EMP-ANANYA-RAO",
+          "kind": "EXPLANATION",
+          "text": "From a compliance view, this is POL-EXP-09. Any EU personal data going to IN needs my approval first, and the SLA is 48 hours. A green check is not an approval.",
+          "refs": [
+            "POL-EXP-09",
+            "SOP-EXP-01",
+            "EXR-PHX-T3-EU-IN"
+          ]
+        },
+        {
+          "seq": 4,
+          "timestamp": "00:18:45",
+          "speaker_id": "EMP-KARTHIK-S",
+          "kind": "QUESTION",
+          "text": "Where does re-identification happen if the retention team needs the real customer?",
+          "refs": []
+        },
+        {
+          "seq": 5,
+          "timestamp": "00:19:05",
+          "speaker_id": "EMP-PRIYA-NAIR",
+          "kind": "ANSWER",
+          "text": "Only in the EU, through the tok_lookup_eu table. It's readable by the PII-cleared group only, and it never leaves the EU.",
+          "refs": [
+            "SOP-PII-01"
+          ]
+        },
+        {
+          "seq": 6,
+          "timestamp": "00:26:30",
+          "speaker_id": "EMP-PRIYA-NAIR",
+          "kind": "GOTCHA",
+          "text": "Gotcha: never copy bronze files to the IN sandbox to 'test quickly'. We had a near-miss in October. Use the synthetic sample set.",
+          "refs": [
+            "INC-PHX-2026-005"
+          ]
+        },
+        {
+          "seq": 7,
+          "timestamp": "00:33:00",
+          "speaker_id": "EMP-VIKRAM-MENON",
+          "kind": "GOTCHA",
+          "text": "Tokens are deterministic per salt version, so joins work across days. Changing the salt changes every token.",
+          "refs": [
+            "ADR-PHX-004"
+          ]
+        },
+        {
+          "seq": 8,
+          "timestamp": "00:39:15",
+          "speaker_id": "EMP-KARTHIK-S",
+          "kind": "QUESTION",
+          "text": "How often is the salt rotated, and what happens to historical tokens in the feature store when it is?",
+          "refs": []
+        },
+        {
+          "seq": 9,
+          "timestamp": "00:39:40",
+          "speaker_id": "EMP-PRIYA-NAIR",
+          "kind": "ANSWER",
+          "text": "Rotation is quarterly under POL-SEC-01. The historical side I've honestly never done; Vikram ran the last one. Let's take that offline.",
+          "refs": [
+            "POL-SEC-01",
+            "RSK-PHX-03"
+          ]
+        },
+        {
+          "seq": 10,
+          "timestamp": "00:48:20",
+          "speaker_id": "EMP-PRIYA-NAIR",
+          "kind": "EXPLANATION",
+          "text": "Story 4015 is blocked right now because we're waiting for Ananya's sign-off on the request we submitted in task 4024.",
+          "refs": [
+            "WI-4015",
+            "WI-4024"
+          ]
+        },
+        {
+          "seq": 11,
+          "timestamp": "00:58:00",
+          "speaker_id": "EMP-VIKRAM-MENON",
+          "kind": "ACTION",
+          "text": "Karthik, raise the rotation question as a knowledge-gap ping so the answer gets into the KB.",
+          "refs": []
+        }
+      ]
+    },
+    {
+      "id": "TR-PHX-KT-04",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "TEAMS",
+        "document_id": "TR-PHX-KT-04",
+        "title": "KT 4: Data-quality framework and thresholds",
+        "locator": "sim://teams/phoenix/transcripts/TR-PHX-KT-04"
+      },
+      "classification": "CONFIDENTIAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "handover.transcripts",
+        "summary_id": "SUM-TR-PHX-KT-04",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-RAVI-KULKARNI",
+      "version": "1.0",
+      "created_at": "2026-12-02T09:00:00Z",
+      "updated_at": "2026-12-02T09:00:00Z",
+      "related_ids": [
+        "SOP-DQ-01"
+      ],
+      "title": "KT 4: Data-quality framework and thresholds",
+      "meeting_date": "2026-12-02",
+      "duration_minutes": 40,
+      "participant_ids": [
+        "EMP-RAVI-KULKARNI",
+        "EMP-KARTHIK-S"
+      ],
+      "topic": "DQ rules, severities and triage",
+      "segments": [
+        {
+          "seq": 1,
+          "timestamp": "00:00:30",
+          "speaker_id": "EMP-RAVI-KULKARNI",
+          "kind": "EXPLANATION",
+          "text": "Rules live as YAML in dq_rules, one file per table. BLOCK rules stop the gold refresh; WARN rules only alert.",
+          "refs": [
+            "SOP-DQ-01",
+            "WIKI-PHX-04"
+          ]
+        },
+        {
+          "seq": 2,
+          "timestamp": "00:07:15",
+          "speaker_id": "EMP-RAVI-KULKARNI",
+          "kind": "GOTCHA",
+          "text": "Most noise comes from WARN thresholds on weekend volumes. That's your starter task, 4026.",
+          "refs": [
+            "WI-4026"
+          ]
+        },
+        {
+          "seq": 3,
+          "timestamp": "00:12:40",
+          "speaker_id": "EMP-KARTHIK-S",
+          "kind": "QUESTION",
+          "text": "Can I just relax a threshold that's firing?",
+          "refs": []
+        },
+        {
+          "seq": 4,
+          "timestamp": "00:12:55",
+          "speaker_id": "EMP-RAVI-KULKARNI",
+          "kind": "ANSWER",
+          "text": "Log a bug with the rule ID first, then raise a PR that I review. Relaxing silently is how we got the September false-positive incident.",
+          "refs": [
+            "INC-PHX-2026-002"
+          ]
+        },
+        {
+          "seq": 5,
+          "timestamp": "00:24:10",
+          "speaker_id": "EMP-RAVI-KULKARNI",
+          "kind": "EXPLANATION",
+          "text": "You can run the suite locally against the synthetic sample with the dq-run make target.",
+          "refs": [
+            "KB-PHX-011"
+          ]
+        },
+        {
+          "seq": 6,
+          "timestamp": "00:35:00",
+          "speaker_id": "EMP-RAVI-KULKARNI",
+          "kind": "ACTION",
+          "text": "Pair with me on 4026 tomorrow morning.",
+          "refs": []
+        }
+      ]
+    },
+    {
+      "id": "TR-PHX-KT-05",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "TEAMS",
+        "document_id": "TR-PHX-KT-05",
+        "title": "KT 5: Feature engineering and the feature store",
+        "locator": "sim://teams/phoenix/transcripts/TR-PHX-KT-05"
+      },
+      "classification": "CONFIDENTIAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "handover.transcripts",
+        "summary_id": "SUM-TR-PHX-KT-05",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DS",
+      "owner_id": "EMP-CHEN-WEI",
+      "version": "1.0",
+      "created_at": "2026-12-03T09:00:00Z",
+      "updated_at": "2026-12-03T09:00:00Z",
+      "related_ids": [
+        "WIKI-PHX-06"
+      ],
+      "title": "KT 5: Feature engineering and the feature store",
+      "meeting_date": "2026-12-03",
+      "duration_minutes": 45,
+      "participant_ids": [
+        "EMP-CHEN-WEI",
+        "EMP-RAHUL-SHARMA",
+        "EMP-KARTHIK-S"
+      ],
+      "topic": "Churn features and point-in-time correctness",
+      "segments": [
+        {
+          "seq": 1,
+          "timestamp": "00:01:00",
+          "speaker_id": "EMP-CHEN-WEI",
+          "kind": "EXPLANATION",
+          "text": "Core features: tenure_months, arpu_3m, usage_decline_30d, support_tickets_90d, payment_failures_6m and plan_downgrade_flag.",
+          "refs": [
+            "WIKI-PHX-06"
+          ]
+        },
+        {
+          "seq": 2,
+          "timestamp": "00:08:20",
+          "speaker_id": "EMP-CHEN-WEI",
+          "kind": "GOTCHA",
+          "text": "Always join on event time, not ingest time. Joining on ingest time leaks future information into training.",
+          "refs": [
+            "KB-PHX-007"
+          ]
+        },
+        {
+          "seq": 3,
+          "timestamp": "00:15:05",
+          "speaker_id": "EMP-RAHUL-SHARMA",
+          "kind": "EXPLANATION",
+          "text": "The feature store sits in the IN workspace by design, next to the data science compute.",
+          "refs": [
+            "ADR-PHX-002"
+          ]
+        },
+        {
+          "seq": 4,
+          "timestamp": "00:22:30",
+          "speaker_id": "EMP-KARTHIK-S",
+          "kind": "QUESTION",
+          "text": "Why are the new EU behavioural features not in the store yet?",
+          "refs": []
+        },
+        {
+          "seq": 5,
+          "timestamp": "00:22:50",
+          "speaker_id": "EMP-RAHUL-SHARMA",
+          "kind": "ANSWER",
+          "text": "Because story 4015 is blocked on compliance sign-off, my retraining story 4018 is blocked too.",
+          "refs": [
+            "WI-4015",
+            "WI-4018"
+          ]
+        },
+        {
+          "seq": 6,
+          "timestamp": "00:40:00",
+          "speaker_id": "EMP-CHEN-WEI",
+          "kind": "ACTION",
+          "text": "Read KB-PHX-007 before adding any feature.",
+          "refs": [
+            "KB-PHX-007"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TR-PHX-KT-06",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "TEAMS",
+        "document_id": "TR-PHX-KT-06",
+        "title": "KT 6: Model training, registry and governance",
+        "locator": "sim://teams/phoenix/transcripts/TR-PHX-KT-06"
+      },
+      "classification": "CONFIDENTIAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "handover.transcripts",
+        "summary_id": "SUM-TR-PHX-KT-06",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DS",
+      "owner_id": "EMP-RAHUL-SHARMA",
+      "version": "1.0",
+      "created_at": "2026-11-26T09:00:00Z",
+      "updated_at": "2026-11-26T09:00:00Z",
+      "related_ids": [
+        "SOP-ML-01"
+      ],
+      "title": "KT 6: Model training, registry and governance",
+      "meeting_date": "2026-11-26",
+      "duration_minutes": 50,
+      "participant_ids": [
+        "EMP-RAHUL-SHARMA",
+        "EMP-FATIMA-ZAHRA",
+        "EMP-VIKRAM-MENON"
+      ],
+      "topic": "Training workflow and promotion",
+      "segments": [
+        {
+          "seq": 1,
+          "timestamp": "00:00:45",
+          "speaker_id": "EMP-RAHUL-SHARMA",
+          "kind": "EXPLANATION",
+          "text": "We train gradient-boosted trees from a tagged feature snapshot and log everything to the tracking server.",
+          "refs": [
+            "SOP-ML-01",
+            "WIKI-PHX-07"
+          ]
+        },
+        {
+          "seq": 2,
+          "timestamp": "00:09:30",
+          "speaker_id": "EMP-FATIMA-ZAHRA",
+          "kind": "GOTCHA",
+          "text": "Never promote a model from the registry UI. The promotion pipeline checks the model card and asks Vikram for approval.",
+          "refs": [
+            "POL-ML-04",
+            "KB-PHX-008"
+          ]
+        },
+        {
+          "seq": 3,
+          "timestamp": "00:18:00",
+          "speaker_id": "EMP-VIKRAM-MENON",
+          "kind": "EXPLANATION",
+          "text": "Champion/challenger: a challenger must beat the champion on AUC and calibration on the holdout month.",
+          "refs": [
+            "ADR-PHX-003"
+          ]
+        },
+        {
+          "seq": 4,
+          "timestamp": "00:31:20",
+          "speaker_id": "EMP-RAHUL-SHARMA",
+          "kind": "EXPLANATION",
+          "text": "Calibration for v1 was reviewed in story 4021; the top deciles were slightly over-confident.",
+          "refs": [
+            "WI-4021"
+          ]
+        },
+        {
+          "seq": 5,
+          "timestamp": "00:45:00",
+          "speaker_id": "EMP-FATIMA-ZAHRA",
+          "kind": "ACTION",
+          "text": "Recording kept for Karthik's pre-KT pack.",
+          "refs": []
+        }
+      ]
+    },
+    {
+      "id": "TR-PHX-KT-07",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "TEAMS",
+        "document_id": "TR-PHX-KT-07",
+        "title": "KT 7: Deployment and the release process",
+        "locator": "sim://teams/phoenix/transcripts/TR-PHX-KT-07"
+      },
+      "classification": "CONFIDENTIAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "handover.transcripts",
+        "summary_id": "SUM-TR-PHX-KT-07",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-VIKRAM-MENON",
+      "version": "1.0",
+      "created_at": "2026-12-03T09:00:00Z",
+      "updated_at": "2026-12-03T09:00:00Z",
+      "related_ids": [
+        "SOP-REL-04"
+      ],
+      "title": "KT 7: Deployment and the release process",
+      "meeting_date": "2026-12-03",
+      "duration_minutes": 35,
+      "participant_ids": [
+        "EMP-VIKRAM-MENON",
+        "EMP-TOM-WHITAKER",
+        "EMP-KARTHIK-S"
+      ],
+      "topic": "SOP-REL-04 in practice",
+      "segments": [
+        {
+          "seq": 1,
+          "timestamp": "00:00:30",
+          "speaker_id": "EMP-VIKRAM-MENON",
+          "kind": "EXPLANATION",
+          "text": "Every production change follows SOP-REL-04: release record, green CI, my approval, release window, then post-deployment checks.",
+          "refs": [
+            "SOP-REL-04"
+          ]
+        },
+        {
+          "seq": 2,
+          "timestamp": "00:06:10",
+          "speaker_id": "EMP-TOM-WHITAKER",
+          "kind": "GOTCHA",
+          "text": "Production API configuration lives in environment-specific app settings. INC-004 happened because a test value was promoted with the image.",
+          "refs": [
+            "INC-PHX-2026-004"
+          ]
+        },
+        {
+          "seq": 3,
+          "timestamp": "00:12:45",
+          "speaker_id": "EMP-KARTHIK-S",
+          "kind": "QUESTION",
+          "text": "What's the SLA if I need a deployment approved?",
+          "refs": []
+        },
+        {
+          "seq": 4,
+          "timestamp": "00:12:58",
+          "speaker_id": "EMP-VIKRAM-MENON",
+          "kind": "ANSWER",
+          "text": "24 hours from the request. Tuesday and Thursday windows; exceptions only with my explicit OK.",
+          "refs": [
+            "SOP-REL-04",
+            "KB-PHX-005"
+          ]
+        },
+        {
+          "seq": 5,
+          "timestamp": "00:20:30",
+          "speaker_id": "EMP-TOM-WHITAKER",
+          "kind": "EXPLANATION",
+          "text": "API v1.2 is waiting for approval now, as story 4027 and release REL-PHX-2026.12.1.",
+          "refs": [
+            "WI-4027",
+            "REL-PHX-2026.12.1"
+          ]
+        },
+        {
+          "seq": 6,
+          "timestamp": "00:31:00",
+          "speaker_id": "EMP-VIKRAM-MENON",
+          "kind": "ACTION",
+          "text": "Karthik, read the last two release records to see what a good rollback plan looks like.",
+          "refs": []
+        }
+      ]
+    },
+    {
+      "id": "TR-PHX-KT-08",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "TEAMS",
+        "document_id": "TR-PHX-KT-08",
+        "title": "KT 8: Monitoring, drift and on-call",
+        "locator": "sim://teams/phoenix/transcripts/TR-PHX-KT-08"
+      },
+      "classification": "CONFIDENTIAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "handover.transcripts",
+        "summary_id": "SUM-TR-PHX-KT-08",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DS",
+      "owner_id": "EMP-FATIMA-ZAHRA",
+      "version": "1.0",
+      "created_at": "2026-12-03T09:00:00Z",
+      "updated_at": "2026-12-03T09:00:00Z",
+      "related_ids": [
+        "SOP-ML-02"
+      ],
+      "title": "KT 8: Monitoring, drift and on-call",
+      "meeting_date": "2026-12-03",
+      "duration_minutes": 38,
+      "participant_ids": [
+        "EMP-FATIMA-ZAHRA",
+        "EMP-RAVI-KULKARNI",
+        "EMP-KARTHIK-S"
+      ],
+      "topic": "Operating the model in production",
+      "segments": [
+        {
+          "seq": 1,
+          "timestamp": "00:00:40",
+          "speaker_id": "EMP-FATIMA-ZAHRA",
+          "kind": "EXPLANATION",
+          "text": "Weekly PSI on the top ten features; WARN at 0.2, retrain trigger at 0.3 on any top-five feature.",
+          "refs": [
+            "SOP-ML-02",
+            "ADR-PHX-006"
+          ]
+        },
+        {
+          "seq": 2,
+          "timestamp": "00:07:30",
+          "speaker_id": "EMP-FATIMA-ZAHRA",
+          "kind": "GOTCHA",
+          "text": "Late upstream data looks exactly like drift. Check freshness first; that was the alert storm in November.",
+          "refs": [
+            "INC-PHX-2026-003",
+            "KB-PHX-009"
+          ]
+        },
+        {
+          "seq": 3,
+          "timestamp": "00:15:00",
+          "speaker_id": "EMP-RAVI-KULKARNI",
+          "kind": "EXPLANATION",
+          "text": "On-call rotates weekly between platform data engineers; SEV1 and SEV2 notify Vikram and Arjun within 15 minutes.",
+          "refs": [
+            "SOP-INC-01"
+          ]
+        },
+        {
+          "seq": 4,
+          "timestamp": "00:22:10",
+          "speaker_id": "EMP-KARTHIK-S",
+          "kind": "QUESTION",
+          "text": "When do I join the on-call rota?",
+          "refs": []
+        },
+        {
+          "seq": 5,
+          "timestamp": "00:22:25",
+          "speaker_id": "EMP-RAVI-KULKARNI",
+          "kind": "ANSWER",
+          "text": "After onboarding sign-off and two shadow weeks, usually month two.",
+          "refs": []
+        },
+        {
+          "seq": 6,
+          "timestamp": "00:34:00",
+          "speaker_id": "EMP-FATIMA-ZAHRA",
+          "kind": "ACTION",
+          "text": "Karthik, look at the PSI dashboard story 4030 when it lands.",
+          "refs": [
+            "WI-4030"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TR-PHX-KT-09",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "TEAMS",
+        "document_id": "TR-PHX-KT-09",
+        "title": "KT 9: Export rules and compliance walkthrough",
+        "locator": "sim://teams/phoenix/transcripts/TR-PHX-KT-09"
+      },
+      "classification": "CONFIDENTIAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "handover.transcripts",
+        "summary_id": "SUM-TR-PHX-KT-09",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "1.0",
+      "created_at": "2026-12-03T09:00:00Z",
+      "updated_at": "2026-12-03T09:00:00Z",
+      "related_ids": [
+        "POL-EXP-09"
+      ],
+      "title": "KT 9: Export rules and compliance walkthrough",
+      "meeting_date": "2026-12-03",
+      "duration_minutes": 30,
+      "participant_ids": [
+        "EMP-ANANYA-RAO",
+        "EMP-ARJUN-DESAI",
+        "EMP-KARTHIK-S"
+      ],
+      "topic": "How export decisions work",
+      "segments": [
+        {
+          "seq": 1,
+          "timestamp": "00:00:30",
+          "speaker_id": "EMP-ANANYA-RAO",
+          "kind": "EXPLANATION",
+          "text": "Every transfer is evaluated on data tier, source region and target region against explicit rules. There are three outcomes: allowed, approval required, or blocked.",
+          "refs": [
+            "POL-EXP-03"
+          ]
+        },
+        {
+          "seq": 2,
+          "timestamp": "00:05:20",
+          "speaker_id": "EMP-ANANYA-RAO",
+          "kind": "EXPLANATION",
+          "text": "EU personal data to IN is approval-required under POL-EXP-09. Anything personal going to the US is blocked under POL-EXP-11. There is no approval route for that.",
+          "refs": [
+            "POL-EXP-09",
+            "POL-EXP-11",
+            "EXR-PHX-T3-EU-US"
+          ]
+        },
+        {
+          "seq": 3,
+          "timestamp": "00:11:40",
+          "speaker_id": "EMP-KARTHIK-S",
+          "kind": "QUESTION",
+          "text": "If the check says approval required, can I start transferring while I wait?",
+          "refs": []
+        },
+        {
+          "seq": 4,
+          "timestamp": "00:11:55",
+          "speaker_id": "EMP-ANANYA-RAO",
+          "kind": "ANSWER",
+          "text": "No. The check is not an approval. You wait for my approval reference, then log every transfer against it.",
+          "refs": [
+            "SOP-EXP-01"
+          ]
+        },
+        {
+          "seq": 5,
+          "timestamp": "00:18:30",
+          "speaker_id": "EMP-ARJUN-DESAI",
+          "kind": "EXPLANATION",
+          "text": "From a delivery view, a 48-hour SLA means compliance requests go in at the start of the sprint. That's why 4015 is on the risk register.",
+          "refs": [
+            "RSK-PHX-01",
+            "WI-4015"
+          ]
+        },
+        {
+          "seq": 6,
+          "timestamp": "00:27:00",
+          "speaker_id": "EMP-ANANYA-RAO",
+          "kind": "ACTION",
+          "text": "Unknown combinations are treated as blocked. If you need something not covered, ask me before you design it.",
+          "refs": []
+        }
+      ]
+    }
+  ]
+}

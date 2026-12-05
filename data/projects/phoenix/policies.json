@@ -1,0 +1,287 @@
+{
+  "collection": "policies",
+  "synthetic": true,
+  "notice": "SYNTHETIC DEMO DATA. All people, projects, systems, policies and documents are fictional and created for the ProjectPulse prototype. This is not real corporate information, policy or legal guidance.",
+  "records": [
+    {
+      "id": "POL-EXP-03",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "POL-EXP-03",
+        "title": "Data Classification and General Exchange",
+        "locator": "sim://sharepoint/phoenix/policies/POL-EXP-03"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.policy",
+        "summary_id": "SUM-POL-EXP-03",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "2.0",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-05-11T09:00:00Z",
+      "related_ids": [],
+      "title": "Data Classification and General Exchange",
+      "statement": "Phoenix data is classified T0-T3. Public and internal data may move between supported regions; confidential data moving to or from IN or US needs approval.",
+      "requirements": [
+        "Every dataset must carry a data tier in its data contract.",
+        "T0/T1 transfers between supported regions are allowed without approval.",
+        "T2 transfers between EU and UK are pre-authorised; T2 transfers involving IN or US need Compliance approval (24-hour SLA).",
+        "IN-origin T3 data leaving IN needs Compliance approval with pseudonymisation."
+      ],
+      "applies_to_tiers": [
+        "T0",
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "approval_authority_id": "AUTH-PHX-CONF",
+      "approver_id": "EMP-ANANYA-RAO",
+      "sla_hours": 24,
+      "disclaimer": "Fictional demo document for the ProjectPulse prototype. Not a real corporate procedure or policy."
+    },
+    {
+      "id": "POL-EXP-05",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "POL-EXP-05",
+        "title": "UK Personal Data Transfers",
+        "locator": "sim://sharepoint/phoenix/policies/POL-EXP-05"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.policy",
+        "summary_id": "SUM-POL-EXP-05",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "1.0",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-05-11T09:00:00Z",
+      "related_ids": [
+        "POL-EXP-11"
+      ],
+      "title": "UK Personal Data Transfers",
+      "statement": "UK-origin Restricted-PII may leave the UK only with Compliance approval and pseudonymisation.",
+      "requirements": [
+        "Direct identifiers are pseudonymised before transfer.",
+        "Approval by the Compliance Officer within 48 hours.",
+        "Transfers to the US region are not permitted (see POL-EXP-11)."
+      ],
+      "applies_to_tiers": [
+        "T3"
+      ],
+      "approval_authority_id": "AUTH-PHX-UK-PII",
+      "approver_id": "EMP-ANANYA-RAO",
+      "sla_hours": 48,
+      "disclaimer": "Fictional demo document for the ProjectPulse prototype. Not a real corporate procedure or policy."
+    },
+    {
+      "id": "POL-EXP-09",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "POL-EXP-09",
+        "title": "Cross-Border Transfer of EU Personal Data",
+        "locator": "sim://sharepoint/phoenix/policies/POL-EXP-09"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.policy",
+        "summary_id": "SUM-POL-EXP-09",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [
+        "POL-EXP-11",
+        "SOP-EXP-01",
+        "SOP-PII-01"
+      ],
+      "title": "Cross-Border Transfer of EU Personal Data",
+      "statement": "EU-origin Restricted-PII (T3) may leave the EU only after approval by the Compliance Officer, and only in tokenised form.",
+      "requirements": [
+        "Direct identifiers (name, email, phone, postcode) are tokenised in the EU before transfer, using deterministic keyed tokenisation.",
+        "Re-identification capability remains in the EU.",
+        "Each transfer is logged against the approval reference.",
+        "The Compliance Officer (Ananya Rao) decides within 48 hours.",
+        "Transfers to the US region are blocked (POL-EXP-11)."
+      ],
+      "applies_to_tiers": [
+        "T3"
+      ],
+      "approval_authority_id": "AUTH-PHX-EU-PII",
+      "approver_id": "EMP-ANANYA-RAO",
+      "sla_hours": 48,
+      "disclaimer": "Fictional demo document for the ProjectPulse prototype. Not a real corporate procedure or policy."
+    },
+    {
+      "id": "POL-EXP-11",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "POL-EXP-11",
+        "title": "Restricted-PII and the US Region",
+        "locator": "sim://sharepoint/phoenix/policies/POL-EXP-11"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.policy",
+        "summary_id": "SUM-POL-EXP-11",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "1.0",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-05-11T09:00:00Z",
+      "related_ids": [],
+      "title": "Restricted-PII and the US Region",
+      "statement": "Phoenix is not authorised to process US-origin Restricted-PII or to transfer any Restricted-PII to the US region.",
+      "requirements": [
+        "Any T3 transfer with US as source or target is BLOCKED.",
+        "No approval route exists; changes require a policy revision."
+      ],
+      "applies_to_tiers": [
+        "T3"
+      ],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "disclaimer": "Fictional demo document for the ProjectPulse prototype. Not a real corporate procedure or policy."
+    },
+    {
+      "id": "POL-SEC-01",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "POL-SEC-01",
+        "title": "Secrets and Access Management",
+        "locator": "sim://sharepoint/phoenix/policies/POL-SEC-01"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "policy.general",
+        "summary_id": "SUM-POL-SEC-01",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-VIKRAM-MENON",
+      "version": "1.0",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-05-11T09:00:00Z",
+      "related_ids": [],
+      "title": "Secrets and Access Management",
+      "statement": "Secrets are stored only in the managed key vault and never in code, notebooks, tickets or chat.",
+      "requirements": [
+        "Use managed identities for service-to-service access.",
+        "Rotate secrets at least quarterly.",
+        "Access is granted to groups following least privilege."
+      ],
+      "applies_to_tiers": [
+        "T0",
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "disclaimer": "Fictional demo document for the ProjectPulse prototype. Not a real corporate procedure or policy."
+    },
+    {
+      "id": "POL-ML-04",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "POL-ML-04",
+        "title": "Model Governance",
+        "locator": "sim://sharepoint/phoenix/policies/POL-ML-04"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "policy.general",
+        "summary_id": "SUM-POL-ML-04",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-VIKRAM-MENON",
+      "version": "1.0",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-05-11T09:00:00Z",
+      "related_ids": [
+        "SOP-ML-01"
+      ],
+      "title": "Model Governance",
+      "statement": "Production churn models must be explainable, documented and approved before promotion.",
+      "requirements": [
+        "A model card documents purpose, training data, metrics, fairness checks and limitations.",
+        "Tech Lead approves promotion to Production within 24 hours of request.",
+        "Models must not use protected characteristics as features."
+      ],
+      "applies_to_tiers": [],
+      "approval_authority_id": "AUTH-PHX-MODEL",
+      "approver_id": "EMP-VIKRAM-MENON",
+      "sla_hours": 24,
+      "disclaimer": "Fictional demo document for the ProjectPulse prototype. Not a real corporate procedure or policy."
+    },
+    {
+      "id": "POL-RET-02",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "POL-RET-02",
+        "title": "Data Retention",
+        "locator": "sim://sharepoint/phoenix/policies/POL-RET-02"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "PII_RELATED",
+      "access": {
+        "resource": "policy.general",
+        "summary_id": "SUM-POL-RET-02",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "1.0",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-05-11T09:00:00Z",
+      "related_ids": [],
+      "title": "Data Retention",
+      "statement": "Raw personal data in bronze is retained for at most 13 months; tokenised features for at most 25 months.",
+      "requirements": [
+        "A scheduled purge job removes expired bronze PII partitions monthly.",
+        "Purge runs are logged and reviewed by the Compliance Officer quarterly."
+      ],
+      "applies_to_tiers": [
+        "T2",
+        "T3"
+      ],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "disclaimer": "Fictional demo document for the ProjectPulse prototype. Not a real corporate procedure or policy."
+    }
+  ]
+}

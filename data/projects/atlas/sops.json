@@ -1,0 +1,199 @@
+{
+  "collection": "sops",
+  "synthetic": true,
+  "notice": "SYNTHETIC DEMO DATA. All people, projects, systems, policies and documents are fictional and created for the ProjectPulse prototype. This is not real corporate information, policy or legal guidance.",
+  "records": [
+    {
+      "id": "SOP-ATL-GEN-01",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "SOP-ATL-GEN-01",
+        "title": "Atlas Delivery Lifecycle",
+        "locator": "sim://sharepoint/atlas/sops/SOP-ATL-GEN-01"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sop.general",
+        "summary_id": "SUM-SOP-ATL-GEN-01",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DL",
+      "owner_id": "EMP-JAMES-HOLLOWAY",
+      "version": "1.0",
+      "created_at": "2026-03-09T09:00:00Z",
+      "updated_at": "2026-03-09T09:00:00Z",
+      "related_ids": [],
+      "title": "Atlas Delivery Lifecycle",
+      "category": "lifecycle",
+      "purpose": "Stages for Atlas changes.",
+      "scope": "All Atlas components.",
+      "steps": [
+        "Discovery with planners",
+        "Design review by the Project Architect",
+        "Build and test on sample supplier data",
+        "Release under SOP-ATL-REL-01",
+        "Forecast accuracy review after each release"
+      ],
+      "approver_id": null,
+      "sla_hours": null,
+      "disclaimer": "Fictional demo document for the ProjectPulse prototype. Not a real corporate procedure or policy."
+    },
+    {
+      "id": "SOP-ATL-REL-01",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "SOP-ATL-REL-01",
+        "title": "Atlas Production Release",
+        "locator": "sim://sharepoint/atlas/sops/SOP-ATL-REL-01"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sop.release",
+        "summary_id": "SUM-SOP-ATL-REL-01",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-KENJI-WATANABE",
+      "version": "1.0",
+      "created_at": "2026-03-09T09:00:00Z",
+      "updated_at": "2026-03-09T09:00:00Z",
+      "related_ids": [
+        "POL-ATL-FC-01"
+      ],
+      "title": "Atlas Production Release",
+      "category": "release",
+      "purpose": "Release Atlas pipelines and models safely.",
+      "scope": "Production forecasts and scorecard.",
+      "steps": [
+        "Raise a release record with backtest results",
+        "Tech Lead (Kenji Watanabe) approves within 12 hours",
+        "Release only after the Monday forecast run has completed",
+        "Compare first forecast against the previous model; roll back if WAPE worsens by more than 3 points"
+      ],
+      "approver_id": "EMP-KENJI-WATANABE",
+      "sla_hours": 12,
+      "disclaimer": "Fictional demo document for the ProjectPulse prototype. Not a real corporate procedure or policy."
+    },
+    {
+      "id": "SOP-ATL-ENV-01",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "SOP-ATL-ENV-01",
+        "title": "Atlas Non-Production Access",
+        "locator": "sim://sharepoint/atlas/sops/SOP-ATL-ENV-01"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "env.nonprod",
+        "summary_id": "SUM-SOP-ATL-ENV-01",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-KENJI-WATANABE",
+      "version": "1.0",
+      "created_at": "2026-03-09T09:00:00Z",
+      "updated_at": "2026-03-09T09:00:00Z",
+      "related_ids": [],
+      "title": "Atlas Non-Production Access",
+      "category": "environment_access",
+      "purpose": "Request Atlas dev/test access.",
+      "scope": "Dev and test workspaces.",
+      "steps": [
+        "Request via the service portal",
+        "Tech Lead approves",
+        "Dev uses anonymised sample suppliers only",
+        "Reading this SOP does not grant access"
+      ],
+      "approver_id": null,
+      "sla_hours": null,
+      "disclaimer": "Fictional demo document for the ProjectPulse prototype. Not a real corporate procedure or policy."
+    },
+    {
+      "id": "SOP-ATL-DQ-01",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "SOP-ATL-DQ-01",
+        "title": "Supplier Data-Quality Scorecard Operations",
+        "locator": "sim://sharepoint/atlas/sops/SOP-ATL-DQ-01"
+      },
+      "classification": "CONFIDENTIAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sop.engineering",
+        "summary_id": "SUM-SOP-ATL-DQ-01",
+        "restricted_terms": [
+          "atl-supplier-sftp-key-02"
+        ]
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-SIOBHAN-KELLY",
+      "version": "1.0",
+      "created_at": "2026-03-09T09:00:00Z",
+      "updated_at": "2026-03-09T09:00:00Z",
+      "related_ids": [
+        "WIKI-ATL-03"
+      ],
+      "title": "Supplier Data-Quality Scorecard Operations",
+      "category": "data_engineering",
+      "purpose": "Run and act on the weekly supplier DQ scorecard.",
+      "scope": "Supplier ASN and catalogue feeds.",
+      "steps": [
+        "Scorecard runs Sunday 22:00 UTC",
+        "Suppliers below 85% completeness are flagged to the Product Owner",
+        "Supplier SFTP credentials are rotated via the key named atl-supplier-sftp-key-02; never share it in tickets",
+        "Persistent offenders are raised at the monthly supplier review"
+      ],
+      "approver_id": null,
+      "sla_hours": null,
+      "disclaimer": "Fictional demo document for the ProjectPulse prototype. Not a real corporate procedure or policy."
+    },
+    {
+      "id": "SOP-ATL-ESC-01",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "SOP-ATL-ESC-01",
+        "title": "Atlas Escalation Procedure",
+        "locator": "sim://sharepoint/atlas/sops/SOP-ATL-ESC-01"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "escalation",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DL",
+      "owner_id": "EMP-JAMES-HOLLOWAY",
+      "version": "1.0",
+      "created_at": "2026-03-09T09:00:00Z",
+      "updated_at": "2026-03-09T09:00:00Z",
+      "related_ids": [],
+      "title": "Atlas Escalation Procedure",
+      "category": "escalation",
+      "purpose": "Route Atlas blockers.",
+      "scope": "All Atlas escalations.",
+      "steps": [
+        "Technical: Tech Lead Kenji Watanabe",
+        "Supplier data sharing: Compliance Officer Clara Dubois (72-hour SLA)",
+        "Delivery: Delivery Lead James Holloway",
+        "Portfolio: Factory Lead Helen Brooks"
+      ],
+      "approver_id": null,
+      "sla_hours": null,
+      "disclaimer": "Fictional demo document for the ProjectPulse prototype. Not a real corporate procedure or policy."
+    }
+  ]
+}

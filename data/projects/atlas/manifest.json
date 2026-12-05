@@ -1,0 +1,186 @@
+{
+  "collection": "manifest",
+  "synthetic": true,
+  "notice": "SYNTHETIC DEMO DATA. All people, projects, systems, policies and documents are fictional and created for the ProjectPulse prototype. This is not real corporate information, policy or legal guidance.",
+  "records": [
+    {
+      "id": "PRJ-ATL",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "PRJ-ATL",
+        "title": "Project Atlas: Supply Chain Forecasting",
+        "locator": "sim://manifest/atlas/manifest/PRJ-ATL"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "project.overview",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DL",
+      "owner_id": "EMP-JAMES-HOLLOWAY",
+      "version": "2.0",
+      "created_at": "2026-03-02T09:00:00Z",
+      "updated_at": "2026-11-30T09:00:00Z",
+      "related_ids": [],
+      "name": "Project Atlas: Supply Chain Forecasting",
+      "code": "ATL",
+      "command": "/pulse_project_2",
+      "slug": "atlas",
+      "description": "Produces weekly SKU-by-location demand forecasts and a supplier data-quality scorecard so supply planners can set safety stock and challenge late or inaccurate supplier data.",
+      "business_domain": "Supply chain planning",
+      "current_sprint_id": "SPR-ATL-8",
+      "provisioned_role_ids": [
+        "ROLE-DE",
+        "ROLE-DS",
+        "ROLE-PA",
+        "ROLE-DL",
+        "ROLE-PO",
+        "ROLE-PM",
+        "ROLE-FL",
+        "ROLE-TL",
+        "ROLE-CO"
+      ],
+      "memberships": [
+        {
+          "employee_id": "EMP-SIOBHAN-KELLY",
+          "role_id": "ROLE-DE",
+          "joined_on": "2026-03-02",
+          "is_new_joiner": false
+        },
+        {
+          "employee_id": "EMP-ROHAN-GUPTA",
+          "role_id": "ROLE-DE",
+          "joined_on": "2026-03-02",
+          "is_new_joiner": false
+        },
+        {
+          "employee_id": "EMP-MATEO-ROSSI",
+          "role_id": "ROLE-DS",
+          "joined_on": "2026-03-02",
+          "is_new_joiner": false
+        },
+        {
+          "employee_id": "EMP-AISHA-BELLO",
+          "role_id": "ROLE-PA",
+          "joined_on": "2026-03-02",
+          "is_new_joiner": false
+        },
+        {
+          "employee_id": "EMP-JAMES-HOLLOWAY",
+          "role_id": "ROLE-DL",
+          "joined_on": "2026-03-02",
+          "is_new_joiner": false
+        },
+        {
+          "employee_id": "EMP-INGRID-NILSEN",
+          "role_id": "ROLE-PO",
+          "joined_on": "2026-03-02",
+          "is_new_joiner": false
+        },
+        {
+          "employee_id": "EMP-SAMUEL-ADEYEMI",
+          "role_id": "ROLE-PM",
+          "joined_on": "2026-03-02",
+          "is_new_joiner": false
+        },
+        {
+          "employee_id": "EMP-HELEN-BROOKS",
+          "role_id": "ROLE-FL",
+          "joined_on": "2026-03-02",
+          "is_new_joiner": false
+        },
+        {
+          "employee_id": "EMP-KENJI-WATANABE",
+          "role_id": "ROLE-TL",
+          "joined_on": "2026-03-02",
+          "is_new_joiner": false
+        },
+        {
+          "employee_id": "EMP-CLARA-DUBOIS",
+          "role_id": "ROLE-CO",
+          "joined_on": "2026-03-02",
+          "is_new_joiner": false
+        }
+      ],
+      "governance": [
+        {
+          "id": "AUTH-ATL-PROD-DEPLOY",
+          "approval_type": "PRODUCTION_DEPLOYMENT",
+          "approver_id": "EMP-KENJI-WATANABE",
+          "approver_role_id": "ROLE-TL",
+          "sla_hours": 12,
+          "reference_id": "SOP-ATL-REL-01",
+          "scope": "Production releases of Atlas pipelines and forecast models."
+        },
+        {
+          "id": "AUTH-ATL-SUPPLIER",
+          "approval_type": "CROSS_REGION_SUPPLIER_COMMERCIAL",
+          "approver_id": "EMP-CLARA-DUBOIS",
+          "approver_role_id": "ROLE-CO",
+          "sla_hours": 72,
+          "reference_id": "POL-ATL-EXP-02",
+          "scope": "Cross-region movement of supplier-commercial (T2) data involving APAC."
+        }
+      ],
+      "integrations": [
+        {
+          "source_system": "SHAREPOINT",
+          "mode": "simulated",
+          "simulated_container": "sim://sharepoint/atlas/site",
+          "description": "Simulated SharePoint site for Atlas SOPs and policies."
+        },
+        {
+          "source_system": "AZURE_DEVOPS",
+          "mode": "mock",
+          "simulated_container": "sim://ado/atlas/project",
+          "description": "Mock ADO project 'Atlas'."
+        },
+        {
+          "source_system": "TEAMS",
+          "mode": "simulated",
+          "simulated_container": "sim://teams/atlas/kt-channel",
+          "description": "Simulated Teams KT channel."
+        },
+        {
+          "source_system": "PROJECT_MANIFEST",
+          "mode": "local",
+          "simulated_container": "sim://manifest/atlas/manifest",
+          "description": "Atlas manifest and export rules."
+        },
+        {
+          "source_system": "PROJECT_KB",
+          "mode": "local",
+          "simulated_container": "sim://kb/atlas/kb",
+          "description": "Atlas approved KB."
+        }
+      ],
+      "data_tiers": [
+        {
+          "id": "T0",
+          "name": "Public",
+          "description": "Published product catalogue data."
+        },
+        {
+          "id": "T1",
+          "name": "Internal",
+          "description": "Inventory levels, forecasts and internal planning data."
+        },
+        {
+          "id": "T2",
+          "name": "Supplier-Commercial",
+          "description": "Supplier prices, contract terms and lead-time commitments."
+        }
+      ],
+      "regions": [
+        "UK",
+        "EU",
+        "APAC"
+      ],
+      "disclaimer": "Synthetic demo project. Fictional data, people and policies."
+    }
+  ]
+}

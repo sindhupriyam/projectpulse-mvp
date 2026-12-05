@@ -1,0 +1,185 @@
+{
+  "collection": "manifest",
+  "synthetic": true,
+  "notice": "SYNTHETIC DEMO DATA. All people, projects, systems, policies and documents are fictional and created for the ProjectPulse prototype. This is not real corporate information, policy or legal guidance.",
+  "records": [
+    {
+      "id": "PRJ-ORN",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "PRJ-ORN",
+        "title": "Project Orion: Field Service Portal",
+        "locator": "sim://manifest/orion/manifest/PRJ-ORN"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "project.overview",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DL",
+      "owner_id": "EMP-LAURA-BIANCHI",
+      "version": "1.6",
+      "created_at": "2026-02-02T09:00:00Z",
+      "updated_at": "2026-11-30T09:00:00Z",
+      "related_ids": [],
+      "name": "Project Orion: Field Service Portal",
+      "code": "ORN",
+      "command": "/pulse_project_3",
+      "slug": "orion",
+      "description": "A web portal where dispatchers schedule field-service jobs and technicians update job status, request parts and capture customer sign-off on site.",
+      "business_domain": "Field service operations",
+      "current_sprint_id": "SPR-ORN-22",
+      "provisioned_role_ids": [
+        "ROLE-FSD",
+        "ROLE-UX",
+        "ROLE-PA",
+        "ROLE-DL",
+        "ROLE-PO",
+        "ROLE-PM",
+        "ROLE-FL",
+        "ROLE-TL",
+        "ROLE-CO"
+      ],
+      "memberships": [
+        {
+          "employee_id": "EMP-ELENA-PETROVA",
+          "role_id": "ROLE-FSD",
+          "joined_on": "2026-02-02",
+          "is_new_joiner": false
+        },
+        {
+          "employee_id": "EMP-DIEGO-FERNANDEZ",
+          "role_id": "ROLE-FSD",
+          "joined_on": "2026-02-02",
+          "is_new_joiner": false
+        },
+        {
+          "employee_id": "EMP-HANNAH-COLE",
+          "role_id": "ROLE-UX",
+          "joined_on": "2026-02-02",
+          "is_new_joiner": false
+        },
+        {
+          "employee_id": "EMP-YUSUF-DEMIR",
+          "role_id": "ROLE-PA",
+          "joined_on": "2026-02-02",
+          "is_new_joiner": false
+        },
+        {
+          "employee_id": "EMP-LAURA-BIANCHI",
+          "role_id": "ROLE-DL",
+          "joined_on": "2026-02-02",
+          "is_new_joiner": false
+        },
+        {
+          "employee_id": "EMP-PEDRO-SANTOS",
+          "role_id": "ROLE-PO",
+          "joined_on": "2026-02-02",
+          "is_new_joiner": false
+        },
+        {
+          "employee_id": "EMP-AMARA-NWOSU",
+          "role_id": "ROLE-PM",
+          "joined_on": "2026-02-02",
+          "is_new_joiner": false
+        },
+        {
+          "employee_id": "EMP-MARCUS-LINDQVIST",
+          "role_id": "ROLE-FL",
+          "joined_on": "2026-02-02",
+          "is_new_joiner": false
+        },
+        {
+          "employee_id": "EMP-LIAM-OCONNOR",
+          "role_id": "ROLE-TL",
+          "joined_on": "2026-02-02",
+          "is_new_joiner": false
+        },
+        {
+          "employee_id": "EMP-ZARA-AHMED",
+          "role_id": "ROLE-CO",
+          "joined_on": "2026-02-02",
+          "is_new_joiner": false
+        }
+      ],
+      "governance": [
+        {
+          "id": "AUTH-ORN-PROD-DEPLOY",
+          "approval_type": "PRODUCTION_DEPLOYMENT",
+          "approver_id": "EMP-LIAM-OCONNOR",
+          "approver_role_id": "ROLE-TL",
+          "sla_hours": 24,
+          "reference_id": "SOP-ORN-REL-01",
+          "scope": "Blue/green production releases of the portal and API."
+        },
+        {
+          "id": "AUTH-ORN-CUST-DATA",
+          "approval_type": "CROSS_BORDER_CUSTOMER_CONTACT",
+          "approver_id": "EMP-ZARA-AHMED",
+          "approver_role_id": "ROLE-CO",
+          "sla_hours": 48,
+          "reference_id": "POL-ORN-DATA-02",
+          "scope": "UK customer contact data (T2) used by NA support."
+        }
+      ],
+      "integrations": [
+        {
+          "source_system": "SHAREPOINT",
+          "mode": "simulated",
+          "simulated_container": "sim://sharepoint/orion/site",
+          "description": "Simulated SharePoint site for Orion SOPs and policies."
+        },
+        {
+          "source_system": "AZURE_DEVOPS",
+          "mode": "mock",
+          "simulated_container": "sim://ado/orion/project",
+          "description": "Mock ADO project 'Orion'."
+        },
+        {
+          "source_system": "TEAMS",
+          "mode": "simulated",
+          "simulated_container": "sim://teams/orion/kt-channel",
+          "description": "Simulated Teams KT channel."
+        },
+        {
+          "source_system": "PROJECT_MANIFEST",
+          "mode": "local",
+          "simulated_container": "sim://manifest/orion/manifest",
+          "description": "Orion manifest and export rules."
+        },
+        {
+          "source_system": "PROJECT_KB",
+          "mode": "local",
+          "simulated_container": "sim://kb/orion/kb",
+          "description": "Orion approved KB."
+        }
+      ],
+      "data_tiers": [
+        {
+          "id": "T0",
+          "name": "Public",
+          "description": "Public service catalogue."
+        },
+        {
+          "id": "T1",
+          "name": "Internal",
+          "description": "Job metadata, technician schedules, parts catalogue."
+        },
+        {
+          "id": "T2",
+          "name": "Customer-Contact",
+          "description": "Customer names, addresses and phone numbers on jobs."
+        }
+      ],
+      "regions": [
+        "UK",
+        "NA"
+      ],
+      "disclaimer": "Synthetic demo project. Fictional data, people and policies."
+    }
+  ]
+}

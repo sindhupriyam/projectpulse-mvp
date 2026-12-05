@@ -1,0 +1,223 @@
+{
+  "collection": "glossary",
+  "synthetic": true,
+  "notice": "SYNTHETIC DEMO DATA. All people, projects, systems, policies and documents are fictional and created for the ProjectPulse prototype. This is not real corporate information, policy or legal guidance.",
+  "records": [
+    {
+      "id": "GLS-ATL-01",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "GLS-ATL-01",
+        "title": "ASN",
+        "locator": "sim://sharepoint/atlas/glossary/GLS-ATL-01"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "glossary",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-AISHA-BELLO",
+      "version": "1.0",
+      "created_at": "2026-03-16T09:00:00Z",
+      "updated_at": "2026-03-16T09:00:00Z",
+      "related_ids": [],
+      "term": "ASN",
+      "definition": "Advance shipping notice sent by a supplier before delivery.",
+      "aliases": []
+    },
+    {
+      "id": "GLS-ATL-02",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "GLS-ATL-02",
+        "title": "SKU",
+        "locator": "sim://sharepoint/atlas/glossary/GLS-ATL-02"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "glossary",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-AISHA-BELLO",
+      "version": "1.0",
+      "created_at": "2026-03-16T09:00:00Z",
+      "updated_at": "2026-03-16T09:00:00Z",
+      "related_ids": [],
+      "term": "SKU",
+      "definition": "Stock-keeping unit; a distinct purchasable item.",
+      "aliases": []
+    },
+    {
+      "id": "GLS-ATL-03",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "GLS-ATL-03",
+        "title": "WAPE",
+        "locator": "sim://sharepoint/atlas/glossary/GLS-ATL-03"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "glossary",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-AISHA-BELLO",
+      "version": "1.0",
+      "created_at": "2026-03-16T09:00:00Z",
+      "updated_at": "2026-03-16T09:00:00Z",
+      "related_ids": [],
+      "term": "WAPE",
+      "definition": "Weighted absolute percentage error; Atlas's primary forecast accuracy metric.",
+      "aliases": []
+    },
+    {
+      "id": "GLS-ATL-04",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "GLS-ATL-04",
+        "title": "Safety stock",
+        "locator": "sim://sharepoint/atlas/glossary/GLS-ATL-04"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "glossary",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-AISHA-BELLO",
+      "version": "1.0",
+      "created_at": "2026-03-16T09:00:00Z",
+      "updated_at": "2026-03-16T09:00:00Z",
+      "related_ids": [],
+      "term": "Safety stock",
+      "definition": "Buffer inventory held against demand and supply variability.",
+      "aliases": []
+    },
+    {
+      "id": "GLS-ATL-05",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "GLS-ATL-05",
+        "title": "Lead time",
+        "locator": "sim://sharepoint/atlas/glossary/GLS-ATL-05"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "glossary",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-AISHA-BELLO",
+      "version": "1.0",
+      "created_at": "2026-03-16T09:00:00Z",
+      "updated_at": "2026-03-16T09:00:00Z",
+      "related_ids": [],
+      "term": "Lead time",
+      "definition": "Time between order placement and receipt.",
+      "aliases": []
+    },
+    {
+      "id": "GLS-ATL-06",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "GLS-ATL-06",
+        "title": "Forecast reconciliation",
+        "locator": "sim://sharepoint/atlas/glossary/GLS-ATL-06"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "glossary",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-AISHA-BELLO",
+      "version": "1.0",
+      "created_at": "2026-03-16T09:00:00Z",
+      "updated_at": "2026-03-16T09:00:00Z",
+      "related_ids": [],
+      "term": "Forecast reconciliation",
+      "definition": "Adjusting forecasts so lower levels sum to higher levels.",
+      "aliases": []
+    },
+    {
+      "id": "GLS-ATL-07",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "GLS-ATL-07",
+        "title": "Supplier scorecard",
+        "locator": "sim://sharepoint/atlas/glossary/GLS-ATL-07"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "glossary",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-AISHA-BELLO",
+      "version": "1.0",
+      "created_at": "2026-03-16T09:00:00Z",
+      "updated_at": "2026-03-16T09:00:00Z",
+      "related_ids": [],
+      "term": "Supplier scorecard",
+      "definition": "Weekly measure of supplier data completeness and timeliness.",
+      "aliases": []
+    },
+    {
+      "id": "GLS-ATL-08",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "GLS-ATL-08",
+        "title": "Forecast override",
+        "locator": "sim://sharepoint/atlas/glossary/GLS-ATL-08"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "glossary",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-AISHA-BELLO",
+      "version": "1.0",
+      "created_at": "2026-03-16T09:00:00Z",
+      "updated_at": "2026-03-16T09:00:00Z",
+      "related_ids": [],
+      "term": "Forecast override",
+      "definition": "Manual planner adjustment to a model forecast.",
+      "aliases": []
+    }
+  ]
+}

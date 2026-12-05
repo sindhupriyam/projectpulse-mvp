@@ -1,0 +1,83 @@
+{
+  "collection": "decision_records",
+  "synthetic": true,
+  "notice": "SYNTHETIC DEMO DATA. All people, projects, systems, policies and documents are fictional and created for the ProjectPulse prototype. This is not real corporate information, policy or legal guidance.",
+  "records": [
+    {
+      "id": "ADR-ORN-001",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "ADR-ORN-001",
+        "title": "Explicit job state machine in the API",
+        "locator": "sim://ado/orion/decision-records/ADR-ORN-001"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "architecture",
+        "summary_id": "SUM-ADR-ORN-001",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-YUSUF-DEMIR",
+      "version": "1.0",
+      "created_at": "2026-02-23T09:00:00Z",
+      "updated_at": "2026-02-23T09:00:00Z",
+      "related_ids": [],
+      "title": "Explicit job state machine in the API",
+      "number": 1,
+      "status": "Accepted",
+      "decided_on": "2026-02-23",
+      "decider_ids": [
+        "EMP-YUSUF-DEMIR",
+        "EMP-LIAM-OCONNOR"
+      ],
+      "context": "Ad hoc status flags caused inconsistent jobs.",
+      "decision": "Model job lifecycle as an explicit state machine enforced by the API.",
+      "consequences": [
+        "Invalid transitions rejected",
+        "Migration of legacy statuses"
+      ]
+    },
+    {
+      "id": "ADR-ORN-002",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "ADR-ORN-002",
+        "title": "Blue/green deployments",
+        "locator": "sim://ado/orion/decision-records/ADR-ORN-002"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "architecture",
+        "summary_id": "SUM-ADR-ORN-002",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-YUSUF-DEMIR",
+      "version": "1.0",
+      "created_at": "2026-03-09T09:00:00Z",
+      "updated_at": "2026-03-09T09:00:00Z",
+      "related_ids": [],
+      "title": "Blue/green deployments",
+      "number": 2,
+      "status": "Accepted",
+      "decided_on": "2026-03-09",
+      "decider_ids": [
+        "EMP-YUSUF-DEMIR",
+        "EMP-LIAM-OCONNOR"
+      ],
+      "context": "Field technicians work 24/7; downtime is costly.",
+      "decision": "Use blue/green with a Tech Lead-approved traffic switch.",
+      "consequences": [
+        "Zero-downtime releases",
+        "Double infrastructure during release"
+      ]
+    }
+  ]
+}

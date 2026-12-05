@@ -1,0 +1,135 @@
+{
+  "collection": "kb_entries",
+  "synthetic": true,
+  "notice": "SYNTHETIC DEMO DATA. All people, projects, systems, policies and documents are fictional and created for the ProjectPulse prototype. This is not real corporate information, policy or legal guidance.",
+  "records": [
+    {
+      "id": "KB-ORN-001",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_KB",
+        "document_id": "KB-ORN-001",
+        "title": "How do Orion releases work?",
+        "locator": "sim://kb/orion/kb-entries/KB-ORN-001"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "kb.entries",
+        "summary_id": "SUM-KB-ORN-001",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-LIAM-OCONNOR",
+      "version": "1.0",
+      "created_at": "2026-11-27T09:00:00Z",
+      "updated_at": "2026-11-27T09:00:00Z",
+      "related_ids": [],
+      "question": "How do Orion releases work?",
+      "answer": "Blue/green: deploy to the idle colour, test it, get Tech Lead approval (24 hours), switch traffic and keep the old colour warm for 2 hours.",
+      "origin": "TEAM_QA",
+      "approved_by_id": "EMP-LIAM-OCONNOR",
+      "approved_on": "2026-11-27",
+      "tags": [
+        "release"
+      ]
+    },
+    {
+      "id": "KB-ORN-002",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_KB",
+        "document_id": "KB-ORN-002",
+        "title": "Why do technicians get logged out mid-job?",
+        "locator": "sim://kb/orion/kb-entries/KB-ORN-002"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "kb.entries",
+        "summary_id": "SUM-KB-ORN-002",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-LIAM-OCONNOR",
+      "version": "1.0",
+      "created_at": "2026-11-27T09:00:00Z",
+      "updated_at": "2026-11-27T09:00:00Z",
+      "related_ids": [],
+      "question": "Why do technicians get logged out mid-job?",
+      "answer": "Shared-device sessions expire after 8 hours; silent refresh is being added in bug 8209.",
+      "origin": "KT_SESSION",
+      "approved_by_id": "EMP-LIAM-OCONNOR",
+      "approved_on": "2026-11-27",
+      "tags": [
+        "auth"
+      ]
+    },
+    {
+      "id": "KB-ORN-003",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_KB",
+        "document_id": "KB-ORN-003",
+        "title": "Can NA support see UK customer phone numbers?",
+        "locator": "sim://kb/orion/kb-entries/KB-ORN-003"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "kb.entries",
+        "summary_id": "SUM-KB-ORN-003",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-LIAM-OCONNOR",
+      "version": "1.0",
+      "created_at": "2026-11-27T09:00:00Z",
+      "updated_at": "2026-11-27T09:00:00Z",
+      "related_ids": [],
+      "question": "Can NA support see UK customer phone numbers?",
+      "answer": "Only masked, and only after Compliance approval under POL-ORN-DATA-02. NA customer data must never leave NA.",
+      "origin": "TEAM_QA",
+      "approved_by_id": "EMP-LIAM-OCONNOR",
+      "approved_on": "2026-11-27",
+      "tags": [
+        "export"
+      ]
+    },
+    {
+      "id": "KB-ORN-004",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_KB",
+        "document_id": "KB-ORN-004",
+        "title": "How do I avoid duplicate job events from offline sync?",
+        "locator": "sim://kb/orion/kb-entries/KB-ORN-004"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "kb.entries",
+        "summary_id": "SUM-KB-ORN-004",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-LIAM-OCONNOR",
+      "version": "1.0",
+      "created_at": "2026-11-27T09:00:00Z",
+      "updated_at": "2026-11-27T09:00:00Z",
+      "related_ids": [],
+      "question": "How do I avoid duplicate job events from offline sync?",
+      "answer": "Send an idempotency key with every status update.",
+      "origin": "INCIDENT_REVIEW",
+      "approved_by_id": "EMP-LIAM-OCONNOR",
+      "approved_on": "2026-11-27",
+      "tags": [
+        "sync"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "collection": "data_contracts",
+  "synthetic": true,
+  "notice": "SYNTHETIC DEMO DATA. All people, projects, systems, policies and documents are fictional and created for the ProjectPulse prototype. This is not real corporate information, policy or legal guidance.",
+  "records": [
+    {
+      "id": "DC-ATL-01",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "DC-ATL-01",
+        "title": "Supplier ASN feed",
+        "locator": "sim://ado/atlas/data-contracts/DC-ATL-01"
+      },
+      "classification": "CONFIDENTIAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "data_contracts",
+        "summary_id": "SUM-DC-ATL-01",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-SIOBHAN-KELLY",
+      "version": "1.0",
+      "created_at": "2026-03-16T09:00:00Z",
+      "updated_at": "2026-03-16T09:00:00Z",
+      "related_ids": [],
+      "name": "Supplier ASN feed",
+      "dataset": "bronze.supplier_asn",
+      "producer": "Supplier portal (simulated)",
+      "consumer": "Atlas ingestion",
+      "data_tier": "T2",
+      "region": "UK",
+      "fields": [
+        {
+          "name": "asn_number",
+          "type": "string",
+          "pii": false,
+          "handling": "Key"
+        },
+        {
+          "name": "line_number",
+          "type": "int",
+          "pii": false,
+          "handling": "Key"
+        },
+        {
+          "name": "sku",
+          "type": "string",
+          "pii": false,
+          "handling": "None"
+        },
+        {
+          "name": "quantity",
+          "type": "int",
+          "pii": false,
+          "handling": "None"
+        },
+        {
+          "name": "unit_price",
+          "type": "decimal",
+          "pii": false,
+          "handling": "Supplier-commercial"
+        },
+        {
+          "name": "promised_date",
+          "type": "date",
+          "pii": false,
+          "handling": "None"
+        }
+      ],
+      "freshness_sla": "Daily by 04:00 UTC",
+      "quality_checks": [
+        "asn_number + line_number unique",
+        "quantity > 0"
+      ]
+    },
+    {
+      "id": "DC-ATL-02",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "DC-ATL-02",
+        "title": "ERP inventory snapshot",
+        "locator": "sim://ado/atlas/data-contracts/DC-ATL-02"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "data_contracts",
+        "summary_id": "SUM-DC-ATL-02",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-ROHAN-GUPTA",
+      "version": "1.0",
+      "created_at": "2026-03-16T09:00:00Z",
+      "updated_at": "2026-03-16T09:00:00Z",
+      "related_ids": [],
+      "name": "ERP inventory snapshot",
+      "dataset": "bronze.erp_inventory",
+      "producer": "ERP (simulated)",
+      "consumer": "Atlas ingestion",
+      "data_tier": "T1",
+      "region": "UK",
+      "fields": [
+        {
+          "name": "sku",
+          "type": "string",
+          "pii": false,
+          "handling": "None"
+        },
+        {
+          "name": "location_id",
+          "type": "string",
+          "pii": false,
+          "handling": "None"
+        },
+        {
+          "name": "stock_on_hand",
+          "type": "int",
+          "pii": false,
+          "handling": "None"
+        },
+        {
+          "name": "snapshot_date",
+          "type": "date",
+          "pii": false,
+          "handling": "None"
+        }
+      ],
+      "freshness_sla": "Daily by 05:00 UTC",
+      "quality_checks": [
+        "stock_on_hand >= 0"
+      ]
+    }
+  ]
+}

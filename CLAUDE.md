@@ -121,6 +121,12 @@ Synthetic governance:
 - Vikram Menon: production deployment approvals, 24-hour SLA, SOP-REL-04.
 - Ananya Rao: cross-border EU PII approvals, 48-hour SLA, POL-EXP-09.
 
+These are fictional demo policies, not actual corporate policies or legal guidance.
+
+Additional fictional projects: Project Atlas (Supply Chain Forecasting, `/pulse_project_2`) and Project Orion (Field Service Portal, `/pulse_project_3`).
+
+The synthetic data is authored in `scripts/synthetic_content/` and generated into `data/` by `scripts/build_synthetic_data.py`. Validate it with `scripts/validate_data.py`. Never edit generated JSON by hand.
+
 ## 8. Supported Demo Roles
 
 Support these simulated roles:
@@ -133,8 +139,33 @@ Support these simulated roles:
 7. Product Owner
 8. People Manager
 9. Factory Lead
+10. Tech Lead
+11. Compliance Officer
 
 Demonstrate role-aware responses and least-privilege access.
+
+Tech Lead and Project Architect are separate roles with different responsibilities:
+- Tech Lead (Vikram Menon on Phoenix): production deployment approvals and technical knowledge validation, including approving KB updates.
+- Compliance Officer (Ananya Rao on Phoenix): cross-border data exchange approvals.
+- Project Architect: architecture-focused; no deployment or KB approval rights.
+
+Default demo persona: Karthik S., Data Engineer, Project Phoenix.
+
+### 8.1 Access-control rules (approved)
+
+The permission matrix lives in `data/global/permission_matrix.json`, and `docs/mvp_spec.md` §9 shows it as a table. It must follow these rules:
+
+- **Deny by default, project-scoped.** A grant applies only where the persona holds an explicit membership on the project, with a role that project provisions. Role membership alone never grants access to every project.
+- **Explicit resource/action permissions:** `read_full`, `read_summary`, `read_own`, `read_direct_reports`, `read_aggregate`, `execute_check`, `request_approval`, `approve`, `submit_knowledge_gap`, `approve_kb_update` (plus `take_quiz`). Avoid ambiguous "full access" levels.
+- **Reading is not access.** Reading an environment-access SOP does not grant environment access.
+- **Checking is not approving.** Running an export check never grants or records transfer approval.
+- **Summary access uses pre-sanitised content only:** separately authorised Summary records or allow-listed structured fields. Never retrieve restricted raw documents and ask an LLM to summarise them for an unauthorised user.
+- **Factory Lead:** cross-project aggregate summaries only, and only for projects they are explicitly authorised on. Never documents, transcripts, individual quiz results or detailed work items.
+- **People Manager:** direct-report onboarding progress, readiness results, approved knowledge-gap summaries and team-level blockers. No restricted technical documents or compliance policy detail.
+- **Product Owner:** may run export checks and read authorised policy summaries; may not approve transfers.
+- **Quiz results:** individual results go to the employee and their authorised People Manager only. Technical and delivery leads see aggregates.
+- **Approved provisioning gaps:** Atlas has no Full Stack or UI/UX roles; Orion has no Data Engineer or Data Scientist roles.
+- The UI must never import the unfiltered data layer (`projectpulse.data`). All UI-facing retrieval goes through the authorised service layer.
 
 ## 9. Commands and Project Selection
 

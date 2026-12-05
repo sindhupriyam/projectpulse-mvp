@@ -1,0 +1,2284 @@
+{
+  "collection": "export_rules",
+  "synthetic": true,
+  "notice": "SYNTHETIC DEMO DATA. All people, projects, systems, policies and documents are fictional and created for the ProjectPulse prototype. This is not real corporate information, policy or legal guidance.",
+  "records": [
+    {
+      "id": "EXR-PHX-T0-EU-EU",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T0-EU-EU",
+        "title": "Export rule T0 EU to EU",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T0-EU-EU"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T0",
+      "source_region": "EU",
+      "target_region": "EU",
+      "decision": "ALLOWED",
+      "policy_id": "POL-EXP-03",
+      "required_controls": [],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "rationale": "Public data may move between any supported region."
+    },
+    {
+      "id": "EXR-PHX-T0-EU-UK",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T0-EU-UK",
+        "title": "Export rule T0 EU to UK",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T0-EU-UK"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T0",
+      "source_region": "EU",
+      "target_region": "UK",
+      "decision": "ALLOWED",
+      "policy_id": "POL-EXP-03",
+      "required_controls": [],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "rationale": "Public data may move between any supported region."
+    },
+    {
+      "id": "EXR-PHX-T0-EU-IN",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T0-EU-IN",
+        "title": "Export rule T0 EU to IN",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T0-EU-IN"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T0",
+      "source_region": "EU",
+      "target_region": "IN",
+      "decision": "ALLOWED",
+      "policy_id": "POL-EXP-03",
+      "required_controls": [],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "rationale": "Public data may move between any supported region."
+    },
+    {
+      "id": "EXR-PHX-T0-EU-US",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T0-EU-US",
+        "title": "Export rule T0 EU to US",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T0-EU-US"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T0",
+      "source_region": "EU",
+      "target_region": "US",
+      "decision": "ALLOWED",
+      "policy_id": "POL-EXP-03",
+      "required_controls": [],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "rationale": "Public data may move between any supported region."
+    },
+    {
+      "id": "EXR-PHX-T0-UK-EU",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T0-UK-EU",
+        "title": "Export rule T0 UK to EU",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T0-UK-EU"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T0",
+      "source_region": "UK",
+      "target_region": "EU",
+      "decision": "ALLOWED",
+      "policy_id": "POL-EXP-03",
+      "required_controls": [],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "rationale": "Public data may move between any supported region."
+    },
+    {
+      "id": "EXR-PHX-T0-UK-UK",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T0-UK-UK",
+        "title": "Export rule T0 UK to UK",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T0-UK-UK"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T0",
+      "source_region": "UK",
+      "target_region": "UK",
+      "decision": "ALLOWED",
+      "policy_id": "POL-EXP-03",
+      "required_controls": [],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "rationale": "Public data may move between any supported region."
+    },
+    {
+      "id": "EXR-PHX-T0-UK-IN",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T0-UK-IN",
+        "title": "Export rule T0 UK to IN",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T0-UK-IN"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T0",
+      "source_region": "UK",
+      "target_region": "IN",
+      "decision": "ALLOWED",
+      "policy_id": "POL-EXP-03",
+      "required_controls": [],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "rationale": "Public data may move between any supported region."
+    },
+    {
+      "id": "EXR-PHX-T0-UK-US",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T0-UK-US",
+        "title": "Export rule T0 UK to US",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T0-UK-US"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T0",
+      "source_region": "UK",
+      "target_region": "US",
+      "decision": "ALLOWED",
+      "policy_id": "POL-EXP-03",
+      "required_controls": [],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "rationale": "Public data may move between any supported region."
+    },
+    {
+      "id": "EXR-PHX-T0-IN-EU",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T0-IN-EU",
+        "title": "Export rule T0 IN to EU",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T0-IN-EU"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T0",
+      "source_region": "IN",
+      "target_region": "EU",
+      "decision": "ALLOWED",
+      "policy_id": "POL-EXP-03",
+      "required_controls": [],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "rationale": "Public data may move between any supported region."
+    },
+    {
+      "id": "EXR-PHX-T0-IN-UK",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T0-IN-UK",
+        "title": "Export rule T0 IN to UK",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T0-IN-UK"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T0",
+      "source_region": "IN",
+      "target_region": "UK",
+      "decision": "ALLOWED",
+      "policy_id": "POL-EXP-03",
+      "required_controls": [],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "rationale": "Public data may move between any supported region."
+    },
+    {
+      "id": "EXR-PHX-T0-IN-IN",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T0-IN-IN",
+        "title": "Export rule T0 IN to IN",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T0-IN-IN"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T0",
+      "source_region": "IN",
+      "target_region": "IN",
+      "decision": "ALLOWED",
+      "policy_id": "POL-EXP-03",
+      "required_controls": [],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "rationale": "Public data may move between any supported region."
+    },
+    {
+      "id": "EXR-PHX-T0-IN-US",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T0-IN-US",
+        "title": "Export rule T0 IN to US",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T0-IN-US"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T0",
+      "source_region": "IN",
+      "target_region": "US",
+      "decision": "ALLOWED",
+      "policy_id": "POL-EXP-03",
+      "required_controls": [],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "rationale": "Public data may move between any supported region."
+    },
+    {
+      "id": "EXR-PHX-T0-US-EU",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T0-US-EU",
+        "title": "Export rule T0 US to EU",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T0-US-EU"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T0",
+      "source_region": "US",
+      "target_region": "EU",
+      "decision": "ALLOWED",
+      "policy_id": "POL-EXP-03",
+      "required_controls": [],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "rationale": "Public data may move between any supported region."
+    },
+    {
+      "id": "EXR-PHX-T0-US-UK",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T0-US-UK",
+        "title": "Export rule T0 US to UK",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T0-US-UK"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T0",
+      "source_region": "US",
+      "target_region": "UK",
+      "decision": "ALLOWED",
+      "policy_id": "POL-EXP-03",
+      "required_controls": [],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "rationale": "Public data may move between any supported region."
+    },
+    {
+      "id": "EXR-PHX-T0-US-IN",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T0-US-IN",
+        "title": "Export rule T0 US to IN",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T0-US-IN"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T0",
+      "source_region": "US",
+      "target_region": "IN",
+      "decision": "ALLOWED",
+      "policy_id": "POL-EXP-03",
+      "required_controls": [],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "rationale": "Public data may move between any supported region."
+    },
+    {
+      "id": "EXR-PHX-T0-US-US",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T0-US-US",
+        "title": "Export rule T0 US to US",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T0-US-US"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T0",
+      "source_region": "US",
+      "target_region": "US",
+      "decision": "ALLOWED",
+      "policy_id": "POL-EXP-03",
+      "required_controls": [],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "rationale": "Public data may move between any supported region."
+    },
+    {
+      "id": "EXR-PHX-T1-EU-EU",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T1-EU-EU",
+        "title": "Export rule T1 EU to EU",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T1-EU-EU"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T1",
+      "source_region": "EU",
+      "target_region": "EU",
+      "decision": "ALLOWED",
+      "policy_id": "POL-EXP-03",
+      "required_controls": [
+        "Store only in Phoenix project workspaces"
+      ],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "rationale": "Internal operational data may move between supported regions within project workspaces."
+    },
+    {
+      "id": "EXR-PHX-T1-EU-UK",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T1-EU-UK",
+        "title": "Export rule T1 EU to UK",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T1-EU-UK"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T1",
+      "source_region": "EU",
+      "target_region": "UK",
+      "decision": "ALLOWED",
+      "policy_id": "POL-EXP-03",
+      "required_controls": [
+        "Store only in Phoenix project workspaces"
+      ],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "rationale": "Internal operational data may move between supported regions within project workspaces."
+    },
+    {
+      "id": "EXR-PHX-T1-EU-IN",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T1-EU-IN",
+        "title": "Export rule T1 EU to IN",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T1-EU-IN"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T1",
+      "source_region": "EU",
+      "target_region": "IN",
+      "decision": "ALLOWED",
+      "policy_id": "POL-EXP-03",
+      "required_controls": [
+        "Store only in Phoenix project workspaces"
+      ],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "rationale": "Internal operational data may move between supported regions within project workspaces."
+    },
+    {
+      "id": "EXR-PHX-T1-EU-US",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T1-EU-US",
+        "title": "Export rule T1 EU to US",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T1-EU-US"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T1",
+      "source_region": "EU",
+      "target_region": "US",
+      "decision": "ALLOWED",
+      "policy_id": "POL-EXP-03",
+      "required_controls": [
+        "Store only in Phoenix project workspaces"
+      ],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "rationale": "Internal operational data may move between supported regions within project workspaces."
+    },
+    {
+      "id": "EXR-PHX-T1-UK-EU",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T1-UK-EU",
+        "title": "Export rule T1 UK to EU",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T1-UK-EU"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T1",
+      "source_region": "UK",
+      "target_region": "EU",
+      "decision": "ALLOWED",
+      "policy_id": "POL-EXP-03",
+      "required_controls": [
+        "Store only in Phoenix project workspaces"
+      ],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "rationale": "Internal operational data may move between supported regions within project workspaces."
+    },
+    {
+      "id": "EXR-PHX-T1-UK-UK",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T1-UK-UK",
+        "title": "Export rule T1 UK to UK",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T1-UK-UK"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T1",
+      "source_region": "UK",
+      "target_region": "UK",
+      "decision": "ALLOWED",
+      "policy_id": "POL-EXP-03",
+      "required_controls": [
+        "Store only in Phoenix project workspaces"
+      ],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "rationale": "Internal operational data may move between supported regions within project workspaces."
+    },
+    {
+      "id": "EXR-PHX-T1-UK-IN",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T1-UK-IN",
+        "title": "Export rule T1 UK to IN",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T1-UK-IN"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T1",
+      "source_region": "UK",
+      "target_region": "IN",
+      "decision": "ALLOWED",
+      "policy_id": "POL-EXP-03",
+      "required_controls": [
+        "Store only in Phoenix project workspaces"
+      ],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "rationale": "Internal operational data may move between supported regions within project workspaces."
+    },
+    {
+      "id": "EXR-PHX-T1-UK-US",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T1-UK-US",
+        "title": "Export rule T1 UK to US",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T1-UK-US"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T1",
+      "source_region": "UK",
+      "target_region": "US",
+      "decision": "ALLOWED",
+      "policy_id": "POL-EXP-03",
+      "required_controls": [
+        "Store only in Phoenix project workspaces"
+      ],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "rationale": "Internal operational data may move between supported regions within project workspaces."
+    },
+    {
+      "id": "EXR-PHX-T1-IN-EU",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T1-IN-EU",
+        "title": "Export rule T1 IN to EU",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T1-IN-EU"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T1",
+      "source_region": "IN",
+      "target_region": "EU",
+      "decision": "ALLOWED",
+      "policy_id": "POL-EXP-03",
+      "required_controls": [
+        "Store only in Phoenix project workspaces"
+      ],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "rationale": "Internal operational data may move between supported regions within project workspaces."
+    },
+    {
+      "id": "EXR-PHX-T1-IN-UK",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T1-IN-UK",
+        "title": "Export rule T1 IN to UK",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T1-IN-UK"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T1",
+      "source_region": "IN",
+      "target_region": "UK",
+      "decision": "ALLOWED",
+      "policy_id": "POL-EXP-03",
+      "required_controls": [
+        "Store only in Phoenix project workspaces"
+      ],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "rationale": "Internal operational data may move between supported regions within project workspaces."
+    },
+    {
+      "id": "EXR-PHX-T1-IN-IN",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T1-IN-IN",
+        "title": "Export rule T1 IN to IN",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T1-IN-IN"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T1",
+      "source_region": "IN",
+      "target_region": "IN",
+      "decision": "ALLOWED",
+      "policy_id": "POL-EXP-03",
+      "required_controls": [
+        "Store only in Phoenix project workspaces"
+      ],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "rationale": "Internal operational data may move between supported regions within project workspaces."
+    },
+    {
+      "id": "EXR-PHX-T1-IN-US",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T1-IN-US",
+        "title": "Export rule T1 IN to US",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T1-IN-US"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T1",
+      "source_region": "IN",
+      "target_region": "US",
+      "decision": "ALLOWED",
+      "policy_id": "POL-EXP-03",
+      "required_controls": [
+        "Store only in Phoenix project workspaces"
+      ],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "rationale": "Internal operational data may move between supported regions within project workspaces."
+    },
+    {
+      "id": "EXR-PHX-T1-US-EU",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T1-US-EU",
+        "title": "Export rule T1 US to EU",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T1-US-EU"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T1",
+      "source_region": "US",
+      "target_region": "EU",
+      "decision": "ALLOWED",
+      "policy_id": "POL-EXP-03",
+      "required_controls": [
+        "Store only in Phoenix project workspaces"
+      ],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "rationale": "Internal operational data may move between supported regions within project workspaces."
+    },
+    {
+      "id": "EXR-PHX-T1-US-UK",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T1-US-UK",
+        "title": "Export rule T1 US to UK",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T1-US-UK"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T1",
+      "source_region": "US",
+      "target_region": "UK",
+      "decision": "ALLOWED",
+      "policy_id": "POL-EXP-03",
+      "required_controls": [
+        "Store only in Phoenix project workspaces"
+      ],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "rationale": "Internal operational data may move between supported regions within project workspaces."
+    },
+    {
+      "id": "EXR-PHX-T1-US-IN",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T1-US-IN",
+        "title": "Export rule T1 US to IN",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T1-US-IN"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T1",
+      "source_region": "US",
+      "target_region": "IN",
+      "decision": "ALLOWED",
+      "policy_id": "POL-EXP-03",
+      "required_controls": [
+        "Store only in Phoenix project workspaces"
+      ],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "rationale": "Internal operational data may move between supported regions within project workspaces."
+    },
+    {
+      "id": "EXR-PHX-T1-US-US",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T1-US-US",
+        "title": "Export rule T1 US to US",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T1-US-US"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T1",
+      "source_region": "US",
+      "target_region": "US",
+      "decision": "ALLOWED",
+      "policy_id": "POL-EXP-03",
+      "required_controls": [
+        "Store only in Phoenix project workspaces"
+      ],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "rationale": "Internal operational data may move between supported regions within project workspaces."
+    },
+    {
+      "id": "EXR-PHX-T2-EU-EU",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T2-EU-EU",
+        "title": "Export rule T2 EU to EU",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T2-EU-EU"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T2",
+      "source_region": "EU",
+      "target_region": "EU",
+      "decision": "ALLOWED",
+      "policy_id": "POL-EXP-03",
+      "required_controls": [
+        "Encrypt at rest"
+      ],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "rationale": "Confidential data staying within its region needs no approval."
+    },
+    {
+      "id": "EXR-PHX-T2-EU-UK",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T2-EU-UK",
+        "title": "Export rule T2 EU to UK",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T2-EU-UK"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T2",
+      "source_region": "EU",
+      "target_region": "UK",
+      "decision": "ALLOWED",
+      "policy_id": "POL-EXP-03",
+      "required_controls": [
+        "Encrypt in transit and at rest"
+      ],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "rationale": "EU-UK confidential exchange is pre-authorised under POL-EXP-03."
+    },
+    {
+      "id": "EXR-PHX-T2-EU-IN",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T2-EU-IN",
+        "title": "Export rule T2 EU to IN",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T2-EU-IN"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T2",
+      "source_region": "EU",
+      "target_region": "IN",
+      "decision": "APPROVAL_REQUIRED",
+      "policy_id": "POL-EXP-03",
+      "required_controls": [
+        "Remove commercial identifiers not needed for the purpose",
+        "Encrypt in transit and at rest"
+      ],
+      "approval_authority_id": "AUTH-PHX-CONF",
+      "approver_id": "EMP-ANANYA-RAO",
+      "sla_hours": 24,
+      "rationale": "Confidential data moving between EU and IN needs Compliance approval under POL-EXP-03."
+    },
+    {
+      "id": "EXR-PHX-T2-EU-US",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T2-EU-US",
+        "title": "Export rule T2 EU to US",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T2-EU-US"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T2",
+      "source_region": "EU",
+      "target_region": "US",
+      "decision": "APPROVAL_REQUIRED",
+      "policy_id": "POL-EXP-03",
+      "required_controls": [
+        "Remove commercial identifiers not needed for the purpose",
+        "Encrypt in transit and at rest"
+      ],
+      "approval_authority_id": "AUTH-PHX-CONF",
+      "approver_id": "EMP-ANANYA-RAO",
+      "sla_hours": 24,
+      "rationale": "Confidential data moving between EU and US needs Compliance approval under POL-EXP-03."
+    },
+    {
+      "id": "EXR-PHX-T2-UK-EU",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T2-UK-EU",
+        "title": "Export rule T2 UK to EU",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T2-UK-EU"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T2",
+      "source_region": "UK",
+      "target_region": "EU",
+      "decision": "ALLOWED",
+      "policy_id": "POL-EXP-03",
+      "required_controls": [
+        "Encrypt in transit and at rest"
+      ],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "rationale": "EU-UK confidential exchange is pre-authorised under POL-EXP-03."
+    },
+    {
+      "id": "EXR-PHX-T2-UK-UK",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T2-UK-UK",
+        "title": "Export rule T2 UK to UK",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T2-UK-UK"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T2",
+      "source_region": "UK",
+      "target_region": "UK",
+      "decision": "ALLOWED",
+      "policy_id": "POL-EXP-03",
+      "required_controls": [
+        "Encrypt at rest"
+      ],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "rationale": "Confidential data staying within its region needs no approval."
+    },
+    {
+      "id": "EXR-PHX-T2-UK-IN",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T2-UK-IN",
+        "title": "Export rule T2 UK to IN",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T2-UK-IN"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T2",
+      "source_region": "UK",
+      "target_region": "IN",
+      "decision": "APPROVAL_REQUIRED",
+      "policy_id": "POL-EXP-03",
+      "required_controls": [
+        "Remove commercial identifiers not needed for the purpose",
+        "Encrypt in transit and at rest"
+      ],
+      "approval_authority_id": "AUTH-PHX-CONF",
+      "approver_id": "EMP-ANANYA-RAO",
+      "sla_hours": 24,
+      "rationale": "Confidential data moving between UK and IN needs Compliance approval under POL-EXP-03."
+    },
+    {
+      "id": "EXR-PHX-T2-UK-US",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T2-UK-US",
+        "title": "Export rule T2 UK to US",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T2-UK-US"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T2",
+      "source_region": "UK",
+      "target_region": "US",
+      "decision": "APPROVAL_REQUIRED",
+      "policy_id": "POL-EXP-03",
+      "required_controls": [
+        "Remove commercial identifiers not needed for the purpose",
+        "Encrypt in transit and at rest"
+      ],
+      "approval_authority_id": "AUTH-PHX-CONF",
+      "approver_id": "EMP-ANANYA-RAO",
+      "sla_hours": 24,
+      "rationale": "Confidential data moving between UK and US needs Compliance approval under POL-EXP-03."
+    },
+    {
+      "id": "EXR-PHX-T2-IN-EU",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T2-IN-EU",
+        "title": "Export rule T2 IN to EU",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T2-IN-EU"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T2",
+      "source_region": "IN",
+      "target_region": "EU",
+      "decision": "APPROVAL_REQUIRED",
+      "policy_id": "POL-EXP-03",
+      "required_controls": [
+        "Remove commercial identifiers not needed for the purpose",
+        "Encrypt in transit and at rest"
+      ],
+      "approval_authority_id": "AUTH-PHX-CONF",
+      "approver_id": "EMP-ANANYA-RAO",
+      "sla_hours": 24,
+      "rationale": "Confidential data moving between IN and EU needs Compliance approval under POL-EXP-03."
+    },
+    {
+      "id": "EXR-PHX-T2-IN-UK",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T2-IN-UK",
+        "title": "Export rule T2 IN to UK",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T2-IN-UK"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T2",
+      "source_region": "IN",
+      "target_region": "UK",
+      "decision": "APPROVAL_REQUIRED",
+      "policy_id": "POL-EXP-03",
+      "required_controls": [
+        "Remove commercial identifiers not needed for the purpose",
+        "Encrypt in transit and at rest"
+      ],
+      "approval_authority_id": "AUTH-PHX-CONF",
+      "approver_id": "EMP-ANANYA-RAO",
+      "sla_hours": 24,
+      "rationale": "Confidential data moving between IN and UK needs Compliance approval under POL-EXP-03."
+    },
+    {
+      "id": "EXR-PHX-T2-IN-IN",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T2-IN-IN",
+        "title": "Export rule T2 IN to IN",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T2-IN-IN"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T2",
+      "source_region": "IN",
+      "target_region": "IN",
+      "decision": "ALLOWED",
+      "policy_id": "POL-EXP-03",
+      "required_controls": [
+        "Encrypt at rest"
+      ],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "rationale": "Confidential data staying within its region needs no approval."
+    },
+    {
+      "id": "EXR-PHX-T2-IN-US",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T2-IN-US",
+        "title": "Export rule T2 IN to US",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T2-IN-US"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T2",
+      "source_region": "IN",
+      "target_region": "US",
+      "decision": "APPROVAL_REQUIRED",
+      "policy_id": "POL-EXP-03",
+      "required_controls": [
+        "Remove commercial identifiers not needed for the purpose",
+        "Encrypt in transit and at rest"
+      ],
+      "approval_authority_id": "AUTH-PHX-CONF",
+      "approver_id": "EMP-ANANYA-RAO",
+      "sla_hours": 24,
+      "rationale": "Confidential data moving between IN and US needs Compliance approval under POL-EXP-03."
+    },
+    {
+      "id": "EXR-PHX-T2-US-EU",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T2-US-EU",
+        "title": "Export rule T2 US to EU",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T2-US-EU"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T2",
+      "source_region": "US",
+      "target_region": "EU",
+      "decision": "APPROVAL_REQUIRED",
+      "policy_id": "POL-EXP-03",
+      "required_controls": [
+        "Remove commercial identifiers not needed for the purpose",
+        "Encrypt in transit and at rest"
+      ],
+      "approval_authority_id": "AUTH-PHX-CONF",
+      "approver_id": "EMP-ANANYA-RAO",
+      "sla_hours": 24,
+      "rationale": "Confidential data moving between US and EU needs Compliance approval under POL-EXP-03."
+    },
+    {
+      "id": "EXR-PHX-T2-US-UK",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T2-US-UK",
+        "title": "Export rule T2 US to UK",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T2-US-UK"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T2",
+      "source_region": "US",
+      "target_region": "UK",
+      "decision": "APPROVAL_REQUIRED",
+      "policy_id": "POL-EXP-03",
+      "required_controls": [
+        "Remove commercial identifiers not needed for the purpose",
+        "Encrypt in transit and at rest"
+      ],
+      "approval_authority_id": "AUTH-PHX-CONF",
+      "approver_id": "EMP-ANANYA-RAO",
+      "sla_hours": 24,
+      "rationale": "Confidential data moving between US and UK needs Compliance approval under POL-EXP-03."
+    },
+    {
+      "id": "EXR-PHX-T2-US-IN",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T2-US-IN",
+        "title": "Export rule T2 US to IN",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T2-US-IN"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T2",
+      "source_region": "US",
+      "target_region": "IN",
+      "decision": "APPROVAL_REQUIRED",
+      "policy_id": "POL-EXP-03",
+      "required_controls": [
+        "Remove commercial identifiers not needed for the purpose",
+        "Encrypt in transit and at rest"
+      ],
+      "approval_authority_id": "AUTH-PHX-CONF",
+      "approver_id": "EMP-ANANYA-RAO",
+      "sla_hours": 24,
+      "rationale": "Confidential data moving between US and IN needs Compliance approval under POL-EXP-03."
+    },
+    {
+      "id": "EXR-PHX-T2-US-US",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T2-US-US",
+        "title": "Export rule T2 US to US",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T2-US-US"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T2",
+      "source_region": "US",
+      "target_region": "US",
+      "decision": "ALLOWED",
+      "policy_id": "POL-EXP-03",
+      "required_controls": [
+        "Encrypt at rest"
+      ],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "rationale": "Confidential data staying within its region needs no approval."
+    },
+    {
+      "id": "EXR-PHX-T3-EU-EU",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T3-EU-EU",
+        "title": "Export rule T3 EU to EU",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T3-EU-EU"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T3",
+      "source_region": "EU",
+      "target_region": "EU",
+      "decision": "ALLOWED",
+      "policy_id": "POL-EXP-03",
+      "required_controls": [
+        "Access limited to PII-cleared engineers",
+        "No copies to sandbox environments"
+      ],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "rationale": "Restricted-PII processed within its origin region needs no transfer approval."
+    },
+    {
+      "id": "EXR-PHX-T3-EU-UK",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T3-EU-UK",
+        "title": "Export rule T3 EU to UK",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T3-EU-UK"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T3",
+      "source_region": "EU",
+      "target_region": "UK",
+      "decision": "APPROVAL_REQUIRED",
+      "policy_id": "POL-EXP-09",
+      "required_controls": [
+        "Deterministic keyed tokenisation of direct identifiers in the EU before transfer",
+        "Re-identification capability stays in the EU",
+        "Log the transfer against the approval reference"
+      ],
+      "approval_authority_id": "AUTH-PHX-EU-PII",
+      "approver_id": "EMP-ANANYA-RAO",
+      "sla_hours": 48,
+      "rationale": "EU-origin personal data leaving the EU for UK needs Compliance Officer approval and tokenisation (POL-EXP-09)."
+    },
+    {
+      "id": "EXR-PHX-T3-EU-IN",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T3-EU-IN",
+        "title": "Export rule T3 EU to IN",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T3-EU-IN"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T3",
+      "source_region": "EU",
+      "target_region": "IN",
+      "decision": "APPROVAL_REQUIRED",
+      "policy_id": "POL-EXP-09",
+      "required_controls": [
+        "Deterministic keyed tokenisation of direct identifiers in the EU before transfer",
+        "Re-identification capability stays in the EU",
+        "Log the transfer against the approval reference"
+      ],
+      "approval_authority_id": "AUTH-PHX-EU-PII",
+      "approver_id": "EMP-ANANYA-RAO",
+      "sla_hours": 48,
+      "rationale": "EU-origin personal data leaving the EU for IN needs Compliance Officer approval and tokenisation (POL-EXP-09)."
+    },
+    {
+      "id": "EXR-PHX-T3-EU-US",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T3-EU-US",
+        "title": "Export rule T3 EU to US",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T3-EU-US"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T3",
+      "source_region": "EU",
+      "target_region": "US",
+      "decision": "BLOCKED",
+      "policy_id": "POL-EXP-11",
+      "required_controls": [],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "rationale": "Restricted-PII may not be transferred to the US region."
+    },
+    {
+      "id": "EXR-PHX-T3-UK-EU",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T3-UK-EU",
+        "title": "Export rule T3 UK to EU",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T3-UK-EU"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T3",
+      "source_region": "UK",
+      "target_region": "EU",
+      "decision": "APPROVAL_REQUIRED",
+      "policy_id": "POL-EXP-05",
+      "required_controls": [
+        "Pseudonymise direct identifiers before transfer",
+        "Log the transfer against the approval reference"
+      ],
+      "approval_authority_id": "AUTH-PHX-UK-PII",
+      "approver_id": "EMP-ANANYA-RAO",
+      "sla_hours": 48,
+      "rationale": "UK-origin personal data leaving the UK for EU needs Compliance Officer approval (POL-EXP-05)."
+    },
+    {
+      "id": "EXR-PHX-T3-UK-UK",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T3-UK-UK",
+        "title": "Export rule T3 UK to UK",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T3-UK-UK"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T3",
+      "source_region": "UK",
+      "target_region": "UK",
+      "decision": "ALLOWED",
+      "policy_id": "POL-EXP-03",
+      "required_controls": [
+        "Access limited to PII-cleared engineers",
+        "No copies to sandbox environments"
+      ],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "rationale": "Restricted-PII processed within its origin region needs no transfer approval."
+    },
+    {
+      "id": "EXR-PHX-T3-UK-IN",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T3-UK-IN",
+        "title": "Export rule T3 UK to IN",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T3-UK-IN"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T3",
+      "source_region": "UK",
+      "target_region": "IN",
+      "decision": "APPROVAL_REQUIRED",
+      "policy_id": "POL-EXP-05",
+      "required_controls": [
+        "Pseudonymise direct identifiers before transfer",
+        "Log the transfer against the approval reference"
+      ],
+      "approval_authority_id": "AUTH-PHX-UK-PII",
+      "approver_id": "EMP-ANANYA-RAO",
+      "sla_hours": 48,
+      "rationale": "UK-origin personal data leaving the UK for IN needs Compliance Officer approval (POL-EXP-05)."
+    },
+    {
+      "id": "EXR-PHX-T3-UK-US",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T3-UK-US",
+        "title": "Export rule T3 UK to US",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T3-UK-US"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T3",
+      "source_region": "UK",
+      "target_region": "US",
+      "decision": "BLOCKED",
+      "policy_id": "POL-EXP-11",
+      "required_controls": [],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "rationale": "Restricted-PII may not be transferred to the US region."
+    },
+    {
+      "id": "EXR-PHX-T3-IN-EU",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T3-IN-EU",
+        "title": "Export rule T3 IN to EU",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T3-IN-EU"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T3",
+      "source_region": "IN",
+      "target_region": "EU",
+      "decision": "APPROVAL_REQUIRED",
+      "policy_id": "POL-EXP-03",
+      "required_controls": [
+        "Pseudonymise direct identifiers before transfer"
+      ],
+      "approval_authority_id": "AUTH-PHX-CONF",
+      "approver_id": "EMP-ANANYA-RAO",
+      "sla_hours": 24,
+      "rationale": "IN-origin personal data leaving IN for EU needs Compliance approval under POL-EXP-03."
+    },
+    {
+      "id": "EXR-PHX-T3-IN-UK",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T3-IN-UK",
+        "title": "Export rule T3 IN to UK",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T3-IN-UK"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T3",
+      "source_region": "IN",
+      "target_region": "UK",
+      "decision": "APPROVAL_REQUIRED",
+      "policy_id": "POL-EXP-03",
+      "required_controls": [
+        "Pseudonymise direct identifiers before transfer"
+      ],
+      "approval_authority_id": "AUTH-PHX-CONF",
+      "approver_id": "EMP-ANANYA-RAO",
+      "sla_hours": 24,
+      "rationale": "IN-origin personal data leaving IN for UK needs Compliance approval under POL-EXP-03."
+    },
+    {
+      "id": "EXR-PHX-T3-IN-IN",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T3-IN-IN",
+        "title": "Export rule T3 IN to IN",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T3-IN-IN"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T3",
+      "source_region": "IN",
+      "target_region": "IN",
+      "decision": "ALLOWED",
+      "policy_id": "POL-EXP-03",
+      "required_controls": [
+        "Access limited to PII-cleared engineers",
+        "No copies to sandbox environments"
+      ],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "rationale": "Restricted-PII processed within its origin region needs no transfer approval."
+    },
+    {
+      "id": "EXR-PHX-T3-IN-US",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T3-IN-US",
+        "title": "Export rule T3 IN to US",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T3-IN-US"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T3",
+      "source_region": "IN",
+      "target_region": "US",
+      "decision": "BLOCKED",
+      "policy_id": "POL-EXP-11",
+      "required_controls": [],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "rationale": "Restricted-PII may not be transferred to the US region."
+    },
+    {
+      "id": "EXR-PHX-T3-US-EU",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T3-US-EU",
+        "title": "Export rule T3 US to EU",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T3-US-EU"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T3",
+      "source_region": "US",
+      "target_region": "EU",
+      "decision": "BLOCKED",
+      "policy_id": "POL-EXP-11",
+      "required_controls": [],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "rationale": "Phoenix is not authorised to process US-origin Restricted-PII."
+    },
+    {
+      "id": "EXR-PHX-T3-US-UK",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T3-US-UK",
+        "title": "Export rule T3 US to UK",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T3-US-UK"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T3",
+      "source_region": "US",
+      "target_region": "UK",
+      "decision": "BLOCKED",
+      "policy_id": "POL-EXP-11",
+      "required_controls": [],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "rationale": "Phoenix is not authorised to process US-origin Restricted-PII."
+    },
+    {
+      "id": "EXR-PHX-T3-US-IN",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T3-US-IN",
+        "title": "Export rule T3 US to IN",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T3-US-IN"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T3",
+      "source_region": "US",
+      "target_region": "IN",
+      "decision": "BLOCKED",
+      "policy_id": "POL-EXP-11",
+      "required_controls": [],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "rationale": "Phoenix is not authorised to process US-origin Restricted-PII."
+    },
+    {
+      "id": "EXR-PHX-T3-US-US",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "EXR-PHX-T3-US-US",
+        "title": "Export rule T3 US to US",
+        "locator": "sim://manifest/phoenix/export-rules/EXR-PHX-T3-US-US"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.rules",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "data_tier": "T3",
+      "source_region": "US",
+      "target_region": "US",
+      "decision": "BLOCKED",
+      "policy_id": "POL-EXP-11",
+      "required_controls": [],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "rationale": "Phoenix is not authorised to process US-origin Restricted-PII."
+    }
+  ]
+}

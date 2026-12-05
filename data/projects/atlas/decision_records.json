@@ -1,0 +1,83 @@
+{
+  "collection": "decision_records",
+  "synthetic": true,
+  "notice": "SYNTHETIC DEMO DATA. All people, projects, systems, policies and documents are fictional and created for the ProjectPulse prototype. This is not real corporate information, policy or legal guidance.",
+  "records": [
+    {
+      "id": "ADR-ATL-001",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "ADR-ATL-001",
+        "title": "Hierarchical reconciliation of forecasts",
+        "locator": "sim://ado/atlas/decision-records/ADR-ATL-001"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "architecture",
+        "summary_id": "SUM-ADR-ATL-001",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-AISHA-BELLO",
+      "version": "1.0",
+      "created_at": "2026-04-06T09:00:00Z",
+      "updated_at": "2026-04-06T09:00:00Z",
+      "related_ids": [],
+      "title": "Hierarchical reconciliation of forecasts",
+      "number": 1,
+      "status": "Accepted",
+      "decided_on": "2026-04-06",
+      "decider_ids": [
+        "EMP-AISHA-BELLO",
+        "EMP-KENJI-WATANABE"
+      ],
+      "context": "Planners need coherent forecasts across SKU, category and region.",
+      "decision": "Use bottom-up reconciliation with MinT-style adjustment.",
+      "consequences": [
+        "Coherent totals",
+        "Slightly higher compute"
+      ]
+    },
+    {
+      "id": "ADR-ATL-002",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "ADR-ATL-002",
+        "title": "Weekly forecast grain",
+        "locator": "sim://ado/atlas/decision-records/ADR-ATL-002"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "architecture",
+        "summary_id": "SUM-ADR-ATL-002",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-AISHA-BELLO",
+      "version": "1.0",
+      "created_at": "2026-03-23T09:00:00Z",
+      "updated_at": "2026-03-23T09:00:00Z",
+      "related_ids": [],
+      "title": "Weekly forecast grain",
+      "number": 2,
+      "status": "Accepted",
+      "decided_on": "2026-03-23",
+      "decider_ids": [
+        "EMP-AISHA-BELLO",
+        "EMP-KENJI-WATANABE"
+      ],
+      "context": "Daily forecasts were too noisy for replenishment.",
+      "decision": "Forecast at weekly grain per SKU-location.",
+      "consequences": [
+        "Stable signals",
+        "No intra-week view"
+      ]
+    }
+  ]
+}

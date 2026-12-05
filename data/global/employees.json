@@ -1,0 +1,377 @@
+{
+  "collection": "employees",
+  "synthetic": true,
+  "notice": "SYNTHETIC DEMO DATA. All people, projects, systems, policies and documents are fictional and created for the ProjectPulse prototype. This is not real corporate information, policy or legal guidance.",
+  "records": [
+    {
+      "id": "EMP-KARTHIK-S",
+      "display_name": "Karthik S.",
+      "job_title": "Data Engineer (new joiner)",
+      "primary_role_id": "ROLE-DE",
+      "location": "Bengaluru",
+      "region": "IN",
+      "manager_id": "EMP-DANIEL-OKAFOR",
+      "synthetic": true
+    },
+    {
+      "id": "EMP-PRIYA-NAIR",
+      "display_name": "Priya Nair",
+      "job_title": "Senior Data Engineer",
+      "primary_role_id": "ROLE-DE",
+      "location": "Bengaluru",
+      "region": "IN",
+      "manager_id": "EMP-DANIEL-OKAFOR",
+      "synthetic": true
+    },
+    {
+      "id": "EMP-RAHUL-SHARMA",
+      "display_name": "Rahul Sharma",
+      "job_title": "Lead Data Scientist",
+      "primary_role_id": "ROLE-DS",
+      "location": "Pune",
+      "region": "IN",
+      "manager_id": "EMP-DANIEL-OKAFOR",
+      "synthetic": true
+    },
+    {
+      "id": "EMP-VIKRAM-MENON",
+      "display_name": "Vikram Menon",
+      "job_title": "Tech Lead, Data and ML",
+      "primary_role_id": "ROLE-TL",
+      "location": "Bengaluru",
+      "region": "IN",
+      "manager_id": null,
+      "synthetic": true
+    },
+    {
+      "id": "EMP-ANANYA-RAO",
+      "display_name": "Ananya Rao",
+      "job_title": "Compliance Officer, Data Exchange",
+      "primary_role_id": "ROLE-CO",
+      "location": "London",
+      "region": "UK",
+      "manager_id": null,
+      "synthetic": true
+    },
+    {
+      "id": "EMP-MEERA-IYER",
+      "display_name": "Meera Iyer",
+      "job_title": "Project Architect",
+      "primary_role_id": "ROLE-PA",
+      "location": "Bengaluru",
+      "region": "IN",
+      "manager_id": null,
+      "synthetic": true
+    },
+    {
+      "id": "EMP-ARJUN-DESAI",
+      "display_name": "Arjun Desai",
+      "job_title": "Delivery Lead",
+      "primary_role_id": "ROLE-DL",
+      "location": "Pune",
+      "region": "IN",
+      "manager_id": null,
+      "synthetic": true
+    },
+    {
+      "id": "EMP-SOFIA-ALMEIDA",
+      "display_name": "Sofia Almeida",
+      "job_title": "Product Owner, Retention Analytics",
+      "primary_role_id": "ROLE-PO",
+      "location": "Lisbon",
+      "region": "EU",
+      "manager_id": null,
+      "synthetic": true
+    },
+    {
+      "id": "EMP-DANIEL-OKAFOR",
+      "display_name": "Daniel Okafor",
+      "job_title": "Engineering People Manager",
+      "primary_role_id": "ROLE-PM",
+      "location": "London",
+      "region": "UK",
+      "manager_id": null,
+      "synthetic": true
+    },
+    {
+      "id": "EMP-HELEN-BROOKS",
+      "display_name": "Helen Brooks",
+      "job_title": "Factory Lead, Analytics Delivery",
+      "primary_role_id": "ROLE-FL",
+      "location": "Manchester",
+      "region": "UK",
+      "manager_id": null,
+      "synthetic": true
+    },
+    {
+      "id": "EMP-TOM-WHITAKER",
+      "display_name": "Tom Whitaker",
+      "job_title": "Full Stack Developer",
+      "primary_role_id": "ROLE-FSD",
+      "location": "London",
+      "region": "UK",
+      "manager_id": null,
+      "synthetic": true
+    },
+    {
+      "id": "EMP-LENA-FISCHER",
+      "display_name": "Lena Fischer",
+      "job_title": "UI/UX Developer",
+      "primary_role_id": "ROLE-UX",
+      "location": "Berlin",
+      "region": "EU",
+      "manager_id": null,
+      "synthetic": true
+    },
+    {
+      "id": "EMP-NIKHIL-JOSHI",
+      "display_name": "Nikhil Joshi",
+      "job_title": "Data Engineer",
+      "primary_role_id": "ROLE-DE",
+      "location": "Pune",
+      "region": "IN",
+      "manager_id": "EMP-DANIEL-OKAFOR",
+      "synthetic": true
+    },
+    {
+      "id": "EMP-FATIMA-ZAHRA",
+      "display_name": "Fatima Zahra",
+      "job_title": "Data Scientist (MLOps)",
+      "primary_role_id": "ROLE-DS",
+      "location": "Amsterdam",
+      "region": "EU",
+      "manager_id": "EMP-DANIEL-OKAFOR",
+      "synthetic": true
+    },
+    {
+      "id": "EMP-OLIVER-GRANT",
+      "display_name": "Oliver Grant",
+      "job_title": "Data Engineer",
+      "primary_role_id": "ROLE-DE",
+      "location": "Dublin",
+      "region": "EU",
+      "manager_id": "EMP-DANIEL-OKAFOR",
+      "synthetic": true
+    },
+    {
+      "id": "EMP-CHEN-WEI",
+      "display_name": "Chen Wei",
+      "job_title": "Data Scientist",
+      "primary_role_id": "ROLE-DS",
+      "location": "Bengaluru",
+      "region": "IN",
+      "manager_id": "EMP-DANIEL-OKAFOR",
+      "synthetic": true
+    },
+    {
+      "id": "EMP-GRACE-MENSAH",
+      "display_name": "Grace Mensah",
+      "job_title": "Full Stack Developer",
+      "primary_role_id": "ROLE-FSD",
+      "location": "London",
+      "region": "UK",
+      "manager_id": null,
+      "synthetic": true
+    },
+    {
+      "id": "EMP-RAVI-KULKARNI",
+      "display_name": "Ravi Kulkarni",
+      "job_title": "Platform Data Engineer",
+      "primary_role_id": "ROLE-DE",
+      "location": "Bengaluru",
+      "region": "IN",
+      "manager_id": "EMP-DANIEL-OKAFOR",
+      "synthetic": true
+    },
+    {
+      "id": "EMP-SIOBHAN-KELLY",
+      "display_name": "Siobhan Kelly",
+      "job_title": "Data Engineer",
+      "primary_role_id": "ROLE-DE",
+      "location": "Dublin",
+      "region": "EU",
+      "manager_id": "EMP-SAMUEL-ADEYEMI",
+      "synthetic": true
+    },
+    {
+      "id": "EMP-ROHAN-GUPTA",
+      "display_name": "Rohan Gupta",
+      "job_title": "Data Engineer",
+      "primary_role_id": "ROLE-DE",
+      "location": "Pune",
+      "region": "IN",
+      "manager_id": "EMP-SAMUEL-ADEYEMI",
+      "synthetic": true
+    },
+    {
+      "id": "EMP-MATEO-ROSSI",
+      "display_name": "Mateo Rossi",
+      "job_title": "Data Scientist, Forecasting",
+      "primary_role_id": "ROLE-DS",
+      "location": "Milan",
+      "region": "EU",
+      "manager_id": "EMP-SAMUEL-ADEYEMI",
+      "synthetic": true
+    },
+    {
+      "id": "EMP-AISHA-BELLO",
+      "display_name": "Aisha Bello",
+      "job_title": "Project Architect",
+      "primary_role_id": "ROLE-PA",
+      "location": "London",
+      "region": "UK",
+      "manager_id": null,
+      "synthetic": true
+    },
+    {
+      "id": "EMP-JAMES-HOLLOWAY",
+      "display_name": "James Holloway",
+      "job_title": "Delivery Lead",
+      "primary_role_id": "ROLE-DL",
+      "location": "Bristol",
+      "region": "UK",
+      "manager_id": null,
+      "synthetic": true
+    },
+    {
+      "id": "EMP-INGRID-NILSEN",
+      "display_name": "Ingrid Nilsen",
+      "job_title": "Product Owner, Supply Planning",
+      "primary_role_id": "ROLE-PO",
+      "location": "Copenhagen",
+      "region": "EU",
+      "manager_id": null,
+      "synthetic": true
+    },
+    {
+      "id": "EMP-SAMUEL-ADEYEMI",
+      "display_name": "Samuel Adeyemi",
+      "job_title": "Engineering People Manager",
+      "primary_role_id": "ROLE-PM",
+      "location": "London",
+      "region": "UK",
+      "manager_id": null,
+      "synthetic": true
+    },
+    {
+      "id": "EMP-KENJI-WATANABE",
+      "display_name": "Kenji Watanabe",
+      "job_title": "Tech Lead, Forecasting Platform",
+      "primary_role_id": "ROLE-TL",
+      "location": "Singapore",
+      "region": "APAC",
+      "manager_id": null,
+      "synthetic": true
+    },
+    {
+      "id": "EMP-CLARA-DUBOIS",
+      "display_name": "Clara Dubois",
+      "job_title": "Compliance Officer, Supplier Data",
+      "primary_role_id": "ROLE-CO",
+      "location": "Lyon",
+      "region": "EU",
+      "manager_id": null,
+      "synthetic": true
+    },
+    {
+      "id": "EMP-MARCUS-LINDQVIST",
+      "display_name": "Marcus Lindqvist",
+      "job_title": "Factory Lead, Digital Services",
+      "primary_role_id": "ROLE-FL",
+      "location": "Stockholm",
+      "region": "EU",
+      "manager_id": null,
+      "synthetic": true
+    },
+    {
+      "id": "EMP-ELENA-PETROVA",
+      "display_name": "Elena Petrova",
+      "job_title": "Senior Full Stack Developer",
+      "primary_role_id": "ROLE-FSD",
+      "location": "Leeds",
+      "region": "UK",
+      "manager_id": "EMP-AMARA-NWOSU",
+      "synthetic": true
+    },
+    {
+      "id": "EMP-DIEGO-FERNANDEZ",
+      "display_name": "Diego Fernandez",
+      "job_title": "Full Stack Developer",
+      "primary_role_id": "ROLE-FSD",
+      "location": "Toronto",
+      "region": "NA",
+      "manager_id": "EMP-AMARA-NWOSU",
+      "synthetic": true
+    },
+    {
+      "id": "EMP-HANNAH-COLE",
+      "display_name": "Hannah Cole",
+      "job_title": "UI/UX Developer",
+      "primary_role_id": "ROLE-UX",
+      "location": "Leeds",
+      "region": "UK",
+      "manager_id": "EMP-AMARA-NWOSU",
+      "synthetic": true
+    },
+    {
+      "id": "EMP-YUSUF-DEMIR",
+      "display_name": "Yusuf Demir",
+      "job_title": "Project Architect",
+      "primary_role_id": "ROLE-PA",
+      "location": "London",
+      "region": "UK",
+      "manager_id": null,
+      "synthetic": true
+    },
+    {
+      "id": "EMP-LAURA-BIANCHI",
+      "display_name": "Laura Bianchi",
+      "job_title": "Delivery Lead",
+      "primary_role_id": "ROLE-DL",
+      "location": "Leeds",
+      "region": "UK",
+      "manager_id": null,
+      "synthetic": true
+    },
+    {
+      "id": "EMP-PEDRO-SANTOS",
+      "display_name": "Pedro Santos",
+      "job_title": "Product Owner, Field Service",
+      "primary_role_id": "ROLE-PO",
+      "location": "Toronto",
+      "region": "NA",
+      "manager_id": null,
+      "synthetic": true
+    },
+    {
+      "id": "EMP-AMARA-NWOSU",
+      "display_name": "Amara Nwosu",
+      "job_title": "Engineering People Manager",
+      "primary_role_id": "ROLE-PM",
+      "location": "Leeds",
+      "region": "UK",
+      "manager_id": null,
+      "synthetic": true
+    },
+    {
+      "id": "EMP-LIAM-OCONNOR",
+      "display_name": "Liam O'Connor",
+      "job_title": "Tech Lead, Field Service Portal",
+      "primary_role_id": "ROLE-TL",
+      "location": "Leeds",
+      "region": "UK",
+      "manager_id": null,
+      "synthetic": true
+    },
+    {
+      "id": "EMP-ZARA-AHMED",
+      "display_name": "Zara Ahmed",
+      "job_title": "Compliance Officer, Customer Data",
+      "primary_role_id": "ROLE-CO",
+      "location": "London",
+      "region": "UK",
+      "manager_id": null,
+      "synthetic": true
+    }
+  ]
+}

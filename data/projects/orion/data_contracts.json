@@ -1,0 +1,80 @@
+{
+  "collection": "data_contracts",
+  "synthetic": true,
+  "notice": "SYNTHETIC DEMO DATA. All people, projects, systems, policies and documents are fictional and created for the ProjectPulse prototype. This is not real corporate information, policy or legal guidance.",
+  "records": [
+    {
+      "id": "DC-ORN-01",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "DC-ORN-01",
+        "title": "Job and customer contact API contract",
+        "locator": "sim://ado/orion/data-contracts/DC-ORN-01"
+      },
+      "classification": "CONFIDENTIAL",
+      "sensitivity": "PII_RELATED",
+      "access": {
+        "resource": "data_contracts",
+        "summary_id": "SUM-DC-ORN-01",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-YUSUF-DEMIR",
+      "version": "1.0",
+      "created_at": "2026-02-16T09:00:00Z",
+      "updated_at": "2026-02-16T09:00:00Z",
+      "related_ids": [],
+      "name": "Job and customer contact API contract",
+      "dataset": "api.jobs",
+      "producer": "Orion API",
+      "consumer": "Orion portal",
+      "data_tier": "T2",
+      "region": "UK",
+      "fields": [
+        {
+          "name": "job_id",
+          "type": "string",
+          "pii": false,
+          "handling": "Key"
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "pii": false,
+          "handling": "None"
+        },
+        {
+          "name": "customer_name",
+          "type": "string",
+          "pii": true,
+          "handling": "Role-restricted"
+        },
+        {
+          "name": "customer_phone",
+          "type": "string",
+          "pii": true,
+          "handling": "Mask for NA support"
+        },
+        {
+          "name": "site_postcode",
+          "type": "string",
+          "pii": true,
+          "handling": "Role-restricted"
+        },
+        {
+          "name": "scheduled_for",
+          "type": "timestamp",
+          "pii": false,
+          "handling": "UTC"
+        }
+      ],
+      "freshness_sla": "Real time",
+      "quality_checks": [
+        "status in workflow states",
+        "scheduled_for not null when Scheduled"
+      ]
+    }
+  ]
+}

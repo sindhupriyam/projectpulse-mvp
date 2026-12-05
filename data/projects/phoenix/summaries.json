@@ -1,0 +1,1801 @@
+{
+  "collection": "summaries",
+  "synthetic": true,
+  "notice": "SYNTHETIC DEMO DATA. All people, projects, systems, policies and documents are fictional and created for the ProjectPulse prototype. This is not real corporate information, policy or legal guidance.",
+  "records": [
+    {
+      "id": "SUM-SOP-GEN-01",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "SOP-GEN-01",
+        "title": "Summary: Phoenix Delivery Lifecycle (SDLC)",
+        "locator": "sim://sharepoint/phoenix/sops/SOP-GEN-01#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sop.general",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DL",
+      "owner_id": "EMP-ARJUN-DESAI",
+      "version": "2.1",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-05-11T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "SOP-GEN-01",
+      "text": "Phoenix work flows through seven stages (discovery, design, build, test, release, operate, learn), with architecture review at design and Tech Lead approval before production."
+    },
+    {
+      "id": "SUM-SOP-GEN-02",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "SOP-GEN-02",
+        "title": "Summary: Branching, Code Review and Definition of Done",
+        "locator": "sim://sharepoint/phoenix/sops/SOP-GEN-02#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sop.general",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-VIKRAM-MENON",
+      "version": "1.3",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-05-11T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "SOP-GEN-02",
+      "text": "Feature branches named by ADO ID, peer-reviewed PRs with green CI, extra Tech Lead review for tokenisation/export changes, and a Definition of Done that includes runbook and DQ updates."
+    },
+    {
+      "id": "SUM-SOP-GEN-03",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "SOP-GEN-03",
+        "title": "Summary: Escalation Procedure",
+        "locator": "sim://sharepoint/phoenix/sops/SOP-GEN-03#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "escalation",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DL",
+      "owner_id": "EMP-ARJUN-DESAI",
+      "version": "1.4",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-11-02T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "SOP-GEN-03",
+      "text": "Escalate technical issues to the Tech Lead, compliance approvals to the Compliance Officer, delivery risks to the Delivery Lead, and portfolio issues to the Factory Lead via the Delivery Lead."
+    },
+    {
+      "id": "SUM-SOP-ENV-01",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "SOP-ENV-01",
+        "title": "Summary: Requesting Dev and Test Environment Access",
+        "locator": "sim://sharepoint/phoenix/sops/SOP-ENV-01#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "env.nonprod",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-RAVI-KULKARNI",
+      "version": "1.2",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-05-11T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "SOP-ENV-01",
+      "text": "Request dev/test access through the service portal with manager and Tech Lead approval; sandboxes hold synthetic samples only and test holds tokenised data."
+    },
+    {
+      "id": "SUM-SOP-ENV-02",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "SOP-ENV-02",
+        "title": "Summary: Production Access and Break-Glass",
+        "locator": "sim://sharepoint/phoenix/sops/SOP-ENV-02#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "env.prod",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-VIKRAM-MENON",
+      "version": "1.1",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-05-11T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "SOP-ENV-02",
+      "text": "Production access is read-only for on-call engineers; time-boxed emergency write access needs Tech Lead approval and an incident reference, and is reviewed afterwards."
+    },
+    {
+      "id": "SUM-SOP-REL-04",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "SOP-REL-04",
+        "title": "Summary: Production Deployment Approval",
+        "locator": "sim://sharepoint/phoenix/sops/SOP-REL-04#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sop.release",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-VIKRAM-MENON",
+      "version": "4.0",
+      "created_at": "2026-05-18T09:00:00Z",
+      "updated_at": "2026-10-05T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "SOP-REL-04",
+      "text": "Production deployments need a release record and green tests, plus Tech Lead approval within a 24-hour SLA; they run in Tuesday/Thursday windows, with post-deployment checks and immediate rollback on failure."
+    },
+    {
+      "id": "SUM-SOP-ING-01",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "SOP-ING-01",
+        "title": "Summary: Ingestion Pipeline Operations",
+        "locator": "sim://sharepoint/phoenix/sops/SOP-ING-01#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sop.engineering",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-PRIYA-NAIR",
+      "version": "2.0",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-10-20T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "SOP-ING-01",
+      "text": "Explains daily checks, safe reprocessing of billing with a reprocess_from parameter, handling of event-stream replays and late billing files, and logging of manual interventions."
+    },
+    {
+      "id": "SUM-SOP-DQ-01",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "SOP-DQ-01",
+        "title": "Summary: Data Quality Rule Management",
+        "locator": "sim://sharepoint/phoenix/sops/SOP-DQ-01#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sop.engineering",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-RAVI-KULKARNI",
+      "version": "1.5",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-05-11T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "SOP-DQ-01",
+      "text": "DQ rules are YAML files with BLOCK or WARN severity; threshold changes need a reviewed PR, freshness is evaluated in UTC, and false positives are logged as bugs."
+    },
+    {
+      "id": "SUM-SOP-ML-01",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "SOP-ML-01",
+        "title": "Summary: Model Training and Promotion",
+        "locator": "sim://sharepoint/phoenix/sops/SOP-ML-01#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sop.engineering",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DS",
+      "owner_id": "EMP-RAHUL-SHARMA",
+      "version": "1.2",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-05-11T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "SOP-ML-01",
+      "text": "Models are trained from tagged feature snapshots and tracked; promotion goes through a pipeline with a model card and Tech Lead approval, using champion/challenger comparison."
+    },
+    {
+      "id": "SUM-SOP-ML-02",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "SOP-ML-02",
+        "title": "Summary: Model Monitoring and Retraining Triggers",
+        "locator": "sim://sharepoint/phoenix/sops/SOP-ML-02#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sop.engineering",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DS",
+      "owner_id": "EMP-FATIMA-ZAHRA",
+      "version": "1.1",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-05-11T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "SOP-ML-02",
+      "text": "Weekly PSI drift checks warn at 0.2 and trigger retraining at 0.3; data freshness must be checked first, and calibration is reviewed monthly."
+    },
+    {
+      "id": "SUM-SOP-PII-01",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "SOP-PII-01",
+        "title": "Summary: PII Handling and Tokenisation Operations",
+        "locator": "sim://sharepoint/phoenix/sops/SOP-PII-01#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sop.data_handling",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-PRIYA-NAIR",
+      "version": "1.3",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-11-18T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "SOP-PII-01",
+      "text": "Raw PII stays in the EU; tokenisation runs in the EU with protected key material, re-identification never leaves the EU, transfers are logged against an approval, and suspected leaks are raised as incidents."
+    },
+    {
+      "id": "SUM-SOP-EXP-01",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "SOP-EXP-01",
+        "title": "Summary: Requesting a Cross-Border Data Exchange Approval",
+        "locator": "sim://sharepoint/phoenix/sops/SOP-EXP-01#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "export.policy",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "1.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-06-08T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "SOP-EXP-01",
+      "text": "Run the export check; if approval is required, submit the purpose, fields and controls with the data contract, and wait for the named approver's reference before any transfer."
+    },
+    {
+      "id": "SUM-SOP-ONB-01",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "SOP-ONB-01",
+        "title": "Summary: New Joiner Onboarding",
+        "locator": "sim://sharepoint/phoenix/sops/SOP-ONB-01#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sop.general",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PM",
+      "owner_id": "EMP-DANIEL-OKAFOR",
+      "version": "1.2",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-05-11T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "SOP-ONB-01",
+      "text": "Two-week onboarding: role checklist and access on day 1, KT sessions and wiki in week 1, then a starter work item, readiness quiz and knowledge-gap pings, with a People Manager review."
+    },
+    {
+      "id": "SUM-SOP-INC-01",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "SOP-INC-01",
+        "title": "Summary: Incident Management and Post-Incident Review",
+        "locator": "sim://sharepoint/phoenix/sops/SOP-INC-01#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sop.engineering",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-VIKRAM-MENON",
+      "version": "1.6",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-05-11T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "SOP-INC-01",
+      "text": "On-call declares severity and opens an incident; leads are notified quickly for SEV1/2, compliance is notified for possible PII exposure, and a blameless review captures lessons as KB entries."
+    },
+    {
+      "id": "SUM-POL-EXP-03",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "POL-EXP-03",
+        "title": "Summary: Data Classification and General Exchange",
+        "locator": "sim://sharepoint/phoenix/policies/POL-EXP-03#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "export.policy",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "2.0",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-05-11T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "POL-EXP-03",
+      "text": "Defines tiers T0-T3: public and internal data move freely, EU-UK confidential exchange is pre-authorised, and other confidential or IN-origin personal-data transfers need Compliance approval."
+    },
+    {
+      "id": "SUM-POL-EXP-05",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "POL-EXP-05",
+        "title": "Summary: UK Personal Data Transfers",
+        "locator": "sim://sharepoint/phoenix/policies/POL-EXP-05#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "export.policy",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "1.0",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-05-11T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "POL-EXP-05",
+      "text": "UK-origin personal data needs Compliance approval and pseudonymisation to leave the UK; US transfers are not permitted."
+    },
+    {
+      "id": "SUM-POL-EXP-09",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "POL-EXP-09",
+        "title": "Summary: Cross-Border Transfer of EU Personal Data",
+        "locator": "sim://sharepoint/phoenix/policies/POL-EXP-09#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "export.policy",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "3.0",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-09-14T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "POL-EXP-09",
+      "text": "EU personal data may leave the EU only in tokenised form, after Compliance Officer approval within 48 hours; re-identification stays in the EU and US transfers are blocked."
+    },
+    {
+      "id": "SUM-POL-EXP-11",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "POL-EXP-11",
+        "title": "Summary: Restricted-PII and the US Region",
+        "locator": "sim://sharepoint/phoenix/policies/POL-EXP-11#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "export.policy",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "1.0",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-05-11T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "POL-EXP-11",
+      "text": "Restricted personal data may not be sent to the US region, and US-origin personal data may not be processed; there is no approval route."
+    },
+    {
+      "id": "SUM-POL-SEC-01",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "POL-SEC-01",
+        "title": "Summary: Secrets and Access Management",
+        "locator": "sim://sharepoint/phoenix/policies/POL-SEC-01#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "policy.general",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-VIKRAM-MENON",
+      "version": "1.0",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-05-11T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "POL-SEC-01",
+      "text": "Secrets live only in the key vault, are rotated quarterly, and access is group-based least privilege."
+    },
+    {
+      "id": "SUM-POL-ML-04",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "POL-ML-04",
+        "title": "Summary: Model Governance",
+        "locator": "sim://sharepoint/phoenix/policies/POL-ML-04#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "policy.general",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-VIKRAM-MENON",
+      "version": "1.0",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-05-11T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "POL-ML-04",
+      "text": "Production models need a model card, fairness checks and Tech Lead approval, and must not use protected characteristics."
+    },
+    {
+      "id": "SUM-POL-RET-02",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "POL-RET-02",
+        "title": "Summary: Data Retention",
+        "locator": "sim://sharepoint/phoenix/policies/POL-RET-02#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "policy.general",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "1.0",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-05-11T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "POL-RET-02",
+      "text": "Raw personal data is kept for at most 13 months and tokenised features for 25 months, enforced by a logged monthly purge."
+    },
+    {
+      "id": "SUM-TR-PHX-KT-01",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "TEAMS",
+        "document_id": "TR-PHX-KT-01",
+        "title": "Summary: KT 1: Phoenix platform architecture overview",
+        "locator": "sim://teams/phoenix/transcripts/TR-PHX-KT-01#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "handover.transcripts",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-VIKRAM-MENON",
+      "version": "1.0",
+      "created_at": "2026-11-30T09:00:00Z",
+      "updated_at": "2026-11-30T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "TR-PHX-KT-01",
+      "text": "Big-picture tour: EU lakehouse with medallion layers, a regional boundary enforced by tokenisation before data moves to the IN feature workspace, batch scoring plus API and dashboard serving, monitoring, and Tech Lead-approved releases."
+    },
+    {
+      "id": "SUM-TR-PHX-KT-02",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "TEAMS",
+        "document_id": "TR-PHX-KT-02",
+        "title": "Summary: KT 2: Ingestion pipelines and their gotchas",
+        "locator": "sim://teams/phoenix/transcripts/TR-PHX-KT-02#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "handover.transcripts",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-PRIYA-NAIR",
+      "version": "1.0",
+      "created_at": "2026-12-01T09:00:00Z",
+      "updated_at": "2026-12-01T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "TR-PHX-KT-02",
+      "text": "Covers the three ingestion feeds and their operating gotchas: re-running billing safely, event-stream replays, late files picked up by the catch-up run, and IST/UTC timezone alignment for data-quality checks."
+    },
+    {
+      "id": "SUM-TR-PHX-KT-03",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "TEAMS",
+        "document_id": "TR-PHX-KT-03",
+        "title": "Summary: KT 3: EU PII tokenisation pipeline",
+        "locator": "sim://teams/phoenix/transcripts/TR-PHX-KT-03#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "handover.transcripts",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-PRIYA-NAIR",
+      "version": "1.0",
+      "created_at": "2026-12-02T09:00:00Z",
+      "updated_at": "2026-12-02T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "TR-PHX-KT-03",
+      "text": "Explains why EU direct identifiers are tokenised in the EU before transfer to the IN workspace, the compliance approval needed under POL-EXP-09 (48-hour SLA), where re-identification is allowed, a sandbox near-miss lesson, and an open question about salt rotation."
+    },
+    {
+      "id": "SUM-TR-PHX-KT-04",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "TEAMS",
+        "document_id": "TR-PHX-KT-04",
+        "title": "Summary: KT 4: Data-quality framework and thresholds",
+        "locator": "sim://teams/phoenix/transcripts/TR-PHX-KT-04#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "handover.transcripts",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-RAVI-KULKARNI",
+      "version": "1.0",
+      "created_at": "2026-12-02T09:00:00Z",
+      "updated_at": "2026-12-02T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "TR-PHX-KT-04",
+      "text": "Data-quality rules are YAML with BLOCK/WARN severities; threshold changes need a logged bug and a reviewed PR; the suite can be run locally on synthetic samples."
+    },
+    {
+      "id": "SUM-TR-PHX-KT-05",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "TEAMS",
+        "document_id": "TR-PHX-KT-05",
+        "title": "Summary: KT 5: Feature engineering and the feature store",
+        "locator": "sim://teams/phoenix/transcripts/TR-PHX-KT-05#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "handover.transcripts",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DS",
+      "owner_id": "EMP-CHEN-WEI",
+      "version": "1.0",
+      "created_at": "2026-12-03T09:00:00Z",
+      "updated_at": "2026-12-03T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "TR-PHX-KT-05",
+      "text": "Describes the core churn features, point-in-time joins on event time to avoid leakage, why the feature store lives in the IN workspace, and how the compliance blocker on 4015 cascades to model retraining 4018."
+    },
+    {
+      "id": "SUM-TR-PHX-KT-06",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "TEAMS",
+        "document_id": "TR-PHX-KT-06",
+        "title": "Summary: KT 6: Model training, registry and governance",
+        "locator": "sim://teams/phoenix/transcripts/TR-PHX-KT-06#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "handover.transcripts",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DS",
+      "owner_id": "EMP-RAHUL-SHARMA",
+      "version": "1.0",
+      "created_at": "2026-11-26T09:00:00Z",
+      "updated_at": "2026-11-26T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "TR-PHX-KT-06",
+      "text": "Covers the training workflow from tagged snapshots, promotion only through the pipeline with a model card and Tech Lead approval, champion/challenger rules, and v1 calibration findings."
+    },
+    {
+      "id": "SUM-TR-PHX-KT-07",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "TEAMS",
+        "document_id": "TR-PHX-KT-07",
+        "title": "Summary: KT 7: Deployment and the release process",
+        "locator": "sim://teams/phoenix/transcripts/TR-PHX-KT-07#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "handover.transcripts",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-VIKRAM-MENON",
+      "version": "1.0",
+      "created_at": "2026-12-03T09:00:00Z",
+      "updated_at": "2026-12-03T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "TR-PHX-KT-07",
+      "text": "Walks through SOP-REL-04 (release record, green CI, Tech Lead approval within 24 hours, release windows, post-deploy checks), a configuration-drift lesson, and the pending API v1.2 release."
+    },
+    {
+      "id": "SUM-TR-PHX-KT-08",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "TEAMS",
+        "document_id": "TR-PHX-KT-08",
+        "title": "Summary: KT 8: Monitoring, drift and on-call",
+        "locator": "sim://teams/phoenix/transcripts/TR-PHX-KT-08#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "handover.transcripts",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DS",
+      "owner_id": "EMP-FATIMA-ZAHRA",
+      "version": "1.0",
+      "created_at": "2026-12-03T09:00:00Z",
+      "updated_at": "2026-12-03T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "TR-PHX-KT-08",
+      "text": "Explains PSI drift thresholds and the freshness-first triage habit, the on-call rota and notification rules, and when new joiners join on-call."
+    },
+    {
+      "id": "SUM-TR-PHX-KT-09",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "TEAMS",
+        "document_id": "TR-PHX-KT-09",
+        "title": "Summary: KT 9: Export rules and compliance walkthrough",
+        "locator": "sim://teams/phoenix/transcripts/TR-PHX-KT-09#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "handover.transcripts",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "1.0",
+      "created_at": "2026-12-03T09:00:00Z",
+      "updated_at": "2026-12-03T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "TR-PHX-KT-09",
+      "text": "Explains the three export outcomes based on tier and regions, why EU-to-IN personal data needs approval and US transfers are blocked, that a check is never an approval, and why compliance requests go in early in the sprint."
+    },
+    {
+      "id": "SUM-WIKI-PHX-01",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WIKI-PHX-01",
+        "title": "Summary: Phoenix Solution Architecture Overview",
+        "locator": "sim://ado/phoenix/architecture-docs/WIKI-PHX-01#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "architecture",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-MEERA-IYER",
+      "version": "2.3",
+      "created_at": "2026-05-25T09:00:00Z",
+      "updated_at": "2026-11-16T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "WIKI-PHX-01",
+      "text": "End-to-end view: EU ingestion and medallion layers, tokenisation at the regional boundary, IN feature workspace and model registry, and serving via batch scores, API and dashboard."
+    },
+    {
+      "id": "SUM-WIKI-PHX-02",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WIKI-PHX-02",
+        "title": "Summary: Ingestion Layer (Bronze)",
+        "locator": "sim://ado/phoenix/architecture-docs/WIKI-PHX-02#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "architecture",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-PRIYA-NAIR",
+      "version": "1.0",
+      "created_at": "2026-05-25T09:00:00Z",
+      "updated_at": "2026-05-25T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "WIKI-PHX-02",
+      "text": "Describes the three ingestion feeds into bronze, the watermark-based billing load and the catch-up run for late files."
+    },
+    {
+      "id": "SUM-WIKI-PHX-03",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WIKI-PHX-03",
+        "title": "Summary: Transformation and Medallion Model",
+        "locator": "sim://ado/phoenix/architecture-docs/WIKI-PHX-03#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "architecture",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-PRIYA-NAIR",
+      "version": "1.0",
+      "created_at": "2026-05-25T09:00:00Z",
+      "updated_at": "2026-05-25T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "WIKI-PHX-03",
+      "text": "Explains silver cleansing and deduplication, the gold tables gated by data-quality rules, and the move to incremental billing loads."
+    },
+    {
+      "id": "SUM-WIKI-PHX-04",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WIKI-PHX-04",
+        "title": "Summary: Data Quality Framework",
+        "locator": "sim://ado/phoenix/architecture-docs/WIKI-PHX-04#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "architecture",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-RAVI-KULKARNI",
+      "version": "1.0",
+      "created_at": "2026-05-25T09:00:00Z",
+      "updated_at": "2026-05-25T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "WIKI-PHX-04",
+      "text": "Describes rule types, BLOCK vs WARN severities and the UTC convention for freshness rules."
+    },
+    {
+      "id": "SUM-WIKI-PHX-05",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WIKI-PHX-05",
+        "title": "Summary: EU PII Tokenisation Pipeline",
+        "locator": "sim://ado/phoenix/architecture-docs/WIKI-PHX-05#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "architecture.restricted",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-PRIYA-NAIR",
+      "version": "1.4",
+      "created_at": "2026-05-25T09:00:00Z",
+      "updated_at": "2026-11-18T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "WIKI-PHX-05",
+      "text": "Explains how EU direct identifiers are converted to stable tokens inside the EU before features move to the IN workspace, that re-identification stays in the EU, and that each transfer needs POL-EXP-09 approval."
+    },
+    {
+      "id": "SUM-WIKI-PHX-06",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WIKI-PHX-06",
+        "title": "Summary: Feature Store and Feature Engineering",
+        "locator": "sim://ado/phoenix/architecture-docs/WIKI-PHX-06#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "architecture",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DS",
+      "owner_id": "EMP-CHEN-WEI",
+      "version": "1.0",
+      "created_at": "2026-05-25T09:00:00Z",
+      "updated_at": "2026-05-25T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "WIKI-PHX-06",
+      "text": "Lists the churn features in the IN feature store and the point-in-time join rule."
+    },
+    {
+      "id": "SUM-WIKI-PHX-07",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WIKI-PHX-07",
+        "title": "Summary: Model Training and Registry",
+        "locator": "sim://ado/phoenix/architecture-docs/WIKI-PHX-07#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "architecture",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DS",
+      "owner_id": "EMP-RAHUL-SHARMA",
+      "version": "1.0",
+      "created_at": "2026-05-25T09:00:00Z",
+      "updated_at": "2026-05-25T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "WIKI-PHX-07",
+      "text": "Describes reproducible training, the registry stages and pipeline-only promotion with Tech Lead approval."
+    },
+    {
+      "id": "SUM-WIKI-PHX-08",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WIKI-PHX-08",
+        "title": "Summary: Serving, Deployment and Environments",
+        "locator": "sim://ado/phoenix/architecture-docs/WIKI-PHX-08#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "architecture",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-FSD",
+      "owner_id": "EMP-TOM-WHITAKER",
+      "version": "1.0",
+      "created_at": "2026-05-25T09:00:00Z",
+      "updated_at": "2026-05-25T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "WIKI-PHX-08",
+      "text": "Covers batch scoring, the churn API and dashboard, the dev/test/prod environments and externalised configuration."
+    },
+    {
+      "id": "SUM-WIKI-PHX-09",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WIKI-PHX-09",
+        "title": "Summary: Monitoring and Observability",
+        "locator": "sim://ado/phoenix/architecture-docs/WIKI-PHX-09#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "architecture",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DS",
+      "owner_id": "EMP-FATIMA-ZAHRA",
+      "version": "1.0",
+      "created_at": "2026-05-25T09:00:00Z",
+      "updated_at": "2026-05-25T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "WIKI-PHX-09",
+      "text": "Lists monitored signals and thresholds, and the freshness-first triage rule."
+    },
+    {
+      "id": "SUM-ADR-PHX-001",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "ADR-PHX-001",
+        "title": "Summary: Adopt a medallion lakehouse in the EU region",
+        "locator": "sim://ado/phoenix/decision-records/ADR-PHX-001#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "architecture",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-MEERA-IYER",
+      "version": "1.0",
+      "created_at": "2026-05-20T09:00:00Z",
+      "updated_at": "2026-05-20T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "ADR-PHX-001",
+      "text": "Chose a bronze/silver/gold lakehouse in the EU for replayable raw data and curated layers."
+    },
+    {
+      "id": "SUM-ADR-PHX-002",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "ADR-PHX-002",
+        "title": "Summary: Place the feature store in the IN workspace",
+        "locator": "sim://ado/phoenix/decision-records/ADR-PHX-002#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "architecture",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-MEERA-IYER",
+      "version": "1.0",
+      "created_at": "2026-06-03T09:00:00Z",
+      "updated_at": "2026-06-03T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "ADR-PHX-002",
+      "text": "Put features and training in the IN workspace, fed only with tokenised data, which makes cross-border approvals a dependency."
+    },
+    {
+      "id": "SUM-ADR-PHX-003",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "ADR-PHX-003",
+        "title": "Summary: Use the registry as the single source of truth for models",
+        "locator": "sim://ado/phoenix/decision-records/ADR-PHX-003#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "architecture",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DS",
+      "owner_id": "EMP-RAHUL-SHARMA",
+      "version": "1.0",
+      "created_at": "2026-06-17T09:00:00Z",
+      "updated_at": "2026-06-17T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "ADR-PHX-003",
+      "text": "Made the model registry the single source of truth, with stage changes only through the promotion pipeline."
+    },
+    {
+      "id": "SUM-ADR-PHX-004",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "ADR-PHX-004",
+        "title": "Summary: Tokenise EU direct identifiers in the EU before any cross-border transfer",
+        "locator": "sim://ado/phoenix/decision-records/ADR-PHX-004#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "architecture",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-MEERA-IYER",
+      "version": "1.0",
+      "created_at": "2026-09-10T09:00:00Z",
+      "updated_at": "2026-09-10T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "ADR-PHX-004",
+      "text": "Decided that EU identifiers are tokenised inside the EU and only tokens are transferred; this keeps joins possible but makes key rotation a planned activity."
+    },
+    {
+      "id": "SUM-ADR-PHX-005",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "ADR-PHX-005",
+        "title": "Summary: Batch-first scoring for churn v1",
+        "locator": "sim://ado/phoenix/decision-records/ADR-PHX-005#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "architecture",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-MEERA-IYER",
+      "version": "1.0",
+      "created_at": "2026-07-01T09:00:00Z",
+      "updated_at": "2026-07-01T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "ADR-PHX-005",
+      "text": "Chose daily batch scoring with an API serving the latest score; real-time was deferred."
+    },
+    {
+      "id": "SUM-ADR-PHX-006",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "ADR-PHX-006",
+        "title": "Summary: PSI-based drift monitoring",
+        "locator": "sim://ado/phoenix/decision-records/ADR-PHX-006#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "architecture",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DS",
+      "owner_id": "EMP-FATIMA-ZAHRA",
+      "version": "1.0",
+      "created_at": "2026-08-12T09:00:00Z",
+      "updated_at": "2026-08-12T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "ADR-PHX-006",
+      "text": "Adopted weekly PSI drift monitoring with explicit thresholds, noting its sensitivity to late data."
+    },
+    {
+      "id": "SUM-INC-PHX-2026-001",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "INC-PHX-2026-001",
+        "title": "Summary: Bronze ingestion stalled after event checkpoint reset",
+        "locator": "sim://sharepoint/phoenix/incidents/INC-PHX-2026-001#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "incidents",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-RAVI-KULKARNI",
+      "version": "1.0",
+      "created_at": "2026-08-14T09:00:00Z",
+      "updated_at": "2026-08-14T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "INC-PHX-2026-001",
+      "text": "A six-hour CRM ingestion stall caused by an event-stream checkpoint reset; resolved by restarting consumers, with deduplication absorbing the replay."
+    },
+    {
+      "id": "SUM-INC-PHX-2026-002",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "INC-PHX-2026-002",
+        "title": "Summary: False-positive DQ rule blocked gold refresh",
+        "locator": "sim://sharepoint/phoenix/incidents/INC-PHX-2026-002#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "incidents",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-RAVI-KULKARNI",
+      "version": "1.0",
+      "created_at": "2026-09-22T09:00:00Z",
+      "updated_at": "2026-09-22T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "INC-PHX-2026-002",
+      "text": "A data-quality rule wrongly blocked the gold refresh on a holiday; fixed by correcting severity and adding holiday-aware thresholds."
+    },
+    {
+      "id": "SUM-INC-PHX-2026-003",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "INC-PHX-2026-003",
+        "title": "Summary: Drift alert storm from late usage data",
+        "locator": "sim://sharepoint/phoenix/incidents/INC-PHX-2026-003#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "incidents",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DS",
+      "owner_id": "EMP-FATIMA-ZAHRA",
+      "version": "1.0",
+      "created_at": "2026-11-04T09:00:00Z",
+      "updated_at": "2026-11-04T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "INC-PHX-2026-003",
+      "text": "Many drift alerts fired because usage data was late; the drift job now waits for freshness."
+    },
+    {
+      "id": "SUM-INC-PHX-2026-004",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "INC-PHX-2026-004",
+        "title": "Summary: Churn API 5xx errors after configuration drift",
+        "locator": "sim://sharepoint/phoenix/incidents/INC-PHX-2026-004#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "incidents",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-FSD",
+      "owner_id": "EMP-TOM-WHITAKER",
+      "version": "1.0",
+      "created_at": "2026-11-12T09:00:00Z",
+      "updated_at": "2026-11-12T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "INC-PHX-2026-004",
+      "text": "The churn API failed for 45 minutes after a deployment carried test configuration; it was rolled back and configuration was externalised."
+    },
+    {
+      "id": "SUM-INC-PHX-2026-005",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "INC-PHX-2026-005",
+        "title": "Summary: Near-miss: untokenised billing extract in IN sandbox",
+        "locator": "sim://sharepoint/phoenix/incidents/INC-PHX-2026-005#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "incidents",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "1.0",
+      "created_at": "2026-10-07T09:00:00Z",
+      "updated_at": "2026-10-07T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "INC-PHX-2026-005",
+      "text": "A near-miss where untokenised data briefly reached a sandbox outside the EU; it was removed quickly, reviewed by Compliance, and guard rails were added."
+    },
+    {
+      "id": "SUM-INC-PHX-2026-006",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "INC-PHX-2026-006",
+        "title": "Summary: Late billing files dropped from nightly load",
+        "locator": "sim://sharepoint/phoenix/incidents/INC-PHX-2026-006#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "incidents",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-RAVI-KULKARNI",
+      "version": "1.0",
+      "created_at": "2026-11-05T09:00:00Z",
+      "updated_at": "2026-11-06T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "INC-PHX-2026-006",
+      "text": "Late billing files were skipped until a 06:00 catch-up run was added."
+    },
+    {
+      "id": "SUM-DC-PHX-01",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "DC-PHX-01",
+        "title": "Summary: CRM customer events",
+        "locator": "sim://ado/phoenix/data-contracts/DC-PHX-01#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "data_contracts",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-PRIYA-NAIR",
+      "version": "1.0",
+      "created_at": "2026-06-01T09:00:00Z",
+      "updated_at": "2026-11-10T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "DC-PHX-01",
+      "text": "CRM lifecycle events in the EU with four direct-identifier fields that must be tokenised before any transfer."
+    },
+    {
+      "id": "SUM-DC-PHX-02",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "DC-PHX-02",
+        "title": "Summary: Billing invoices",
+        "locator": "sim://ado/phoenix/data-contracts/DC-PHX-02#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "data_contracts",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-PRIYA-NAIR",
+      "version": "1.0",
+      "created_at": "2026-06-01T09:00:00Z",
+      "updated_at": "2026-11-10T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "DC-PHX-02",
+      "text": "Nightly confidential billing data in the EU with schema-drift and uniqueness checks."
+    },
+    {
+      "id": "SUM-DC-PHX-03",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "DC-PHX-03",
+        "title": "Summary: Product usage telemetry",
+        "locator": "sim://ado/phoenix/data-contracts/DC-PHX-03#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "data_contracts",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-NIKHIL-JOSHI",
+      "version": "1.0",
+      "created_at": "2026-06-01T09:00:00Z",
+      "updated_at": "2026-11-10T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "DC-PHX-03",
+      "text": "Hourly internal usage telemetry in the EU with range checks."
+    },
+    {
+      "id": "SUM-DC-PHX-04",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "DC-PHX-04",
+        "title": "Summary: Tokenised churn features for IN workspace",
+        "locator": "sim://ado/phoenix/data-contracts/DC-PHX-04#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "data_contracts",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-PRIYA-NAIR",
+      "version": "1.0",
+      "created_at": "2026-06-01T09:00:00Z",
+      "updated_at": "2026-11-10T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "DC-PHX-04",
+      "text": "Defines the tokenised EU feature set that may move to the IN workspace only with POL-EXP-09 approval; it contains no direct identifiers."
+    },
+    {
+      "id": "SUM-DC-PHX-05",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "DC-PHX-05",
+        "title": "Summary: Churn scores to CRM",
+        "locator": "sim://ado/phoenix/data-contracts/DC-PHX-05#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "data_contracts",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-FSD",
+      "owner_id": "EMP-TOM-WHITAKER",
+      "version": "1.0",
+      "created_at": "2026-06-01T09:00:00Z",
+      "updated_at": "2026-11-10T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "DC-PHX-05",
+      "text": "Daily churn scores and offers fed back to CRM, resolved to customers only inside the EU."
+    },
+    {
+      "id": "SUM-KB-PHX-001",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_KB",
+        "document_id": "KB-PHX-001",
+        "title": "Summary: How do I get access to the dev sandbox?",
+        "locator": "sim://kb/phoenix/kb-entries/KB-PHX-001#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "kb.entries",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-VIKRAM-MENON",
+      "version": "1.0",
+      "created_at": "2026-07-08T09:00:00Z",
+      "updated_at": "2026-07-08T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "KB-PHX-001",
+      "text": "Request sandbox access via the service portal with manager and Tech Lead approval; raise it early."
+    },
+    {
+      "id": "SUM-KB-PHX-002",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_KB",
+        "document_id": "KB-PHX-002",
+        "title": "Summary: Why did re-running the billing pipeline create duplicate rows?",
+        "locator": "sim://kb/phoenix/kb-entries/KB-PHX-002#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "kb.entries",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-VIKRAM-MENON",
+      "version": "1.0",
+      "created_at": "2026-09-02T09:00:00Z",
+      "updated_at": "2026-09-02T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "KB-PHX-002",
+      "text": "Use the reprocess_from parameter when re-running billing to avoid duplicates."
+    },
+    {
+      "id": "SUM-KB-PHX-003",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_KB",
+        "document_id": "KB-PHX-003",
+        "title": "Summary: Where are data-quality thresholds configured?",
+        "locator": "sim://kb/phoenix/kb-entries/KB-PHX-003#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "kb.entries",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-VIKRAM-MENON",
+      "version": "1.0",
+      "created_at": "2026-08-20T09:00:00Z",
+      "updated_at": "2026-08-20T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "KB-PHX-003",
+      "text": "Thresholds are YAML files in dq_rules, changed via a bug and reviewed PR."
+    },
+    {
+      "id": "SUM-KB-PHX-004",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_KB",
+        "document_id": "KB-PHX-004",
+        "title": "Summary: How do I request approval to move EU personal data to the IN workspace?",
+        "locator": "sim://kb/phoenix/kb-entries/KB-PHX-004#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "kb.entries",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-VIKRAM-MENON",
+      "version": "1.0",
+      "created_at": "2026-09-16T09:00:00Z",
+      "updated_at": "2026-09-16T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "KB-PHX-004",
+      "text": "EU personal data to IN needs a POL-EXP-09 request via SOP-EXP-01; wait for the Compliance Officer's reference (48-hour SLA)."
+    },
+    {
+      "id": "SUM-KB-PHX-005",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_KB",
+        "document_id": "KB-PHX-005",
+        "title": "Summary: Who approves production deployments and how long does it take?",
+        "locator": "sim://kb/phoenix/kb-entries/KB-PHX-005#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "kb.entries",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-VIKRAM-MENON",
+      "version": "1.0",
+      "created_at": "2026-10-06T09:00:00Z",
+      "updated_at": "2026-10-06T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "KB-PHX-005",
+      "text": "The Tech Lead approves production deployments within 24 hours under SOP-REL-04."
+    },
+    {
+      "id": "SUM-KB-PHX-006",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_KB",
+        "document_id": "KB-PHX-006",
+        "title": "Summary: How do I recover ingestion after an event-stream checkpoint reset?",
+        "locator": "sim://kb/phoenix/kb-entries/KB-PHX-006#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "kb.entries",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-VIKRAM-MENON",
+      "version": "1.0",
+      "created_at": "2026-08-20T09:00:00Z",
+      "updated_at": "2026-08-20T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "KB-PHX-006",
+      "text": "Restart consumers after a checkpoint reset; deduplication handles the replay."
+    },
+    {
+      "id": "SUM-KB-PHX-007",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_KB",
+        "document_id": "KB-PHX-007",
+        "title": "Summary: How do I add a new feature to the feature store?",
+        "locator": "sim://kb/phoenix/kb-entries/KB-PHX-007#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "kb.entries",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-VIKRAM-MENON",
+      "version": "1.0",
+      "created_at": "2026-10-14T09:00:00Z",
+      "updated_at": "2026-10-14T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "KB-PHX-007",
+      "text": "New features need point-in-time definitions, a leakage test and a reviewed registration PR."
+    },
+    {
+      "id": "SUM-KB-PHX-008",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_KB",
+        "document_id": "KB-PHX-008",
+        "title": "Summary: How is a model promoted to production?",
+        "locator": "sim://kb/phoenix/kb-entries/KB-PHX-008#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "kb.entries",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-VIKRAM-MENON",
+      "version": "1.0",
+      "created_at": "2026-10-14T09:00:00Z",
+      "updated_at": "2026-10-14T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "KB-PHX-008",
+      "text": "Promotion goes through the pipeline with model card checks and Tech Lead approval."
+    },
+    {
+      "id": "SUM-KB-PHX-009",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_KB",
+        "document_id": "KB-PHX-009",
+        "title": "Summary: A drift alert fired. What do I check first?",
+        "locator": "sim://kb/phoenix/kb-entries/KB-PHX-009#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "kb.entries",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-VIKRAM-MENON",
+      "version": "1.0",
+      "created_at": "2026-11-10T09:00:00Z",
+      "updated_at": "2026-11-10T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "KB-PHX-009",
+      "text": "Check freshness before treating a drift alert as real."
+    },
+    {
+      "id": "SUM-KB-PHX-010",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_KB",
+        "document_id": "KB-PHX-010",
+        "title": "Summary: What is the difference between tokenisation, pseudonymisation and anonymisation in Phoenix?",
+        "locator": "sim://kb/phoenix/kb-entries/KB-PHX-010#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "kb.entries",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-VIKRAM-MENON",
+      "version": "1.0",
+      "created_at": "2026-09-30T09:00:00Z",
+      "updated_at": "2026-09-30T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "KB-PHX-010",
+      "text": "Tokenised data is still personal data under Phoenix policies; only anonymised data is not."
+    },
+    {
+      "id": "SUM-KB-PHX-011",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_KB",
+        "document_id": "KB-PHX-011",
+        "title": "Summary: How do I run the data-quality suite locally?",
+        "locator": "sim://kb/phoenix/kb-entries/KB-PHX-011#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "kb.entries",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-VIKRAM-MENON",
+      "version": "1.0",
+      "created_at": "2026-12-03T09:00:00Z",
+      "updated_at": "2026-12-03T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "KB-PHX-011",
+      "text": "Run the DQ suite locally with the dq-run target on synthetic samples."
+    },
+    {
+      "id": "SUM-KB-PHX-012",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_KB",
+        "document_id": "KB-PHX-012",
+        "title": "Summary: Why do usage freshness checks fail around midnight?",
+        "locator": "sim://kb/phoenix/kb-entries/KB-PHX-012#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "kb.entries",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-VIKRAM-MENON",
+      "version": "1.0",
+      "created_at": "2026-11-25T09:00:00Z",
+      "updated_at": "2026-11-25T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "KB-PHX-012",
+      "text": "IST aggregation vs UTC freshness checks cause midnight failures; convert to UTC."
+    },
+    {
+      "id": "SUM-KB-PHX-013",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_KB",
+        "document_id": "KB-PHX-013",
+        "title": "Summary: What happens to billing files that arrive late?",
+        "locator": "sim://kb/phoenix/kb-entries/KB-PHX-013#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "kb.entries",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-VIKRAM-MENON",
+      "version": "1.0",
+      "created_at": "2026-11-10T09:00:00Z",
+      "updated_at": "2026-11-10T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "KB-PHX-013",
+      "text": "Late billing files are loaded by the 06:00 catch-up run."
+    }
+  ]
+}

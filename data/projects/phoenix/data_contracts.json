@@ -1,0 +1,360 @@
+{
+  "collection": "data_contracts",
+  "synthetic": true,
+  "notice": "SYNTHETIC DEMO DATA. All people, projects, systems, policies and documents are fictional and created for the ProjectPulse prototype. This is not real corporate information, policy or legal guidance.",
+  "records": [
+    {
+      "id": "DC-PHX-01",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "DC-PHX-01",
+        "title": "CRM customer events",
+        "locator": "sim://ado/phoenix/data-contracts/DC-PHX-01"
+      },
+      "classification": "CONFIDENTIAL",
+      "sensitivity": "PII_RELATED",
+      "access": {
+        "resource": "data_contracts",
+        "summary_id": "SUM-DC-PHX-01",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-PRIYA-NAIR",
+      "version": "1.0",
+      "created_at": "2026-06-01T09:00:00Z",
+      "updated_at": "2026-11-10T09:00:00Z",
+      "related_ids": [
+        "WIKI-PHX-02",
+        "WI-4010"
+      ],
+      "name": "CRM customer events",
+      "dataset": "bronze.crm_events",
+      "producer": "CRM platform (simulated)",
+      "consumer": "Phoenix ingestion",
+      "data_tier": "T3",
+      "region": "EU",
+      "fields": [
+        {
+          "name": "customer_id",
+          "type": "string",
+          "pii": false,
+          "handling": "Business key"
+        },
+        {
+          "name": "full_name",
+          "type": "string",
+          "pii": true,
+          "handling": "Tokenise before transfer"
+        },
+        {
+          "name": "email",
+          "type": "string",
+          "pii": true,
+          "handling": "Tokenise before transfer"
+        },
+        {
+          "name": "phone",
+          "type": "string",
+          "pii": true,
+          "handling": "Tokenise before transfer"
+        },
+        {
+          "name": "postcode",
+          "type": "string",
+          "pii": true,
+          "handling": "Tokenise before transfer"
+        },
+        {
+          "name": "event_type",
+          "type": "string",
+          "pii": false,
+          "handling": "None"
+        },
+        {
+          "name": "event_ts",
+          "type": "timestamp",
+          "pii": false,
+          "handling": "UTC"
+        }
+      ],
+      "freshness_sla": "15 minutes",
+      "quality_checks": [
+        "customer_id not null",
+        "event_ts within last 7 days",
+        "event_type in allowed set"
+      ]
+    },
+    {
+      "id": "DC-PHX-02",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "DC-PHX-02",
+        "title": "Billing invoices",
+        "locator": "sim://ado/phoenix/data-contracts/DC-PHX-02"
+      },
+      "classification": "CONFIDENTIAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "data_contracts",
+        "summary_id": "SUM-DC-PHX-02",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-PRIYA-NAIR",
+      "version": "1.0",
+      "created_at": "2026-06-01T09:00:00Z",
+      "updated_at": "2026-11-10T09:00:00Z",
+      "related_ids": [
+        "RSK-PHX-05",
+        "WI-4002"
+      ],
+      "name": "Billing invoices",
+      "dataset": "bronze.billing_invoices",
+      "producer": "Billing platform (simulated)",
+      "consumer": "Phoenix ingestion",
+      "data_tier": "T2",
+      "region": "EU",
+      "fields": [
+        {
+          "name": "customer_id",
+          "type": "string",
+          "pii": false,
+          "handling": "Business key"
+        },
+        {
+          "name": "invoice_id",
+          "type": "string",
+          "pii": false,
+          "handling": "None"
+        },
+        {
+          "name": "amount",
+          "type": "decimal",
+          "pii": false,
+          "handling": "Confidential"
+        },
+        {
+          "name": "plan_code",
+          "type": "string",
+          "pii": false,
+          "handling": "None"
+        },
+        {
+          "name": "invoice_date",
+          "type": "date",
+          "pii": false,
+          "handling": "None"
+        }
+      ],
+      "freshness_sla": "Daily by 06:30 IST",
+      "quality_checks": [
+        "invoice_id unique",
+        "amount >= 0",
+        "schema drift check"
+      ]
+    },
+    {
+      "id": "DC-PHX-03",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "DC-PHX-03",
+        "title": "Product usage telemetry",
+        "locator": "sim://ado/phoenix/data-contracts/DC-PHX-03"
+      },
+      "classification": "CONFIDENTIAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "data_contracts",
+        "summary_id": "SUM-DC-PHX-03",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-NIKHIL-JOSHI",
+      "version": "1.0",
+      "created_at": "2026-06-01T09:00:00Z",
+      "updated_at": "2026-11-10T09:00:00Z",
+      "related_ids": [
+        "WI-4016"
+      ],
+      "name": "Product usage telemetry",
+      "dataset": "bronze.usage_events",
+      "producer": "Product telemetry (simulated)",
+      "consumer": "Phoenix ingestion",
+      "data_tier": "T1",
+      "region": "EU",
+      "fields": [
+        {
+          "name": "customer_id",
+          "type": "string",
+          "pii": false,
+          "handling": "Business key"
+        },
+        {
+          "name": "feature_used",
+          "type": "string",
+          "pii": false,
+          "handling": "None"
+        },
+        {
+          "name": "session_minutes",
+          "type": "int",
+          "pii": false,
+          "handling": "None"
+        },
+        {
+          "name": "usage_ts",
+          "type": "timestamp",
+          "pii": false,
+          "handling": "UTC"
+        }
+      ],
+      "freshness_sla": "Hourly",
+      "quality_checks": [
+        "usage_ts not in future",
+        "session_minutes between 0 and 1440"
+      ]
+    },
+    {
+      "id": "DC-PHX-04",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "DC-PHX-04",
+        "title": "Tokenised churn features for IN workspace",
+        "locator": "sim://ado/phoenix/data-contracts/DC-PHX-04"
+      },
+      "classification": "CONFIDENTIAL",
+      "sensitivity": "PII_RELATED",
+      "access": {
+        "resource": "data_contracts",
+        "summary_id": "SUM-DC-PHX-04",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-PRIYA-NAIR",
+      "version": "1.0",
+      "created_at": "2026-06-01T09:00:00Z",
+      "updated_at": "2026-11-10T09:00:00Z",
+      "related_ids": [
+        "WI-4015",
+        "POL-EXP-09",
+        "WIKI-PHX-05",
+        "EXR-PHX-T3-EU-IN"
+      ],
+      "name": "Tokenised churn features for IN workspace",
+      "dataset": "features.churn_eu_behaviour",
+      "producer": "EU tokenisation job",
+      "consumer": "IN feature workspace",
+      "data_tier": "T3",
+      "region": "EU",
+      "fields": [
+        {
+          "name": "customer_token",
+          "type": "string",
+          "pii": false,
+          "handling": "Deterministic token; no direct identifiers"
+        },
+        {
+          "name": "tenure_months",
+          "type": "int",
+          "pii": false,
+          "handling": "None"
+        },
+        {
+          "name": "usage_decline_30d",
+          "type": "float",
+          "pii": false,
+          "handling": "None"
+        },
+        {
+          "name": "payment_failures_6m",
+          "type": "int",
+          "pii": false,
+          "handling": "None"
+        },
+        {
+          "name": "region_code",
+          "type": "string",
+          "pii": false,
+          "handling": "Coarse region only"
+        }
+      ],
+      "freshness_sla": "Daily by 07:00 IST",
+      "quality_checks": [
+        "no raw identifier columns present",
+        "customer_token format check",
+        "row count within 2% of source"
+      ]
+    },
+    {
+      "id": "DC-PHX-05",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "DC-PHX-05",
+        "title": "Churn scores to CRM",
+        "locator": "sim://ado/phoenix/data-contracts/DC-PHX-05"
+      },
+      "classification": "CONFIDENTIAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "data_contracts",
+        "summary_id": "SUM-DC-PHX-05",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-FSD",
+      "owner_id": "EMP-TOM-WHITAKER",
+      "version": "1.0",
+      "created_at": "2026-06-01T09:00:00Z",
+      "updated_at": "2026-11-10T09:00:00Z",
+      "related_ids": [
+        "WI-4032"
+      ],
+      "name": "Churn scores to CRM",
+      "dataset": "gold.churn_scores_feed",
+      "producer": "Phoenix scoring",
+      "consumer": "CRM platform (simulated)",
+      "data_tier": "T2",
+      "region": "EU",
+      "fields": [
+        {
+          "name": "customer_token",
+          "type": "string",
+          "pii": false,
+          "handling": "Resolved to customer in EU only"
+        },
+        {
+          "name": "churn_score",
+          "type": "float",
+          "pii": false,
+          "handling": "None"
+        },
+        {
+          "name": "risk_decile",
+          "type": "int",
+          "pii": false,
+          "handling": "None"
+        },
+        {
+          "name": "recommended_offer",
+          "type": "string",
+          "pii": false,
+          "handling": "None"
+        }
+      ],
+      "freshness_sla": "Daily by 08:00 IST",
+      "quality_checks": [
+        "churn_score between 0 and 1",
+        "risk_decile between 1 and 10"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,470 @@
+{
+  "collection": "kb_entries",
+  "synthetic": true,
+  "notice": "SYNTHETIC DEMO DATA. All people, projects, systems, policies and documents are fictional and created for the ProjectPulse prototype. This is not real corporate information, policy or legal guidance.",
+  "records": [
+    {
+      "id": "KB-PHX-001",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_KB",
+        "document_id": "KB-PHX-001",
+        "title": "How do I get access to the dev sandbox?",
+        "locator": "sim://kb/phoenix/kb-entries/KB-PHX-001"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "kb.entries",
+        "summary_id": "SUM-KB-PHX-001",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-VIKRAM-MENON",
+      "version": "1.0",
+      "created_at": "2026-07-08T09:00:00Z",
+      "updated_at": "2026-07-08T09:00:00Z",
+      "related_ids": [
+        "SOP-ENV-01",
+        "ISS-PHX-03"
+      ],
+      "question": "How do I get access to the dev sandbox?",
+      "answer": "Raise a request in the service portal referencing your onboarding work item; your People Manager and the Tech Lead approve. The sandbox has synthetic samples only. Raise it before your start date if you can, because provisioning can take several days.",
+      "origin": "TEAM_QA",
+      "approved_by_id": "EMP-VIKRAM-MENON",
+      "approved_on": "2026-07-08",
+      "tags": [
+        "access",
+        "onboarding"
+      ]
+    },
+    {
+      "id": "KB-PHX-002",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_KB",
+        "document_id": "KB-PHX-002",
+        "title": "Why did re-running the billing pipeline create duplicate rows?",
+        "locator": "sim://kb/phoenix/kb-entries/KB-PHX-002"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "kb.entries",
+        "summary_id": "SUM-KB-PHX-002",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-VIKRAM-MENON",
+      "version": "1.0",
+      "created_at": "2026-09-02T09:00:00Z",
+      "updated_at": "2026-09-02T09:00:00Z",
+      "related_ids": [
+        "SOP-ING-01",
+        "TR-PHX-KT-02"
+      ],
+      "question": "Why did re-running the billing pipeline create duplicate rows?",
+      "answer": "A plain re-run ignores the high-watermark. Always use reprocess_from=<date>, which deletes and reloads the affected partitions.",
+      "origin": "KT_SESSION",
+      "approved_by_id": "EMP-VIKRAM-MENON",
+      "approved_on": "2026-09-02",
+      "tags": [
+        "ingestion",
+        "billing"
+      ]
+    },
+    {
+      "id": "KB-PHX-003",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_KB",
+        "document_id": "KB-PHX-003",
+        "title": "Where are data-quality thresholds configured?",
+        "locator": "sim://kb/phoenix/kb-entries/KB-PHX-003"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "kb.entries",
+        "summary_id": "SUM-KB-PHX-003",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-VIKRAM-MENON",
+      "version": "1.0",
+      "created_at": "2026-08-20T09:00:00Z",
+      "updated_at": "2026-08-20T09:00:00Z",
+      "related_ids": [
+        "SOP-DQ-01"
+      ],
+      "question": "Where are data-quality thresholds configured?",
+      "answer": "In the dq_rules folder, one YAML file per table. Changes need a bug with the rule ID and a PR reviewed by the platform data engineer.",
+      "origin": "TEAM_QA",
+      "approved_by_id": "EMP-VIKRAM-MENON",
+      "approved_on": "2026-08-20",
+      "tags": [
+        "dq"
+      ]
+    },
+    {
+      "id": "KB-PHX-004",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_KB",
+        "document_id": "KB-PHX-004",
+        "title": "How do I request approval to move EU personal data to the IN workspace?",
+        "locator": "sim://kb/phoenix/kb-entries/KB-PHX-004"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "kb.entries",
+        "summary_id": "SUM-KB-PHX-004",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-VIKRAM-MENON",
+      "version": "1.0",
+      "created_at": "2026-09-16T09:00:00Z",
+      "updated_at": "2026-09-16T09:00:00Z",
+      "related_ids": [
+        "POL-EXP-09",
+        "SOP-EXP-01",
+        "EXR-PHX-T3-EU-IN"
+      ],
+      "question": "How do I request approval to move EU personal data to the IN workspace?",
+      "answer": "Run the export check (T3, EU to IN returns APPROVAL_REQUIRED under POL-EXP-09), then submit a request per SOP-EXP-01 with the data contract attached. Ananya Rao decides within 48 hours. Do not transfer before you have the approval reference.",
+      "origin": "TEAM_QA",
+      "approved_by_id": "EMP-VIKRAM-MENON",
+      "approved_on": "2026-09-16",
+      "tags": [
+        "export",
+        "compliance"
+      ]
+    },
+    {
+      "id": "KB-PHX-005",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_KB",
+        "document_id": "KB-PHX-005",
+        "title": "Who approves production deployments and how long does it take?",
+        "locator": "sim://kb/phoenix/kb-entries/KB-PHX-005"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "kb.entries",
+        "summary_id": "SUM-KB-PHX-005",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-VIKRAM-MENON",
+      "version": "1.0",
+      "created_at": "2026-10-06T09:00:00Z",
+      "updated_at": "2026-10-06T09:00:00Z",
+      "related_ids": [
+        "SOP-REL-04",
+        "RSK-PHX-06"
+      ],
+      "question": "Who approves production deployments and how long does it take?",
+      "answer": "Vikram Menon (Tech Lead) under SOP-REL-04, within 24 hours. Deploy in the Tuesday/Thursday windows and raise requests by Wednesday noon for Thursday.",
+      "origin": "TEAM_QA",
+      "approved_by_id": "EMP-VIKRAM-MENON",
+      "approved_on": "2026-10-06",
+      "tags": [
+        "release"
+      ]
+    },
+    {
+      "id": "KB-PHX-006",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_KB",
+        "document_id": "KB-PHX-006",
+        "title": "How do I recover ingestion after an event-stream checkpoint reset?",
+        "locator": "sim://kb/phoenix/kb-entries/KB-PHX-006"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "kb.entries",
+        "summary_id": "SUM-KB-PHX-006",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-VIKRAM-MENON",
+      "version": "1.0",
+      "created_at": "2026-08-20T09:00:00Z",
+      "updated_at": "2026-08-20T09:00:00Z",
+      "related_ids": [
+        "INC-PHX-2026-001",
+        "SOP-ING-01"
+      ],
+      "question": "How do I recover ingestion after an event-stream checkpoint reset?",
+      "answer": "Restart the consumers; expect up to 7 days of replay. Silver deduplication handles duplicates; watch bronze storage and consumer lag alerts.",
+      "origin": "INCIDENT_REVIEW",
+      "approved_by_id": "EMP-VIKRAM-MENON",
+      "approved_on": "2026-08-20",
+      "tags": [
+        "ingestion",
+        "incident"
+      ]
+    },
+    {
+      "id": "KB-PHX-007",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_KB",
+        "document_id": "KB-PHX-007",
+        "title": "How do I add a new feature to the feature store?",
+        "locator": "sim://kb/phoenix/kb-entries/KB-PHX-007"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "kb.entries",
+        "summary_id": "SUM-KB-PHX-007",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-VIKRAM-MENON",
+      "version": "1.0",
+      "created_at": "2026-10-14T09:00:00Z",
+      "updated_at": "2026-10-14T09:00:00Z",
+      "related_ids": [
+        "WIKI-PHX-06",
+        "TR-PHX-KT-05"
+      ],
+      "question": "How do I add a new feature to the feature store?",
+      "answer": "Define it with point-in-time semantics on event time, add a unit test with a leakage check, register it via the feature definition PR, and document it in the feature wiki.",
+      "origin": "KT_SESSION",
+      "approved_by_id": "EMP-VIKRAM-MENON",
+      "approved_on": "2026-10-14",
+      "tags": [
+        "features"
+      ]
+    },
+    {
+      "id": "KB-PHX-008",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_KB",
+        "document_id": "KB-PHX-008",
+        "title": "How is a model promoted to production?",
+        "locator": "sim://kb/phoenix/kb-entries/KB-PHX-008"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "kb.entries",
+        "summary_id": "SUM-KB-PHX-008",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-VIKRAM-MENON",
+      "version": "1.0",
+      "created_at": "2026-10-14T09:00:00Z",
+      "updated_at": "2026-10-14T09:00:00Z",
+      "related_ids": [
+        "SOP-ML-01",
+        "POL-ML-04"
+      ],
+      "question": "How is a model promoted to production?",
+      "answer": "Only through the promotion pipeline: it checks the model card and champion/challenger results, then requests Tech Lead approval under POL-ML-04. UI promotion is disabled.",
+      "origin": "KT_SESSION",
+      "approved_by_id": "EMP-VIKRAM-MENON",
+      "approved_on": "2026-10-14",
+      "tags": [
+        "model",
+        "governance"
+      ]
+    },
+    {
+      "id": "KB-PHX-009",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_KB",
+        "document_id": "KB-PHX-009",
+        "title": "A drift alert fired. What do I check first?",
+        "locator": "sim://kb/phoenix/kb-entries/KB-PHX-009"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "kb.entries",
+        "summary_id": "SUM-KB-PHX-009",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-VIKRAM-MENON",
+      "version": "1.0",
+      "created_at": "2026-11-10T09:00:00Z",
+      "updated_at": "2026-11-10T09:00:00Z",
+      "related_ids": [
+        "INC-PHX-2026-003",
+        "SOP-ML-02"
+      ],
+      "question": "A drift alert fired. What do I check first?",
+      "answer": "Check data freshness for the affected features. Late upstream data commonly looks like drift. Only open a retraining ticket if PSI exceeds 0.3 on a top-five feature after freshness is confirmed.",
+      "origin": "INCIDENT_REVIEW",
+      "approved_by_id": "EMP-VIKRAM-MENON",
+      "approved_on": "2026-11-10",
+      "tags": [
+        "monitoring"
+      ]
+    },
+    {
+      "id": "KB-PHX-010",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_KB",
+        "document_id": "KB-PHX-010",
+        "title": "What is the difference between tokenisation, pseudonymisation and anonymisation in Phoenix?",
+        "locator": "sim://kb/phoenix/kb-entries/KB-PHX-010"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "kb.entries",
+        "summary_id": "SUM-KB-PHX-010",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-VIKRAM-MENON",
+      "version": "1.0",
+      "created_at": "2026-09-30T09:00:00Z",
+      "updated_at": "2026-09-30T09:00:00Z",
+      "related_ids": [
+        "POL-EXP-09",
+        "GLS-PHX-13",
+        "GLS-PHX-15"
+      ],
+      "question": "What is the difference between tokenisation, pseudonymisation and anonymisation in Phoenix?",
+      "answer": "Tokenised and pseudonymised data is still personal data, because re-identification is possible in the EU, so transfer rules still apply. Anonymised data cannot be re-identified. Phoenix does not anonymise churn features, because joins are needed.",
+      "origin": "TEAM_QA",
+      "approved_by_id": "EMP-VIKRAM-MENON",
+      "approved_on": "2026-09-30",
+      "tags": [
+        "pii",
+        "compliance"
+      ]
+    },
+    {
+      "id": "KB-PHX-011",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_KB",
+        "document_id": "KB-PHX-011",
+        "title": "How do I run the data-quality suite locally?",
+        "locator": "sim://kb/phoenix/kb-entries/KB-PHX-011"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "kb.entries",
+        "summary_id": "SUM-KB-PHX-011",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-VIKRAM-MENON",
+      "version": "1.0",
+      "created_at": "2026-12-03T09:00:00Z",
+      "updated_at": "2026-12-03T09:00:00Z",
+      "related_ids": [
+        "TR-PHX-KT-04"
+      ],
+      "question": "How do I run the data-quality suite locally?",
+      "answer": "Use the dq-run make target against the synthetic sample dataset; never point it at test or production data from a laptop.",
+      "origin": "KT_SESSION",
+      "approved_by_id": "EMP-VIKRAM-MENON",
+      "approved_on": "2026-12-03",
+      "tags": [
+        "dq",
+        "onboarding"
+      ]
+    },
+    {
+      "id": "KB-PHX-012",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_KB",
+        "document_id": "KB-PHX-012",
+        "title": "Why do usage freshness checks fail around midnight?",
+        "locator": "sim://kb/phoenix/kb-entries/KB-PHX-012"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "kb.entries",
+        "summary_id": "SUM-KB-PHX-012",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-VIKRAM-MENON",
+      "version": "1.0",
+      "created_at": "2026-11-25T09:00:00Z",
+      "updated_at": "2026-11-25T09:00:00Z",
+      "related_ids": [
+        "WI-4016",
+        "SOP-DQ-01"
+      ],
+      "question": "Why do usage freshness checks fail around midnight?",
+      "answer": "Usage is aggregated on IST day boundaries while freshness rules evaluate in UTC. Convert schedules to UTC before setting thresholds (see bug 4016).",
+      "origin": "TEAM_QA",
+      "approved_by_id": "EMP-VIKRAM-MENON",
+      "approved_on": "2026-11-25",
+      "tags": [
+        "dq",
+        "timezone"
+      ]
+    },
+    {
+      "id": "KB-PHX-013",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_KB",
+        "document_id": "KB-PHX-013",
+        "title": "What happens to billing files that arrive late?",
+        "locator": "sim://kb/phoenix/kb-entries/KB-PHX-013"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "kb.entries",
+        "summary_id": "SUM-KB-PHX-013",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-VIKRAM-MENON",
+      "version": "1.0",
+      "created_at": "2026-11-10T09:00:00Z",
+      "updated_at": "2026-11-10T09:00:00Z",
+      "related_ids": [
+        "INC-PHX-2026-006",
+        "WI-4009"
+      ],
+      "question": "What happens to billing files that arrive late?",
+      "answer": "The 06:00 IST catch-up run loads them automatically. Do not trigger manual loads.",
+      "origin": "INCIDENT_REVIEW",
+      "approved_by_id": "EMP-VIKRAM-MENON",
+      "approved_on": "2026-11-10",
+      "tags": [
+        "billing"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1314 @@
+{
+  "collection": "raci",
+  "synthetic": true,
+  "notice": "SYNTHETIC DEMO DATA. All people, projects, systems, policies and documents are fictional and created for the ProjectPulse prototype. This is not real corporate information, policy or legal guidance.",
+  "records": [
+    {
+      "id": "RACI-PHX-01",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "RACI-PHX-01",
+        "title": "Sprint planning and goal setting",
+        "locator": "sim://manifest/phoenix/raci/RACI-PHX-01"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "raci",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DL",
+      "owner_id": "EMP-ARJUN-DESAI",
+      "version": "2.0",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-11-02T09:00:00Z",
+      "related_ids": [],
+      "activity": "Sprint planning and goal setting",
+      "phase": "Plan",
+      "assignments": [
+        {
+          "letter": "A",
+          "role_id": "ROLE-DL",
+          "employee_id": "EMP-ARJUN-DESAI"
+        },
+        {
+          "letter": "R",
+          "role_id": "ROLE-DL",
+          "employee_id": "EMP-ARJUN-DESAI"
+        },
+        {
+          "letter": "R",
+          "role_id": "ROLE-PO",
+          "employee_id": "EMP-SOFIA-ALMEIDA"
+        },
+        {
+          "letter": "C",
+          "role_id": "ROLE-TL",
+          "employee_id": "EMP-VIKRAM-MENON"
+        },
+        {
+          "letter": "C",
+          "role_id": "ROLE-PA",
+          "employee_id": "EMP-MEERA-IYER"
+        },
+        {
+          "letter": "I",
+          "role_id": "ROLE-FL",
+          "employee_id": "EMP-HELEN-BROOKS"
+        }
+      ]
+    },
+    {
+      "id": "RACI-PHX-02",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "RACI-PHX-02",
+        "title": "Backlog prioritisation",
+        "locator": "sim://manifest/phoenix/raci/RACI-PHX-02"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "raci",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DL",
+      "owner_id": "EMP-ARJUN-DESAI",
+      "version": "2.0",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-11-02T09:00:00Z",
+      "related_ids": [],
+      "activity": "Backlog prioritisation",
+      "phase": "Plan",
+      "assignments": [
+        {
+          "letter": "A",
+          "role_id": "ROLE-PO",
+          "employee_id": "EMP-SOFIA-ALMEIDA"
+        },
+        {
+          "letter": "R",
+          "role_id": "ROLE-PO",
+          "employee_id": "EMP-SOFIA-ALMEIDA"
+        },
+        {
+          "letter": "C",
+          "role_id": "ROLE-DL",
+          "employee_id": "EMP-ARJUN-DESAI"
+        },
+        {
+          "letter": "C",
+          "role_id": "ROLE-TL",
+          "employee_id": "EMP-VIKRAM-MENON"
+        },
+        {
+          "letter": "I",
+          "role_id": "ROLE-PA",
+          "employee_id": "EMP-MEERA-IYER"
+        }
+      ]
+    },
+    {
+      "id": "RACI-PHX-03",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "RACI-PHX-03",
+        "title": "Solution architecture design",
+        "locator": "sim://manifest/phoenix/raci/RACI-PHX-03"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "raci",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DL",
+      "owner_id": "EMP-ARJUN-DESAI",
+      "version": "2.0",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-11-02T09:00:00Z",
+      "related_ids": [],
+      "activity": "Solution architecture design",
+      "phase": "Design",
+      "assignments": [
+        {
+          "letter": "A",
+          "role_id": "ROLE-PA",
+          "employee_id": "EMP-MEERA-IYER"
+        },
+        {
+          "letter": "R",
+          "role_id": "ROLE-PA",
+          "employee_id": "EMP-MEERA-IYER"
+        },
+        {
+          "letter": "C",
+          "role_id": "ROLE-TL",
+          "employee_id": "EMP-VIKRAM-MENON"
+        },
+        {
+          "letter": "C",
+          "role_id": "ROLE-DE",
+          "employee_id": "EMP-PRIYA-NAIR"
+        },
+        {
+          "letter": "C",
+          "role_id": "ROLE-DS",
+          "employee_id": "EMP-RAHUL-SHARMA"
+        },
+        {
+          "letter": "I",
+          "role_id": "ROLE-DL",
+          "employee_id": "EMP-ARJUN-DESAI"
+        }
+      ]
+    },
+    {
+      "id": "RACI-PHX-04",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "RACI-PHX-04",
+        "title": "Architecture decision records",
+        "locator": "sim://manifest/phoenix/raci/RACI-PHX-04"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "raci",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DL",
+      "owner_id": "EMP-ARJUN-DESAI",
+      "version": "2.0",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-11-02T09:00:00Z",
+      "related_ids": [],
+      "activity": "Architecture decision records",
+      "phase": "Design",
+      "assignments": [
+        {
+          "letter": "A",
+          "role_id": "ROLE-PA",
+          "employee_id": "EMP-MEERA-IYER"
+        },
+        {
+          "letter": "R",
+          "role_id": "ROLE-PA",
+          "employee_id": "EMP-MEERA-IYER"
+        },
+        {
+          "letter": "R",
+          "role_id": "ROLE-TL",
+          "employee_id": "EMP-VIKRAM-MENON"
+        },
+        {
+          "letter": "C",
+          "role_id": "ROLE-DE",
+          "employee_id": "EMP-PRIYA-NAIR"
+        },
+        {
+          "letter": "C",
+          "role_id": "ROLE-DS",
+          "employee_id": "EMP-RAHUL-SHARMA"
+        },
+        {
+          "letter": "I",
+          "role_id": "ROLE-DL",
+          "employee_id": "EMP-ARJUN-DESAI"
+        },
+        {
+          "letter": "I",
+          "role_id": "ROLE-PO",
+          "employee_id": "EMP-SOFIA-ALMEIDA"
+        }
+      ]
+    },
+    {
+      "id": "RACI-PHX-05",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "RACI-PHX-05",
+        "title": "Data contract definition",
+        "locator": "sim://manifest/phoenix/raci/RACI-PHX-05"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "raci",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DL",
+      "owner_id": "EMP-ARJUN-DESAI",
+      "version": "2.0",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-11-02T09:00:00Z",
+      "related_ids": [],
+      "activity": "Data contract definition",
+      "phase": "Design",
+      "assignments": [
+        {
+          "letter": "A",
+          "role_id": "ROLE-TL",
+          "employee_id": "EMP-VIKRAM-MENON"
+        },
+        {
+          "letter": "R",
+          "role_id": "ROLE-DE",
+          "employee_id": "EMP-PRIYA-NAIR"
+        },
+        {
+          "letter": "C",
+          "role_id": "ROLE-CO",
+          "employee_id": "EMP-ANANYA-RAO"
+        },
+        {
+          "letter": "C",
+          "role_id": "ROLE-DS",
+          "employee_id": "EMP-RAHUL-SHARMA"
+        },
+        {
+          "letter": "I",
+          "role_id": "ROLE-PO",
+          "employee_id": "EMP-SOFIA-ALMEIDA"
+        }
+      ]
+    },
+    {
+      "id": "RACI-PHX-06",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "RACI-PHX-06",
+        "title": "Ingestion pipeline build and operation",
+        "locator": "sim://manifest/phoenix/raci/RACI-PHX-06"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "raci",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DL",
+      "owner_id": "EMP-ARJUN-DESAI",
+      "version": "2.0",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-11-02T09:00:00Z",
+      "related_ids": [],
+      "activity": "Ingestion pipeline build and operation",
+      "phase": "Build",
+      "assignments": [
+        {
+          "letter": "A",
+          "role_id": "ROLE-TL",
+          "employee_id": "EMP-VIKRAM-MENON"
+        },
+        {
+          "letter": "R",
+          "role_id": "ROLE-DE",
+          "employee_id": "EMP-PRIYA-NAIR"
+        },
+        {
+          "letter": "R",
+          "role_id": "ROLE-DE",
+          "employee_id": "EMP-NIKHIL-JOSHI"
+        },
+        {
+          "letter": "C",
+          "role_id": "ROLE-PA",
+          "employee_id": "EMP-MEERA-IYER"
+        },
+        {
+          "letter": "C",
+          "role_id": "ROLE-DE",
+          "employee_id": "EMP-RAVI-KULKARNI"
+        },
+        {
+          "letter": "I",
+          "role_id": "ROLE-DL",
+          "employee_id": "EMP-ARJUN-DESAI"
+        }
+      ]
+    },
+    {
+      "id": "RACI-PHX-07",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "RACI-PHX-07",
+        "title": "Data quality rule changes",
+        "locator": "sim://manifest/phoenix/raci/RACI-PHX-07"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "raci",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DL",
+      "owner_id": "EMP-ARJUN-DESAI",
+      "version": "2.0",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-11-02T09:00:00Z",
+      "related_ids": [
+        "SOP-DQ-01"
+      ],
+      "activity": "Data quality rule changes",
+      "phase": "Build",
+      "assignments": [
+        {
+          "letter": "A",
+          "role_id": "ROLE-TL",
+          "employee_id": "EMP-VIKRAM-MENON"
+        },
+        {
+          "letter": "R",
+          "role_id": "ROLE-DE",
+          "employee_id": "EMP-RAVI-KULKARNI"
+        },
+        {
+          "letter": "C",
+          "role_id": "ROLE-DE",
+          "employee_id": "EMP-PRIYA-NAIR"
+        },
+        {
+          "letter": "I",
+          "role_id": "ROLE-PO",
+          "employee_id": "EMP-SOFIA-ALMEIDA"
+        }
+      ]
+    },
+    {
+      "id": "RACI-PHX-08",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "RACI-PHX-08",
+        "title": "PII tokenisation implementation",
+        "locator": "sim://manifest/phoenix/raci/RACI-PHX-08"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "raci",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DL",
+      "owner_id": "EMP-ARJUN-DESAI",
+      "version": "2.0",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-11-02T09:00:00Z",
+      "related_ids": [
+        "SOP-PII-01",
+        "ADR-PHX-004"
+      ],
+      "activity": "PII tokenisation implementation",
+      "phase": "Build",
+      "assignments": [
+        {
+          "letter": "A",
+          "role_id": "ROLE-TL",
+          "employee_id": "EMP-VIKRAM-MENON"
+        },
+        {
+          "letter": "R",
+          "role_id": "ROLE-DE",
+          "employee_id": "EMP-PRIYA-NAIR"
+        },
+        {
+          "letter": "C",
+          "role_id": "ROLE-CO",
+          "employee_id": "EMP-ANANYA-RAO"
+        },
+        {
+          "letter": "C",
+          "role_id": "ROLE-PA",
+          "employee_id": "EMP-MEERA-IYER"
+        },
+        {
+          "letter": "I",
+          "role_id": "ROLE-DL",
+          "employee_id": "EMP-ARJUN-DESAI"
+        }
+      ]
+    },
+    {
+      "id": "RACI-PHX-09",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "RACI-PHX-09",
+        "title": "Cross-border data transfer approval",
+        "locator": "sim://manifest/phoenix/raci/RACI-PHX-09"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "raci",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DL",
+      "owner_id": "EMP-ARJUN-DESAI",
+      "version": "2.0",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-11-02T09:00:00Z",
+      "related_ids": [
+        "POL-EXP-09",
+        "SOP-EXP-01"
+      ],
+      "activity": "Cross-border data transfer approval",
+      "phase": "Govern",
+      "assignments": [
+        {
+          "letter": "A",
+          "role_id": "ROLE-CO",
+          "employee_id": "EMP-ANANYA-RAO"
+        },
+        {
+          "letter": "R",
+          "role_id": "ROLE-CO",
+          "employee_id": "EMP-ANANYA-RAO"
+        },
+        {
+          "letter": "C",
+          "role_id": "ROLE-TL",
+          "employee_id": "EMP-VIKRAM-MENON"
+        },
+        {
+          "letter": "C",
+          "role_id": "ROLE-DE",
+          "employee_id": "EMP-PRIYA-NAIR"
+        },
+        {
+          "letter": "I",
+          "role_id": "ROLE-DL",
+          "employee_id": "EMP-ARJUN-DESAI"
+        },
+        {
+          "letter": "I",
+          "role_id": "ROLE-PO",
+          "employee_id": "EMP-SOFIA-ALMEIDA"
+        }
+      ]
+    },
+    {
+      "id": "RACI-PHX-10",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "RACI-PHX-10",
+        "title": "Feature engineering",
+        "locator": "sim://manifest/phoenix/raci/RACI-PHX-10"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "raci",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DL",
+      "owner_id": "EMP-ARJUN-DESAI",
+      "version": "2.0",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-11-02T09:00:00Z",
+      "related_ids": [],
+      "activity": "Feature engineering",
+      "phase": "Build",
+      "assignments": [
+        {
+          "letter": "A",
+          "role_id": "ROLE-TL",
+          "employee_id": "EMP-VIKRAM-MENON"
+        },
+        {
+          "letter": "R",
+          "role_id": "ROLE-DS",
+          "employee_id": "EMP-CHEN-WEI"
+        },
+        {
+          "letter": "C",
+          "role_id": "ROLE-DS",
+          "employee_id": "EMP-RAHUL-SHARMA"
+        },
+        {
+          "letter": "C",
+          "role_id": "ROLE-DE",
+          "employee_id": "EMP-PRIYA-NAIR"
+        },
+        {
+          "letter": "I",
+          "role_id": "ROLE-PA",
+          "employee_id": "EMP-MEERA-IYER"
+        }
+      ]
+    },
+    {
+      "id": "RACI-PHX-11",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "RACI-PHX-11",
+        "title": "Model training and evaluation",
+        "locator": "sim://manifest/phoenix/raci/RACI-PHX-11"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "raci",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DL",
+      "owner_id": "EMP-ARJUN-DESAI",
+      "version": "2.0",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-11-02T09:00:00Z",
+      "related_ids": [],
+      "activity": "Model training and evaluation",
+      "phase": "Build",
+      "assignments": [
+        {
+          "letter": "A",
+          "role_id": "ROLE-DS",
+          "employee_id": "EMP-RAHUL-SHARMA"
+        },
+        {
+          "letter": "R",
+          "role_id": "ROLE-DS",
+          "employee_id": "EMP-RAHUL-SHARMA"
+        },
+        {
+          "letter": "R",
+          "role_id": "ROLE-DS",
+          "employee_id": "EMP-CHEN-WEI"
+        },
+        {
+          "letter": "C",
+          "role_id": "ROLE-DS",
+          "employee_id": "EMP-FATIMA-ZAHRA"
+        },
+        {
+          "letter": "C",
+          "role_id": "ROLE-TL",
+          "employee_id": "EMP-VIKRAM-MENON"
+        },
+        {
+          "letter": "I",
+          "role_id": "ROLE-PO",
+          "employee_id": "EMP-SOFIA-ALMEIDA"
+        }
+      ]
+    },
+    {
+      "id": "RACI-PHX-12",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "RACI-PHX-12",
+        "title": "Model promotion to production",
+        "locator": "sim://manifest/phoenix/raci/RACI-PHX-12"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "raci",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DL",
+      "owner_id": "EMP-ARJUN-DESAI",
+      "version": "2.0",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-11-02T09:00:00Z",
+      "related_ids": [
+        "SOP-ML-01",
+        "POL-ML-04"
+      ],
+      "activity": "Model promotion to production",
+      "phase": "Release",
+      "assignments": [
+        {
+          "letter": "A",
+          "role_id": "ROLE-TL",
+          "employee_id": "EMP-VIKRAM-MENON"
+        },
+        {
+          "letter": "R",
+          "role_id": "ROLE-DS",
+          "employee_id": "EMP-FATIMA-ZAHRA"
+        },
+        {
+          "letter": "C",
+          "role_id": "ROLE-DS",
+          "employee_id": "EMP-RAHUL-SHARMA"
+        },
+        {
+          "letter": "I",
+          "role_id": "ROLE-DL",
+          "employee_id": "EMP-ARJUN-DESAI"
+        },
+        {
+          "letter": "I",
+          "role_id": "ROLE-PO",
+          "employee_id": "EMP-SOFIA-ALMEIDA"
+        }
+      ]
+    },
+    {
+      "id": "RACI-PHX-13",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "RACI-PHX-13",
+        "title": "Code review and merge",
+        "locator": "sim://manifest/phoenix/raci/RACI-PHX-13"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "raci",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DL",
+      "owner_id": "EMP-ARJUN-DESAI",
+      "version": "2.0",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-11-02T09:00:00Z",
+      "related_ids": [],
+      "activity": "Code review and merge",
+      "phase": "Build",
+      "assignments": [
+        {
+          "letter": "A",
+          "role_id": "ROLE-TL",
+          "employee_id": "EMP-VIKRAM-MENON"
+        },
+        {
+          "letter": "R",
+          "role_id": "ROLE-FSD",
+          "employee_id": "EMP-TOM-WHITAKER"
+        },
+        {
+          "letter": "R",
+          "role_id": "ROLE-DE",
+          "employee_id": "EMP-PRIYA-NAIR"
+        },
+        {
+          "letter": "C",
+          "role_id": "ROLE-PA",
+          "employee_id": "EMP-MEERA-IYER"
+        },
+        {
+          "letter": "I",
+          "role_id": "ROLE-DL",
+          "employee_id": "EMP-ARJUN-DESAI"
+        }
+      ]
+    },
+    {
+      "id": "RACI-PHX-14",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "RACI-PHX-14",
+        "title": "Dashboard UX design",
+        "locator": "sim://manifest/phoenix/raci/RACI-PHX-14"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "raci",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DL",
+      "owner_id": "EMP-ARJUN-DESAI",
+      "version": "2.0",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-11-02T09:00:00Z",
+      "related_ids": [],
+      "activity": "Dashboard UX design",
+      "phase": "Design",
+      "assignments": [
+        {
+          "letter": "A",
+          "role_id": "ROLE-PO",
+          "employee_id": "EMP-SOFIA-ALMEIDA"
+        },
+        {
+          "letter": "R",
+          "role_id": "ROLE-UX",
+          "employee_id": "EMP-LENA-FISCHER"
+        },
+        {
+          "letter": "C",
+          "role_id": "ROLE-FSD",
+          "employee_id": "EMP-GRACE-MENSAH"
+        },
+        {
+          "letter": "I",
+          "role_id": "ROLE-DL",
+          "employee_id": "EMP-ARJUN-DESAI"
+        }
+      ]
+    },
+    {
+      "id": "RACI-PHX-15",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "RACI-PHX-15",
+        "title": "Churn API and dashboard development",
+        "locator": "sim://manifest/phoenix/raci/RACI-PHX-15"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "raci",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DL",
+      "owner_id": "EMP-ARJUN-DESAI",
+      "version": "2.0",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-11-02T09:00:00Z",
+      "related_ids": [],
+      "activity": "Churn API and dashboard development",
+      "phase": "Build",
+      "assignments": [
+        {
+          "letter": "A",
+          "role_id": "ROLE-TL",
+          "employee_id": "EMP-VIKRAM-MENON"
+        },
+        {
+          "letter": "R",
+          "role_id": "ROLE-FSD",
+          "employee_id": "EMP-TOM-WHITAKER"
+        },
+        {
+          "letter": "R",
+          "role_id": "ROLE-FSD",
+          "employee_id": "EMP-GRACE-MENSAH"
+        },
+        {
+          "letter": "C",
+          "role_id": "ROLE-UX",
+          "employee_id": "EMP-LENA-FISCHER"
+        },
+        {
+          "letter": "C",
+          "role_id": "ROLE-PA",
+          "employee_id": "EMP-MEERA-IYER"
+        },
+        {
+          "letter": "I",
+          "role_id": "ROLE-PO",
+          "employee_id": "EMP-SOFIA-ALMEIDA"
+        }
+      ]
+    },
+    {
+      "id": "RACI-PHX-16",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "RACI-PHX-16",
+        "title": "Production deployment approval",
+        "locator": "sim://manifest/phoenix/raci/RACI-PHX-16"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "raci",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DL",
+      "owner_id": "EMP-ARJUN-DESAI",
+      "version": "2.0",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-11-02T09:00:00Z",
+      "related_ids": [
+        "SOP-REL-04"
+      ],
+      "activity": "Production deployment approval",
+      "phase": "Release",
+      "assignments": [
+        {
+          "letter": "A",
+          "role_id": "ROLE-TL",
+          "employee_id": "EMP-VIKRAM-MENON"
+        },
+        {
+          "letter": "R",
+          "role_id": "ROLE-TL",
+          "employee_id": "EMP-VIKRAM-MENON"
+        },
+        {
+          "letter": "C",
+          "role_id": "ROLE-DL",
+          "employee_id": "EMP-ARJUN-DESAI"
+        },
+        {
+          "letter": "I",
+          "role_id": "ROLE-PO",
+          "employee_id": "EMP-SOFIA-ALMEIDA"
+        },
+        {
+          "letter": "I",
+          "role_id": "ROLE-CO",
+          "employee_id": "EMP-ANANYA-RAO"
+        }
+      ]
+    },
+    {
+      "id": "RACI-PHX-17",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "RACI-PHX-17",
+        "title": "Release communication",
+        "locator": "sim://manifest/phoenix/raci/RACI-PHX-17"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "raci",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DL",
+      "owner_id": "EMP-ARJUN-DESAI",
+      "version": "2.0",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-11-02T09:00:00Z",
+      "related_ids": [],
+      "activity": "Release communication",
+      "phase": "Release",
+      "assignments": [
+        {
+          "letter": "A",
+          "role_id": "ROLE-DL",
+          "employee_id": "EMP-ARJUN-DESAI"
+        },
+        {
+          "letter": "R",
+          "role_id": "ROLE-PO",
+          "employee_id": "EMP-SOFIA-ALMEIDA"
+        },
+        {
+          "letter": "C",
+          "role_id": "ROLE-TL",
+          "employee_id": "EMP-VIKRAM-MENON"
+        },
+        {
+          "letter": "I",
+          "role_id": "ROLE-FL",
+          "employee_id": "EMP-HELEN-BROOKS"
+        }
+      ]
+    },
+    {
+      "id": "RACI-PHX-18",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "RACI-PHX-18",
+        "title": "Incident response",
+        "locator": "sim://manifest/phoenix/raci/RACI-PHX-18"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "raci",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DL",
+      "owner_id": "EMP-ARJUN-DESAI",
+      "version": "2.0",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-11-02T09:00:00Z",
+      "related_ids": [
+        "SOP-INC-01"
+      ],
+      "activity": "Incident response",
+      "phase": "Operate",
+      "assignments": [
+        {
+          "letter": "A",
+          "role_id": "ROLE-TL",
+          "employee_id": "EMP-VIKRAM-MENON"
+        },
+        {
+          "letter": "R",
+          "role_id": "ROLE-DE",
+          "employee_id": "EMP-RAVI-KULKARNI"
+        },
+        {
+          "letter": "C",
+          "role_id": "ROLE-DS",
+          "employee_id": "EMP-FATIMA-ZAHRA"
+        },
+        {
+          "letter": "C",
+          "role_id": "ROLE-DE",
+          "employee_id": "EMP-PRIYA-NAIR"
+        },
+        {
+          "letter": "I",
+          "role_id": "ROLE-DL",
+          "employee_id": "EMP-ARJUN-DESAI"
+        },
+        {
+          "letter": "I",
+          "role_id": "ROLE-FL",
+          "employee_id": "EMP-HELEN-BROOKS"
+        }
+      ]
+    },
+    {
+      "id": "RACI-PHX-19",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "RACI-PHX-19",
+        "title": "Model monitoring and drift response",
+        "locator": "sim://manifest/phoenix/raci/RACI-PHX-19"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "raci",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DL",
+      "owner_id": "EMP-ARJUN-DESAI",
+      "version": "2.0",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-11-02T09:00:00Z",
+      "related_ids": [],
+      "activity": "Model monitoring and drift response",
+      "phase": "Operate",
+      "assignments": [
+        {
+          "letter": "A",
+          "role_id": "ROLE-TL",
+          "employee_id": "EMP-VIKRAM-MENON"
+        },
+        {
+          "letter": "R",
+          "role_id": "ROLE-DS",
+          "employee_id": "EMP-FATIMA-ZAHRA"
+        },
+        {
+          "letter": "C",
+          "role_id": "ROLE-DS",
+          "employee_id": "EMP-RAHUL-SHARMA"
+        },
+        {
+          "letter": "I",
+          "role_id": "ROLE-PO",
+          "employee_id": "EMP-SOFIA-ALMEIDA"
+        }
+      ]
+    },
+    {
+      "id": "RACI-PHX-20",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "RACI-PHX-20",
+        "title": "Environment access provisioning",
+        "locator": "sim://manifest/phoenix/raci/RACI-PHX-20"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "raci",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DL",
+      "owner_id": "EMP-ARJUN-DESAI",
+      "version": "2.0",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-11-02T09:00:00Z",
+      "related_ids": [
+        "SOP-ENV-01",
+        "SOP-ENV-02"
+      ],
+      "activity": "Environment access provisioning",
+      "phase": "Operate",
+      "assignments": [
+        {
+          "letter": "A",
+          "role_id": "ROLE-TL",
+          "employee_id": "EMP-VIKRAM-MENON"
+        },
+        {
+          "letter": "R",
+          "role_id": "ROLE-DE",
+          "employee_id": "EMP-RAVI-KULKARNI"
+        },
+        {
+          "letter": "C",
+          "role_id": "ROLE-CO",
+          "employee_id": "EMP-ANANYA-RAO"
+        },
+        {
+          "letter": "I",
+          "role_id": "ROLE-PM",
+          "employee_id": "EMP-DANIEL-OKAFOR"
+        }
+      ]
+    },
+    {
+      "id": "RACI-PHX-21",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "RACI-PHX-21",
+        "title": "New joiner onboarding",
+        "locator": "sim://manifest/phoenix/raci/RACI-PHX-21"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "raci",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DL",
+      "owner_id": "EMP-ARJUN-DESAI",
+      "version": "2.0",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-11-02T09:00:00Z",
+      "related_ids": [
+        "SOP-ONB-01"
+      ],
+      "activity": "New joiner onboarding",
+      "phase": "People",
+      "assignments": [
+        {
+          "letter": "A",
+          "role_id": "ROLE-PM",
+          "employee_id": "EMP-DANIEL-OKAFOR"
+        },
+        {
+          "letter": "R",
+          "role_id": "ROLE-TL",
+          "employee_id": "EMP-VIKRAM-MENON"
+        },
+        {
+          "letter": "R",
+          "role_id": "ROLE-DE",
+          "employee_id": "EMP-PRIYA-NAIR"
+        },
+        {
+          "letter": "C",
+          "role_id": "ROLE-DL",
+          "employee_id": "EMP-ARJUN-DESAI"
+        },
+        {
+          "letter": "I",
+          "role_id": "ROLE-FL",
+          "employee_id": "EMP-HELEN-BROOKS"
+        }
+      ]
+    },
+    {
+      "id": "RACI-PHX-22",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "RACI-PHX-22",
+        "title": "Knowledge-base approval",
+        "locator": "sim://manifest/phoenix/raci/RACI-PHX-22"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "raci",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DL",
+      "owner_id": "EMP-ARJUN-DESAI",
+      "version": "2.0",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-11-02T09:00:00Z",
+      "related_ids": [],
+      "activity": "Knowledge-base approval",
+      "phase": "Knowledge",
+      "assignments": [
+        {
+          "letter": "A",
+          "role_id": "ROLE-TL",
+          "employee_id": "EMP-VIKRAM-MENON"
+        },
+        {
+          "letter": "R",
+          "role_id": "ROLE-TL",
+          "employee_id": "EMP-VIKRAM-MENON"
+        },
+        {
+          "letter": "C",
+          "role_id": "ROLE-PA",
+          "employee_id": "EMP-MEERA-IYER"
+        },
+        {
+          "letter": "I",
+          "role_id": "ROLE-DL",
+          "employee_id": "EMP-ARJUN-DESAI"
+        }
+      ]
+    },
+    {
+      "id": "RACI-PHX-23",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "RACI-PHX-23",
+        "title": "Risk and issue management",
+        "locator": "sim://manifest/phoenix/raci/RACI-PHX-23"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "raci",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DL",
+      "owner_id": "EMP-ARJUN-DESAI",
+      "version": "2.0",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-11-02T09:00:00Z",
+      "related_ids": [],
+      "activity": "Risk and issue management",
+      "phase": "Govern",
+      "assignments": [
+        {
+          "letter": "A",
+          "role_id": "ROLE-DL",
+          "employee_id": "EMP-ARJUN-DESAI"
+        },
+        {
+          "letter": "R",
+          "role_id": "ROLE-DL",
+          "employee_id": "EMP-ARJUN-DESAI"
+        },
+        {
+          "letter": "C",
+          "role_id": "ROLE-TL",
+          "employee_id": "EMP-VIKRAM-MENON"
+        },
+        {
+          "letter": "C",
+          "role_id": "ROLE-CO",
+          "employee_id": "EMP-ANANYA-RAO"
+        },
+        {
+          "letter": "I",
+          "role_id": "ROLE-FL",
+          "employee_id": "EMP-HELEN-BROOKS"
+        },
+        {
+          "letter": "I",
+          "role_id": "ROLE-PO",
+          "employee_id": "EMP-SOFIA-ALMEIDA"
+        }
+      ]
+    },
+    {
+      "id": "RACI-PHX-24",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "RACI-PHX-24",
+        "title": "Portfolio status reporting",
+        "locator": "sim://manifest/phoenix/raci/RACI-PHX-24"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "raci",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DL",
+      "owner_id": "EMP-ARJUN-DESAI",
+      "version": "2.0",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-11-02T09:00:00Z",
+      "related_ids": [],
+      "activity": "Portfolio status reporting",
+      "phase": "Govern",
+      "assignments": [
+        {
+          "letter": "A",
+          "role_id": "ROLE-DL",
+          "employee_id": "EMP-ARJUN-DESAI"
+        },
+        {
+          "letter": "R",
+          "role_id": "ROLE-DL",
+          "employee_id": "EMP-ARJUN-DESAI"
+        },
+        {
+          "letter": "C",
+          "role_id": "ROLE-PO",
+          "employee_id": "EMP-SOFIA-ALMEIDA"
+        },
+        {
+          "letter": "I",
+          "role_id": "ROLE-FL",
+          "employee_id": "EMP-HELEN-BROOKS"
+        }
+      ]
+    }
+  ]
+}

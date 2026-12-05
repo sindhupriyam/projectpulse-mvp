@@ -1,0 +1,269 @@
+{
+  "collection": "manifest",
+  "synthetic": true,
+  "notice": "SYNTHETIC DEMO DATA. All people, projects, systems, policies and documents are fictional and created for the ProjectPulse prototype. This is not real corporate information, policy or legal guidance.",
+  "records": [
+    {
+      "id": "PRJ-PHX",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "PRJ-PHX",
+        "title": "Project Phoenix: Customer Churn Analytics",
+        "locator": "sim://manifest/phoenix/manifest/PRJ-PHX"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "project.overview",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DL",
+      "owner_id": "EMP-ARJUN-DESAI",
+      "version": "3.2",
+      "created_at": "2026-05-04T09:00:00Z",
+      "updated_at": "2026-11-30T09:00:00Z",
+      "related_ids": [],
+      "name": "Project Phoenix: Customer Churn Analytics",
+      "code": "PHX",
+      "command": "/pulse_project_1",
+      "slug": "phoenix",
+      "description": "Predicts which subscription customers are likely to churn in the next 90 days, so the retention team can make targeted offers. Ingests CRM, billing and product-usage data in the EU, tokenises EU personal data before it leaves the EU, engineers features in the IN analytics workspace, and serves churn scores through a batch feed, an API and a retention dashboard.",
+      "business_domain": "Customer analytics / retention",
+      "current_sprint_id": "SPR-PHX-14",
+      "provisioned_role_ids": [
+        "ROLE-DE",
+        "ROLE-DS",
+        "ROLE-FSD",
+        "ROLE-UX",
+        "ROLE-PA",
+        "ROLE-DL",
+        "ROLE-PO",
+        "ROLE-PM",
+        "ROLE-FL",
+        "ROLE-TL",
+        "ROLE-CO"
+      ],
+      "memberships": [
+        {
+          "employee_id": "EMP-KARTHIK-S",
+          "role_id": "ROLE-DE",
+          "joined_on": "2026-11-30",
+          "is_new_joiner": true
+        },
+        {
+          "employee_id": "EMP-PRIYA-NAIR",
+          "role_id": "ROLE-DE",
+          "joined_on": "2026-05-04",
+          "is_new_joiner": false
+        },
+        {
+          "employee_id": "EMP-RAHUL-SHARMA",
+          "role_id": "ROLE-DS",
+          "joined_on": "2026-05-04",
+          "is_new_joiner": false
+        },
+        {
+          "employee_id": "EMP-VIKRAM-MENON",
+          "role_id": "ROLE-TL",
+          "joined_on": "2026-05-04",
+          "is_new_joiner": false
+        },
+        {
+          "employee_id": "EMP-ANANYA-RAO",
+          "role_id": "ROLE-CO",
+          "joined_on": "2026-05-04",
+          "is_new_joiner": false
+        },
+        {
+          "employee_id": "EMP-MEERA-IYER",
+          "role_id": "ROLE-PA",
+          "joined_on": "2026-05-04",
+          "is_new_joiner": false
+        },
+        {
+          "employee_id": "EMP-ARJUN-DESAI",
+          "role_id": "ROLE-DL",
+          "joined_on": "2026-05-04",
+          "is_new_joiner": false
+        },
+        {
+          "employee_id": "EMP-SOFIA-ALMEIDA",
+          "role_id": "ROLE-PO",
+          "joined_on": "2026-05-04",
+          "is_new_joiner": false
+        },
+        {
+          "employee_id": "EMP-DANIEL-OKAFOR",
+          "role_id": "ROLE-PM",
+          "joined_on": "2026-05-04",
+          "is_new_joiner": false
+        },
+        {
+          "employee_id": "EMP-HELEN-BROOKS",
+          "role_id": "ROLE-FL",
+          "joined_on": "2026-05-04",
+          "is_new_joiner": false
+        },
+        {
+          "employee_id": "EMP-TOM-WHITAKER",
+          "role_id": "ROLE-FSD",
+          "joined_on": "2026-05-04",
+          "is_new_joiner": false
+        },
+        {
+          "employee_id": "EMP-LENA-FISCHER",
+          "role_id": "ROLE-UX",
+          "joined_on": "2026-05-04",
+          "is_new_joiner": false
+        },
+        {
+          "employee_id": "EMP-NIKHIL-JOSHI",
+          "role_id": "ROLE-DE",
+          "joined_on": "2026-05-04",
+          "is_new_joiner": false
+        },
+        {
+          "employee_id": "EMP-FATIMA-ZAHRA",
+          "role_id": "ROLE-DS",
+          "joined_on": "2026-06-15",
+          "is_new_joiner": false
+        },
+        {
+          "employee_id": "EMP-OLIVER-GRANT",
+          "role_id": "ROLE-DE",
+          "joined_on": "2026-07-06",
+          "is_new_joiner": false
+        },
+        {
+          "employee_id": "EMP-CHEN-WEI",
+          "role_id": "ROLE-DS",
+          "joined_on": "2026-06-15",
+          "is_new_joiner": false
+        },
+        {
+          "employee_id": "EMP-GRACE-MENSAH",
+          "role_id": "ROLE-FSD",
+          "joined_on": "2026-05-04",
+          "is_new_joiner": false
+        },
+        {
+          "employee_id": "EMP-RAVI-KULKARNI",
+          "role_id": "ROLE-DE",
+          "joined_on": "2026-05-04",
+          "is_new_joiner": false
+        }
+      ],
+      "governance": [
+        {
+          "id": "AUTH-PHX-PROD-DEPLOY",
+          "approval_type": "PRODUCTION_DEPLOYMENT",
+          "approver_id": "EMP-VIKRAM-MENON",
+          "approver_role_id": "ROLE-TL",
+          "sla_hours": 24,
+          "reference_id": "SOP-REL-04",
+          "scope": "All production deployments of Phoenix pipelines, models, API and dashboard."
+        },
+        {
+          "id": "AUTH-PHX-EU-PII",
+          "approval_type": "CROSS_BORDER_EU_PII",
+          "approver_id": "EMP-ANANYA-RAO",
+          "approver_role_id": "ROLE-CO",
+          "sla_hours": 48,
+          "reference_id": "POL-EXP-09",
+          "scope": "Any transfer of EU-origin Restricted-PII (tier T3) outside the EU region."
+        },
+        {
+          "id": "AUTH-PHX-UK-PII",
+          "approval_type": "CROSS_BORDER_UK_PERSONAL_DATA",
+          "approver_id": "EMP-ANANYA-RAO",
+          "approver_role_id": "ROLE-CO",
+          "sla_hours": 48,
+          "reference_id": "POL-EXP-05",
+          "scope": "Any transfer of UK-origin Restricted-PII (tier T3) outside the UK region."
+        },
+        {
+          "id": "AUTH-PHX-CONF",
+          "approval_type": "CROSS_BORDER_CONFIDENTIAL",
+          "approver_id": "EMP-ANANYA-RAO",
+          "approver_role_id": "ROLE-CO",
+          "sla_hours": 24,
+          "reference_id": "POL-EXP-03",
+          "scope": "Confidential (T2) transfers involving IN or US, and IN-origin T3 transfers."
+        },
+        {
+          "id": "AUTH-PHX-MODEL",
+          "approval_type": "MODEL_PROMOTION",
+          "approver_id": "EMP-VIKRAM-MENON",
+          "approver_role_id": "ROLE-TL",
+          "sla_hours": 24,
+          "reference_id": "POL-ML-04",
+          "scope": "Promotion of a churn model version to the Production registry stage."
+        }
+      ],
+      "integrations": [
+        {
+          "source_system": "SHAREPOINT",
+          "mode": "simulated",
+          "simulated_container": "sim://sharepoint/phoenix/site",
+          "description": "Simulated SharePoint site: SOPs, policies, onboarding, risk register, glossary, incident reviews."
+        },
+        {
+          "source_system": "AZURE_DEVOPS",
+          "mode": "mock",
+          "simulated_container": "sim://ado/phoenix/project",
+          "description": "Mock Azure DevOps project 'Phoenix': work items, iterations, wiki, data contracts, releases. Live adapter optional (Phase 8)."
+        },
+        {
+          "source_system": "TEAMS",
+          "mode": "simulated",
+          "simulated_container": "sim://teams/phoenix/kt-channel",
+          "description": "Simulated Teams channel: KT session transcripts and knowledge-gap replies."
+        },
+        {
+          "source_system": "PROJECT_MANIFEST",
+          "mode": "local",
+          "simulated_container": "sim://manifest/phoenix/manifest",
+          "description": "Project manifest: membership, governance, RACI and export rules."
+        },
+        {
+          "source_system": "PROJECT_KB",
+          "mode": "local",
+          "simulated_container": "sim://kb/phoenix/kb",
+          "description": "Approved project knowledge-base entries."
+        }
+      ],
+      "data_tiers": [
+        {
+          "id": "T0",
+          "name": "Public",
+          "description": "Approved for public release (e.g. published product names)."
+        },
+        {
+          "id": "T1",
+          "name": "Internal",
+          "description": "Internal operational data with no personal or commercial sensitivity."
+        },
+        {
+          "id": "T2",
+          "name": "Confidential",
+          "description": "Commercially sensitive data (pricing, revenue, aggregated customer metrics)."
+        },
+        {
+          "id": "T3",
+          "name": "Restricted-PII",
+          "description": "Customer personal data: names, emails, phone numbers, postcodes and direct identifiers."
+        }
+      ],
+      "regions": [
+        "EU",
+        "UK",
+        "IN",
+        "US"
+      ],
+      "disclaimer": "Synthetic demo project. Fictional data, people and policies."
+    }
+  ]
+}

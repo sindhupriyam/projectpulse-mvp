@@ -1,0 +1,579 @@
+{
+  "collection": "summaries",
+  "synthetic": true,
+  "notice": "SYNTHETIC DEMO DATA. All people, projects, systems, policies and documents are fictional and created for the ProjectPulse prototype. This is not real corporate information, policy or legal guidance.",
+  "records": [
+    {
+      "id": "SUM-SOP-ORN-GEN-01",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "SOP-ORN-GEN-01",
+        "title": "Summary: Orion Delivery Lifecycle",
+        "locator": "sim://sharepoint/orion/sops/SOP-ORN-GEN-01#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sop.general",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DL",
+      "owner_id": "EMP-LAURA-BIANCHI",
+      "version": "1.0",
+      "created_at": "2026-02-09T09:00:00Z",
+      "updated_at": "2026-02-09T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "SOP-ORN-GEN-01",
+      "text": "Orion changes go through discovery, UX prototyping, build with tests, end-to-end testing in staging, and a blue/green release."
+    },
+    {
+      "id": "SUM-SOP-ORN-REL-01",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "SOP-ORN-REL-01",
+        "title": "Summary: Orion Blue/Green Release",
+        "locator": "sim://sharepoint/orion/sops/SOP-ORN-REL-01#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sop.release",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-LIAM-OCONNOR",
+      "version": "1.0",
+      "created_at": "2026-02-09T09:00:00Z",
+      "updated_at": "2026-02-09T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "SOP-ORN-REL-01",
+      "text": "Deploy to the idle environment, test it, get Tech Lead approval within 24 hours, switch traffic, and keep the old environment warm for rollback."
+    },
+    {
+      "id": "SUM-SOP-ORN-ENV-01",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "SOP-ORN-ENV-01",
+        "title": "Summary: Orion Non-Production Access",
+        "locator": "sim://sharepoint/orion/sops/SOP-ORN-ENV-01#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "env.nonprod",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-LIAM-OCONNOR",
+      "version": "1.0",
+      "created_at": "2026-02-09T09:00:00Z",
+      "updated_at": "2026-02-09T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "SOP-ORN-ENV-01",
+      "text": "Dev and staging access is requested via the portal with Tech Lead approval; staging uses test identities only."
+    },
+    {
+      "id": "SUM-SOP-ORN-TEST-01",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "SOP-ORN-TEST-01",
+        "title": "Summary: Orion Test Strategy",
+        "locator": "sim://sharepoint/orion/sops/SOP-ORN-TEST-01#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sop.engineering",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-FSD",
+      "owner_id": "EMP-ELENA-PETROVA",
+      "version": "1.0",
+      "created_at": "2026-02-09T09:00:00Z",
+      "updated_at": "2026-02-09T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "SOP-ORN-TEST-01",
+      "text": "Unit and contract tests on every PR, nightly and pre-release end-to-end tests, accessibility checks, and quick quarantine of flaky tests."
+    },
+    {
+      "id": "SUM-POL-ORN-DATA-01",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "POL-ORN-DATA-01",
+        "title": "Summary: Orion Data Classification",
+        "locator": "sim://sharepoint/orion/policies/POL-ORN-DATA-01#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "export.policy",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ZARA-AHMED",
+      "version": "1.0",
+      "created_at": "2026-02-09T09:00:00Z",
+      "updated_at": "2026-02-09T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "POL-ORN-DATA-01",
+      "text": "Public and internal Orion data move between UK and NA freely; customer contact data within its region needs no approval."
+    },
+    {
+      "id": "SUM-POL-ORN-DATA-02",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "POL-ORN-DATA-02",
+        "title": "Summary: UK Customer Contact Data for NA Support",
+        "locator": "sim://sharepoint/orion/policies/POL-ORN-DATA-02#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "export.policy",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ZARA-AHMED",
+      "version": "1.0",
+      "created_at": "2026-02-09T09:00:00Z",
+      "updated_at": "2026-02-09T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "POL-ORN-DATA-02",
+      "text": "UK customer contact data can reach NA support only with masking and Compliance Officer approval within 48 hours."
+    },
+    {
+      "id": "SUM-POL-ORN-DATA-03",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "POL-ORN-DATA-03",
+        "title": "Summary: NA Customer Data Residency",
+        "locator": "sim://sharepoint/orion/policies/POL-ORN-DATA-03#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "export.policy",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ZARA-AHMED",
+      "version": "1.0",
+      "created_at": "2026-02-09T09:00:00Z",
+      "updated_at": "2026-02-09T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "POL-ORN-DATA-03",
+      "text": "NA customer contact data must stay in NA; there is no approval route."
+    },
+    {
+      "id": "SUM-POL-ORN-SEC-01",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "POL-ORN-SEC-01",
+        "title": "Summary: Authentication and Session Security",
+        "locator": "sim://sharepoint/orion/policies/POL-ORN-SEC-01#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "policy.general",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-LIAM-OCONNOR",
+      "version": "1.0",
+      "created_at": "2026-02-09T09:00:00Z",
+      "updated_at": "2026-02-09T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "POL-ORN-SEC-01",
+      "text": "Portal access uses OIDC with least-privilege role claims, short sessions on shared devices and no tokens in local storage."
+    },
+    {
+      "id": "SUM-TR-ORN-KT-01",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "TEAMS",
+        "document_id": "TR-ORN-KT-01",
+        "title": "Summary: KT: Orion authentication and roles",
+        "locator": "sim://teams/orion/transcripts/TR-ORN-KT-01#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "handover.transcripts",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-LIAM-OCONNOR",
+      "version": "1.0",
+      "created_at": "2026-11-20T09:00:00Z",
+      "updated_at": "2026-11-20T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "TR-ORN-KT-01",
+      "text": "Explains OIDC sign-in against the simulated identity provider, dispatcher and technician role claims, session lifetime on shared devices, and re-authentication for customer sign-off."
+    },
+    {
+      "id": "SUM-TR-ORN-KT-02",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "TEAMS",
+        "document_id": "TR-ORN-KT-02",
+        "title": "Summary: KT: Job workflow and end-to-end tests",
+        "locator": "sim://teams/orion/transcripts/TR-ORN-KT-02#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "handover.transcripts",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-FSD",
+      "owner_id": "EMP-DIEGO-FERNANDEZ",
+      "version": "1.0",
+      "created_at": "2026-11-26T09:00:00Z",
+      "updated_at": "2026-11-26T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "TR-ORN-KT-02",
+      "text": "Walks through the job state machine, idempotent offline sync, and how end-to-end tests run against staging."
+    },
+    {
+      "id": "SUM-WIKI-ORN-01",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WIKI-ORN-01",
+        "title": "Summary: Orion Architecture and Job Workflow",
+        "locator": "sim://ado/orion/architecture-docs/WIKI-ORN-01#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "architecture",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-YUSUF-DEMIR",
+      "version": "1.0",
+      "created_at": "2026-02-16T09:00:00Z",
+      "updated_at": "2026-02-16T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "WIKI-ORN-01",
+      "text": "Web app plus REST API with a job state machine and a mock parts integration."
+    },
+    {
+      "id": "SUM-WIKI-ORN-02",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WIKI-ORN-02",
+        "title": "Summary: Authentication and Authorisation",
+        "locator": "sim://ado/orion/architecture-docs/WIKI-ORN-02#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "architecture",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-LIAM-OCONNOR",
+      "version": "1.0",
+      "created_at": "2026-02-16T09:00:00Z",
+      "updated_at": "2026-02-16T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "WIKI-ORN-02",
+      "text": "OIDC sign-in with role claims and limited sessions on shared devices."
+    },
+    {
+      "id": "SUM-WIKI-ORN-03",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WIKI-ORN-03",
+        "title": "Summary: Deployment Topology",
+        "locator": "sim://ado/orion/architecture-docs/WIKI-ORN-03#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "architecture",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-LIAM-OCONNOR",
+      "version": "1.0",
+      "created_at": "2026-02-16T09:00:00Z",
+      "updated_at": "2026-02-16T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "WIKI-ORN-03",
+      "text": "Blue/green production with a staging mirror using test identities."
+    },
+    {
+      "id": "SUM-ADR-ORN-001",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "ADR-ORN-001",
+        "title": "Summary: Explicit job state machine in the API",
+        "locator": "sim://ado/orion/decision-records/ADR-ORN-001#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "architecture",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-YUSUF-DEMIR",
+      "version": "1.0",
+      "created_at": "2026-02-23T09:00:00Z",
+      "updated_at": "2026-02-23T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "ADR-ORN-001",
+      "text": "Job lifecycle is an explicit, API-enforced state machine."
+    },
+    {
+      "id": "SUM-ADR-ORN-002",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "ADR-ORN-002",
+        "title": "Summary: Blue/green deployments",
+        "locator": "sim://ado/orion/decision-records/ADR-ORN-002#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "architecture",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-YUSUF-DEMIR",
+      "version": "1.0",
+      "created_at": "2026-03-09T09:00:00Z",
+      "updated_at": "2026-03-09T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "ADR-ORN-002",
+      "text": "Chose blue/green releases for zero downtime."
+    },
+    {
+      "id": "SUM-INC-ORN-2026-001",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "INC-ORN-2026-001",
+        "title": "Summary: Duplicate job status events after reconnect",
+        "locator": "sim://sharepoint/orion/incidents/INC-ORN-2026-001#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "incidents",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-FSD",
+      "owner_id": "EMP-DIEGO-FERNANDEZ",
+      "version": "1.0",
+      "created_at": "2026-11-18T09:00:00Z",
+      "updated_at": "2026-11-18T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "INC-ORN-2026-001",
+      "text": "Offline sync duplicated job events until idempotency keys were added."
+    },
+    {
+      "id": "SUM-INC-ORN-2026-002",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "INC-ORN-2026-002",
+        "title": "Summary: Login loop after identity provider certificate rollover",
+        "locator": "sim://sharepoint/orion/incidents/INC-ORN-2026-002#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "incidents",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-FSD",
+      "owner_id": "EMP-DIEGO-FERNANDEZ",
+      "version": "1.0",
+      "created_at": "2026-10-21T09:00:00Z",
+      "updated_at": "2026-10-21T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "INC-ORN-2026-002",
+      "text": "A login loop followed a signing-key rollover until automatic key refresh was added."
+    },
+    {
+      "id": "SUM-DC-ORN-01",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "DC-ORN-01",
+        "title": "Summary: Job and customer contact API contract",
+        "locator": "sim://ado/orion/data-contracts/DC-ORN-01#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "data_contracts",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-YUSUF-DEMIR",
+      "version": "1.0",
+      "created_at": "2026-02-16T09:00:00Z",
+      "updated_at": "2026-02-16T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "DC-ORN-01",
+      "text": "Job payload served to the portal, including customer contact fields that are masked for cross-region support."
+    },
+    {
+      "id": "SUM-KB-ORN-001",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_KB",
+        "document_id": "KB-ORN-001",
+        "title": "Summary: How do Orion releases work?",
+        "locator": "sim://kb/orion/kb-entries/KB-ORN-001#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "kb.entries",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-LIAM-OCONNOR",
+      "version": "1.0",
+      "created_at": "2026-11-27T09:00:00Z",
+      "updated_at": "2026-11-27T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "KB-ORN-001",
+      "text": "Blue/green release with Tech Lead approval and a warm rollback window."
+    },
+    {
+      "id": "SUM-KB-ORN-002",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_KB",
+        "document_id": "KB-ORN-002",
+        "title": "Summary: Why do technicians get logged out mid-job?",
+        "locator": "sim://kb/orion/kb-entries/KB-ORN-002#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "kb.entries",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-LIAM-OCONNOR",
+      "version": "1.0",
+      "created_at": "2026-11-27T09:00:00Z",
+      "updated_at": "2026-11-27T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "KB-ORN-002",
+      "text": "8-hour shared-device sessions; silent refresh is in progress."
+    },
+    {
+      "id": "SUM-KB-ORN-003",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_KB",
+        "document_id": "KB-ORN-003",
+        "title": "Summary: Can NA support see UK customer phone numbers?",
+        "locator": "sim://kb/orion/kb-entries/KB-ORN-003#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "kb.entries",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-LIAM-OCONNOR",
+      "version": "1.0",
+      "created_at": "2026-11-27T09:00:00Z",
+      "updated_at": "2026-11-27T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "KB-ORN-003",
+      "text": "UK contact data reaches NA only masked and approved; NA data stays in NA."
+    },
+    {
+      "id": "SUM-KB-ORN-004",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_KB",
+        "document_id": "KB-ORN-004",
+        "title": "Summary: How do I avoid duplicate job events from offline sync?",
+        "locator": "sim://kb/orion/kb-entries/KB-ORN-004#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "kb.entries",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-LIAM-OCONNOR",
+      "version": "1.0",
+      "created_at": "2026-11-27T09:00:00Z",
+      "updated_at": "2026-11-27T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "KB-ORN-004",
+      "text": "Use idempotency keys on status updates."
+    }
+  ]
+}

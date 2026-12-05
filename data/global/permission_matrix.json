@@ -1,0 +1,1346 @@
+{
+  "collection": "permission_matrix",
+  "synthetic": true,
+  "notice": "SYNTHETIC DEMO DATA. All people, projects, systems, policies and documents are fictional and created for the ProjectPulse prototype. This is not real corporate information, policy or legal guidance.",
+  "records": [
+    {
+      "version": "0.2",
+      "status": "DRAFT_PENDING_FINAL_SIGNOFF",
+      "principles": [
+        "Deny by default: a role not listed for a resource has no access.",
+        "Project-scoped: a grant applies only on projects where the persona holds a membership with that role on a provisioned role. Role membership alone never grants project access.",
+        "Reading guidance is not access: reading an environment-access SOP does not grant environment access.",
+        "Checking is not approving: execute_check on export never grants, implies or records transfer approval.",
+        "Summary-level access is served only from separately authorised, pre-sanitised Summary records or allow-listed structured fields. Restricted raw documents are never retrieved and summarised by an LLM for a user without read_full.",
+        "Aggregate access exposes counts and statuses only. Never document text, transcripts, individual quiz results or detailed work items.",
+        "Individual results (quiz, onboarding progress) are visible to the individual and their authorised People Manager. Leads see aggregates only."
+      ],
+      "resources": [
+        {
+          "id": "project.overview",
+          "category": "navigator",
+          "description": "Project manifest: purpose, team, governance authorities, lifecycle.",
+          "summary_strategy": "NONE",
+          "summary_fields": [],
+          "grants": {
+            "ROLE-DE": [
+              "read_full"
+            ],
+            "ROLE-DS": [
+              "read_full"
+            ],
+            "ROLE-FSD": [
+              "read_full"
+            ],
+            "ROLE-UX": [
+              "read_full"
+            ],
+            "ROLE-PA": [
+              "read_full"
+            ],
+            "ROLE-DL": [
+              "read_full"
+            ],
+            "ROLE-PO": [
+              "read_full"
+            ],
+            "ROLE-PM": [
+              "read_full"
+            ],
+            "ROLE-FL": [
+              "read_full"
+            ],
+            "ROLE-TL": [
+              "read_full"
+            ],
+            "ROLE-CO": [
+              "read_full"
+            ]
+          },
+          "notes": []
+        },
+        {
+          "id": "sop.general",
+          "category": "navigator",
+          "description": "General SOPs: SDLC/lifecycle, branching and code review, onboarding.",
+          "summary_strategy": "SUMMARY_RECORD",
+          "summary_fields": [],
+          "grants": {
+            "ROLE-DE": [
+              "read_full"
+            ],
+            "ROLE-DS": [
+              "read_full"
+            ],
+            "ROLE-FSD": [
+              "read_full"
+            ],
+            "ROLE-UX": [
+              "read_full"
+            ],
+            "ROLE-PA": [
+              "read_full"
+            ],
+            "ROLE-DL": [
+              "read_full"
+            ],
+            "ROLE-TL": [
+              "read_full"
+            ],
+            "ROLE-PO": [
+              "read_summary"
+            ],
+            "ROLE-PM": [
+              "read_summary"
+            ],
+            "ROLE-FL": [
+              "read_summary"
+            ],
+            "ROLE-CO": [
+              "read_summary"
+            ]
+          },
+          "notes": []
+        },
+        {
+          "id": "sop.engineering",
+          "category": "navigator",
+          "description": "Engineering operations SOPs: ingestion, data quality, ML lifecycle, incidents.",
+          "summary_strategy": "SUMMARY_RECORD",
+          "summary_fields": [],
+          "grants": {
+            "ROLE-DE": [
+              "read_full"
+            ],
+            "ROLE-DS": [
+              "read_full"
+            ],
+            "ROLE-FSD": [
+              "read_full"
+            ],
+            "ROLE-PA": [
+              "read_full"
+            ],
+            "ROLE-TL": [
+              "read_full"
+            ],
+            "ROLE-DL": [
+              "read_summary"
+            ]
+          },
+          "notes": []
+        },
+        {
+          "id": "sop.release",
+          "category": "navigator",
+          "description": "Release SOP (e.g. SOP-REL-04 production deployment approval).",
+          "summary_strategy": "SUMMARY_RECORD",
+          "summary_fields": [],
+          "grants": {
+            "ROLE-DE": [
+              "read_full"
+            ],
+            "ROLE-DS": [
+              "read_full"
+            ],
+            "ROLE-FSD": [
+              "read_full"
+            ],
+            "ROLE-PA": [
+              "read_full"
+            ],
+            "ROLE-DL": [
+              "read_full"
+            ],
+            "ROLE-TL": [
+              "read_full"
+            ],
+            "ROLE-UX": [
+              "read_summary"
+            ],
+            "ROLE-PO": [
+              "read_summary"
+            ],
+            "ROLE-FL": [
+              "read_summary"
+            ],
+            "ROLE-CO": [
+              "read_summary"
+            ]
+          },
+          "notes": []
+        },
+        {
+          "id": "env.nonprod",
+          "category": "navigator",
+          "description": "Guidance for requesting dev/test environment access.",
+          "summary_strategy": "SUMMARY_RECORD",
+          "summary_fields": [],
+          "grants": {
+            "ROLE-DE": [
+              "read_full"
+            ],
+            "ROLE-DS": [
+              "read_full"
+            ],
+            "ROLE-FSD": [
+              "read_full"
+            ],
+            "ROLE-UX": [
+              "read_full"
+            ],
+            "ROLE-PA": [
+              "read_full"
+            ],
+            "ROLE-DL": [
+              "read_full"
+            ],
+            "ROLE-TL": [
+              "read_full"
+            ],
+            "ROLE-PO": [
+              "read_summary"
+            ]
+          },
+          "notes": [
+            "Reading this guidance does not grant environment access; access is provisioned via the documented request process."
+          ]
+        },
+        {
+          "id": "env.prod",
+          "category": "navigator",
+          "description": "Guidance for production access and break-glass procedure.",
+          "summary_strategy": "SUMMARY_RECORD",
+          "summary_fields": [],
+          "grants": {
+            "ROLE-DE": [
+              "read_full"
+            ],
+            "ROLE-FSD": [
+              "read_full"
+            ],
+            "ROLE-PA": [
+              "read_full"
+            ],
+            "ROLE-DL": [
+              "read_full"
+            ],
+            "ROLE-TL": [
+              "read_full"
+            ],
+            "ROLE-DS": [
+              "read_summary"
+            ]
+          },
+          "notes": [
+            "Reading this guidance does not grant production access."
+          ]
+        },
+        {
+          "id": "sop.data_handling",
+          "category": "navigator",
+          "description": "Restricted data-handling SOPs (PII, tokenisation operations).",
+          "summary_strategy": "SUMMARY_RECORD",
+          "summary_fields": [],
+          "grants": {
+            "ROLE-DE": [
+              "read_full"
+            ],
+            "ROLE-DS": [
+              "read_full"
+            ],
+            "ROLE-PA": [
+              "read_full"
+            ],
+            "ROLE-TL": [
+              "read_full"
+            ],
+            "ROLE-CO": [
+              "read_full"
+            ],
+            "ROLE-DL": [
+              "read_summary"
+            ]
+          },
+          "notes": []
+        },
+        {
+          "id": "raci",
+          "category": "navigator",
+          "description": "RACI matrix for project activities.",
+          "summary_strategy": "NONE",
+          "summary_fields": [],
+          "grants": {
+            "ROLE-DE": [
+              "read_full"
+            ],
+            "ROLE-DS": [
+              "read_full"
+            ],
+            "ROLE-FSD": [
+              "read_full"
+            ],
+            "ROLE-UX": [
+              "read_full"
+            ],
+            "ROLE-PA": [
+              "read_full"
+            ],
+            "ROLE-DL": [
+              "read_full"
+            ],
+            "ROLE-PO": [
+              "read_full"
+            ],
+            "ROLE-PM": [
+              "read_full"
+            ],
+            "ROLE-FL": [
+              "read_full"
+            ],
+            "ROLE-TL": [
+              "read_full"
+            ],
+            "ROLE-CO": [
+              "read_full"
+            ]
+          },
+          "notes": []
+        },
+        {
+          "id": "escalation",
+          "category": "navigator",
+          "description": "Escalation paths and approver contacts.",
+          "summary_strategy": "NONE",
+          "summary_fields": [],
+          "grants": {
+            "ROLE-DE": [
+              "read_full"
+            ],
+            "ROLE-DS": [
+              "read_full"
+            ],
+            "ROLE-FSD": [
+              "read_full"
+            ],
+            "ROLE-UX": [
+              "read_full"
+            ],
+            "ROLE-PA": [
+              "read_full"
+            ],
+            "ROLE-DL": [
+              "read_full"
+            ],
+            "ROLE-PO": [
+              "read_full"
+            ],
+            "ROLE-PM": [
+              "read_full"
+            ],
+            "ROLE-FL": [
+              "read_full"
+            ],
+            "ROLE-TL": [
+              "read_full"
+            ],
+            "ROLE-CO": [
+              "read_full"
+            ]
+          },
+          "notes": []
+        },
+        {
+          "id": "architecture",
+          "category": "navigator",
+          "description": "Architecture wiki pages and architecture decision records.",
+          "summary_strategy": "SUMMARY_RECORD",
+          "summary_fields": [],
+          "grants": {
+            "ROLE-DE": [
+              "read_full"
+            ],
+            "ROLE-DS": [
+              "read_full"
+            ],
+            "ROLE-FSD": [
+              "read_full"
+            ],
+            "ROLE-PA": [
+              "read_full"
+            ],
+            "ROLE-DL": [
+              "read_full"
+            ],
+            "ROLE-TL": [
+              "read_full"
+            ],
+            "ROLE-UX": [
+              "read_summary"
+            ],
+            "ROLE-PO": [
+              "read_summary"
+            ],
+            "ROLE-CO": [
+              "read_summary"
+            ]
+          },
+          "notes": []
+        },
+        {
+          "id": "architecture.restricted",
+          "category": "navigator",
+          "description": "Restricted architecture pages (e.g. PII tokenisation internals).",
+          "summary_strategy": "SUMMARY_RECORD",
+          "summary_fields": [],
+          "grants": {
+            "ROLE-DE": [
+              "read_full"
+            ],
+            "ROLE-PA": [
+              "read_full"
+            ],
+            "ROLE-TL": [
+              "read_full"
+            ],
+            "ROLE-CO": [
+              "read_full"
+            ],
+            "ROLE-DS": [
+              "read_summary"
+            ],
+            "ROLE-DL": [
+              "read_summary"
+            ]
+          },
+          "notes": []
+        },
+        {
+          "id": "glossary",
+          "category": "navigator",
+          "description": "Business and technical glossary.",
+          "summary_strategy": "NONE",
+          "summary_fields": [],
+          "grants": {
+            "ROLE-DE": [
+              "read_full"
+            ],
+            "ROLE-DS": [
+              "read_full"
+            ],
+            "ROLE-FSD": [
+              "read_full"
+            ],
+            "ROLE-UX": [
+              "read_full"
+            ],
+            "ROLE-PA": [
+              "read_full"
+            ],
+            "ROLE-DL": [
+              "read_full"
+            ],
+            "ROLE-PO": [
+              "read_full"
+            ],
+            "ROLE-PM": [
+              "read_full"
+            ],
+            "ROLE-FL": [
+              "read_full"
+            ],
+            "ROLE-TL": [
+              "read_full"
+            ],
+            "ROLE-CO": [
+              "read_full"
+            ]
+          },
+          "notes": []
+        },
+        {
+          "id": "data_contracts",
+          "category": "navigator",
+          "description": "Data contracts including PII field inventories.",
+          "summary_strategy": "SUMMARY_RECORD",
+          "summary_fields": [],
+          "grants": {
+            "ROLE-DE": [
+              "read_full"
+            ],
+            "ROLE-DS": [
+              "read_full"
+            ],
+            "ROLE-PA": [
+              "read_full"
+            ],
+            "ROLE-TL": [
+              "read_full"
+            ],
+            "ROLE-CO": [
+              "read_full"
+            ],
+            "ROLE-FSD": [
+              "read_summary"
+            ],
+            "ROLE-DL": [
+              "read_summary"
+            ]
+          },
+          "notes": []
+        },
+        {
+          "id": "incidents",
+          "category": "navigator",
+          "description": "Post-incident reviews.",
+          "summary_strategy": "SUMMARY_RECORD",
+          "summary_fields": [],
+          "grants": {
+            "ROLE-DE": [
+              "read_full"
+            ],
+            "ROLE-DS": [
+              "read_full"
+            ],
+            "ROLE-FSD": [
+              "read_full"
+            ],
+            "ROLE-PA": [
+              "read_full"
+            ],
+            "ROLE-DL": [
+              "read_full"
+            ],
+            "ROLE-TL": [
+              "read_full"
+            ],
+            "ROLE-PO": [
+              "read_summary"
+            ],
+            "ROLE-CO": [
+              "read_summary"
+            ],
+            "ROLE-FL": [
+              "read_aggregate"
+            ]
+          },
+          "notes": []
+        },
+        {
+          "id": "risks",
+          "category": "navigator",
+          "description": "Risk and issue register.",
+          "summary_strategy": "FIELD_ALLOWLIST",
+          "summary_fields": [
+            "id",
+            "kind",
+            "title",
+            "status",
+            "impact"
+          ],
+          "grants": {
+            "ROLE-PA": [
+              "read_full"
+            ],
+            "ROLE-DL": [
+              "read_full"
+            ],
+            "ROLE-TL": [
+              "read_full"
+            ],
+            "ROLE-PO": [
+              "read_full"
+            ],
+            "ROLE-CO": [
+              "read_full"
+            ],
+            "ROLE-DE": [
+              "read_summary"
+            ],
+            "ROLE-DS": [
+              "read_summary"
+            ],
+            "ROLE-FSD": [
+              "read_summary"
+            ],
+            "ROLE-UX": [
+              "read_summary"
+            ],
+            "ROLE-FL": [
+              "read_aggregate"
+            ]
+          },
+          "notes": []
+        },
+        {
+          "id": "releases",
+          "category": "navigator",
+          "description": "Release and deployment records.",
+          "summary_strategy": "FIELD_ALLOWLIST",
+          "summary_fields": [
+            "id",
+            "version_label",
+            "environment",
+            "status",
+            "released_on"
+          ],
+          "grants": {
+            "ROLE-DE": [
+              "read_full"
+            ],
+            "ROLE-DS": [
+              "read_full"
+            ],
+            "ROLE-FSD": [
+              "read_full"
+            ],
+            "ROLE-PA": [
+              "read_full"
+            ],
+            "ROLE-DL": [
+              "read_full"
+            ],
+            "ROLE-TL": [
+              "read_full"
+            ],
+            "ROLE-PO": [
+              "read_summary"
+            ],
+            "ROLE-CO": [
+              "read_summary"
+            ],
+            "ROLE-FL": [
+              "read_aggregate"
+            ]
+          },
+          "notes": []
+        },
+        {
+          "id": "deployment.approval",
+          "category": "governance",
+          "description": "Production deployment approval workflow (SOP-REL-04 style).",
+          "summary_strategy": "NONE",
+          "summary_fields": [],
+          "grants": {
+            "ROLE-DE": [
+              "request_approval"
+            ],
+            "ROLE-DS": [
+              "request_approval"
+            ],
+            "ROLE-FSD": [
+              "request_approval"
+            ],
+            "ROLE-DL": [
+              "request_approval"
+            ],
+            "ROLE-TL": [
+              "approve"
+            ]
+          },
+          "notes": [
+            "Only the Tech Lead named in the project's approval authority may approve a production deployment."
+          ]
+        },
+        {
+          "id": "policy.general",
+          "category": "governance",
+          "description": "Non-export governance policies (security, model governance, retention).",
+          "summary_strategy": "SUMMARY_RECORD",
+          "summary_fields": [],
+          "grants": {
+            "ROLE-DE": [
+              "read_full"
+            ],
+            "ROLE-DS": [
+              "read_full"
+            ],
+            "ROLE-FSD": [
+              "read_full"
+            ],
+            "ROLE-UX": [
+              "read_full"
+            ],
+            "ROLE-PA": [
+              "read_full"
+            ],
+            "ROLE-DL": [
+              "read_full"
+            ],
+            "ROLE-TL": [
+              "read_full"
+            ],
+            "ROLE-CO": [
+              "read_full"
+            ],
+            "ROLE-PO": [
+              "read_summary"
+            ],
+            "ROLE-PM": [
+              "read_summary"
+            ],
+            "ROLE-FL": [
+              "read_summary"
+            ]
+          },
+          "notes": []
+        },
+        {
+          "id": "export.check",
+          "category": "export",
+          "description": "Run a deterministic data-exchange check (tier, source region, target region).",
+          "summary_strategy": "NONE",
+          "summary_fields": [],
+          "grants": {
+            "ROLE-DE": [
+              "execute_check"
+            ],
+            "ROLE-DS": [
+              "execute_check"
+            ],
+            "ROLE-FSD": [
+              "execute_check"
+            ],
+            "ROLE-PA": [
+              "execute_check"
+            ],
+            "ROLE-DL": [
+              "execute_check"
+            ],
+            "ROLE-PO": [
+              "execute_check"
+            ],
+            "ROLE-TL": [
+              "execute_check"
+            ],
+            "ROLE-CO": [
+              "execute_check"
+            ]
+          },
+          "notes": [
+            "Running a check never grants, implies or records approval of a transfer."
+          ]
+        },
+        {
+          "id": "export.policy",
+          "category": "export",
+          "description": "Export and data-exchange policy text and the approval-request SOP.",
+          "summary_strategy": "SUMMARY_RECORD",
+          "summary_fields": [],
+          "grants": {
+            "ROLE-DE": [
+              "read_full"
+            ],
+            "ROLE-DS": [
+              "read_full"
+            ],
+            "ROLE-PA": [
+              "read_full"
+            ],
+            "ROLE-DL": [
+              "read_full"
+            ],
+            "ROLE-TL": [
+              "read_full"
+            ],
+            "ROLE-CO": [
+              "read_full"
+            ],
+            "ROLE-FSD": [
+              "read_summary"
+            ],
+            "ROLE-PO": [
+              "read_summary"
+            ]
+          },
+          "notes": []
+        },
+        {
+          "id": "export.rules",
+          "category": "export",
+          "description": "The explicit tier x region export rule matrix.",
+          "summary_strategy": "FIELD_ALLOWLIST",
+          "summary_fields": [
+            "data_tier",
+            "source_region",
+            "target_region",
+            "decision",
+            "policy_id"
+          ],
+          "grants": {
+            "ROLE-PA": [
+              "read_full"
+            ],
+            "ROLE-TL": [
+              "read_full"
+            ],
+            "ROLE-CO": [
+              "read_full"
+            ],
+            "ROLE-DE": [
+              "read_summary"
+            ],
+            "ROLE-DS": [
+              "read_summary"
+            ],
+            "ROLE-DL": [
+              "read_summary"
+            ]
+          },
+          "notes": []
+        },
+        {
+          "id": "export.approval",
+          "category": "export",
+          "description": "Cross-border transfer approval workflow.",
+          "summary_strategy": "NONE",
+          "summary_fields": [],
+          "grants": {
+            "ROLE-DE": [
+              "request_approval"
+            ],
+            "ROLE-DS": [
+              "request_approval"
+            ],
+            "ROLE-DL": [
+              "request_approval"
+            ],
+            "ROLE-TL": [
+              "request_approval"
+            ],
+            "ROLE-CO": [
+              "approve"
+            ]
+          },
+          "notes": [
+            "Only the Compliance Officer named in the approval authority may approve. Product Owners may check but neither request nor approve."
+          ]
+        },
+        {
+          "id": "sprint.calendar",
+          "category": "sprint",
+          "description": "Sprint/iteration definitions and goals.",
+          "summary_strategy": "FIELD_ALLOWLIST",
+          "summary_fields": [
+            "name",
+            "number",
+            "start_date",
+            "end_date",
+            "state"
+          ],
+          "grants": {
+            "ROLE-DE": [
+              "read_full"
+            ],
+            "ROLE-DS": [
+              "read_full"
+            ],
+            "ROLE-FSD": [
+              "read_full"
+            ],
+            "ROLE-UX": [
+              "read_full"
+            ],
+            "ROLE-PA": [
+              "read_full"
+            ],
+            "ROLE-DL": [
+              "read_full"
+            ],
+            "ROLE-PO": [
+              "read_full"
+            ],
+            "ROLE-TL": [
+              "read_full"
+            ],
+            "ROLE-PM": [
+              "read_summary"
+            ],
+            "ROLE-CO": [
+              "read_summary"
+            ],
+            "ROLE-FL": [
+              "read_aggregate"
+            ]
+          },
+          "notes": []
+        },
+        {
+          "id": "sprint.items",
+          "category": "sprint",
+          "description": "Sprint work items: titles, states, owners, descriptions.",
+          "summary_strategy": "FIELD_ALLOWLIST",
+          "summary_fields": [
+            "id",
+            "ado_id",
+            "type",
+            "title",
+            "state",
+            "sprint_id"
+          ],
+          "grants": {
+            "ROLE-DE": [
+              "read_full"
+            ],
+            "ROLE-DS": [
+              "read_full"
+            ],
+            "ROLE-FSD": [
+              "read_full"
+            ],
+            "ROLE-UX": [
+              "read_full"
+            ],
+            "ROLE-PA": [
+              "read_full"
+            ],
+            "ROLE-DL": [
+              "read_full"
+            ],
+            "ROLE-PO": [
+              "read_full"
+            ],
+            "ROLE-TL": [
+              "read_full"
+            ],
+            "ROLE-PM": [
+              "read_summary"
+            ],
+            "ROLE-CO": [
+              "read_summary"
+            ],
+            "ROLE-FL": [
+              "read_aggregate"
+            ]
+          },
+          "notes": []
+        },
+        {
+          "id": "sprint.points",
+          "category": "sprint",
+          "description": "Story points, velocity and sprint progress.",
+          "summary_strategy": "NONE",
+          "summary_fields": [],
+          "grants": {
+            "ROLE-DE": [
+              "read_full"
+            ],
+            "ROLE-DS": [
+              "read_full"
+            ],
+            "ROLE-FSD": [
+              "read_full"
+            ],
+            "ROLE-UX": [
+              "read_full"
+            ],
+            "ROLE-PA": [
+              "read_full"
+            ],
+            "ROLE-DL": [
+              "read_full"
+            ],
+            "ROLE-PO": [
+              "read_full"
+            ],
+            "ROLE-TL": [
+              "read_full"
+            ],
+            "ROLE-FL": [
+              "read_aggregate"
+            ]
+          },
+          "notes": []
+        },
+        {
+          "id": "sprint.blockers",
+          "category": "sprint",
+          "description": "Blockers and dependency chains.",
+          "summary_strategy": "FIELD_ALLOWLIST",
+          "summary_fields": [
+            "ado_id",
+            "title",
+            "state",
+            "blocked_by"
+          ],
+          "grants": {
+            "ROLE-DE": [
+              "read_full"
+            ],
+            "ROLE-DS": [
+              "read_full"
+            ],
+            "ROLE-FSD": [
+              "read_full"
+            ],
+            "ROLE-UX": [
+              "read_full"
+            ],
+            "ROLE-PA": [
+              "read_full"
+            ],
+            "ROLE-DL": [
+              "read_full"
+            ],
+            "ROLE-PO": [
+              "read_full"
+            ],
+            "ROLE-TL": [
+              "read_full"
+            ],
+            "ROLE-PM": [
+              "read_summary"
+            ],
+            "ROLE-CO": [
+              "read_summary"
+            ],
+            "ROLE-FL": [
+              "read_aggregate"
+            ]
+          },
+          "notes": [
+            "People Manager summary = team-level blockers without policy or technical detail."
+          ]
+        },
+        {
+          "id": "sprint.workload",
+          "category": "sprint",
+          "description": "Workload grouped by assignee.",
+          "summary_strategy": "NONE",
+          "summary_fields": [],
+          "grants": {
+            "ROLE-DE": [
+              "read_own"
+            ],
+            "ROLE-DS": [
+              "read_own"
+            ],
+            "ROLE-FSD": [
+              "read_own"
+            ],
+            "ROLE-UX": [
+              "read_own"
+            ],
+            "ROLE-PA": [
+              "read_aggregate"
+            ],
+            "ROLE-DL": [
+              "read_full"
+            ],
+            "ROLE-PO": [
+              "read_full"
+            ],
+            "ROLE-TL": [
+              "read_full"
+            ],
+            "ROLE-PM": [
+              "read_direct_reports"
+            ],
+            "ROLE-FL": [
+              "read_aggregate"
+            ]
+          },
+          "notes": []
+        },
+        {
+          "id": "handover.transcripts",
+          "category": "handover",
+          "description": "Raw synthetic Teams KT transcripts.",
+          "summary_strategy": "SUMMARY_RECORD",
+          "summary_fields": [],
+          "grants": {
+            "ROLE-DE": [
+              "read_full"
+            ],
+            "ROLE-DS": [
+              "read_full"
+            ],
+            "ROLE-PA": [
+              "read_full"
+            ],
+            "ROLE-DL": [
+              "read_full"
+            ],
+            "ROLE-TL": [
+              "read_full"
+            ],
+            "ROLE-FSD": [
+              "read_summary"
+            ],
+            "ROLE-CO": [
+              "read_summary"
+            ]
+          },
+          "notes": []
+        },
+        {
+          "id": "handover.walkthrough",
+          "category": "handover",
+          "description": "Generated architecture walkthroughs and pipeline gotchas (Phase 6).",
+          "summary_strategy": "SUMMARY_RECORD",
+          "summary_fields": [],
+          "grants": {
+            "ROLE-DE": [
+              "read_full"
+            ],
+            "ROLE-DS": [
+              "read_full"
+            ],
+            "ROLE-FSD": [
+              "read_full"
+            ],
+            "ROLE-PA": [
+              "read_full"
+            ],
+            "ROLE-DL": [
+              "read_full"
+            ],
+            "ROLE-TL": [
+              "read_full"
+            ],
+            "ROLE-UX": [
+              "read_summary"
+            ],
+            "ROLE-PO": [
+              "read_summary"
+            ]
+          },
+          "notes": []
+        },
+        {
+          "id": "onboarding.checklists",
+          "category": "handover",
+          "description": "Day-1 onboarding checklist templates.",
+          "summary_strategy": "NONE",
+          "summary_fields": [],
+          "grants": {
+            "ROLE-DE": [
+              "read_full"
+            ],
+            "ROLE-DS": [
+              "read_full"
+            ],
+            "ROLE-FSD": [
+              "read_full"
+            ],
+            "ROLE-UX": [
+              "read_full"
+            ],
+            "ROLE-PA": [
+              "read_full"
+            ],
+            "ROLE-DL": [
+              "read_full"
+            ],
+            "ROLE-PO": [
+              "read_full"
+            ],
+            "ROLE-TL": [
+              "read_full"
+            ],
+            "ROLE-CO": [
+              "read_full"
+            ],
+            "ROLE-PM": [
+              "read_full"
+            ]
+          },
+          "notes": []
+        },
+        {
+          "id": "onboarding.progress",
+          "category": "handover",
+          "description": "Individual onboarding progress (PERSONAL).",
+          "summary_strategy": "NONE",
+          "summary_fields": [],
+          "grants": {
+            "ROLE-DE": [
+              "read_own"
+            ],
+            "ROLE-DS": [
+              "read_own"
+            ],
+            "ROLE-FSD": [
+              "read_own"
+            ],
+            "ROLE-UX": [
+              "read_own"
+            ],
+            "ROLE-PA": [
+              "read_own"
+            ],
+            "ROLE-PO": [
+              "read_own"
+            ],
+            "ROLE-CO": [
+              "read_own"
+            ],
+            "ROLE-DL": [
+              "read_own",
+              "read_aggregate"
+            ],
+            "ROLE-TL": [
+              "read_own",
+              "read_aggregate"
+            ],
+            "ROLE-PM": [
+              "read_direct_reports"
+            ]
+          },
+          "notes": []
+        },
+        {
+          "id": "handover.quiz",
+          "category": "handover",
+          "description": "Three-question readiness quiz.",
+          "summary_strategy": "NONE",
+          "summary_fields": [],
+          "grants": {
+            "ROLE-DE": [
+              "take_quiz"
+            ],
+            "ROLE-DS": [
+              "take_quiz"
+            ],
+            "ROLE-FSD": [
+              "take_quiz"
+            ],
+            "ROLE-UX": [
+              "take_quiz"
+            ]
+          },
+          "notes": []
+        },
+        {
+          "id": "handover.quiz_results",
+          "category": "handover",
+          "description": "Readiness quiz results (PERSONAL).",
+          "summary_strategy": "NONE",
+          "summary_fields": [],
+          "grants": {
+            "ROLE-DE": [
+              "read_own"
+            ],
+            "ROLE-DS": [
+              "read_own"
+            ],
+            "ROLE-FSD": [
+              "read_own"
+            ],
+            "ROLE-UX": [
+              "read_own"
+            ],
+            "ROLE-PM": [
+              "read_direct_reports"
+            ],
+            "ROLE-TL": [
+              "read_aggregate"
+            ],
+            "ROLE-DL": [
+              "read_aggregate"
+            ],
+            "ROLE-PA": [
+              "read_aggregate"
+            ]
+          },
+          "notes": [
+            "Leads see aggregate readiness only; individual results go to the employee and their authorised People Manager."
+          ]
+        },
+        {
+          "id": "knowledge_gap",
+          "category": "handover",
+          "description": "Knowledge-gap pings to the Tech Lead and their approved summaries.",
+          "summary_strategy": "SUMMARY_RECORD",
+          "summary_fields": [],
+          "grants": {
+            "ROLE-DE": [
+              "submit_knowledge_gap"
+            ],
+            "ROLE-DS": [
+              "submit_knowledge_gap"
+            ],
+            "ROLE-FSD": [
+              "submit_knowledge_gap"
+            ],
+            "ROLE-UX": [
+              "submit_knowledge_gap"
+            ],
+            "ROLE-PA": [
+              "submit_knowledge_gap"
+            ],
+            "ROLE-TL": [
+              "read_full"
+            ],
+            "ROLE-PM": [
+              "read_summary"
+            ],
+            "ROLE-DL": [
+              "read_aggregate"
+            ]
+          },
+          "notes": []
+        },
+        {
+          "id": "kb.entries",
+          "category": "handover",
+          "description": "Approved knowledge-base entries.",
+          "summary_strategy": "SUMMARY_RECORD",
+          "summary_fields": [],
+          "grants": {
+            "ROLE-DE": [
+              "read_full"
+            ],
+            "ROLE-DS": [
+              "read_full"
+            ],
+            "ROLE-FSD": [
+              "read_full"
+            ],
+            "ROLE-UX": [
+              "read_full"
+            ],
+            "ROLE-PA": [
+              "read_full"
+            ],
+            "ROLE-DL": [
+              "read_full"
+            ],
+            "ROLE-TL": [
+              "read_full",
+              "approve_kb_update"
+            ],
+            "ROLE-PO": [
+              "read_summary"
+            ],
+            "ROLE-PM": [
+              "read_summary"
+            ],
+            "ROLE-CO": [
+              "read_summary"
+            ]
+          },
+          "notes": [
+            "Only the Tech Lead may approve a knowledge-base update."
+          ]
+        },
+        {
+          "id": "portfolio.aggregate",
+          "category": "portfolio",
+          "description": "Cross-project aggregate health (counts and statuses only).",
+          "summary_strategy": "NONE",
+          "summary_fields": [],
+          "grants": {
+            "ROLE-FL": [
+              "read_aggregate"
+            ]
+          },
+          "notes": [
+            "Only across projects where the Factory Lead holds an explicit membership. Never exposes documents, transcripts, individual results or detailed work items."
+          ]
+        }
+      ],
+      "synthetic": true
+    }
+  ]
+}

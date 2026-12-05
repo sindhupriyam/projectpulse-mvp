@@ -1,0 +1,155 @@
+{
+  "collection": "policies",
+  "synthetic": true,
+  "notice": "SYNTHETIC DEMO DATA. All people, projects, systems, policies and documents are fictional and created for the ProjectPulse prototype. This is not real corporate information, policy or legal guidance.",
+  "records": [
+    {
+      "id": "POL-ATL-EXP-01",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "POL-ATL-EXP-01",
+        "title": "Atlas Data Classification",
+        "locator": "sim://sharepoint/atlas/policies/POL-ATL-EXP-01"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.policy",
+        "summary_id": "SUM-POL-ATL-EXP-01",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-CLARA-DUBOIS",
+      "version": "1.0",
+      "created_at": "2026-03-09T09:00:00Z",
+      "updated_at": "2026-03-09T09:00:00Z",
+      "related_ids": [],
+      "title": "Atlas Data Classification",
+      "statement": "Atlas data is T0 Public, T1 Internal or T2 Supplier-Commercial.",
+      "requirements": [
+        "T0 and T1 may move between UK, EU and APAC.",
+        "T2 within one region needs no approval."
+      ],
+      "applies_to_tiers": [
+        "T0",
+        "T1",
+        "T2"
+      ],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "disclaimer": "Fictional demo document for the ProjectPulse prototype. Not a real corporate procedure or policy."
+    },
+    {
+      "id": "POL-ATL-EXP-02",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "POL-ATL-EXP-02",
+        "title": "Supplier-Commercial Data and APAC",
+        "locator": "sim://sharepoint/atlas/policies/POL-ATL-EXP-02"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.policy",
+        "summary_id": "SUM-POL-ATL-EXP-02",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-CLARA-DUBOIS",
+      "version": "1.0",
+      "created_at": "2026-03-09T09:00:00Z",
+      "updated_at": "2026-03-09T09:00:00Z",
+      "related_ids": [],
+      "title": "Supplier-Commercial Data and APAC",
+      "statement": "Supplier-commercial data entering or leaving APAC requires Compliance approval, except EU-origin terms to APAC, which POL-ATL-EXP-03 blocks.",
+      "requirements": [
+        "Aggregate prices to category level where possible.",
+        "Compliance Officer decides within 72 hours."
+      ],
+      "applies_to_tiers": [
+        "T2"
+      ],
+      "approval_authority_id": "AUTH-ATL-SUPPLIER",
+      "approver_id": "EMP-CLARA-DUBOIS",
+      "sla_hours": 72,
+      "disclaimer": "Fictional demo document for the ProjectPulse prototype. Not a real corporate procedure or policy."
+    },
+    {
+      "id": "POL-ATL-EXP-03",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "POL-ATL-EXP-03",
+        "title": "EU Supplier Contract Restrictions",
+        "locator": "sim://sharepoint/atlas/policies/POL-ATL-EXP-03"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.policy",
+        "summary_id": "SUM-POL-ATL-EXP-03",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-CLARA-DUBOIS",
+      "version": "1.0",
+      "created_at": "2026-03-09T09:00:00Z",
+      "updated_at": "2026-03-09T09:00:00Z",
+      "related_ids": [],
+      "title": "EU Supplier Contract Restrictions",
+      "statement": "Contracts with EU suppliers forbid onward transfer of their commercial terms to APAC.",
+      "requirements": [
+        "EU-origin T2 data to APAC is blocked.",
+        "EU to UK supplier-commercial exchange is permitted with encryption."
+      ],
+      "applies_to_tiers": [
+        "T2"
+      ],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "disclaimer": "Fictional demo document for the ProjectPulse prototype. Not a real corporate procedure or policy."
+    },
+    {
+      "id": "POL-ATL-FC-01",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "POL-ATL-FC-01",
+        "title": "Forecast Override Governance",
+        "locator": "sim://sharepoint/atlas/policies/POL-ATL-FC-01"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "policy.general",
+        "summary_id": "SUM-POL-ATL-FC-01",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PO",
+      "owner_id": "EMP-INGRID-NILSEN",
+      "version": "1.0",
+      "created_at": "2026-03-09T09:00:00Z",
+      "updated_at": "2026-03-09T09:00:00Z",
+      "related_ids": [],
+      "title": "Forecast Override Governance",
+      "statement": "Manual forecast overrides must be logged with a reason and reviewed weekly.",
+      "requirements": [
+        "Overrides above 20% need Product Owner sign-off.",
+        "Override accuracy is reported monthly."
+      ],
+      "applies_to_tiers": [],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "disclaimer": "Fictional demo document for the ProjectPulse prototype. Not a real corporate procedure or policy."
+    }
+  ]
+}

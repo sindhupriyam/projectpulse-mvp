@@ -1,0 +1,120 @@
+{
+  "collection": "architecture_docs",
+  "synthetic": true,
+  "notice": "SYNTHETIC DEMO DATA. All people, projects, systems, policies and documents are fictional and created for the ProjectPulse prototype. This is not real corporate information, policy or legal guidance.",
+  "records": [
+    {
+      "id": "WIKI-ATL-01",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WIKI-ATL-01",
+        "title": "Atlas Architecture Overview",
+        "locator": "sim://ado/atlas/architecture-docs/WIKI-ATL-01"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "architecture",
+        "summary_id": "SUM-WIKI-ATL-01",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-AISHA-BELLO",
+      "version": "1.0",
+      "created_at": "2026-03-16T09:00:00Z",
+      "updated_at": "2026-03-16T09:00:00Z",
+      "related_ids": [
+        "ADR-ATL-001",
+        "ADR-ATL-002"
+      ],
+      "title": "Atlas Architecture Overview",
+      "doc_type": "wiki",
+      "sections": [
+        {
+          "heading": "Flow",
+          "body": "Supplier ASN feed and ERP inventory snapshots land in the UK planning workspace; features feed weekly forecasts; planner reports read gold tables."
+        },
+        {
+          "heading": "Regions",
+          "body": "Planning workspace in the UK; EU and APAC suppliers send data subject to export rules."
+        }
+      ]
+    },
+    {
+      "id": "WIKI-ATL-02",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WIKI-ATL-02",
+        "title": "Forecasting Model",
+        "locator": "sim://ado/atlas/architecture-docs/WIKI-ATL-02"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "architecture",
+        "summary_id": "SUM-WIKI-ATL-02",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DS",
+      "owner_id": "EMP-MATEO-ROSSI",
+      "version": "1.0",
+      "created_at": "2026-03-16T09:00:00Z",
+      "updated_at": "2026-03-16T09:00:00Z",
+      "related_ids": [],
+      "title": "Forecasting Model",
+      "doc_type": "wiki",
+      "sections": [
+        {
+          "heading": "Model",
+          "body": "Gradient-boosted models per category with calendar, promotion and lead-time features."
+        },
+        {
+          "heading": "Evaluation",
+          "body": "Rolling-origin backtests over 26 weeks; WAPE is the primary metric."
+        }
+      ]
+    },
+    {
+      "id": "WIKI-ATL-03",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WIKI-ATL-03",
+        "title": "Supplier Data-Quality Scorecard",
+        "locator": "sim://ado/atlas/architecture-docs/WIKI-ATL-03"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "architecture",
+        "summary_id": "SUM-WIKI-ATL-03",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-SIOBHAN-KELLY",
+      "version": "1.0",
+      "created_at": "2026-03-16T09:00:00Z",
+      "updated_at": "2026-03-16T09:00:00Z",
+      "related_ids": [
+        "SOP-ATL-DQ-01"
+      ],
+      "title": "Supplier Data-Quality Scorecard",
+      "doc_type": "wiki",
+      "sections": [
+        {
+          "heading": "Metrics",
+          "body": "Completeness of mandatory ASN fields and timeliness against promised ship dates."
+        },
+        {
+          "heading": "Threshold",
+          "body": "Suppliers under 85% completeness are flagged."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,590 @@
+{
+  "collection": "sops",
+  "synthetic": true,
+  "notice": "SYNTHETIC DEMO DATA. All people, projects, systems, policies and documents are fictional and created for the ProjectPulse prototype. This is not real corporate information, policy or legal guidance.",
+  "records": [
+    {
+      "id": "SOP-GEN-01",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "SOP-GEN-01",
+        "title": "Phoenix Delivery Lifecycle (SDLC)",
+        "locator": "sim://sharepoint/phoenix/sops/SOP-GEN-01"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sop.general",
+        "summary_id": "SUM-SOP-GEN-01",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DL",
+      "owner_id": "EMP-ARJUN-DESAI",
+      "version": "2.1",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-05-11T09:00:00Z",
+      "related_ids": [
+        "SOP-GEN-02",
+        "SOP-REL-04",
+        "SOP-INC-01"
+      ],
+      "title": "Phoenix Delivery Lifecycle (SDLC)",
+      "category": "lifecycle",
+      "purpose": "Define the stages every Phoenix change moves through, from idea to operation.",
+      "scope": "All Phoenix pipelines, models, APIs and dashboards.",
+      "steps": [
+        "Discovery: Product Owner frames the problem and success metric; Delivery Lead logs it in the backlog.",
+        "Design: Project Architect reviews the design; significant choices are captured as an ADR.",
+        "Build: work happens on short-lived feature branches with peer review (SOP-GEN-02).",
+        "Test: automated unit and data-quality tests run in the test environment on masked or tokenised data.",
+        "Release: production deployment requires Tech Lead approval under SOP-REL-04.",
+        "Operate: monitoring, drift checks and incident management follow SOP-ML-02 and SOP-INC-01.",
+        "Learn: post-incident reviews and KT outcomes are captured as approved KB entries."
+      ],
+      "approver_id": null,
+      "sla_hours": null,
+      "disclaimer": "Fictional demo document for the ProjectPulse prototype. Not a real corporate procedure or policy."
+    },
+    {
+      "id": "SOP-GEN-02",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "SOP-GEN-02",
+        "title": "Branching, Code Review and Definition of Done",
+        "locator": "sim://sharepoint/phoenix/sops/SOP-GEN-02"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sop.general",
+        "summary_id": "SUM-SOP-GEN-02",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-VIKRAM-MENON",
+      "version": "1.3",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-05-11T09:00:00Z",
+      "related_ids": [
+        "SOP-DQ-01"
+      ],
+      "title": "Branching, Code Review and Definition of Done",
+      "category": "engineering_practice",
+      "purpose": "Keep the main branch releasable and changes reviewable.",
+      "scope": "All Phoenix repositories (pipelines, models, API, dashboard).",
+      "steps": [
+        "Branch from main using feature/<ado-id>-short-name.",
+        "Open a pull request linked to the ADO work item; at least one reviewer from the owning discipline.",
+        "PRs touching tokenisation or export logic need a second review by the Tech Lead.",
+        "CI must pass: unit tests, linting and the data-quality smoke suite.",
+        "Definition of Done: acceptance criteria met, docs/runbook updated, and DQ rules added for new tables."
+      ],
+      "approver_id": null,
+      "sla_hours": null,
+      "disclaimer": "Fictional demo document for the ProjectPulse prototype. Not a real corporate procedure or policy."
+    },
+    {
+      "id": "SOP-GEN-03",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "SOP-GEN-03",
+        "title": "Escalation Procedure",
+        "locator": "sim://sharepoint/phoenix/sops/SOP-GEN-03"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "escalation",
+        "summary_id": "SUM-SOP-GEN-03",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DL",
+      "owner_id": "EMP-ARJUN-DESAI",
+      "version": "1.4",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-11-02T09:00:00Z",
+      "related_ids": [
+        "SOP-REL-04",
+        "POL-EXP-09"
+      ],
+      "title": "Escalation Procedure",
+      "category": "escalation",
+      "purpose": "Make sure blockers reach the right decision-maker quickly.",
+      "scope": "Delivery, technical, compliance and people escalations on Phoenix.",
+      "steps": [
+        "Technical blockers: raise with the Tech Lead (Vikram Menon) in stand-up; escalate if unresolved for 1 working day.",
+        "Production deployment approvals: Tech Lead, 24-hour SLA (SOP-REL-04).",
+        "Cross-border EU PII approvals: Compliance Officer (Ananya Rao), 48-hour SLA (POL-EXP-09).",
+        "Delivery risk to the sprint goal: Delivery Lead (Arjun Desai), who updates the risk register.",
+        "Cross-project or capacity escalations: Factory Lead (Helen Brooks) via the Delivery Lead.",
+        "People or wellbeing concerns: your People Manager (Daniel Okafor for the data team)."
+      ],
+      "approver_id": null,
+      "sla_hours": null,
+      "disclaimer": "Fictional demo document for the ProjectPulse prototype. Not a real corporate procedure or policy."
+    },
+    {
+      "id": "SOP-ENV-01",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "SOP-ENV-01",
+        "title": "Requesting Dev and Test Environment Access",
+        "locator": "sim://sharepoint/phoenix/sops/SOP-ENV-01"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "env.nonprod",
+        "summary_id": "SUM-SOP-ENV-01",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-RAVI-KULKARNI",
+      "version": "1.2",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-05-11T09:00:00Z",
+      "related_ids": [
+        "SOP-ONB-01"
+      ],
+      "title": "Requesting Dev and Test Environment Access",
+      "category": "environment_access",
+      "purpose": "Explain how to request access to Phoenix dev and test workspaces.",
+      "scope": "Dev (sandbox) and test workspaces in the EU and IN regions.",
+      "steps": [
+        "Raise an access request in the service portal (simulated) referencing your ADO onboarding item.",
+        "Your People Manager approves the request; the Tech Lead approves workspace-level roles.",
+        "Dev sandboxes contain synthetic samples only; test contains tokenised data, never raw PII.",
+        "Access is granted to groups, never individuals; expect provisioning within 2 working days.",
+        "Reading this SOP does not grant access."
+      ],
+      "approver_id": null,
+      "sla_hours": null,
+      "disclaimer": "Fictional demo document for the ProjectPulse prototype. Not a real corporate procedure or policy."
+    },
+    {
+      "id": "SOP-ENV-02",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "SOP-ENV-02",
+        "title": "Production Access and Break-Glass",
+        "locator": "sim://sharepoint/phoenix/sops/SOP-ENV-02"
+      },
+      "classification": "CONFIDENTIAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "env.prod",
+        "summary_id": "SUM-SOP-ENV-02",
+        "restricted_terms": [
+          "phx-prod-breakglass"
+        ]
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-VIKRAM-MENON",
+      "version": "1.1",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-05-11T09:00:00Z",
+      "related_ids": [
+        "SOP-INC-01"
+      ],
+      "title": "Production Access and Break-Glass",
+      "category": "environment_access",
+      "purpose": "Control who can access Phoenix production and how emergency access works.",
+      "scope": "Production lakehouse, feature workspace, API and dashboard.",
+      "steps": [
+        "Standing production access is read-only and limited to on-call engineers.",
+        "Emergency write access uses the break-glass group phx-prod-breakglass, activated for 4 hours maximum.",
+        "Break-glass activation requires Tech Lead approval and an open incident reference.",
+        "All break-glass sessions are reviewed in the next post-incident review.",
+        "Reading this SOP does not grant production access."
+      ],
+      "approver_id": null,
+      "sla_hours": null,
+      "disclaimer": "Fictional demo document for the ProjectPulse prototype. Not a real corporate procedure or policy."
+    },
+    {
+      "id": "SOP-REL-04",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "SOP-REL-04",
+        "title": "Production Deployment Approval",
+        "locator": "sim://sharepoint/phoenix/sops/SOP-REL-04"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sop.release",
+        "summary_id": "SUM-SOP-REL-04",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-VIKRAM-MENON",
+      "version": "4.0",
+      "created_at": "2026-05-18T09:00:00Z",
+      "updated_at": "2026-10-05T09:00:00Z",
+      "related_ids": [
+        "SOP-INC-01",
+        "SOP-GEN-01"
+      ],
+      "title": "Production Deployment Approval",
+      "category": "release",
+      "purpose": "Make sure every Phoenix production deployment is reviewed and approved by the Tech Lead.",
+      "scope": "Pipelines, model versions, the churn API and the retention dashboard.",
+      "steps": [
+        "Create a release record in ADO linking all included work items and the rollback plan.",
+        "Confirm CI is green and the test-environment smoke run passed in the last 24 hours.",
+        "Request approval from the Tech Lead (Vikram Menon); the approval SLA is 24 hours.",
+        "Deploy only in the Tuesday/Thursday release windows unless the Tech Lead approves an exception.",
+        "Run post-deployment checks (API health, scoring row counts, dashboard load) within 30 minutes.",
+        "If checks fail, roll back immediately and open an incident under SOP-INC-01."
+      ],
+      "approver_id": "EMP-VIKRAM-MENON",
+      "sla_hours": 24,
+      "disclaimer": "Fictional demo document for the ProjectPulse prototype. Not a real corporate procedure or policy."
+    },
+    {
+      "id": "SOP-ING-01",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "SOP-ING-01",
+        "title": "Ingestion Pipeline Operations",
+        "locator": "sim://sharepoint/phoenix/sops/SOP-ING-01"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sop.engineering",
+        "summary_id": "SUM-SOP-ING-01",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-PRIYA-NAIR",
+      "version": "2.0",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-10-20T09:00:00Z",
+      "related_ids": [
+        "WIKI-PHX-02",
+        "INC-PHX-2026-001",
+        "KB-PHX-002"
+      ],
+      "title": "Ingestion Pipeline Operations",
+      "category": "data_engineering",
+      "purpose": "Operate and recover the bronze ingestion pipelines.",
+      "scope": "CRM events stream, nightly billing extracts and hourly usage telemetry.",
+      "steps": [
+        "Check the orchestrator run history daily before stand-up.",
+        "To reprocess billing, use the pipeline parameter reprocess_from=<date>; never re-run without it, or rows duplicate.",
+        "If the CRM event stream checkpoint resets, expect up to 7 days of replay; silver deduplication handles it, but monitor bronze storage.",
+        "Late billing files (after 02:00 IST) are picked up by the 06:00 catch-up run; do not trigger manual loads.",
+        "Record every manual intervention in the ingestion run log."
+      ],
+      "approver_id": null,
+      "sla_hours": null,
+      "disclaimer": "Fictional demo document for the ProjectPulse prototype. Not a real corporate procedure or policy."
+    },
+    {
+      "id": "SOP-DQ-01",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "SOP-DQ-01",
+        "title": "Data Quality Rule Management",
+        "locator": "sim://sharepoint/phoenix/sops/SOP-DQ-01"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sop.engineering",
+        "summary_id": "SUM-SOP-DQ-01",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-RAVI-KULKARNI",
+      "version": "1.5",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-05-11T09:00:00Z",
+      "related_ids": [
+        "WIKI-PHX-04",
+        "INC-PHX-2026-002"
+      ],
+      "title": "Data Quality Rule Management",
+      "category": "data_engineering",
+      "purpose": "Define, change and triage data-quality rules.",
+      "scope": "DQ rules on silver and gold tables.",
+      "steps": [
+        "Rules live in the dq_rules folder as YAML, one file per table.",
+        "Each rule has severity BLOCK (stops the gold refresh) or WARN (alerts only).",
+        "Threshold changes need a PR reviewed by the platform data engineer (Ravi Kulkarni).",
+        "Freshness rules are evaluated in UTC; convert source arrival times before setting thresholds.",
+        "False positives must be logged as a bug with the rule ID before relaxing a threshold."
+      ],
+      "approver_id": null,
+      "sla_hours": null,
+      "disclaimer": "Fictional demo document for the ProjectPulse prototype. Not a real corporate procedure or policy."
+    },
+    {
+      "id": "SOP-ML-01",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "SOP-ML-01",
+        "title": "Model Training and Promotion",
+        "locator": "sim://sharepoint/phoenix/sops/SOP-ML-01"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sop.engineering",
+        "summary_id": "SUM-SOP-ML-01",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DS",
+      "owner_id": "EMP-RAHUL-SHARMA",
+      "version": "1.2",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-05-11T09:00:00Z",
+      "related_ids": [
+        "POL-ML-04",
+        "WIKI-PHX-07",
+        "ADR-PHX-003"
+      ],
+      "title": "Model Training and Promotion",
+      "category": "ml_lifecycle",
+      "purpose": "Train, register and promote churn models reproducibly.",
+      "scope": "All churn model versions.",
+      "steps": [
+        "Train from a tagged feature snapshot; log parameters, metrics and the data snapshot ID to the tracking server.",
+        "Register candidates in the model registry; never promote through the UI.",
+        "Promotion to Production requires a completed model card and Tech Lead approval (POL-ML-04).",
+        "Champion/challenger: a challenger must beat the champion on AUC and calibration on the holdout month.",
+        "Keep the previous champion registered for rollback for at least two release cycles."
+      ],
+      "approver_id": null,
+      "sla_hours": null,
+      "disclaimer": "Fictional demo document for the ProjectPulse prototype. Not a real corporate procedure or policy."
+    },
+    {
+      "id": "SOP-ML-02",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "SOP-ML-02",
+        "title": "Model Monitoring and Retraining Triggers",
+        "locator": "sim://sharepoint/phoenix/sops/SOP-ML-02"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sop.engineering",
+        "summary_id": "SUM-SOP-ML-02",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DS",
+      "owner_id": "EMP-FATIMA-ZAHRA",
+      "version": "1.1",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-05-11T09:00:00Z",
+      "related_ids": [
+        "WIKI-PHX-09",
+        "ADR-PHX-006",
+        "INC-PHX-2026-003"
+      ],
+      "title": "Model Monitoring and Retraining Triggers",
+      "category": "ml_lifecycle",
+      "purpose": "Detect drift and decide when to retrain.",
+      "scope": "Production churn model and its top features.",
+      "steps": [
+        "Weekly PSI is computed for the top 10 features against the training baseline.",
+        "PSI above 0.2 raises a WARN; above 0.3 on any top-5 feature triggers a retraining ticket.",
+        "Before acting on drift, check data freshness: late upstream data commonly causes false drift.",
+        "Monthly calibration review compares predicted vs observed churn by decile."
+      ],
+      "approver_id": null,
+      "sla_hours": null,
+      "disclaimer": "Fictional demo document for the ProjectPulse prototype. Not a real corporate procedure or policy."
+    },
+    {
+      "id": "SOP-PII-01",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "SOP-PII-01",
+        "title": "PII Handling and Tokenisation Operations",
+        "locator": "sim://sharepoint/phoenix/sops/SOP-PII-01"
+      },
+      "classification": "RESTRICTED",
+      "sensitivity": "PII_RELATED",
+      "access": {
+        "resource": "sop.data_handling",
+        "summary_id": "SUM-SOP-PII-01",
+        "restricted_terms": [
+          "sim-vault://phx-kv-eu/tokenisation/salt-v3",
+          "phx-tok-salt-v3",
+          "tok_lookup_eu"
+        ]
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-PRIYA-NAIR",
+      "version": "1.3",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-11-18T09:00:00Z",
+      "related_ids": [
+        "POL-EXP-09",
+        "WIKI-PHX-05",
+        "INC-PHX-2026-005"
+      ],
+      "title": "PII Handling and Tokenisation Operations",
+      "category": "data_handling",
+      "purpose": "Operate the EU tokenisation step safely.",
+      "scope": "EU-origin Restricted-PII (T3) in the Phoenix lakehouse.",
+      "steps": [
+        "Raw PII exists only in the EU bronze and silver zones; never copy it to sandboxes or the IN workspace.",
+        "The tokenisation job reads its salt from sim-vault://phx-kv-eu/tokenisation/salt-v3 at run time; never export or log the salt.",
+        "Re-identification uses the tok_lookup_eu table, which stays in the EU and is readable only by the PII-cleared group.",
+        "Every transfer batch is logged against an approved POL-EXP-09 reference.",
+        "Report any suspected untokenised data outside the EU immediately as an incident (SOP-INC-01)."
+      ],
+      "approver_id": null,
+      "sla_hours": null,
+      "disclaimer": "Fictional demo document for the ProjectPulse prototype. Not a real corporate procedure or policy."
+    },
+    {
+      "id": "SOP-EXP-01",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "SOP-EXP-01",
+        "title": "Requesting a Cross-Border Data Exchange Approval",
+        "locator": "sim://sharepoint/phoenix/sops/SOP-EXP-01"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.policy",
+        "summary_id": "SUM-SOP-EXP-01",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "1.0",
+      "created_at": "2026-06-08T09:00:00Z",
+      "updated_at": "2026-06-08T09:00:00Z",
+      "related_ids": [
+        "POL-EXP-09",
+        "DC-PHX-04"
+      ],
+      "title": "Requesting a Cross-Border Data Exchange Approval",
+      "category": "export",
+      "purpose": "Explain how to request approval for a cross-border transfer.",
+      "scope": "Any transfer whose export rule returns APPROVAL_REQUIRED.",
+      "steps": [
+        "Run the export check for the data tier, source region and target region.",
+        "If the result is APPROVAL_REQUIRED, raise a request with the purpose, fields, volume and controls (e.g. tokenisation).",
+        "Attach the data contract that lists the PII fields.",
+        "The named approver decides within the SLA (EU PII: Ananya Rao, 48 hours).",
+        "Do not transfer anything until the approval reference is issued; a check result is not an approval."
+      ],
+      "approver_id": "EMP-ANANYA-RAO",
+      "sla_hours": 48,
+      "disclaimer": "Fictional demo document for the ProjectPulse prototype. Not a real corporate procedure or policy."
+    },
+    {
+      "id": "SOP-ONB-01",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "SOP-ONB-01",
+        "title": "New Joiner Onboarding",
+        "locator": "sim://sharepoint/phoenix/sops/SOP-ONB-01"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sop.general",
+        "summary_id": "SUM-SOP-ONB-01",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PM",
+      "owner_id": "EMP-DANIEL-OKAFOR",
+      "version": "1.2",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-05-11T09:00:00Z",
+      "related_ids": [
+        "SOP-GEN-01",
+        "SOP-ENV-01"
+      ],
+      "title": "New Joiner Onboarding",
+      "category": "onboarding",
+      "purpose": "Get new team members productive and safe in their first two weeks.",
+      "scope": "All new Phoenix team members.",
+      "steps": [
+        "Day 1: complete the role checklist, read SOP-GEN-01 and request dev access (SOP-ENV-01).",
+        "Days 2-5: attend the KT sessions listed in your checklist and review the architecture wiki.",
+        "Week 2: pick up a starter work item with a buddy and complete the readiness quiz.",
+        "Raise questions the KB cannot answer as knowledge-gap pings to the Tech Lead.",
+        "Your People Manager reviews onboarding progress at the end of week 2."
+      ],
+      "approver_id": null,
+      "sla_hours": null,
+      "disclaimer": "Fictional demo document for the ProjectPulse prototype. Not a real corporate procedure or policy."
+    },
+    {
+      "id": "SOP-INC-01",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "SOP-INC-01",
+        "title": "Incident Management and Post-Incident Review",
+        "locator": "sim://sharepoint/phoenix/sops/SOP-INC-01"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sop.engineering",
+        "summary_id": "SUM-SOP-INC-01",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-VIKRAM-MENON",
+      "version": "1.6",
+      "created_at": "2026-05-11T09:00:00Z",
+      "updated_at": "2026-05-11T09:00:00Z",
+      "related_ids": [
+        "SOP-REL-04"
+      ],
+      "title": "Incident Management and Post-Incident Review",
+      "category": "operations",
+      "purpose": "Restore service quickly and learn from incidents.",
+      "scope": "Production incidents across Phoenix components.",
+      "steps": [
+        "The on-call engineer declares severity (SEV1-SEV3) and opens an incident record.",
+        "SEV1/SEV2: notify the Tech Lead and Delivery Lead within 15 minutes.",
+        "Compliance-relevant incidents (possible PII exposure) must also notify the Compliance Officer immediately.",
+        "Hold a blameless post-incident review within 5 working days; lessons become KB entries."
+      ],
+      "approver_id": null,
+      "sla_hours": null,
+      "disclaimer": "Fictional demo document for the ProjectPulse prototype. Not a real corporate procedure or policy."
+    }
+  ]
+}

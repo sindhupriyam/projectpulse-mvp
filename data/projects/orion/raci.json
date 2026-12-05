@@ -1,0 +1,411 @@
+{
+  "collection": "raci",
+  "synthetic": true,
+  "notice": "SYNTHETIC DEMO DATA. All people, projects, systems, policies and documents are fictional and created for the ProjectPulse prototype. This is not real corporate information, policy or legal guidance.",
+  "records": [
+    {
+      "id": "RACI-ORN-01",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "RACI-ORN-01",
+        "title": "Sprint planning",
+        "locator": "sim://manifest/orion/raci/RACI-ORN-01"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "raci",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DL",
+      "owner_id": "EMP-LAURA-BIANCHI",
+      "version": "1.0",
+      "created_at": "2026-02-09T09:00:00Z",
+      "updated_at": "2026-02-09T09:00:00Z",
+      "related_ids": [],
+      "activity": "Sprint planning",
+      "phase": "Plan",
+      "assignments": [
+        {
+          "letter": "A",
+          "role_id": "ROLE-DL",
+          "employee_id": "EMP-LAURA-BIANCHI"
+        },
+        {
+          "letter": "R",
+          "role_id": "ROLE-DL",
+          "employee_id": "EMP-LAURA-BIANCHI"
+        },
+        {
+          "letter": "R",
+          "role_id": "ROLE-PO",
+          "employee_id": "EMP-PEDRO-SANTOS"
+        },
+        {
+          "letter": "C",
+          "role_id": "ROLE-TL",
+          "employee_id": "EMP-LIAM-OCONNOR"
+        },
+        {
+          "letter": "I",
+          "role_id": "ROLE-FL",
+          "employee_id": "EMP-MARCUS-LINDQVIST"
+        }
+      ]
+    },
+    {
+      "id": "RACI-ORN-02",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "RACI-ORN-02",
+        "title": "UX research and prototyping",
+        "locator": "sim://manifest/orion/raci/RACI-ORN-02"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "raci",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DL",
+      "owner_id": "EMP-LAURA-BIANCHI",
+      "version": "1.0",
+      "created_at": "2026-02-09T09:00:00Z",
+      "updated_at": "2026-02-09T09:00:00Z",
+      "related_ids": [],
+      "activity": "UX research and prototyping",
+      "phase": "Design",
+      "assignments": [
+        {
+          "letter": "A",
+          "role_id": "ROLE-PO",
+          "employee_id": "EMP-PEDRO-SANTOS"
+        },
+        {
+          "letter": "R",
+          "role_id": "ROLE-UX",
+          "employee_id": "EMP-HANNAH-COLE"
+        },
+        {
+          "letter": "C",
+          "role_id": "ROLE-FSD",
+          "employee_id": "EMP-ELENA-PETROVA"
+        },
+        {
+          "letter": "I",
+          "role_id": "ROLE-DL",
+          "employee_id": "EMP-LAURA-BIANCHI"
+        }
+      ]
+    },
+    {
+      "id": "RACI-ORN-03",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "RACI-ORN-03",
+        "title": "API and workflow design",
+        "locator": "sim://manifest/orion/raci/RACI-ORN-03"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "raci",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DL",
+      "owner_id": "EMP-LAURA-BIANCHI",
+      "version": "1.0",
+      "created_at": "2026-02-09T09:00:00Z",
+      "updated_at": "2026-02-09T09:00:00Z",
+      "related_ids": [],
+      "activity": "API and workflow design",
+      "phase": "Design",
+      "assignments": [
+        {
+          "letter": "A",
+          "role_id": "ROLE-PA",
+          "employee_id": "EMP-YUSUF-DEMIR"
+        },
+        {
+          "letter": "R",
+          "role_id": "ROLE-PA",
+          "employee_id": "EMP-YUSUF-DEMIR"
+        },
+        {
+          "letter": "R",
+          "role_id": "ROLE-FSD",
+          "employee_id": "EMP-ELENA-PETROVA"
+        },
+        {
+          "letter": "C",
+          "role_id": "ROLE-TL",
+          "employee_id": "EMP-LIAM-OCONNOR"
+        },
+        {
+          "letter": "I",
+          "role_id": "ROLE-PO",
+          "employee_id": "EMP-PEDRO-SANTOS"
+        }
+      ]
+    },
+    {
+      "id": "RACI-ORN-04",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "RACI-ORN-04",
+        "title": "Authentication integration",
+        "locator": "sim://manifest/orion/raci/RACI-ORN-04"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "raci",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DL",
+      "owner_id": "EMP-LAURA-BIANCHI",
+      "version": "1.0",
+      "created_at": "2026-02-09T09:00:00Z",
+      "updated_at": "2026-02-09T09:00:00Z",
+      "related_ids": [],
+      "activity": "Authentication integration",
+      "phase": "Build",
+      "assignments": [
+        {
+          "letter": "A",
+          "role_id": "ROLE-TL",
+          "employee_id": "EMP-LIAM-OCONNOR"
+        },
+        {
+          "letter": "R",
+          "role_id": "ROLE-FSD",
+          "employee_id": "EMP-ELENA-PETROVA"
+        },
+        {
+          "letter": "C",
+          "role_id": "ROLE-PA",
+          "employee_id": "EMP-YUSUF-DEMIR"
+        },
+        {
+          "letter": "C",
+          "role_id": "ROLE-CO",
+          "employee_id": "EMP-ZARA-AHMED"
+        },
+        {
+          "letter": "I",
+          "role_id": "ROLE-DL",
+          "employee_id": "EMP-LAURA-BIANCHI"
+        }
+      ]
+    },
+    {
+      "id": "RACI-ORN-05",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "RACI-ORN-05",
+        "title": "End-to-end test maintenance",
+        "locator": "sim://manifest/orion/raci/RACI-ORN-05"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "raci",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DL",
+      "owner_id": "EMP-LAURA-BIANCHI",
+      "version": "1.0",
+      "created_at": "2026-02-09T09:00:00Z",
+      "updated_at": "2026-02-09T09:00:00Z",
+      "related_ids": [],
+      "activity": "End-to-end test maintenance",
+      "phase": "Build",
+      "assignments": [
+        {
+          "letter": "A",
+          "role_id": "ROLE-TL",
+          "employee_id": "EMP-LIAM-OCONNOR"
+        },
+        {
+          "letter": "R",
+          "role_id": "ROLE-FSD",
+          "employee_id": "EMP-DIEGO-FERNANDEZ"
+        },
+        {
+          "letter": "C",
+          "role_id": "ROLE-UX",
+          "employee_id": "EMP-HANNAH-COLE"
+        },
+        {
+          "letter": "I",
+          "role_id": "ROLE-DL",
+          "employee_id": "EMP-LAURA-BIANCHI"
+        }
+      ]
+    },
+    {
+      "id": "RACI-ORN-06",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "RACI-ORN-06",
+        "title": "Production release approval",
+        "locator": "sim://manifest/orion/raci/RACI-ORN-06"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "raci",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DL",
+      "owner_id": "EMP-LAURA-BIANCHI",
+      "version": "1.0",
+      "created_at": "2026-02-09T09:00:00Z",
+      "updated_at": "2026-02-09T09:00:00Z",
+      "related_ids": [],
+      "activity": "Production release approval",
+      "phase": "Release",
+      "assignments": [
+        {
+          "letter": "A",
+          "role_id": "ROLE-TL",
+          "employee_id": "EMP-LIAM-OCONNOR"
+        },
+        {
+          "letter": "R",
+          "role_id": "ROLE-TL",
+          "employee_id": "EMP-LIAM-OCONNOR"
+        },
+        {
+          "letter": "C",
+          "role_id": "ROLE-DL",
+          "employee_id": "EMP-LAURA-BIANCHI"
+        },
+        {
+          "letter": "I",
+          "role_id": "ROLE-PO",
+          "employee_id": "EMP-PEDRO-SANTOS"
+        }
+      ]
+    },
+    {
+      "id": "RACI-ORN-07",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "RACI-ORN-07",
+        "title": "Customer data use approval",
+        "locator": "sim://manifest/orion/raci/RACI-ORN-07"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "raci",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DL",
+      "owner_id": "EMP-LAURA-BIANCHI",
+      "version": "1.0",
+      "created_at": "2026-02-09T09:00:00Z",
+      "updated_at": "2026-02-09T09:00:00Z",
+      "related_ids": [],
+      "activity": "Customer data use approval",
+      "phase": "Govern",
+      "assignments": [
+        {
+          "letter": "A",
+          "role_id": "ROLE-CO",
+          "employee_id": "EMP-ZARA-AHMED"
+        },
+        {
+          "letter": "R",
+          "role_id": "ROLE-CO",
+          "employee_id": "EMP-ZARA-AHMED"
+        },
+        {
+          "letter": "C",
+          "role_id": "ROLE-TL",
+          "employee_id": "EMP-LIAM-OCONNOR"
+        },
+        {
+          "letter": "I",
+          "role_id": "ROLE-DL",
+          "employee_id": "EMP-LAURA-BIANCHI"
+        },
+        {
+          "letter": "I",
+          "role_id": "ROLE-PO",
+          "employee_id": "EMP-PEDRO-SANTOS"
+        }
+      ]
+    },
+    {
+      "id": "RACI-ORN-08",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "RACI-ORN-08",
+        "title": "New joiner onboarding",
+        "locator": "sim://manifest/orion/raci/RACI-ORN-08"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "raci",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DL",
+      "owner_id": "EMP-LAURA-BIANCHI",
+      "version": "1.0",
+      "created_at": "2026-02-09T09:00:00Z",
+      "updated_at": "2026-02-09T09:00:00Z",
+      "related_ids": [],
+      "activity": "New joiner onboarding",
+      "phase": "People",
+      "assignments": [
+        {
+          "letter": "A",
+          "role_id": "ROLE-PM",
+          "employee_id": "EMP-AMARA-NWOSU"
+        },
+        {
+          "letter": "R",
+          "role_id": "ROLE-TL",
+          "employee_id": "EMP-LIAM-OCONNOR"
+        },
+        {
+          "letter": "C",
+          "role_id": "ROLE-DL",
+          "employee_id": "EMP-LAURA-BIANCHI"
+        },
+        {
+          "letter": "I",
+          "role_id": "ROLE-FL",
+          "employee_id": "EMP-MARCUS-LINDQVIST"
+        }
+      ]
+    }
+  ]
+}

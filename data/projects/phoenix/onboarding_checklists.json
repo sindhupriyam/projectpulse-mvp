@@ -1,0 +1,435 @@
+{
+  "collection": "onboarding_checklists",
+  "synthetic": true,
+  "notice": "SYNTHETIC DEMO DATA. All people, projects, systems, policies and documents are fictional and created for the ProjectPulse prototype. This is not real corporate information, policy or legal guidance.",
+  "records": [
+    {
+      "id": "CHK-PHX-DE",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "CHK-PHX-DE",
+        "title": "Day-1 and Week-1 checklist: Data Engineer",
+        "locator": "sim://sharepoint/phoenix/onboarding-checklists/CHK-PHX-DE"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "onboarding.checklists",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PM",
+      "owner_id": "EMP-DANIEL-OKAFOR",
+      "version": "1.0",
+      "created_at": "2026-06-01T09:00:00Z",
+      "updated_at": "2026-11-23T09:00:00Z",
+      "related_ids": [],
+      "title": "Day-1 and Week-1 checklist: Data Engineer",
+      "target_role_id": "ROLE-DE",
+      "items": [
+        {
+          "id": "CHK-PHX-DE-01",
+          "day": 1,
+          "text": "Read the delivery lifecycle and onboarding SOPs.",
+          "refs": [
+            "SOP-GEN-01",
+            "SOP-ONB-01"
+          ]
+        },
+        {
+          "id": "CHK-PHX-DE-02",
+          "day": 1,
+          "text": "Request dev and test access (reading the SOP does not grant access).",
+          "refs": [
+            "SOP-ENV-01"
+          ]
+        },
+        {
+          "id": "CHK-PHX-DE-03",
+          "day": 1,
+          "text": "Read the architecture overview.",
+          "refs": [
+            "WIKI-PHX-01"
+          ]
+        },
+        {
+          "id": "CHK-PHX-DE-04",
+          "day": 2,
+          "text": "Attend KT 1 (architecture) and KT 2 (ingestion).",
+          "refs": [
+            "TR-PHX-KT-01",
+            "TR-PHX-KT-02"
+          ]
+        },
+        {
+          "id": "CHK-PHX-DE-05",
+          "day": 3,
+          "text": "Attend KT 3 (EU PII tokenisation) and read the PII handling SOP.",
+          "refs": [
+            "TR-PHX-KT-03",
+            "SOP-PII-01"
+          ]
+        },
+        {
+          "id": "CHK-PHX-DE-06",
+          "day": 3,
+          "text": "Read POL-EXP-09 and the approval-request SOP; understand that a check is not an approval.",
+          "refs": [
+            "POL-EXP-09",
+            "SOP-EXP-01"
+          ]
+        },
+        {
+          "id": "CHK-PHX-DE-07",
+          "day": 4,
+          "text": "Attend KT 4 (data quality) and run the DQ suite locally.",
+          "refs": [
+            "TR-PHX-KT-04",
+            "KB-PHX-011"
+          ]
+        },
+        {
+          "id": "CHK-PHX-DE-08",
+          "day": 5,
+          "text": "Pick up starter task 4026 with Ravi.",
+          "refs": [
+            "WI-4026"
+          ]
+        },
+        {
+          "id": "CHK-PHX-DE-09",
+          "day": 5,
+          "text": "Complete the readiness quiz and raise any knowledge gaps.",
+          "refs": [
+            "SOP-ONB-01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CHK-PHX-DS",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "CHK-PHX-DS",
+        "title": "Day-1 and Week-1 checklist: Data Scientist",
+        "locator": "sim://sharepoint/phoenix/onboarding-checklists/CHK-PHX-DS"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "onboarding.checklists",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PM",
+      "owner_id": "EMP-DANIEL-OKAFOR",
+      "version": "1.0",
+      "created_at": "2026-06-01T09:00:00Z",
+      "updated_at": "2026-11-23T09:00:00Z",
+      "related_ids": [],
+      "title": "Day-1 and Week-1 checklist: Data Scientist",
+      "target_role_id": "ROLE-DS",
+      "items": [
+        {
+          "id": "CHK-PHX-DS-01",
+          "day": 1,
+          "text": "Read the lifecycle SOP and architecture overview.",
+          "refs": [
+            "SOP-GEN-01",
+            "WIKI-PHX-01"
+          ]
+        },
+        {
+          "id": "CHK-PHX-DS-02",
+          "day": 1,
+          "text": "Request dev access.",
+          "refs": [
+            "SOP-ENV-01"
+          ]
+        },
+        {
+          "id": "CHK-PHX-DS-03",
+          "day": 2,
+          "text": "Attend KT 5 (features) and KT 6 (training).",
+          "refs": [
+            "TR-PHX-KT-05",
+            "TR-PHX-KT-06"
+          ]
+        },
+        {
+          "id": "CHK-PHX-DS-04",
+          "day": 3,
+          "text": "Read the model governance policy and training SOP.",
+          "refs": [
+            "POL-ML-04",
+            "SOP-ML-01"
+          ]
+        },
+        {
+          "id": "CHK-PHX-DS-05",
+          "day": 4,
+          "text": "Review drift monitoring.",
+          "refs": [
+            "SOP-ML-02",
+            "TR-PHX-KT-08"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CHK-PHX-FSD",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "CHK-PHX-FSD",
+        "title": "Day-1 and Week-1 checklist: Full Stack Developer",
+        "locator": "sim://sharepoint/phoenix/onboarding-checklists/CHK-PHX-FSD"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "onboarding.checklists",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PM",
+      "owner_id": "EMP-DANIEL-OKAFOR",
+      "version": "1.0",
+      "created_at": "2026-06-01T09:00:00Z",
+      "updated_at": "2026-11-23T09:00:00Z",
+      "related_ids": [],
+      "title": "Day-1 and Week-1 checklist: Full Stack Developer",
+      "target_role_id": "ROLE-FSD",
+      "items": [
+        {
+          "id": "CHK-PHX-FSD-01",
+          "day": 1,
+          "text": "Read the lifecycle and branching SOPs.",
+          "refs": [
+            "SOP-GEN-01",
+            "SOP-GEN-02"
+          ]
+        },
+        {
+          "id": "CHK-PHX-FSD-02",
+          "day": 1,
+          "text": "Request dev access.",
+          "refs": [
+            "SOP-ENV-01"
+          ]
+        },
+        {
+          "id": "CHK-PHX-FSD-03",
+          "day": 2,
+          "text": "Read the serving and environments wiki.",
+          "refs": [
+            "WIKI-PHX-08"
+          ]
+        },
+        {
+          "id": "CHK-PHX-FSD-04",
+          "day": 3,
+          "text": "Attend KT 7 (release process).",
+          "refs": [
+            "TR-PHX-KT-07",
+            "SOP-REL-04"
+          ]
+        },
+        {
+          "id": "CHK-PHX-FSD-05",
+          "day": 4,
+          "text": "Read the API configuration incident review.",
+          "refs": [
+            "INC-PHX-2026-004"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CHK-PHX-UX",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "CHK-PHX-UX",
+        "title": "Day-1 and Week-1 checklist: UI/UX Developer",
+        "locator": "sim://sharepoint/phoenix/onboarding-checklists/CHK-PHX-UX"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "onboarding.checklists",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PM",
+      "owner_id": "EMP-DANIEL-OKAFOR",
+      "version": "1.0",
+      "created_at": "2026-06-01T09:00:00Z",
+      "updated_at": "2026-11-23T09:00:00Z",
+      "related_ids": [],
+      "title": "Day-1 and Week-1 checklist: UI/UX Developer",
+      "target_role_id": "ROLE-UX",
+      "items": [
+        {
+          "id": "CHK-PHX-UX-01",
+          "day": 1,
+          "text": "Read the lifecycle SOP.",
+          "refs": [
+            "SOP-GEN-01"
+          ]
+        },
+        {
+          "id": "CHK-PHX-UX-02",
+          "day": 1,
+          "text": "Request dev access.",
+          "refs": [
+            "SOP-ENV-01"
+          ]
+        },
+        {
+          "id": "CHK-PHX-UX-03",
+          "day": 2,
+          "text": "Review the dashboard stories and accessibility backlog.",
+          "refs": [
+            "WI-4020",
+            "WI-4029"
+          ]
+        },
+        {
+          "id": "CHK-PHX-UX-04",
+          "day": 3,
+          "text": "Read the glossary terms for churn and retention.",
+          "refs": [
+            "GLS-PHX-01",
+            "GLS-PHX-06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CHK-PHX-PO",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "CHK-PHX-PO",
+        "title": "Day-1 checklist: Product Owner and delivery roles",
+        "locator": "sim://sharepoint/phoenix/onboarding-checklists/CHK-PHX-PO"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "onboarding.checklists",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PM",
+      "owner_id": "EMP-DANIEL-OKAFOR",
+      "version": "1.0",
+      "created_at": "2026-06-01T09:00:00Z",
+      "updated_at": "2026-11-23T09:00:00Z",
+      "related_ids": [],
+      "title": "Day-1 checklist: Product Owner and delivery roles",
+      "target_role_id": "ROLE-PO",
+      "items": [
+        {
+          "id": "CHK-PHX-PO-01",
+          "day": 1,
+          "text": "Read the lifecycle SOP and escalation procedure.",
+          "refs": [
+            "SOP-GEN-01",
+            "SOP-GEN-03"
+          ]
+        },
+        {
+          "id": "CHK-PHX-PO-02",
+          "day": 1,
+          "text": "Review the RACI matrix.",
+          "refs": [
+            "RACI-PHX-01",
+            "RACI-PHX-02"
+          ]
+        },
+        {
+          "id": "CHK-PHX-PO-03",
+          "day": 2,
+          "text": "Review the current sprint and risk register.",
+          "refs": [
+            "SPR-PHX-14",
+            "RSK-PHX-01"
+          ]
+        },
+        {
+          "id": "CHK-PHX-PO-04",
+          "day": 3,
+          "text": "Understand export outcomes and that a check is not an approval.",
+          "refs": [
+            "TR-PHX-KT-09"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CHK-PHX-CO",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "CHK-PHX-CO",
+        "title": "Day-1 checklist: Compliance Officer",
+        "locator": "sim://sharepoint/phoenix/onboarding-checklists/CHK-PHX-CO"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "onboarding.checklists",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PM",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "1.0",
+      "created_at": "2026-06-01T09:00:00Z",
+      "updated_at": "2026-11-23T09:00:00Z",
+      "related_ids": [],
+      "title": "Day-1 checklist: Compliance Officer",
+      "target_role_id": "ROLE-CO",
+      "items": [
+        {
+          "id": "CHK-PHX-CO-01",
+          "day": 1,
+          "text": "Review export policies POL-EXP-03, -05, -09 and -11.",
+          "refs": [
+            "POL-EXP-03",
+            "POL-EXP-05",
+            "POL-EXP-09",
+            "POL-EXP-11"
+          ]
+        },
+        {
+          "id": "CHK-PHX-CO-02",
+          "day": 1,
+          "text": "Review the tokenisation architecture.",
+          "refs": [
+            "WIKI-PHX-05",
+            "ADR-PHX-004"
+          ]
+        },
+        {
+          "id": "CHK-PHX-CO-03",
+          "day": 2,
+          "text": "Review the October near-miss incident.",
+          "refs": [
+            "INC-PHX-2026-005"
+          ]
+        }
+      ]
+    }
+  ]
+}

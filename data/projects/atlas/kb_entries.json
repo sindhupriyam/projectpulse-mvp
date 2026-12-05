@@ -1,0 +1,135 @@
+{
+  "collection": "kb_entries",
+  "synthetic": true,
+  "notice": "SYNTHETIC DEMO DATA. All people, projects, systems, policies and documents are fictional and created for the ProjectPulse prototype. This is not real corporate information, policy or legal guidance.",
+  "records": [
+    {
+      "id": "KB-ATL-001",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_KB",
+        "document_id": "KB-ATL-001",
+        "title": "When can Atlas releases go out?",
+        "locator": "sim://kb/atlas/kb-entries/KB-ATL-001"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "kb.entries",
+        "summary_id": "SUM-KB-ATL-001",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-KENJI-WATANABE",
+      "version": "1.0",
+      "created_at": "2026-11-26T09:00:00Z",
+      "updated_at": "2026-11-26T09:00:00Z",
+      "related_ids": [],
+      "question": "When can Atlas releases go out?",
+      "answer": "After the Monday forecast run completes, with Tech Lead approval within 12 hours under SOP-ATL-REL-01.",
+      "origin": "INCIDENT_REVIEW",
+      "approved_by_id": "EMP-KENJI-WATANABE",
+      "approved_on": "2026-11-26",
+      "tags": [
+        "release"
+      ]
+    },
+    {
+      "id": "KB-ATL-002",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_KB",
+        "document_id": "KB-ATL-002",
+        "title": "Why is the supplier scorecard threshold 85%?",
+        "locator": "sim://kb/atlas/kb-entries/KB-ATL-002"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "kb.entries",
+        "summary_id": "SUM-KB-ATL-002",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-KENJI-WATANABE",
+      "version": "1.0",
+      "created_at": "2026-11-26T09:00:00Z",
+      "updated_at": "2026-11-26T09:00:00Z",
+      "related_ids": [],
+      "question": "Why is the supplier scorecard threshold 85%?",
+      "answer": "Backtests show forecast error rises sharply when ASN completeness drops below 85%.",
+      "origin": "KT_SESSION",
+      "approved_by_id": "EMP-KENJI-WATANABE",
+      "approved_on": "2026-11-26",
+      "tags": [
+        "dq"
+      ]
+    },
+    {
+      "id": "KB-ATL-003",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_KB",
+        "document_id": "KB-ATL-003",
+        "title": "Can APAC supplier lead times be used in the UK workspace?",
+        "locator": "sim://kb/atlas/kb-entries/KB-ATL-003"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "kb.entries",
+        "summary_id": "SUM-KB-ATL-003",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-KENJI-WATANABE",
+      "version": "1.0",
+      "created_at": "2026-11-26T09:00:00Z",
+      "updated_at": "2026-11-26T09:00:00Z",
+      "related_ids": [],
+      "question": "Can APAC supplier lead times be used in the UK workspace?",
+      "answer": "Only after Compliance approval under POL-ATL-EXP-02 (72 hours). EU supplier terms may never go to APAC.",
+      "origin": "TEAM_QA",
+      "approved_by_id": "EMP-KENJI-WATANABE",
+      "approved_on": "2026-11-26",
+      "tags": [
+        "export"
+      ]
+    },
+    {
+      "id": "KB-ATL-004",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_KB",
+        "document_id": "KB-ATL-004",
+        "title": "How do I dedupe supplier ASN resends?",
+        "locator": "sim://kb/atlas/kb-entries/KB-ATL-004"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "kb.entries",
+        "summary_id": "SUM-KB-ATL-004",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-KENJI-WATANABE",
+      "version": "1.0",
+      "created_at": "2026-11-26T09:00:00Z",
+      "updated_at": "2026-11-26T09:00:00Z",
+      "related_ids": [],
+      "question": "How do I dedupe supplier ASN resends?",
+      "answer": "Deduplicate on ASN number plus line number.",
+      "origin": "INCIDENT_REVIEW",
+      "approved_by_id": "EMP-KENJI-WATANABE",
+      "approved_on": "2026-11-26",
+      "tags": [
+        "ingestion"
+      ]
+    }
+  ]
+}

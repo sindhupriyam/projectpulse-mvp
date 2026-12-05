@@ -1,0 +1,79 @@
+{
+  "collection": "releases",
+  "synthetic": true,
+  "notice": "SYNTHETIC DEMO DATA. All people, projects, systems, policies and documents are fictional and created for the ProjectPulse prototype. This is not real corporate information, policy or legal guidance.",
+  "records": [
+    {
+      "id": "REL-ATL-2026.11.1",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "REL-ATL-2026.11.1",
+        "title": "Atlas release 2026.11.1",
+        "locator": "sim://ado/atlas/releases/REL-ATL-2026.11.1"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "releases",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-KENJI-WATANABE",
+      "version": "1.0",
+      "created_at": "2026-11-24T09:00:00Z",
+      "updated_at": "2026-11-24T09:00:00Z",
+      "related_ids": [],
+      "version_label": "2026.11.1",
+      "environment": "production",
+      "status": "DEPLOYED",
+      "released_on": "2026-11-24",
+      "change_summary": "Supplier DQ scorecard v1 and ASN dedupe fix.",
+      "work_item_ids": [
+        "WI-7102",
+        "WI-7105"
+      ],
+      "approval_reference_id": "SOP-ATL-REL-01",
+      "approved_by_id": "EMP-KENJI-WATANABE",
+      "rollback_plan": "Disable scorecard job; revert dedupe logic."
+    },
+    {
+      "id": "REL-ATL-2026.12.1",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "REL-ATL-2026.12.1",
+        "title": "Atlas release 2026.12.1",
+        "locator": "sim://ado/atlas/releases/REL-ATL-2026.12.1"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "releases",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-KENJI-WATANABE",
+      "version": "1.0",
+      "created_at": "2026-12-03T09:00:00Z",
+      "updated_at": "2026-12-03T09:00:00Z",
+      "related_ids": [],
+      "version_label": "2026.12.1",
+      "environment": "production",
+      "status": "PENDING_APPROVAL",
+      "released_on": null,
+      "change_summary": "Hierarchical reconciliation.",
+      "work_item_ids": [
+        "WI-7106",
+        "WI-7110"
+      ],
+      "approval_reference_id": "SOP-ATL-REL-01",
+      "approved_by_id": null,
+      "rollback_plan": "Revert to unreconciled forecasts."
+    }
+  ]
+}

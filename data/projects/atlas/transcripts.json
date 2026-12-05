@@ -1,0 +1,178 @@
+{
+  "collection": "transcripts",
+  "synthetic": true,
+  "notice": "SYNTHETIC DEMO DATA. All people, projects, systems, policies and documents are fictional and created for the ProjectPulse prototype. This is not real corporate information, policy or legal guidance.",
+  "records": [
+    {
+      "id": "TR-ATL-KT-01",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "TEAMS",
+        "document_id": "TR-ATL-KT-01",
+        "title": "KT: Atlas forecasting pipeline",
+        "locator": "sim://teams/atlas/transcripts/TR-ATL-KT-01"
+      },
+      "classification": "CONFIDENTIAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "handover.transcripts",
+        "summary_id": "SUM-TR-ATL-KT-01",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DS",
+      "owner_id": "EMP-MATEO-ROSSI",
+      "version": "1.0",
+      "created_at": "2026-11-18T09:00:00Z",
+      "updated_at": "2026-11-18T09:00:00Z",
+      "related_ids": [
+        "WIKI-ATL-02"
+      ],
+      "title": "KT: Atlas forecasting pipeline",
+      "meeting_date": "2026-11-18",
+      "duration_minutes": 40,
+      "participant_ids": [
+        "EMP-MATEO-ROSSI",
+        "EMP-KENJI-WATANABE",
+        "EMP-ROHAN-GUPTA"
+      ],
+      "topic": "Forecasting pipeline",
+      "segments": [
+        {
+          "seq": 1,
+          "timestamp": "00:00:30",
+          "speaker_id": "EMP-MATEO-ROSSI",
+          "kind": "EXPLANATION",
+          "text": "We forecast weekly demand per SKU and location, using gradient-boosted models per category.",
+          "refs": [
+            "WIKI-ATL-02"
+          ]
+        },
+        {
+          "seq": 2,
+          "timestamp": "00:08:10",
+          "speaker_id": "EMP-MATEO-ROSSI",
+          "kind": "EXPLANATION",
+          "text": "Backtests are rolling-origin over 26 weeks, scored on WAPE.",
+          "refs": [
+            "WI-7104"
+          ]
+        },
+        {
+          "seq": 3,
+          "timestamp": "00:15:20",
+          "speaker_id": "EMP-KENJI-WATANABE",
+          "kind": "GOTCHA",
+          "text": "Never release on a Monday before the weekly run finishes, or planners get a mixed forecast.",
+          "refs": [
+            "SOP-ATL-REL-01"
+          ]
+        },
+        {
+          "seq": 4,
+          "timestamp": "00:22:00",
+          "speaker_id": "EMP-ROHAN-GUPTA",
+          "kind": "QUESTION",
+          "text": "Why reconcile instead of forecasting each level separately?",
+          "refs": []
+        },
+        {
+          "seq": 5,
+          "timestamp": "00:22:20",
+          "speaker_id": "EMP-MATEO-ROSSI",
+          "kind": "ANSWER",
+          "text": "Planners need SKU forecasts that add up to category and region totals.",
+          "refs": [
+            "ADR-ATL-001"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TR-ATL-KT-02",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "TEAMS",
+        "document_id": "TR-ATL-KT-02",
+        "title": "KT: Supplier data-quality scorecard",
+        "locator": "sim://teams/atlas/transcripts/TR-ATL-KT-02"
+      },
+      "classification": "CONFIDENTIAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "handover.transcripts",
+        "summary_id": "SUM-TR-ATL-KT-02",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-SIOBHAN-KELLY",
+      "version": "1.0",
+      "created_at": "2026-11-25T09:00:00Z",
+      "updated_at": "2026-11-25T09:00:00Z",
+      "related_ids": [
+        "SOP-ATL-DQ-01"
+      ],
+      "title": "KT: Supplier data-quality scorecard",
+      "meeting_date": "2026-11-25",
+      "duration_minutes": 30,
+      "participant_ids": [
+        "EMP-SIOBHAN-KELLY",
+        "EMP-ROHAN-GUPTA",
+        "EMP-CLARA-DUBOIS"
+      ],
+      "topic": "Supplier DQ",
+      "segments": [
+        {
+          "seq": 1,
+          "timestamp": "00:00:20",
+          "speaker_id": "EMP-SIOBHAN-KELLY",
+          "kind": "EXPLANATION",
+          "text": "The scorecard measures completeness and timeliness of each supplier's ASNs weekly.",
+          "refs": [
+            "WIKI-ATL-03"
+          ]
+        },
+        {
+          "seq": 2,
+          "timestamp": "00:06:00",
+          "speaker_id": "EMP-SIOBHAN-KELLY",
+          "kind": "GOTCHA",
+          "text": "Suppliers resend ASNs with the same number; dedupe on ASN number plus line number.",
+          "refs": [
+            "INC-ATL-2026-001"
+          ]
+        },
+        {
+          "seq": 3,
+          "timestamp": "00:12:30",
+          "speaker_id": "EMP-CLARA-DUBOIS",
+          "kind": "EXPLANATION",
+          "text": "APAC supplier data coming into the UK needs my approval under POL-ATL-EXP-02; allow 72 hours.",
+          "refs": [
+            "POL-ATL-EXP-02",
+            "WI-7107"
+          ]
+        },
+        {
+          "seq": 4,
+          "timestamp": "00:20:00",
+          "speaker_id": "EMP-ROHAN-GUPTA",
+          "kind": "QUESTION",
+          "text": "Why 85% as the threshold?",
+          "refs": []
+        },
+        {
+          "seq": 5,
+          "timestamp": "00:20:15",
+          "speaker_id": "EMP-SIOBHAN-KELLY",
+          "kind": "ANSWER",
+          "text": "Below 85% the forecast error rises sharply in backtests; it's documented in the KB.",
+          "refs": [
+            "KB-ATL-002"
+          ]
+        }
+      ]
+    }
+  ]
+}

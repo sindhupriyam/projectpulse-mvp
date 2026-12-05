@@ -1,0 +1,223 @@
+{
+  "collection": "glossary",
+  "synthetic": true,
+  "notice": "SYNTHETIC DEMO DATA. All people, projects, systems, policies and documents are fictional and created for the ProjectPulse prototype. This is not real corporate information, policy or legal guidance.",
+  "records": [
+    {
+      "id": "GLS-ORN-01",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "GLS-ORN-01",
+        "title": "Dispatcher",
+        "locator": "sim://sharepoint/orion/glossary/GLS-ORN-01"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "glossary",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-YUSUF-DEMIR",
+      "version": "1.0",
+      "created_at": "2026-02-16T09:00:00Z",
+      "updated_at": "2026-02-16T09:00:00Z",
+      "related_ids": [],
+      "term": "Dispatcher",
+      "definition": "Person who schedules and assigns field-service jobs.",
+      "aliases": []
+    },
+    {
+      "id": "GLS-ORN-02",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "GLS-ORN-02",
+        "title": "Technician",
+        "locator": "sim://sharepoint/orion/glossary/GLS-ORN-02"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "glossary",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-YUSUF-DEMIR",
+      "version": "1.0",
+      "created_at": "2026-02-16T09:00:00Z",
+      "updated_at": "2026-02-16T09:00:00Z",
+      "related_ids": [],
+      "term": "Technician",
+      "definition": "Field engineer who performs jobs on site.",
+      "aliases": []
+    },
+    {
+      "id": "GLS-ORN-03",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "GLS-ORN-03",
+        "title": "Job",
+        "locator": "sim://sharepoint/orion/glossary/GLS-ORN-03"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "glossary",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-YUSUF-DEMIR",
+      "version": "1.0",
+      "created_at": "2026-02-16T09:00:00Z",
+      "updated_at": "2026-02-16T09:00:00Z",
+      "related_ids": [],
+      "term": "Job",
+      "definition": "A unit of field-service work with a lifecycle state.",
+      "aliases": []
+    },
+    {
+      "id": "GLS-ORN-04",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "GLS-ORN-04",
+        "title": "First-time fix rate",
+        "locator": "sim://sharepoint/orion/glossary/GLS-ORN-04"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "glossary",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-YUSUF-DEMIR",
+      "version": "1.0",
+      "created_at": "2026-02-16T09:00:00Z",
+      "updated_at": "2026-02-16T09:00:00Z",
+      "related_ids": [],
+      "term": "First-time fix rate",
+      "definition": "Share of jobs completed on the first visit.",
+      "aliases": []
+    },
+    {
+      "id": "GLS-ORN-05",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "GLS-ORN-05",
+        "title": "Customer sign-off",
+        "locator": "sim://sharepoint/orion/glossary/GLS-ORN-05"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "glossary",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-YUSUF-DEMIR",
+      "version": "1.0",
+      "created_at": "2026-02-16T09:00:00Z",
+      "updated_at": "2026-02-16T09:00:00Z",
+      "related_ids": [],
+      "term": "Customer sign-off",
+      "definition": "Customer confirmation captured at job completion.",
+      "aliases": []
+    },
+    {
+      "id": "GLS-ORN-06",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "GLS-ORN-06",
+        "title": "Blue/green deployment",
+        "locator": "sim://sharepoint/orion/glossary/GLS-ORN-06"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "glossary",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-YUSUF-DEMIR",
+      "version": "1.0",
+      "created_at": "2026-02-16T09:00:00Z",
+      "updated_at": "2026-02-16T09:00:00Z",
+      "related_ids": [],
+      "term": "Blue/green deployment",
+      "definition": "Releasing to an idle environment, then switching traffic.",
+      "aliases": []
+    },
+    {
+      "id": "GLS-ORN-07",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "GLS-ORN-07",
+        "title": "OIDC",
+        "locator": "sim://sharepoint/orion/glossary/GLS-ORN-07"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "glossary",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-YUSUF-DEMIR",
+      "version": "1.0",
+      "created_at": "2026-02-16T09:00:00Z",
+      "updated_at": "2026-02-16T09:00:00Z",
+      "related_ids": [],
+      "term": "OIDC",
+      "definition": "OpenID Connect, the sign-in protocol used by the portal.",
+      "aliases": []
+    },
+    {
+      "id": "GLS-ORN-08",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "GLS-ORN-08",
+        "title": "Idempotency key",
+        "locator": "sim://sharepoint/orion/glossary/GLS-ORN-08"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "glossary",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-YUSUF-DEMIR",
+      "version": "1.0",
+      "created_at": "2026-02-16T09:00:00Z",
+      "updated_at": "2026-02-16T09:00:00Z",
+      "related_ids": [],
+      "term": "Idempotency key",
+      "definition": "Identifier that makes repeated requests safe to apply once.",
+      "aliases": []
+    }
+  ]
+}

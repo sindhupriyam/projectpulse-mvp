@@ -1,0 +1,1533 @@
+{
+  "collection": "work_items",
+  "synthetic": true,
+  "notice": "SYNTHETIC DEMO DATA. All people, projects, systems, policies and documents are fictional and created for the ProjectPulse prototype. This is not real corporate information, policy or legal guidance.",
+  "records": [
+    {
+      "id": "WI-4001",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WI-4001",
+        "title": "Ingest CRM customer events from EU event stream into bronze",
+        "locator": "sim://ado/phoenix/work-items/WI-4001"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sprint.items",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-PRIYA-NAIR",
+      "version": "1.0",
+      "created_at": "2026-11-02T09:00:00Z",
+      "updated_at": "2026-11-02T09:00:00Z",
+      "related_ids": [
+        "DC-PHX-01",
+        "WIKI-PHX-02"
+      ],
+      "title": "Ingest CRM customer events from EU event stream into bronze",
+      "ado_id": 4001,
+      "type": "User Story",
+      "description": "Stream CRM customer lifecycle events into the EU bronze zone with checkpointing.",
+      "state": "Done",
+      "assignee_id": "EMP-PRIYA-NAIR",
+      "sprint_id": "SPR-PHX-12",
+      "story_points": 5,
+      "priority": 2,
+      "area_path": "Phoenix\\Data Platform",
+      "tags": [
+        "ingestion",
+        "crm"
+      ],
+      "parent_id": null,
+      "blocked_by": [],
+      "blocked_reason": null,
+      "acceptance_criteria": [
+        "Events land in bronze within 15 minutes",
+        "Checkpointing survives restarts"
+      ]
+    },
+    {
+      "id": "WI-4002",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WI-4002",
+        "title": "Configure nightly billing extract pipeline",
+        "locator": "sim://ado/phoenix/work-items/WI-4002"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sprint.items",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-NIKHIL-JOSHI",
+      "version": "1.0",
+      "created_at": "2026-11-02T09:00:00Z",
+      "updated_at": "2026-11-02T09:00:00Z",
+      "related_ids": [
+        "DC-PHX-02"
+      ],
+      "title": "Configure nightly billing extract pipeline",
+      "ado_id": 4002,
+      "type": "Task",
+      "description": "Orchestrate the nightly billing SFTP drop into bronze with a watermark parameter.",
+      "state": "Done",
+      "assignee_id": "EMP-NIKHIL-JOSHI",
+      "sprint_id": "SPR-PHX-12",
+      "story_points": 3,
+      "priority": 2,
+      "area_path": "Phoenix\\Data Platform",
+      "tags": [
+        "ingestion",
+        "billing"
+      ],
+      "parent_id": null,
+      "blocked_by": [],
+      "blocked_reason": null,
+      "acceptance_criteria": []
+    },
+    {
+      "id": "WI-4003",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WI-4003",
+        "title": "Data-quality rules for customer master",
+        "locator": "sim://ado/phoenix/work-items/WI-4003"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sprint.items",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-RAVI-KULKARNI",
+      "version": "1.0",
+      "created_at": "2026-11-02T09:00:00Z",
+      "updated_at": "2026-11-02T09:00:00Z",
+      "related_ids": [
+        "SOP-DQ-01"
+      ],
+      "title": "Data-quality rules for customer master",
+      "ado_id": 4003,
+      "type": "User Story",
+      "description": "Completeness, uniqueness and freshness rules for the silver customer table.",
+      "state": "Done",
+      "assignee_id": "EMP-RAVI-KULKARNI",
+      "sprint_id": "SPR-PHX-12",
+      "story_points": 5,
+      "priority": 2,
+      "area_path": "Phoenix\\Data Platform",
+      "tags": [
+        "dq"
+      ],
+      "parent_id": null,
+      "blocked_by": [],
+      "blocked_reason": null,
+      "acceptance_criteria": []
+    },
+    {
+      "id": "WI-4004",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WI-4004",
+        "title": "Duplicate customer IDs after silver merge",
+        "locator": "sim://ado/phoenix/work-items/WI-4004"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sprint.items",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-NIKHIL-JOSHI",
+      "version": "1.0",
+      "created_at": "2026-11-02T09:00:00Z",
+      "updated_at": "2026-11-02T09:00:00Z",
+      "related_ids": [],
+      "title": "Duplicate customer IDs after silver merge",
+      "ado_id": 4004,
+      "type": "Bug",
+      "description": "Merge keyed on customer_id only; events with same ID and timestamp duplicated.",
+      "state": "Done",
+      "assignee_id": "EMP-NIKHIL-JOSHI",
+      "sprint_id": "SPR-PHX-12",
+      "story_points": 2,
+      "priority": 1,
+      "area_path": "Phoenix\\Data Platform",
+      "tags": [
+        "silver"
+      ],
+      "parent_id": null,
+      "blocked_by": [],
+      "blocked_reason": null,
+      "acceptance_criteria": []
+    },
+    {
+      "id": "WI-4005",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WI-4005",
+        "title": "Baseline churn model v1",
+        "locator": "sim://ado/phoenix/work-items/WI-4005"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sprint.items",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DS",
+      "owner_id": "EMP-RAHUL-SHARMA",
+      "version": "1.0",
+      "created_at": "2026-11-02T09:00:00Z",
+      "updated_at": "2026-11-02T09:00:00Z",
+      "related_ids": [
+        "WIKI-PHX-07"
+      ],
+      "title": "Baseline churn model v1",
+      "ado_id": 4005,
+      "type": "User Story",
+      "description": "Gradient-boosted baseline on tenure, ARPU and usage features.",
+      "state": "Done",
+      "assignee_id": "EMP-RAHUL-SHARMA",
+      "sprint_id": "SPR-PHX-12",
+      "story_points": 8,
+      "priority": 2,
+      "area_path": "Phoenix\\Data Science",
+      "tags": [
+        "model"
+      ],
+      "parent_id": null,
+      "blocked_by": [],
+      "blocked_reason": null,
+      "acceptance_criteria": []
+    },
+    {
+      "id": "WI-4006",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WI-4006",
+        "title": "Feature definitions for tenure and usage decline",
+        "locator": "sim://ado/phoenix/work-items/WI-4006"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sprint.items",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DS",
+      "owner_id": "EMP-CHEN-WEI",
+      "version": "1.0",
+      "created_at": "2026-11-02T09:00:00Z",
+      "updated_at": "2026-11-02T09:00:00Z",
+      "related_ids": [],
+      "title": "Feature definitions for tenure and usage decline",
+      "ado_id": 4006,
+      "type": "Task",
+      "description": "Define tenure_months and usage_decline_30d with point-in-time semantics.",
+      "state": "Done",
+      "assignee_id": "EMP-CHEN-WEI",
+      "sprint_id": "SPR-PHX-12",
+      "story_points": 3,
+      "priority": 2,
+      "area_path": "Phoenix\\Data Science",
+      "tags": [
+        "features"
+      ],
+      "parent_id": null,
+      "blocked_by": [],
+      "blocked_reason": null,
+      "acceptance_criteria": []
+    },
+    {
+      "id": "WI-4007",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WI-4007",
+        "title": "Retention dashboard wireframes",
+        "locator": "sim://ado/phoenix/work-items/WI-4007"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sprint.items",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-UX",
+      "owner_id": "EMP-LENA-FISCHER",
+      "version": "1.0",
+      "created_at": "2026-11-02T09:00:00Z",
+      "updated_at": "2026-11-02T09:00:00Z",
+      "related_ids": [],
+      "title": "Retention dashboard wireframes",
+      "ado_id": 4007,
+      "type": "User Story",
+      "description": "Wireframes for the retention team's churn-risk dashboard.",
+      "state": "Done",
+      "assignee_id": "EMP-LENA-FISCHER",
+      "sprint_id": "SPR-PHX-12",
+      "story_points": 3,
+      "priority": 2,
+      "area_path": "Phoenix\\Experience",
+      "tags": [
+        "ux"
+      ],
+      "parent_id": null,
+      "blocked_by": [],
+      "blocked_reason": null,
+      "acceptance_criteria": []
+    },
+    {
+      "id": "WI-4008",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WI-4008",
+        "title": "Set up experiment tracking server",
+        "locator": "sim://ado/phoenix/work-items/WI-4008"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sprint.items",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DS",
+      "owner_id": "EMP-FATIMA-ZAHRA",
+      "version": "1.0",
+      "created_at": "2026-11-02T09:00:00Z",
+      "updated_at": "2026-11-02T09:00:00Z",
+      "related_ids": [],
+      "title": "Set up experiment tracking server",
+      "ado_id": 4008,
+      "type": "Task",
+      "description": "Experiment tracking and model registry for the churn project.",
+      "state": "Done",
+      "assignee_id": "EMP-FATIMA-ZAHRA",
+      "sprint_id": "SPR-PHX-12",
+      "story_points": 2,
+      "priority": 2,
+      "area_path": "Phoenix\\Data Science",
+      "tags": [
+        "mlops"
+      ],
+      "parent_id": null,
+      "blocked_by": [],
+      "blocked_reason": null,
+      "acceptance_criteria": []
+    },
+    {
+      "id": "WI-4009",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WI-4009",
+        "title": "Late-arriving billing records dropped",
+        "locator": "sim://ado/phoenix/work-items/WI-4009"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sprint.items",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-RAVI-KULKARNI",
+      "version": "1.0",
+      "created_at": "2026-11-02T09:00:00Z",
+      "updated_at": "2026-11-02T09:00:00Z",
+      "related_ids": [
+        "INC-PHX-2026-006"
+      ],
+      "title": "Late-arriving billing records dropped",
+      "ado_id": 4009,
+      "type": "Bug",
+      "description": "Files arriving after the nightly run were skipped until the next day.",
+      "state": "Done",
+      "assignee_id": "EMP-RAVI-KULKARNI",
+      "sprint_id": "SPR-PHX-12",
+      "story_points": 3,
+      "priority": 1,
+      "area_path": "Phoenix\\Data Platform",
+      "tags": [
+        "billing"
+      ],
+      "parent_id": null,
+      "blocked_by": [],
+      "blocked_reason": null,
+      "acceptance_criteria": []
+    },
+    {
+      "id": "WI-4010",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WI-4010",
+        "title": "Publish data contract for CRM events",
+        "locator": "sim://ado/phoenix/work-items/WI-4010"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sprint.items",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-PRIYA-NAIR",
+      "version": "1.0",
+      "created_at": "2026-11-02T09:00:00Z",
+      "updated_at": "2026-11-02T09:00:00Z",
+      "related_ids": [
+        "DC-PHX-01"
+      ],
+      "title": "Publish data contract for CRM events",
+      "ado_id": 4010,
+      "type": "Task",
+      "description": "Publish DC-PHX-01 with PII field inventory and freshness SLA.",
+      "state": "Done",
+      "assignee_id": "EMP-PRIYA-NAIR",
+      "sprint_id": "SPR-PHX-12",
+      "story_points": 2,
+      "priority": 2,
+      "area_path": "Phoenix\\Data Platform",
+      "tags": [
+        "contract"
+      ],
+      "parent_id": null,
+      "blocked_by": [],
+      "blocked_reason": null,
+      "acceptance_criteria": []
+    },
+    {
+      "id": "WI-4011",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WI-4011",
+        "title": "Customer 360 gold model",
+        "locator": "sim://ado/phoenix/work-items/WI-4011"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sprint.items",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-PRIYA-NAIR",
+      "version": "1.0",
+      "created_at": "2026-11-16T09:00:00Z",
+      "updated_at": "2026-11-16T09:00:00Z",
+      "related_ids": [
+        "WIKI-PHX-03"
+      ],
+      "title": "Customer 360 gold model",
+      "ado_id": 4011,
+      "type": "User Story",
+      "description": "Build the gold customer360 table joining CRM, billing and usage.",
+      "state": "Done",
+      "assignee_id": "EMP-PRIYA-NAIR",
+      "sprint_id": "SPR-PHX-13",
+      "story_points": 5,
+      "priority": 2,
+      "area_path": "Phoenix\\Data Platform",
+      "tags": [
+        "gold"
+      ],
+      "parent_id": null,
+      "blocked_by": [],
+      "blocked_reason": null,
+      "acceptance_criteria": []
+    },
+    {
+      "id": "WI-4013",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WI-4013",
+        "title": "Data-quality checks on gold tables",
+        "locator": "sim://ado/phoenix/work-items/WI-4013"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sprint.items",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-RAVI-KULKARNI",
+      "version": "1.0",
+      "created_at": "2026-11-16T09:00:00Z",
+      "updated_at": "2026-11-16T09:00:00Z",
+      "related_ids": [
+        "SOP-DQ-01"
+      ],
+      "title": "Data-quality checks on gold tables",
+      "ado_id": 4013,
+      "type": "Task",
+      "description": "BLOCK rules on gold row counts and key uniqueness.",
+      "state": "Done",
+      "assignee_id": "EMP-RAVI-KULKARNI",
+      "sprint_id": "SPR-PHX-13",
+      "story_points": 3,
+      "priority": 2,
+      "area_path": "Phoenix\\Data Platform",
+      "tags": [
+        "dq"
+      ],
+      "parent_id": null,
+      "blocked_by": [],
+      "blocked_reason": null,
+      "acceptance_criteria": []
+    },
+    {
+      "id": "WI-4014",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WI-4014",
+        "title": "Feature store v1 for churn features",
+        "locator": "sim://ado/phoenix/work-items/WI-4014"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sprint.items",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DS",
+      "owner_id": "EMP-CHEN-WEI",
+      "version": "1.0",
+      "created_at": "2026-11-16T09:00:00Z",
+      "updated_at": "2026-11-16T09:00:00Z",
+      "related_ids": [
+        "WIKI-PHX-06",
+        "ADR-PHX-002"
+      ],
+      "title": "Feature store v1 for churn features",
+      "ado_id": 4014,
+      "type": "User Story",
+      "description": "Register churn features in the IN feature workspace using synthetic tokens for development.",
+      "state": "Done",
+      "assignee_id": "EMP-CHEN-WEI",
+      "sprint_id": "SPR-PHX-13",
+      "story_points": 5,
+      "priority": 2,
+      "area_path": "Phoenix\\Data Science",
+      "tags": [
+        "features"
+      ],
+      "parent_id": null,
+      "blocked_by": [],
+      "blocked_reason": null,
+      "acceptance_criteria": []
+    },
+    {
+      "id": "WI-4016",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WI-4016",
+        "title": "Timezone skew in daily usage aggregation",
+        "locator": "sim://ado/phoenix/work-items/WI-4016"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sprint.items",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-NIKHIL-JOSHI",
+      "version": "1.0",
+      "created_at": "2026-11-16T09:00:00Z",
+      "updated_at": "2026-11-16T09:00:00Z",
+      "related_ids": [
+        "KB-PHX-012"
+      ],
+      "title": "Timezone skew in daily usage aggregation",
+      "ado_id": 4016,
+      "type": "Bug",
+      "description": "Usage aggregated on IST day boundary while freshness checks use UTC.",
+      "state": "Done",
+      "assignee_id": "EMP-NIKHIL-JOSHI",
+      "sprint_id": "SPR-PHX-13",
+      "story_points": 2,
+      "priority": 2,
+      "area_path": "Phoenix\\Data Platform",
+      "tags": [
+        "usage"
+      ],
+      "parent_id": null,
+      "blocked_by": [],
+      "blocked_reason": null,
+      "acceptance_criteria": []
+    },
+    {
+      "id": "WI-4017",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WI-4017",
+        "title": "Churn API skeleton",
+        "locator": "sim://ado/phoenix/work-items/WI-4017"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sprint.items",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-FSD",
+      "owner_id": "EMP-TOM-WHITAKER",
+      "version": "1.0",
+      "created_at": "2026-11-16T09:00:00Z",
+      "updated_at": "2026-11-16T09:00:00Z",
+      "related_ids": [
+        "WIKI-PHX-08"
+      ],
+      "title": "Churn API skeleton",
+      "ado_id": 4017,
+      "type": "User Story",
+      "description": "Read-only API returning the latest churn score per tokenised customer key.",
+      "state": "Done",
+      "assignee_id": "EMP-TOM-WHITAKER",
+      "sprint_id": "SPR-PHX-13",
+      "story_points": 5,
+      "priority": 2,
+      "area_path": "Phoenix\\Experience",
+      "tags": [
+        "api"
+      ],
+      "parent_id": null,
+      "blocked_by": [],
+      "blocked_reason": null,
+      "acceptance_criteria": []
+    },
+    {
+      "id": "WI-4019",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WI-4019",
+        "title": "Model card for churn model v1",
+        "locator": "sim://ado/phoenix/work-items/WI-4019"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sprint.items",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DS",
+      "owner_id": "EMP-FATIMA-ZAHRA",
+      "version": "1.0",
+      "created_at": "2026-11-16T09:00:00Z",
+      "updated_at": "2026-11-16T09:00:00Z",
+      "related_ids": [
+        "POL-ML-04"
+      ],
+      "title": "Model card for churn model v1",
+      "ado_id": 4019,
+      "type": "Task",
+      "description": "Document purpose, metrics, fairness checks and limitations.",
+      "state": "Done",
+      "assignee_id": "EMP-FATIMA-ZAHRA",
+      "sprint_id": "SPR-PHX-13",
+      "story_points": 2,
+      "priority": 2,
+      "area_path": "Phoenix\\Data Science",
+      "tags": [
+        "governance"
+      ],
+      "parent_id": null,
+      "blocked_by": [],
+      "blocked_reason": null,
+      "acceptance_criteria": []
+    },
+    {
+      "id": "WI-4020",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WI-4020",
+        "title": "Retention dashboard v1",
+        "locator": "sim://ado/phoenix/work-items/WI-4020"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sprint.items",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-FSD",
+      "owner_id": "EMP-GRACE-MENSAH",
+      "version": "1.0",
+      "created_at": "2026-11-16T09:00:00Z",
+      "updated_at": "2026-11-16T09:00:00Z",
+      "related_ids": [],
+      "title": "Retention dashboard v1",
+      "ado_id": 4020,
+      "type": "User Story",
+      "description": "Dashboard with churn-risk deciles and retention KPIs.",
+      "state": "Done",
+      "assignee_id": "EMP-GRACE-MENSAH",
+      "sprint_id": "SPR-PHX-13",
+      "story_points": 5,
+      "priority": 2,
+      "area_path": "Phoenix\\Experience",
+      "tags": [
+        "dashboard"
+      ],
+      "parent_id": null,
+      "blocked_by": [],
+      "blocked_reason": null,
+      "acceptance_criteria": []
+    },
+    {
+      "id": "WI-4022",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WI-4022",
+        "title": "Feature drift alert misfiring",
+        "locator": "sim://ado/phoenix/work-items/WI-4022"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sprint.items",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DS",
+      "owner_id": "EMP-FATIMA-ZAHRA",
+      "version": "1.0",
+      "created_at": "2026-11-16T09:00:00Z",
+      "updated_at": "2026-11-16T09:00:00Z",
+      "related_ids": [
+        "INC-PHX-2026-003"
+      ],
+      "title": "Feature drift alert misfiring",
+      "ado_id": 4022,
+      "type": "Bug",
+      "description": "PSI alerts fired on late data rather than real drift.",
+      "state": "Done",
+      "assignee_id": "EMP-FATIMA-ZAHRA",
+      "sprint_id": "SPR-PHX-13",
+      "story_points": 2,
+      "priority": 2,
+      "area_path": "Phoenix\\Data Science",
+      "tags": [
+        "monitoring"
+      ],
+      "parent_id": null,
+      "blocked_by": [],
+      "blocked_reason": null,
+      "acceptance_criteria": []
+    },
+    {
+      "id": "WI-4012",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WI-4012",
+        "title": "Incremental load for billing gold tables",
+        "locator": "sim://ado/phoenix/work-items/WI-4012"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sprint.items",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-PRIYA-NAIR",
+      "version": "1.0",
+      "created_at": "2026-11-30T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "related_ids": [
+        "SOP-ING-01",
+        "ISS-PHX-01"
+      ],
+      "title": "Incremental load for billing gold tables",
+      "ado_id": 4012,
+      "type": "User Story",
+      "description": "Replace the full nightly rebuild of billing_monthly with an incremental merge.",
+      "state": "In Progress",
+      "assignee_id": "EMP-PRIYA-NAIR",
+      "sprint_id": "SPR-PHX-14",
+      "story_points": 5,
+      "priority": 2,
+      "area_path": "Phoenix\\Data Platform",
+      "tags": [
+        "gold",
+        "billing"
+      ],
+      "parent_id": null,
+      "blocked_by": [],
+      "blocked_reason": null,
+      "acceptance_criteria": [
+        "Nightly runtime under 20 minutes",
+        "Row counts reconcile with source"
+      ]
+    },
+    {
+      "id": "WI-4015",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WI-4015",
+        "title": "Tokenise EU PII before transfer to IN feature workspace",
+        "locator": "sim://ado/phoenix/work-items/WI-4015"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "PII_RELATED",
+      "access": {
+        "resource": "sprint.items",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-PRIYA-NAIR",
+      "version": "1.0",
+      "created_at": "2026-11-30T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "related_ids": [
+        "POL-EXP-09",
+        "EXR-PHX-T3-EU-IN",
+        "DC-PHX-04",
+        "WIKI-PHX-05",
+        "TR-PHX-KT-03",
+        "ADR-PHX-004"
+      ],
+      "title": "Tokenise EU PII before transfer to IN feature workspace",
+      "ado_id": 4015,
+      "type": "User Story",
+      "description": "Apply EU-side deterministic tokenisation to CRM direct identifiers so EU behavioural features can be transferred to the IN feature workspace.",
+      "state": "Blocked",
+      "assignee_id": "EMP-PRIYA-NAIR",
+      "sprint_id": "SPR-PHX-14",
+      "story_points": 8,
+      "priority": 1,
+      "area_path": "Phoenix\\Data Platform",
+      "tags": [
+        "pii",
+        "tokenisation",
+        "export"
+      ],
+      "parent_id": null,
+      "blocked_by": [],
+      "blocked_reason": "Awaiting compliance sign-off for EU PII tokenisation under POL-EXP-09 (approver: Ananya Rao, 48-hour SLA).",
+      "acceptance_criteria": [
+        "No raw direct identifiers leave the EU",
+        "Transfer logged against approval reference"
+      ]
+    },
+    {
+      "id": "WI-4018",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WI-4018",
+        "title": "Retrain churn model v2 with EU behavioural features",
+        "locator": "sim://ado/phoenix/work-items/WI-4018"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sprint.items",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DS",
+      "owner_id": "EMP-RAHUL-SHARMA",
+      "version": "1.0",
+      "created_at": "2026-11-30T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "related_ids": [
+        "SOP-ML-01",
+        "RSK-PHX-01"
+      ],
+      "title": "Retrain churn model v2 with EU behavioural features",
+      "ado_id": 4018,
+      "type": "User Story",
+      "description": "Retrain using the new EU behavioural features once tokenised data is available in the IN workspace.",
+      "state": "Blocked",
+      "assignee_id": "EMP-RAHUL-SHARMA",
+      "sprint_id": "SPR-PHX-14",
+      "story_points": 8,
+      "priority": 1,
+      "area_path": "Phoenix\\Data Science",
+      "tags": [
+        "model"
+      ],
+      "parent_id": null,
+      "blocked_by": [
+        "WI-4015"
+      ],
+      "blocked_reason": "Blocked by #4015: tokenised EU features not yet available.",
+      "acceptance_criteria": []
+    },
+    {
+      "id": "WI-4021",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WI-4021",
+        "title": "Evaluate churn model v1 calibration",
+        "locator": "sim://ado/phoenix/work-items/WI-4021"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sprint.items",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DS",
+      "owner_id": "EMP-RAHUL-SHARMA",
+      "version": "1.0",
+      "created_at": "2026-11-30T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "related_ids": [
+        "SOP-ML-02"
+      ],
+      "title": "Evaluate churn model v1 calibration",
+      "ado_id": 4021,
+      "type": "User Story",
+      "description": "Compare predicted vs observed churn by decile on the October holdout.",
+      "state": "Done",
+      "assignee_id": "EMP-RAHUL-SHARMA",
+      "sprint_id": "SPR-PHX-14",
+      "story_points": 3,
+      "priority": 2,
+      "area_path": "Phoenix\\Data Science",
+      "tags": [
+        "model"
+      ],
+      "parent_id": null,
+      "blocked_by": [],
+      "blocked_reason": null,
+      "acceptance_criteria": []
+    },
+    {
+      "id": "WI-4023",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WI-4023",
+        "title": "Configure tokenisation job for CRM identifiers",
+        "locator": "sim://ado/phoenix/work-items/WI-4023"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "PII_RELATED",
+      "access": {
+        "resource": "sprint.items",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-PRIYA-NAIR",
+      "version": "1.0",
+      "created_at": "2026-11-30T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "related_ids": [
+        "SOP-PII-01"
+      ],
+      "title": "Configure tokenisation job for CRM identifiers",
+      "ado_id": 4023,
+      "type": "Task",
+      "description": "Configure the EU tokenisation job for name, email, phone and postcode fields.",
+      "state": "New",
+      "assignee_id": "EMP-PRIYA-NAIR",
+      "sprint_id": "SPR-PHX-14",
+      "story_points": 3,
+      "priority": 2,
+      "area_path": "Phoenix\\Data Platform",
+      "tags": [
+        "tokenisation"
+      ],
+      "parent_id": "WI-4015",
+      "blocked_by": [],
+      "blocked_reason": null,
+      "acceptance_criteria": []
+    },
+    {
+      "id": "WI-4024",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WI-4024",
+        "title": "Submit POL-EXP-09 approval request",
+        "locator": "sim://ado/phoenix/work-items/WI-4024"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sprint.items",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-PRIYA-NAIR",
+      "version": "1.0",
+      "created_at": "2026-11-30T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "related_ids": [
+        "SOP-EXP-01",
+        "POL-EXP-09"
+      ],
+      "title": "Submit POL-EXP-09 approval request",
+      "ado_id": 4024,
+      "type": "Task",
+      "description": "Approval request submitted to the Compliance Officer with DC-PHX-04 attached.",
+      "state": "Done",
+      "assignee_id": "EMP-PRIYA-NAIR",
+      "sprint_id": "SPR-PHX-14",
+      "story_points": 1,
+      "priority": 2,
+      "area_path": "Phoenix\\Data Platform",
+      "tags": [
+        "export"
+      ],
+      "parent_id": "WI-4015",
+      "blocked_by": [],
+      "blocked_reason": null,
+      "acceptance_criteria": []
+    },
+    {
+      "id": "WI-4025",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WI-4025",
+        "title": "Onboarding: KT sessions and sandbox access for Karthik",
+        "locator": "sim://ado/phoenix/work-items/WI-4025"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sprint.items",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-KARTHIK-S",
+      "version": "1.0",
+      "created_at": "2026-11-30T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "related_ids": [
+        "CHK-PHX-DE",
+        "SOP-ONB-01"
+      ],
+      "title": "Onboarding: KT sessions and sandbox access for Karthik",
+      "ado_id": 4025,
+      "type": "User Story",
+      "description": "Complete Data Engineer onboarding checklist and KT sessions.",
+      "state": "In Progress",
+      "assignee_id": "EMP-KARTHIK-S",
+      "sprint_id": "SPR-PHX-14",
+      "story_points": 3,
+      "priority": 2,
+      "area_path": "Phoenix\\Data Platform",
+      "tags": [
+        "onboarding"
+      ],
+      "parent_id": null,
+      "blocked_by": [],
+      "blocked_reason": null,
+      "acceptance_criteria": []
+    },
+    {
+      "id": "WI-4026",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WI-4026",
+        "title": "Fix WARN-level DQ threshold noise on usage_daily",
+        "locator": "sim://ado/phoenix/work-items/WI-4026"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sprint.items",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-KARTHIK-S",
+      "version": "1.0",
+      "created_at": "2026-11-30T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "related_ids": [
+        "SOP-DQ-01"
+      ],
+      "title": "Fix WARN-level DQ threshold noise on usage_daily",
+      "ado_id": 4026,
+      "type": "Task",
+      "description": "Starter task: tune the WARN threshold that fires on weekend volumes.",
+      "state": "In Progress",
+      "assignee_id": "EMP-KARTHIK-S",
+      "sprint_id": "SPR-PHX-14",
+      "story_points": 2,
+      "priority": 2,
+      "area_path": "Phoenix\\Data Platform",
+      "tags": [
+        "dq",
+        "starter"
+      ],
+      "parent_id": null,
+      "blocked_by": [],
+      "blocked_reason": null,
+      "acceptance_criteria": []
+    },
+    {
+      "id": "WI-4027",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WI-4027",
+        "title": "Deploy churn API v1.2 to production",
+        "locator": "sim://ado/phoenix/work-items/WI-4027"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sprint.items",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-FSD",
+      "owner_id": "EMP-TOM-WHITAKER",
+      "version": "1.0",
+      "created_at": "2026-11-30T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "related_ids": [
+        "SOP-REL-04",
+        "REL-PHX-2026.12.1"
+      ],
+      "title": "Deploy churn API v1.2 to production",
+      "ado_id": 4027,
+      "type": "User Story",
+      "description": "Release v1.2 with batch lookup endpoint; requires SOP-REL-04 approval.",
+      "state": "In Progress",
+      "assignee_id": "EMP-TOM-WHITAKER",
+      "sprint_id": "SPR-PHX-14",
+      "story_points": 5,
+      "priority": 2,
+      "area_path": "Phoenix\\Experience",
+      "tags": [
+        "release",
+        "api"
+      ],
+      "parent_id": null,
+      "blocked_by": [],
+      "blocked_reason": null,
+      "acceptance_criteria": []
+    },
+    {
+      "id": "WI-4028",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WI-4028",
+        "title": "Dashboard filters reset on refresh",
+        "locator": "sim://ado/phoenix/work-items/WI-4028"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sprint.items",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-FSD",
+      "owner_id": "EMP-GRACE-MENSAH",
+      "version": "1.0",
+      "created_at": "2026-11-30T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "related_ids": [],
+      "title": "Dashboard filters reset on refresh",
+      "ado_id": 4028,
+      "type": "Bug",
+      "description": "Selected region and decile filters are lost on page refresh.",
+      "state": "In Progress",
+      "assignee_id": "EMP-GRACE-MENSAH",
+      "sprint_id": "SPR-PHX-14",
+      "story_points": 2,
+      "priority": 2,
+      "area_path": "Phoenix\\Experience",
+      "tags": [
+        "dashboard"
+      ],
+      "parent_id": null,
+      "blocked_by": [],
+      "blocked_reason": null,
+      "acceptance_criteria": []
+    },
+    {
+      "id": "WI-4029",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WI-4029",
+        "title": "Accessibility review of retention dashboard",
+        "locator": "sim://ado/phoenix/work-items/WI-4029"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sprint.items",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-UX",
+      "owner_id": "EMP-LENA-FISCHER",
+      "version": "1.0",
+      "created_at": "2026-11-30T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "related_ids": [],
+      "title": "Accessibility review of retention dashboard",
+      "ado_id": 4029,
+      "type": "User Story",
+      "description": "Keyboard navigation, contrast and screen-reader labels.",
+      "state": "New",
+      "assignee_id": "EMP-LENA-FISCHER",
+      "sprint_id": "SPR-PHX-14",
+      "story_points": 3,
+      "priority": 2,
+      "area_path": "Phoenix\\Experience",
+      "tags": [
+        "ux",
+        "a11y"
+      ],
+      "parent_id": null,
+      "blocked_by": [],
+      "blocked_reason": null,
+      "acceptance_criteria": []
+    },
+    {
+      "id": "WI-4030",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WI-4030",
+        "title": "PSI drift monitoring dashboard",
+        "locator": "sim://ado/phoenix/work-items/WI-4030"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sprint.items",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DS",
+      "owner_id": "EMP-FATIMA-ZAHRA",
+      "version": "1.0",
+      "created_at": "2026-11-30T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "related_ids": [
+        "SOP-ML-02"
+      ],
+      "title": "PSI drift monitoring dashboard",
+      "ado_id": 4030,
+      "type": "Task",
+      "description": "Expose weekly PSI per top feature with freshness context.",
+      "state": "In Progress",
+      "assignee_id": "EMP-FATIMA-ZAHRA",
+      "sprint_id": "SPR-PHX-14",
+      "story_points": 3,
+      "priority": 2,
+      "area_path": "Phoenix\\Data Science",
+      "tags": [
+        "monitoring"
+      ],
+      "parent_id": null,
+      "blocked_by": [],
+      "blocked_reason": null,
+      "acceptance_criteria": []
+    },
+    {
+      "id": "WI-4031",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WI-4031",
+        "title": "Billing gold row count mismatch",
+        "locator": "sim://ado/phoenix/work-items/WI-4031"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sprint.items",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-RAVI-KULKARNI",
+      "version": "1.0",
+      "created_at": "2026-11-30T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "related_ids": [
+        "ISS-PHX-01"
+      ],
+      "title": "Billing gold row count mismatch",
+      "ado_id": 4031,
+      "type": "Bug",
+      "description": "billing_monthly is 0.4% short of source after the incremental prototype run.",
+      "state": "In Progress",
+      "assignee_id": "EMP-RAVI-KULKARNI",
+      "sprint_id": "SPR-PHX-14",
+      "story_points": 2,
+      "priority": 1,
+      "area_path": "Phoenix\\Data Platform",
+      "tags": [
+        "billing",
+        "dq"
+      ],
+      "parent_id": null,
+      "blocked_by": [],
+      "blocked_reason": null,
+      "acceptance_criteria": []
+    },
+    {
+      "id": "WI-4032",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WI-4032",
+        "title": "Retention offer scoring feed to CRM",
+        "locator": "sim://ado/phoenix/work-items/WI-4032"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sprint.items",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-FSD",
+      "owner_id": "EMP-TOM-WHITAKER",
+      "version": "1.0",
+      "created_at": "2026-11-30T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "related_ids": [
+        "DC-PHX-05",
+        "WI-4018"
+      ],
+      "title": "Retention offer scoring feed to CRM",
+      "ado_id": 4032,
+      "type": "User Story",
+      "description": "Daily feed of top-risk tokenised keys and recommended offers back to CRM.",
+      "state": "New",
+      "assignee_id": "EMP-TOM-WHITAKER",
+      "sprint_id": "SPR-PHX-14",
+      "story_points": 5,
+      "priority": 2,
+      "area_path": "Phoenix\\Experience",
+      "tags": [
+        "integration"
+      ],
+      "parent_id": null,
+      "blocked_by": [],
+      "blocked_reason": null,
+      "acceptance_criteria": []
+    },
+    {
+      "id": "WI-4033",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WI-4033",
+        "title": "Update ingestion restart runbook",
+        "locator": "sim://ado/phoenix/work-items/WI-4033"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sprint.items",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-NIKHIL-JOSHI",
+      "version": "1.0",
+      "created_at": "2026-11-30T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "related_ids": [
+        "SOP-ING-01"
+      ],
+      "title": "Update ingestion restart runbook",
+      "ado_id": 4033,
+      "type": "Task",
+      "description": "Document checkpoint replay behaviour in the ingestion runbook.",
+      "state": "Done",
+      "assignee_id": "EMP-NIKHIL-JOSHI",
+      "sprint_id": "SPR-PHX-14",
+      "story_points": 1,
+      "priority": 2,
+      "area_path": "Phoenix\\Data Platform",
+      "tags": [
+        "runbook"
+      ],
+      "parent_id": null,
+      "blocked_by": [],
+      "blocked_reason": null,
+      "acceptance_criteria": []
+    },
+    {
+      "id": "WI-4034",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WI-4034",
+        "title": "Retention purge job for bronze PII partitions",
+        "locator": "sim://ado/phoenix/work-items/WI-4034"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "PII_RELATED",
+      "access": {
+        "resource": "sprint.items",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-OLIVER-GRANT",
+      "version": "1.0",
+      "created_at": "2026-11-30T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "related_ids": [
+        "POL-RET-02",
+        "ISS-PHX-04"
+      ],
+      "title": "Retention purge job for bronze PII partitions",
+      "ado_id": 4034,
+      "type": "User Story",
+      "description": "Schedule monthly purge of bronze PII partitions older than 13 months.",
+      "state": "In Progress",
+      "assignee_id": "EMP-OLIVER-GRANT",
+      "sprint_id": "SPR-PHX-14",
+      "story_points": 5,
+      "priority": 2,
+      "area_path": "Phoenix\\Data Platform",
+      "tags": [
+        "retention",
+        "pii"
+      ],
+      "parent_id": null,
+      "blocked_by": [],
+      "blocked_reason": null,
+      "acceptance_criteria": []
+    },
+    {
+      "id": "WI-4035",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WI-4035",
+        "title": "Architecture review: tokenisation placement",
+        "locator": "sim://ado/phoenix/work-items/WI-4035"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sprint.items",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-MEERA-IYER",
+      "version": "1.0",
+      "created_at": "2026-11-30T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "related_ids": [
+        "ADR-PHX-004"
+      ],
+      "title": "Architecture review: tokenisation placement",
+      "ado_id": 4035,
+      "type": "Task",
+      "description": "Confirm tokenisation stays EU-side before the cross-border hop.",
+      "state": "Done",
+      "assignee_id": "EMP-MEERA-IYER",
+      "sprint_id": "SPR-PHX-14",
+      "story_points": 2,
+      "priority": 2,
+      "area_path": "Phoenix\\Architecture",
+      "tags": [
+        "architecture"
+      ],
+      "parent_id": null,
+      "blocked_by": [],
+      "blocked_reason": null,
+      "acceptance_criteria": []
+    }
+  ]
+}

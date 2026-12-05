@@ -1,0 +1,75 @@
+{
+  "collection": "incidents",
+  "synthetic": true,
+  "notice": "SYNTHETIC DEMO DATA. All people, projects, systems, policies and documents are fictional and created for the ProjectPulse prototype. This is not real corporate information, policy or legal guidance.",
+  "records": [
+    {
+      "id": "INC-ATL-2026-001",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "INC-ATL-2026-001",
+        "title": "Duplicate ASN lines inflated inbound supply",
+        "locator": "sim://sharepoint/atlas/incidents/INC-ATL-2026-001"
+      },
+      "classification": "CONFIDENTIAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "incidents",
+        "summary_id": "SUM-INC-ATL-2026-001",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-SIOBHAN-KELLY",
+      "version": "1.0",
+      "created_at": "2026-11-12T09:00:00Z",
+      "updated_at": "2026-11-12T09:00:00Z",
+      "related_ids": [],
+      "title": "Duplicate ASN lines inflated inbound supply",
+      "severity": "SEV3",
+      "occurred_at": "2026-11-12T06:00:00Z",
+      "resolved_at": "2026-11-12T14:00:00Z",
+      "summary": "A supplier resend duplicated ASN lines, overstating inbound supply for one week.",
+      "root_cause": "Deduplication keyed on ASN number only.",
+      "resolution": "Dedupe on ASN number plus line number (bug 7105).",
+      "lessons": [
+        "Test with supplier resend scenarios"
+      ]
+    },
+    {
+      "id": "INC-ATL-2026-002",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "INC-ATL-2026-002",
+        "title": "Forecast run overlapped with release",
+        "locator": "sim://sharepoint/atlas/incidents/INC-ATL-2026-002"
+      },
+      "classification": "CONFIDENTIAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "incidents",
+        "summary_id": "SUM-INC-ATL-2026-002",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-SIOBHAN-KELLY",
+      "version": "1.0",
+      "created_at": "2026-10-05T09:00:00Z",
+      "updated_at": "2026-10-05T09:00:00Z",
+      "related_ids": [],
+      "title": "Forecast run overlapped with release",
+      "severity": "SEV3",
+      "occurred_at": "2026-10-05T07:00:00Z",
+      "resolved_at": "2026-10-05T10:00:00Z",
+      "summary": "A Monday release during the weekly run produced mixed forecasts.",
+      "root_cause": "Release not sequenced after the run.",
+      "resolution": "Rule added to SOP-ATL-REL-01.",
+      "lessons": [
+        "Release after the Monday run"
+      ]
+    }
+  ]
+}

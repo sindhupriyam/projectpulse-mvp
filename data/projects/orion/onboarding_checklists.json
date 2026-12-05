@@ -1,0 +1,119 @@
+{
+  "collection": "onboarding_checklists",
+  "synthetic": true,
+  "notice": "SYNTHETIC DEMO DATA. All people, projects, systems, policies and documents are fictional and created for the ProjectPulse prototype. This is not real corporate information, policy or legal guidance.",
+  "records": [
+    {
+      "id": "CHK-ORN-FSD",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "CHK-ORN-FSD",
+        "title": "Day-1 checklist: Orion Full Stack Developer",
+        "locator": "sim://sharepoint/orion/onboarding-checklists/CHK-ORN-FSD"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "onboarding.checklists",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PM",
+      "owner_id": "EMP-AMARA-NWOSU",
+      "version": "1.0",
+      "created_at": "2026-02-16T09:00:00Z",
+      "updated_at": "2026-02-16T09:00:00Z",
+      "related_ids": [],
+      "title": "Day-1 checklist: Orion Full Stack Developer",
+      "target_role_id": "ROLE-FSD",
+      "items": [
+        {
+          "id": "CHK-ORN-FSD-01",
+          "day": 1,
+          "text": "Read the Orion lifecycle SOP.",
+          "refs": [
+            "SOP-ORN-GEN-01"
+          ]
+        },
+        {
+          "id": "CHK-ORN-FSD-02",
+          "day": 1,
+          "text": "Request dev access.",
+          "refs": [
+            "SOP-ORN-ENV-01"
+          ]
+        },
+        {
+          "id": "CHK-ORN-FSD-03",
+          "day": 2,
+          "text": "Attend the authentication KT.",
+          "refs": [
+            "TR-ORN-KT-01"
+          ]
+        },
+        {
+          "id": "CHK-ORN-FSD-04",
+          "day": 3,
+          "text": "Read the test strategy.",
+          "refs": [
+            "SOP-ORN-TEST-01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CHK-ORN-UX",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "CHK-ORN-UX",
+        "title": "Day-1 checklist: Orion UI/UX Developer",
+        "locator": "sim://sharepoint/orion/onboarding-checklists/CHK-ORN-UX"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "onboarding.checklists",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PM",
+      "owner_id": "EMP-AMARA-NWOSU",
+      "version": "1.0",
+      "created_at": "2026-02-16T09:00:00Z",
+      "updated_at": "2026-02-16T09:00:00Z",
+      "related_ids": [],
+      "title": "Day-1 checklist: Orion UI/UX Developer",
+      "target_role_id": "ROLE-UX",
+      "items": [
+        {
+          "id": "CHK-ORN-UX-01",
+          "day": 1,
+          "text": "Read the architecture overview.",
+          "refs": [
+            "WIKI-ORN-01"
+          ]
+        },
+        {
+          "id": "CHK-ORN-UX-02",
+          "day": 2,
+          "text": "Attend the job workflow KT.",
+          "refs": [
+            "TR-ORN-KT-02"
+          ]
+        },
+        {
+          "id": "CHK-ORN-UX-03",
+          "day": 3,
+          "text": "Review accessibility backlog.",
+          "refs": [
+            "WI-8208"
+          ]
+        }
+      ]
+    }
+  ]
+}

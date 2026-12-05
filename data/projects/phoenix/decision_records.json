@@ -1,0 +1,257 @@
+{
+  "collection": "decision_records",
+  "synthetic": true,
+  "notice": "SYNTHETIC DEMO DATA. All people, projects, systems, policies and documents are fictional and created for the ProjectPulse prototype. This is not real corporate information, policy or legal guidance.",
+  "records": [
+    {
+      "id": "ADR-PHX-001",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "ADR-PHX-001",
+        "title": "Adopt a medallion lakehouse in the EU region",
+        "locator": "sim://ado/phoenix/decision-records/ADR-PHX-001"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "architecture",
+        "summary_id": "SUM-ADR-PHX-001",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-MEERA-IYER",
+      "version": "1.0",
+      "created_at": "2026-05-20T09:00:00Z",
+      "updated_at": "2026-05-20T09:00:00Z",
+      "related_ids": [
+        "WIKI-PHX-01"
+      ],
+      "title": "Adopt a medallion lakehouse in the EU region",
+      "number": 1,
+      "status": "Accepted",
+      "decided_on": "2026-05-20",
+      "decider_ids": [
+        "EMP-MEERA-IYER",
+        "EMP-VIKRAM-MENON"
+      ],
+      "context": "Three heterogeneous sources with different latencies; need replayable raw history and curated layers.",
+      "decision": "Use bronze/silver/gold Delta tables in the EU lakehouse.",
+      "consequences": [
+        "Raw history is replayable",
+        "Clear quality gates between layers",
+        "Storage cost of keeping bronze"
+      ]
+    },
+    {
+      "id": "ADR-PHX-002",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "ADR-PHX-002",
+        "title": "Place the feature store in the IN workspace",
+        "locator": "sim://ado/phoenix/decision-records/ADR-PHX-002"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "architecture",
+        "summary_id": "SUM-ADR-PHX-002",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-MEERA-IYER",
+      "version": "1.0",
+      "created_at": "2026-06-03T09:00:00Z",
+      "updated_at": "2026-06-03T09:00:00Z",
+      "related_ids": [
+        "WIKI-PHX-06",
+        "ADR-PHX-004"
+      ],
+      "title": "Place the feature store in the IN workspace",
+      "number": 2,
+      "status": "Accepted",
+      "decided_on": "2026-06-03",
+      "decider_ids": [
+        "EMP-MEERA-IYER",
+        "EMP-VIKRAM-MENON",
+        "EMP-RAHUL-SHARMA"
+      ],
+      "context": "Data science compute and team are in IN; EU compute quota is limited.",
+      "decision": "Host the feature store and training in the IN workspace, fed only with tokenised data.",
+      "consequences": [
+        "Requires tokenisation before transfer",
+        "Lower latency for data science",
+        "Cross-border approvals become a dependency"
+      ]
+    },
+    {
+      "id": "ADR-PHX-003",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "ADR-PHX-003",
+        "title": "Use the registry as the single source of truth for models",
+        "locator": "sim://ado/phoenix/decision-records/ADR-PHX-003"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "architecture",
+        "summary_id": "SUM-ADR-PHX-003",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DS",
+      "owner_id": "EMP-RAHUL-SHARMA",
+      "version": "1.0",
+      "created_at": "2026-06-17T09:00:00Z",
+      "updated_at": "2026-06-17T09:00:00Z",
+      "related_ids": [
+        "SOP-ML-01"
+      ],
+      "title": "Use the registry as the single source of truth for models",
+      "number": 3,
+      "status": "Accepted",
+      "decided_on": "2026-06-17",
+      "decider_ids": [
+        "EMP-RAHUL-SHARMA",
+        "EMP-VIKRAM-MENON",
+        "EMP-FATIMA-ZAHRA"
+      ],
+      "context": "Ad hoc model files caused confusion about which model was live.",
+      "decision": "All models are registered; only the promotion pipeline changes stages.",
+      "consequences": [
+        "Auditable promotions",
+        "UI promotion disabled"
+      ]
+    },
+    {
+      "id": "ADR-PHX-004",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "ADR-PHX-004",
+        "title": "Tokenise EU direct identifiers in the EU before any cross-border transfer",
+        "locator": "sim://ado/phoenix/decision-records/ADR-PHX-004"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "PII_RELATED",
+      "access": {
+        "resource": "architecture",
+        "summary_id": "SUM-ADR-PHX-004",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-MEERA-IYER",
+      "version": "1.0",
+      "created_at": "2026-09-10T09:00:00Z",
+      "updated_at": "2026-09-10T09:00:00Z",
+      "related_ids": [
+        "WIKI-PHX-05",
+        "POL-EXP-09",
+        "WI-4035"
+      ],
+      "title": "Tokenise EU direct identifiers in the EU before any cross-border transfer",
+      "number": 4,
+      "status": "Accepted",
+      "decided_on": "2026-09-10",
+      "decider_ids": [
+        "EMP-MEERA-IYER",
+        "EMP-VIKRAM-MENON",
+        "EMP-ANANYA-RAO"
+      ],
+      "context": "ADR-PHX-002 requires EU behavioural data in IN; POL-EXP-09 requires tokenisation and EU-resident re-identification.",
+      "decision": "Apply deterministic keyed tokenisation in the EU and transfer only tokens; keep re-identification in the EU.",
+      "consequences": [
+        "Joins remain possible via stable tokens",
+        "Salt rotation changes all tokens and must be planned",
+        "Each transfer needs Compliance approval"
+      ]
+    },
+    {
+      "id": "ADR-PHX-005",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "ADR-PHX-005",
+        "title": "Batch-first scoring for churn v1",
+        "locator": "sim://ado/phoenix/decision-records/ADR-PHX-005"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "architecture",
+        "summary_id": "SUM-ADR-PHX-005",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-MEERA-IYER",
+      "version": "1.0",
+      "created_at": "2026-07-01T09:00:00Z",
+      "updated_at": "2026-07-01T09:00:00Z",
+      "related_ids": [
+        "WIKI-PHX-08"
+      ],
+      "title": "Batch-first scoring for churn v1",
+      "number": 5,
+      "status": "Accepted",
+      "decided_on": "2026-07-01",
+      "decider_ids": [
+        "EMP-MEERA-IYER",
+        "EMP-TOM-WHITAKER",
+        "EMP-RAHUL-SHARMA"
+      ],
+      "context": "Retention campaigns run daily; real-time scoring adds cost without business benefit yet.",
+      "decision": "Score daily in batch; the API serves the latest batch score.",
+      "consequences": [
+        "Simple operations",
+        "Scores up to 24 hours old"
+      ]
+    },
+    {
+      "id": "ADR-PHX-006",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "ADR-PHX-006",
+        "title": "PSI-based drift monitoring",
+        "locator": "sim://ado/phoenix/decision-records/ADR-PHX-006"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "architecture",
+        "summary_id": "SUM-ADR-PHX-006",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DS",
+      "owner_id": "EMP-FATIMA-ZAHRA",
+      "version": "1.0",
+      "created_at": "2026-08-12T09:00:00Z",
+      "updated_at": "2026-08-12T09:00:00Z",
+      "related_ids": [
+        "SOP-ML-02"
+      ],
+      "title": "PSI-based drift monitoring",
+      "number": 6,
+      "status": "Accepted",
+      "decided_on": "2026-08-12",
+      "decider_ids": [
+        "EMP-FATIMA-ZAHRA",
+        "EMP-RAHUL-SHARMA"
+      ],
+      "context": "Need a simple, explainable drift signal for top features.",
+      "decision": "Weekly PSI against the training baseline with WARN 0.2 and retrain trigger 0.3.",
+      "consequences": [
+        "Explainable thresholds",
+        "Sensitive to late data, so freshness must be checked first"
+      ]
+    }
+  ]
+}

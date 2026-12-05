@@ -1,0 +1,268 @@
+{
+  "collection": "personas",
+  "synthetic": true,
+  "notice": "SYNTHETIC DEMO DATA. All people, projects, systems, policies and documents are fictional and created for the ProjectPulse prototype. This is not real corporate information, policy or legal guidance.",
+  "records": [
+    {
+      "id": "PER-PHX-DE",
+      "employee_id": "EMP-KARTHIK-S",
+      "project_id": "PRJ-PHX",
+      "role_id": "ROLE-DE",
+      "label": "Karthik S., Data Engineer (PHX)",
+      "is_default": true,
+      "synthetic": true
+    },
+    {
+      "id": "PER-PHX-DS",
+      "employee_id": "EMP-RAHUL-SHARMA",
+      "project_id": "PRJ-PHX",
+      "role_id": "ROLE-DS",
+      "label": "Rahul Sharma, Data Scientist (PHX)",
+      "is_default": false,
+      "synthetic": true
+    },
+    {
+      "id": "PER-PHX-FSD",
+      "employee_id": "EMP-TOM-WHITAKER",
+      "project_id": "PRJ-PHX",
+      "role_id": "ROLE-FSD",
+      "label": "Tom Whitaker, Full Stack Developer (PHX)",
+      "is_default": false,
+      "synthetic": true
+    },
+    {
+      "id": "PER-PHX-UX",
+      "employee_id": "EMP-LENA-FISCHER",
+      "project_id": "PRJ-PHX",
+      "role_id": "ROLE-UX",
+      "label": "Lena Fischer, UI/UX Developer (PHX)",
+      "is_default": false,
+      "synthetic": true
+    },
+    {
+      "id": "PER-PHX-PA",
+      "employee_id": "EMP-MEERA-IYER",
+      "project_id": "PRJ-PHX",
+      "role_id": "ROLE-PA",
+      "label": "Meera Iyer, Project Architect (PHX)",
+      "is_default": false,
+      "synthetic": true
+    },
+    {
+      "id": "PER-PHX-DL",
+      "employee_id": "EMP-ARJUN-DESAI",
+      "project_id": "PRJ-PHX",
+      "role_id": "ROLE-DL",
+      "label": "Arjun Desai, Delivery Lead (PHX)",
+      "is_default": false,
+      "synthetic": true
+    },
+    {
+      "id": "PER-PHX-PO",
+      "employee_id": "EMP-SOFIA-ALMEIDA",
+      "project_id": "PRJ-PHX",
+      "role_id": "ROLE-PO",
+      "label": "Sofia Almeida, Product Owner (PHX)",
+      "is_default": false,
+      "synthetic": true
+    },
+    {
+      "id": "PER-PHX-PM",
+      "employee_id": "EMP-DANIEL-OKAFOR",
+      "project_id": "PRJ-PHX",
+      "role_id": "ROLE-PM",
+      "label": "Daniel Okafor, People Manager (PHX)",
+      "is_default": false,
+      "synthetic": true
+    },
+    {
+      "id": "PER-PHX-FL",
+      "employee_id": "EMP-HELEN-BROOKS",
+      "project_id": "PRJ-PHX",
+      "role_id": "ROLE-FL",
+      "label": "Helen Brooks, Factory Lead (PHX)",
+      "is_default": false,
+      "synthetic": true
+    },
+    {
+      "id": "PER-PHX-TL",
+      "employee_id": "EMP-VIKRAM-MENON",
+      "project_id": "PRJ-PHX",
+      "role_id": "ROLE-TL",
+      "label": "Vikram Menon, Tech Lead (PHX)",
+      "is_default": false,
+      "synthetic": true
+    },
+    {
+      "id": "PER-PHX-CO",
+      "employee_id": "EMP-ANANYA-RAO",
+      "project_id": "PRJ-PHX",
+      "role_id": "ROLE-CO",
+      "label": "Ananya Rao, Compliance Officer (PHX)",
+      "is_default": false,
+      "synthetic": true
+    },
+    {
+      "id": "PER-ATL-DE",
+      "employee_id": "EMP-SIOBHAN-KELLY",
+      "project_id": "PRJ-ATL",
+      "role_id": "ROLE-DE",
+      "label": "Siobhan Kelly, Data Engineer (ATL)",
+      "is_default": false,
+      "synthetic": true
+    },
+    {
+      "id": "PER-ATL-DS",
+      "employee_id": "EMP-MATEO-ROSSI",
+      "project_id": "PRJ-ATL",
+      "role_id": "ROLE-DS",
+      "label": "Mateo Rossi, Data Scientist (ATL)",
+      "is_default": false,
+      "synthetic": true
+    },
+    {
+      "id": "PER-ATL-PA",
+      "employee_id": "EMP-AISHA-BELLO",
+      "project_id": "PRJ-ATL",
+      "role_id": "ROLE-PA",
+      "label": "Aisha Bello, Project Architect (ATL)",
+      "is_default": false,
+      "synthetic": true
+    },
+    {
+      "id": "PER-ATL-DL",
+      "employee_id": "EMP-JAMES-HOLLOWAY",
+      "project_id": "PRJ-ATL",
+      "role_id": "ROLE-DL",
+      "label": "James Holloway, Delivery Lead (ATL)",
+      "is_default": false,
+      "synthetic": true
+    },
+    {
+      "id": "PER-ATL-PO",
+      "employee_id": "EMP-INGRID-NILSEN",
+      "project_id": "PRJ-ATL",
+      "role_id": "ROLE-PO",
+      "label": "Ingrid Nilsen, Product Owner (ATL)",
+      "is_default": false,
+      "synthetic": true
+    },
+    {
+      "id": "PER-ATL-PM",
+      "employee_id": "EMP-SAMUEL-ADEYEMI",
+      "project_id": "PRJ-ATL",
+      "role_id": "ROLE-PM",
+      "label": "Samuel Adeyemi, People Manager (ATL)",
+      "is_default": false,
+      "synthetic": true
+    },
+    {
+      "id": "PER-ATL-FL",
+      "employee_id": "EMP-HELEN-BROOKS",
+      "project_id": "PRJ-ATL",
+      "role_id": "ROLE-FL",
+      "label": "Helen Brooks, Factory Lead (ATL)",
+      "is_default": false,
+      "synthetic": true
+    },
+    {
+      "id": "PER-ATL-TL",
+      "employee_id": "EMP-KENJI-WATANABE",
+      "project_id": "PRJ-ATL",
+      "role_id": "ROLE-TL",
+      "label": "Kenji Watanabe, Tech Lead (ATL)",
+      "is_default": false,
+      "synthetic": true
+    },
+    {
+      "id": "PER-ATL-CO",
+      "employee_id": "EMP-CLARA-DUBOIS",
+      "project_id": "PRJ-ATL",
+      "role_id": "ROLE-CO",
+      "label": "Clara Dubois, Compliance Officer (ATL)",
+      "is_default": false,
+      "synthetic": true
+    },
+    {
+      "id": "PER-ORN-FSD",
+      "employee_id": "EMP-ELENA-PETROVA",
+      "project_id": "PRJ-ORN",
+      "role_id": "ROLE-FSD",
+      "label": "Elena Petrova, Full Stack Developer (ORN)",
+      "is_default": false,
+      "synthetic": true
+    },
+    {
+      "id": "PER-ORN-UX",
+      "employee_id": "EMP-HANNAH-COLE",
+      "project_id": "PRJ-ORN",
+      "role_id": "ROLE-UX",
+      "label": "Hannah Cole, UI/UX Developer (ORN)",
+      "is_default": false,
+      "synthetic": true
+    },
+    {
+      "id": "PER-ORN-PA",
+      "employee_id": "EMP-YUSUF-DEMIR",
+      "project_id": "PRJ-ORN",
+      "role_id": "ROLE-PA",
+      "label": "Yusuf Demir, Project Architect (ORN)",
+      "is_default": false,
+      "synthetic": true
+    },
+    {
+      "id": "PER-ORN-DL",
+      "employee_id": "EMP-LAURA-BIANCHI",
+      "project_id": "PRJ-ORN",
+      "role_id": "ROLE-DL",
+      "label": "Laura Bianchi, Delivery Lead (ORN)",
+      "is_default": false,
+      "synthetic": true
+    },
+    {
+      "id": "PER-ORN-PO",
+      "employee_id": "EMP-PEDRO-SANTOS",
+      "project_id": "PRJ-ORN",
+      "role_id": "ROLE-PO",
+      "label": "Pedro Santos, Product Owner (ORN)",
+      "is_default": false,
+      "synthetic": true
+    },
+    {
+      "id": "PER-ORN-PM",
+      "employee_id": "EMP-AMARA-NWOSU",
+      "project_id": "PRJ-ORN",
+      "role_id": "ROLE-PM",
+      "label": "Amara Nwosu, People Manager (ORN)",
+      "is_default": false,
+      "synthetic": true
+    },
+    {
+      "id": "PER-ORN-FL",
+      "employee_id": "EMP-MARCUS-LINDQVIST",
+      "project_id": "PRJ-ORN",
+      "role_id": "ROLE-FL",
+      "label": "Marcus Lindqvist, Factory Lead (ORN)",
+      "is_default": false,
+      "synthetic": true
+    },
+    {
+      "id": "PER-ORN-TL",
+      "employee_id": "EMP-LIAM-OCONNOR",
+      "project_id": "PRJ-ORN",
+      "role_id": "ROLE-TL",
+      "label": "Liam O'Connor, Tech Lead (ORN)",
+      "is_default": false,
+      "synthetic": true
+    },
+    {
+      "id": "PER-ORN-CO",
+      "employee_id": "EMP-ZARA-AHMED",
+      "project_id": "PRJ-ORN",
+      "role_id": "ROLE-CO",
+      "label": "Zara Ahmed, Compliance Officer (ORN)",
+      "is_default": false,
+      "synthetic": true
+    }
+  ]
+}

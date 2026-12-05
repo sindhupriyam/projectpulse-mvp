@@ -1,0 +1,351 @@
+{
+  "collection": "risks_issues",
+  "synthetic": true,
+  "notice": "SYNTHETIC DEMO DATA. All people, projects, systems, policies and documents are fictional and created for the ProjectPulse prototype. This is not real corporate information, policy or legal guidance.",
+  "records": [
+    {
+      "id": "RSK-PHX-01",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "RSK-PHX-01",
+        "title": "Compliance sign-off delay jeopardises Sprint 14 goal",
+        "locator": "sim://sharepoint/phoenix/risks-issues/RSK-PHX-01"
+      },
+      "classification": "CONFIDENTIAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "risks",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DL",
+      "owner_id": "EMP-ARJUN-DESAI",
+      "version": "1.0",
+      "created_at": "2026-11-30T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "related_ids": [
+        "WI-4015",
+        "WI-4018",
+        "POL-EXP-09"
+      ],
+      "title": "Compliance sign-off delay jeopardises Sprint 14 goal",
+      "kind": "RISK",
+      "description": "Story 4015 waits on POL-EXP-09 approval (48-hour SLA); 4018 is blocked behind it.",
+      "likelihood": "MEDIUM",
+      "impact": "HIGH",
+      "status": "Open",
+      "mitigation": "Request submitted on day 1 of the sprint (task 4024); Delivery Lead tracks daily with the Compliance Officer.",
+      "raised_on": "2026-11-30"
+    },
+    {
+      "id": "RSK-PHX-02",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "RSK-PHX-02",
+        "title": "Single point of knowledge on tokenisation pipeline",
+        "locator": "sim://sharepoint/phoenix/risks-issues/RSK-PHX-02"
+      },
+      "classification": "CONFIDENTIAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "risks",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DL",
+      "owner_id": "EMP-ARJUN-DESAI",
+      "version": "1.0",
+      "created_at": "2026-11-09T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "related_ids": [
+        "TR-PHX-KT-03",
+        "CHK-PHX-DE"
+      ],
+      "title": "Single point of knowledge on tokenisation pipeline",
+      "kind": "RISK",
+      "description": "Priya Nair rotates to another programme in January; tokenisation knowledge is concentrated in her.",
+      "likelihood": "HIGH",
+      "impact": "HIGH",
+      "status": "Mitigating",
+      "mitigation": "KT sessions recorded; Karthik onboarding; KB entries captured.",
+      "raised_on": "2026-11-09"
+    },
+    {
+      "id": "RSK-PHX-03",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "RSK-PHX-03",
+        "title": "Salt rotation procedure for historical tokens is undocumented",
+        "locator": "sim://sharepoint/phoenix/risks-issues/RSK-PHX-03"
+      },
+      "classification": "CONFIDENTIAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "risks",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-VIKRAM-MENON",
+      "version": "1.0",
+      "created_at": "2026-12-02T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "related_ids": [
+        "ADR-PHX-004",
+        "TR-PHX-KT-03"
+      ],
+      "title": "Salt rotation procedure for historical tokens is undocumented",
+      "kind": "RISK",
+      "description": "Quarterly salt rotation changes all tokens; there is no documented procedure for keeping feature history usable.",
+      "likelihood": "MEDIUM",
+      "impact": "MEDIUM",
+      "status": "Open",
+      "mitigation": "Raise a knowledge-gap request to the Tech Lead and capture the answer as an approved KB entry.",
+      "raised_on": "2026-12-02"
+    },
+    {
+      "id": "RSK-PHX-04",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "RSK-PHX-04",
+        "title": "Pricing change in Q1 may cause model drift",
+        "locator": "sim://sharepoint/phoenix/risks-issues/RSK-PHX-04"
+      },
+      "classification": "CONFIDENTIAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "risks",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DS",
+      "owner_id": "EMP-RAHUL-SHARMA",
+      "version": "1.0",
+      "created_at": "2026-11-16T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "related_ids": [
+        "SOP-ML-02"
+      ],
+      "title": "Pricing change in Q1 may cause model drift",
+      "kind": "RISK",
+      "description": "Planned price changes alter ARPU distributions.",
+      "likelihood": "HIGH",
+      "impact": "MEDIUM",
+      "status": "Open",
+      "mitigation": "Pre-emptive PSI baseline review; challenger trained on post-change data.",
+      "raised_on": "2026-11-16"
+    },
+    {
+      "id": "RSK-PHX-05",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "RSK-PHX-05",
+        "title": "Billing source schema change without notice",
+        "locator": "sim://sharepoint/phoenix/risks-issues/RSK-PHX-05"
+      },
+      "classification": "CONFIDENTIAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "risks",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-PRIYA-NAIR",
+      "version": "1.0",
+      "created_at": "2026-10-19T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "related_ids": [
+        "DC-PHX-02"
+      ],
+      "title": "Billing source schema change without notice",
+      "kind": "RISK",
+      "description": "Billing platform upgrade may rename columns.",
+      "likelihood": "LOW",
+      "impact": "MEDIUM",
+      "status": "Open",
+      "mitigation": "Data contract DC-PHX-02 shared with billing team; schema-drift DQ rule added.",
+      "raised_on": "2026-10-19"
+    },
+    {
+      "id": "RSK-PHX-06",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "RSK-PHX-06",
+        "title": "Release window conflicts with 24-hour approval SLA",
+        "locator": "sim://sharepoint/phoenix/risks-issues/RSK-PHX-06"
+      },
+      "classification": "CONFIDENTIAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "risks",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-VIKRAM-MENON",
+      "version": "1.0",
+      "created_at": "2026-11-02T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "related_ids": [
+        "SOP-REL-04"
+      ],
+      "title": "Release window conflicts with 24-hour approval SLA",
+      "kind": "RISK",
+      "description": "Requests raised late in the week miss the Thursday window.",
+      "likelihood": "MEDIUM",
+      "impact": "LOW",
+      "status": "Open",
+      "mitigation": "Raise approval requests by Wednesday noon.",
+      "raised_on": "2026-11-02"
+    },
+    {
+      "id": "ISS-PHX-01",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "ISS-PHX-01",
+        "title": "Billing gold row count mismatch after incremental prototype",
+        "locator": "sim://sharepoint/phoenix/risks-issues/ISS-PHX-01"
+      },
+      "classification": "CONFIDENTIAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "risks",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-RAVI-KULKARNI",
+      "version": "1.0",
+      "created_at": "2026-12-02T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "related_ids": [
+        "WI-4031",
+        "WI-4012"
+      ],
+      "title": "Billing gold row count mismatch after incremental prototype",
+      "kind": "ISSUE",
+      "description": "billing_monthly 0.4% short of source after the incremental merge prototype.",
+      "likelihood": null,
+      "impact": "MEDIUM",
+      "status": "In Progress",
+      "mitigation": "Bug 4031 investigating merge keys.",
+      "raised_on": "2026-12-02"
+    },
+    {
+      "id": "ISS-PHX-02",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "ISS-PHX-02",
+        "title": "Dashboard slow for full-portfolio view",
+        "locator": "sim://sharepoint/phoenix/risks-issues/ISS-PHX-02"
+      },
+      "classification": "CONFIDENTIAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "risks",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-FSD",
+      "owner_id": "EMP-GRACE-MENSAH",
+      "version": "1.0",
+      "created_at": "2026-11-23T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "related_ids": [],
+      "title": "Dashboard slow for full-portfolio view",
+      "kind": "ISSUE",
+      "description": "Full-portfolio view takes over 12 seconds.",
+      "likelihood": null,
+      "impact": "LOW",
+      "status": "Open",
+      "mitigation": "Pre-aggregate decile tables in gold.",
+      "raised_on": "2026-11-23"
+    },
+    {
+      "id": "ISS-PHX-03",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "ISS-PHX-03",
+        "title": "Sandbox access provisioning takes 4+ days for new joiners",
+        "locator": "sim://sharepoint/phoenix/risks-issues/ISS-PHX-03"
+      },
+      "classification": "CONFIDENTIAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "risks",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PM",
+      "owner_id": "EMP-DANIEL-OKAFOR",
+      "version": "1.0",
+      "created_at": "2026-12-01T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "related_ids": [
+        "SOP-ENV-01"
+      ],
+      "title": "Sandbox access provisioning takes 4+ days for new joiners",
+      "kind": "ISSUE",
+      "description": "Group-based access requests wait on two approvals.",
+      "likelihood": null,
+      "impact": "LOW",
+      "status": "Open",
+      "mitigation": "Pre-raise access requests before start date.",
+      "raised_on": "2026-12-01"
+    },
+    {
+      "id": "ISS-PHX-04",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "ISS-PHX-04",
+        "title": "Bronze PII retention purge not yet scheduled",
+        "locator": "sim://sharepoint/phoenix/risks-issues/ISS-PHX-04"
+      },
+      "classification": "CONFIDENTIAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "risks",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ANANYA-RAO",
+      "version": "1.0",
+      "created_at": "2026-11-25T09:00:00Z",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "related_ids": [
+        "POL-RET-02",
+        "WI-4034"
+      ],
+      "title": "Bronze PII retention purge not yet scheduled",
+      "kind": "ISSUE",
+      "description": "POL-RET-02 purge job not running; oldest partitions are approaching 13 months.",
+      "likelihood": null,
+      "impact": "HIGH",
+      "status": "In Progress",
+      "mitigation": "Story 4034 schedules the purge.",
+      "raised_on": "2026-11-25"
+    }
+  ]
+}

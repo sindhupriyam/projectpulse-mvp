@@ -1,0 +1,411 @@
+{
+  "collection": "raci",
+  "synthetic": true,
+  "notice": "SYNTHETIC DEMO DATA. All people, projects, systems, policies and documents are fictional and created for the ProjectPulse prototype. This is not real corporate information, policy or legal guidance.",
+  "records": [
+    {
+      "id": "RACI-ATL-01",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "RACI-ATL-01",
+        "title": "Sprint planning",
+        "locator": "sim://manifest/atlas/raci/RACI-ATL-01"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "raci",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DL",
+      "owner_id": "EMP-JAMES-HOLLOWAY",
+      "version": "1.0",
+      "created_at": "2026-03-09T09:00:00Z",
+      "updated_at": "2026-03-09T09:00:00Z",
+      "related_ids": [],
+      "activity": "Sprint planning",
+      "phase": "Plan",
+      "assignments": [
+        {
+          "letter": "A",
+          "role_id": "ROLE-DL",
+          "employee_id": "EMP-JAMES-HOLLOWAY"
+        },
+        {
+          "letter": "R",
+          "role_id": "ROLE-DL",
+          "employee_id": "EMP-JAMES-HOLLOWAY"
+        },
+        {
+          "letter": "R",
+          "role_id": "ROLE-PO",
+          "employee_id": "EMP-INGRID-NILSEN"
+        },
+        {
+          "letter": "C",
+          "role_id": "ROLE-TL",
+          "employee_id": "EMP-KENJI-WATANABE"
+        },
+        {
+          "letter": "I",
+          "role_id": "ROLE-FL",
+          "employee_id": "EMP-HELEN-BROOKS"
+        }
+      ]
+    },
+    {
+      "id": "RACI-ATL-02",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "RACI-ATL-02",
+        "title": "Forecast model design",
+        "locator": "sim://manifest/atlas/raci/RACI-ATL-02"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "raci",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DL",
+      "owner_id": "EMP-JAMES-HOLLOWAY",
+      "version": "1.0",
+      "created_at": "2026-03-09T09:00:00Z",
+      "updated_at": "2026-03-09T09:00:00Z",
+      "related_ids": [],
+      "activity": "Forecast model design",
+      "phase": "Design",
+      "assignments": [
+        {
+          "letter": "A",
+          "role_id": "ROLE-PA",
+          "employee_id": "EMP-AISHA-BELLO"
+        },
+        {
+          "letter": "R",
+          "role_id": "ROLE-DS",
+          "employee_id": "EMP-MATEO-ROSSI"
+        },
+        {
+          "letter": "C",
+          "role_id": "ROLE-TL",
+          "employee_id": "EMP-KENJI-WATANABE"
+        },
+        {
+          "letter": "C",
+          "role_id": "ROLE-PO",
+          "employee_id": "EMP-INGRID-NILSEN"
+        },
+        {
+          "letter": "I",
+          "role_id": "ROLE-DL",
+          "employee_id": "EMP-JAMES-HOLLOWAY"
+        }
+      ]
+    },
+    {
+      "id": "RACI-ATL-03",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "RACI-ATL-03",
+        "title": "Supplier feed ingestion",
+        "locator": "sim://manifest/atlas/raci/RACI-ATL-03"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "raci",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DL",
+      "owner_id": "EMP-JAMES-HOLLOWAY",
+      "version": "1.0",
+      "created_at": "2026-03-09T09:00:00Z",
+      "updated_at": "2026-03-09T09:00:00Z",
+      "related_ids": [],
+      "activity": "Supplier feed ingestion",
+      "phase": "Build",
+      "assignments": [
+        {
+          "letter": "A",
+          "role_id": "ROLE-TL",
+          "employee_id": "EMP-KENJI-WATANABE"
+        },
+        {
+          "letter": "R",
+          "role_id": "ROLE-DE",
+          "employee_id": "EMP-SIOBHAN-KELLY"
+        },
+        {
+          "letter": "R",
+          "role_id": "ROLE-DE",
+          "employee_id": "EMP-ROHAN-GUPTA"
+        },
+        {
+          "letter": "C",
+          "role_id": "ROLE-PA",
+          "employee_id": "EMP-AISHA-BELLO"
+        },
+        {
+          "letter": "I",
+          "role_id": "ROLE-DL",
+          "employee_id": "EMP-JAMES-HOLLOWAY"
+        }
+      ]
+    },
+    {
+      "id": "RACI-ATL-04",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "RACI-ATL-04",
+        "title": "Supplier DQ scorecard",
+        "locator": "sim://manifest/atlas/raci/RACI-ATL-04"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "raci",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DL",
+      "owner_id": "EMP-JAMES-HOLLOWAY",
+      "version": "1.0",
+      "created_at": "2026-03-09T09:00:00Z",
+      "updated_at": "2026-03-09T09:00:00Z",
+      "related_ids": [],
+      "activity": "Supplier DQ scorecard",
+      "phase": "Operate",
+      "assignments": [
+        {
+          "letter": "A",
+          "role_id": "ROLE-TL",
+          "employee_id": "EMP-KENJI-WATANABE"
+        },
+        {
+          "letter": "R",
+          "role_id": "ROLE-DE",
+          "employee_id": "EMP-SIOBHAN-KELLY"
+        },
+        {
+          "letter": "C",
+          "role_id": "ROLE-PO",
+          "employee_id": "EMP-INGRID-NILSEN"
+        },
+        {
+          "letter": "I",
+          "role_id": "ROLE-DL",
+          "employee_id": "EMP-JAMES-HOLLOWAY"
+        }
+      ]
+    },
+    {
+      "id": "RACI-ATL-05",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "RACI-ATL-05",
+        "title": "Forecast release approval",
+        "locator": "sim://manifest/atlas/raci/RACI-ATL-05"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "raci",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DL",
+      "owner_id": "EMP-JAMES-HOLLOWAY",
+      "version": "1.0",
+      "created_at": "2026-03-09T09:00:00Z",
+      "updated_at": "2026-03-09T09:00:00Z",
+      "related_ids": [],
+      "activity": "Forecast release approval",
+      "phase": "Release",
+      "assignments": [
+        {
+          "letter": "A",
+          "role_id": "ROLE-TL",
+          "employee_id": "EMP-KENJI-WATANABE"
+        },
+        {
+          "letter": "R",
+          "role_id": "ROLE-TL",
+          "employee_id": "EMP-KENJI-WATANABE"
+        },
+        {
+          "letter": "C",
+          "role_id": "ROLE-DL",
+          "employee_id": "EMP-JAMES-HOLLOWAY"
+        },
+        {
+          "letter": "I",
+          "role_id": "ROLE-PO",
+          "employee_id": "EMP-INGRID-NILSEN"
+        }
+      ]
+    },
+    {
+      "id": "RACI-ATL-06",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "RACI-ATL-06",
+        "title": "Supplier data sharing approval",
+        "locator": "sim://manifest/atlas/raci/RACI-ATL-06"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "raci",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DL",
+      "owner_id": "EMP-JAMES-HOLLOWAY",
+      "version": "1.0",
+      "created_at": "2026-03-09T09:00:00Z",
+      "updated_at": "2026-03-09T09:00:00Z",
+      "related_ids": [],
+      "activity": "Supplier data sharing approval",
+      "phase": "Govern",
+      "assignments": [
+        {
+          "letter": "A",
+          "role_id": "ROLE-CO",
+          "employee_id": "EMP-CLARA-DUBOIS"
+        },
+        {
+          "letter": "R",
+          "role_id": "ROLE-CO",
+          "employee_id": "EMP-CLARA-DUBOIS"
+        },
+        {
+          "letter": "C",
+          "role_id": "ROLE-TL",
+          "employee_id": "EMP-KENJI-WATANABE"
+        },
+        {
+          "letter": "I",
+          "role_id": "ROLE-DL",
+          "employee_id": "EMP-JAMES-HOLLOWAY"
+        },
+        {
+          "letter": "I",
+          "role_id": "ROLE-PO",
+          "employee_id": "EMP-INGRID-NILSEN"
+        }
+      ]
+    },
+    {
+      "id": "RACI-ATL-07",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "RACI-ATL-07",
+        "title": "Forecast override review",
+        "locator": "sim://manifest/atlas/raci/RACI-ATL-07"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "raci",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DL",
+      "owner_id": "EMP-JAMES-HOLLOWAY",
+      "version": "1.0",
+      "created_at": "2026-03-09T09:00:00Z",
+      "updated_at": "2026-03-09T09:00:00Z",
+      "related_ids": [],
+      "activity": "Forecast override review",
+      "phase": "Operate",
+      "assignments": [
+        {
+          "letter": "A",
+          "role_id": "ROLE-PO",
+          "employee_id": "EMP-INGRID-NILSEN"
+        },
+        {
+          "letter": "R",
+          "role_id": "ROLE-PO",
+          "employee_id": "EMP-INGRID-NILSEN"
+        },
+        {
+          "letter": "C",
+          "role_id": "ROLE-DS",
+          "employee_id": "EMP-MATEO-ROSSI"
+        },
+        {
+          "letter": "I",
+          "role_id": "ROLE-DL",
+          "employee_id": "EMP-JAMES-HOLLOWAY"
+        }
+      ]
+    },
+    {
+      "id": "RACI-ATL-08",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_MANIFEST",
+        "document_id": "RACI-ATL-08",
+        "title": "New joiner onboarding",
+        "locator": "sim://manifest/atlas/raci/RACI-ATL-08"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "raci",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DL",
+      "owner_id": "EMP-JAMES-HOLLOWAY",
+      "version": "1.0",
+      "created_at": "2026-03-09T09:00:00Z",
+      "updated_at": "2026-03-09T09:00:00Z",
+      "related_ids": [],
+      "activity": "New joiner onboarding",
+      "phase": "People",
+      "assignments": [
+        {
+          "letter": "A",
+          "role_id": "ROLE-PM",
+          "employee_id": "EMP-SAMUEL-ADEYEMI"
+        },
+        {
+          "letter": "R",
+          "role_id": "ROLE-TL",
+          "employee_id": "EMP-KENJI-WATANABE"
+        },
+        {
+          "letter": "C",
+          "role_id": "ROLE-DL",
+          "employee_id": "EMP-JAMES-HOLLOWAY"
+        },
+        {
+          "letter": "I",
+          "role_id": "ROLE-FL",
+          "employee_id": "EMP-HELEN-BROOKS"
+        }
+      ]
+    }
+  ]
+}

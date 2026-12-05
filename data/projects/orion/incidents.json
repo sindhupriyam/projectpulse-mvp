@@ -1,0 +1,75 @@
+{
+  "collection": "incidents",
+  "synthetic": true,
+  "notice": "SYNTHETIC DEMO DATA. All people, projects, systems, policies and documents are fictional and created for the ProjectPulse prototype. This is not real corporate information, policy or legal guidance.",
+  "records": [
+    {
+      "id": "INC-ORN-2026-001",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "INC-ORN-2026-001",
+        "title": "Duplicate job status events after reconnect",
+        "locator": "sim://sharepoint/orion/incidents/INC-ORN-2026-001"
+      },
+      "classification": "CONFIDENTIAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "incidents",
+        "summary_id": "SUM-INC-ORN-2026-001",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-FSD",
+      "owner_id": "EMP-DIEGO-FERNANDEZ",
+      "version": "1.0",
+      "created_at": "2026-11-18T09:00:00Z",
+      "updated_at": "2026-11-18T09:00:00Z",
+      "related_ids": [],
+      "title": "Duplicate job status events after reconnect",
+      "severity": "SEV3",
+      "occurred_at": "2026-11-18T08:00:00Z",
+      "resolved_at": "2026-11-18T13:00:00Z",
+      "summary": "Technicians reconnecting after offline work produced duplicate status events.",
+      "root_cause": "Sync endpoint not idempotent.",
+      "resolution": "Idempotency keys on status updates (bug 8203).",
+      "lessons": [
+        "Design offline sync to be idempotent"
+      ]
+    },
+    {
+      "id": "INC-ORN-2026-002",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "INC-ORN-2026-002",
+        "title": "Login loop after identity provider certificate rollover",
+        "locator": "sim://sharepoint/orion/incidents/INC-ORN-2026-002"
+      },
+      "classification": "CONFIDENTIAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "incidents",
+        "summary_id": "SUM-INC-ORN-2026-002",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-FSD",
+      "owner_id": "EMP-DIEGO-FERNANDEZ",
+      "version": "1.0",
+      "created_at": "2026-10-21T09:00:00Z",
+      "updated_at": "2026-10-21T09:00:00Z",
+      "related_ids": [],
+      "title": "Login loop after identity provider certificate rollover",
+      "severity": "SEV2",
+      "occurred_at": "2026-10-21T06:30:00Z",
+      "resolved_at": "2026-10-21T07:45:00Z",
+      "summary": "Users were stuck in a login loop for 75 minutes.",
+      "root_cause": "Cached signing keys were not refreshed.",
+      "resolution": "Key refresh on validation failure.",
+      "lessons": [
+        "Refresh signing keys automatically"
+      ]
+    }
+  ]
+}

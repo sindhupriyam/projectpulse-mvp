@@ -1,6 +1,6 @@
 # ProjectPulse
 
-> **Status:** Phase 0 (scaffold). Prototype. **All demo content is synthetic and fictional.**
+> **Status:** Phase 1 (synthetic data foundation and domain models). Prototype. **All demo content is synthetic and fictional. Policies are fictional demo policies, not real corporate policy or legal guidance.**
 
 ProjectPulse is a project-aware, role-aware intelligence assistant. It is designed as a modular **skill** for an existing enterprise AI assistant, not as a standalone chatbot. A command such as `/pulse_project_1` selects a project and loads only the context the current (simulated) role is authorised to see.
 
@@ -14,6 +14,8 @@ ProjectPulse is a project-aware, role-aware intelligence assistant. It is design
 | D | Pre-KT & Handover Accelerator | KT transcript → architecture walkthrough, gotchas, Day-1 checklist, 3-question quiz, knowledge-gap ping, approved KB updates |
 
 Demo projects (fictional): **Project Phoenix: Customer Churn Analytics** (Sprint 14), **Project Atlas: Supply Chain Forecasting** and **Project Orion: Field Service Portal**.
+
+Demo roles (simulated, not real authentication): Data Engineer, Data Scientist, Full Stack Developer, UI/UX Developer, Project Architect, Delivery Lead, Product Owner, People Manager, Factory Lead, Tech Lead and Compliance Officer. The default persona is **Karthik S., Data Engineer, Project Phoenix**.
 
 ## Design principles
 
@@ -39,6 +41,8 @@ cp .env.example .env                # optional; defaults already work offline
 ```
 
 > On Debian or Ubuntu, if `python3.12 -m venv` fails with `ensurepip` missing, run `sudo apt-get install python3.12-venv`.
+>
+> Streamlit usage telemetry is disabled in `.streamlit/config.toml` (`gatherUsageStats = false`), because this is an offline enterprise prototype.
 
 ## Run
 
@@ -54,17 +58,36 @@ Open the URL Streamlit prints (Codespaces forwards port 8501 automatically).
 pytest
 ```
 
+## Synthetic data
+
+The knowledge base under `data/` is **generated**. Never edit the JSON by hand: change the content in `scripts/synthetic_content/` and regenerate it.
+
+```bash
+python scripts/build_synthetic_data.py           # regenerate data/ (deterministic)
+python scripts/build_synthetic_data.py --check   # verify data/ matches the generator
+python scripts/validate_data.py                  # full validation; exit code 1 on any issue
+python scripts/render_rbac_matrix.py             # print the permission matrix as Markdown
+```
+
+It contains 3 projects (Phoenix, Atlas, Orion), 11 roles, 37 fictional employees and 531 project records across five simulated sources: SharePoint, Azure DevOps, Teams, Project Manifest and Project KB. Source references are `sim://` locators only; no live integration exists. See [docs/mvp_spec.md](docs/mvp_spec.md) §7.
+
+> The data layer (`projectpulse.data`) is internal and **unfiltered**. The UI must never import it. All UI-facing retrieval goes through the authorised service layer (Phase 2), which enforces project membership and RBAC.
+
 ## Repository layout
 
 ```
-app.py                 Streamlit entry point (thin)
-src/projectpulse/      Skill package: core, services, llm, data, integrations
-ui/                    Streamlit presentation components
-data/projects/         Synthetic knowledge base (per-project JSON)
-data/runtime/          Local chat history, favourites, approved KB updates (git-ignored)
-scripts/               Utility scripts (e.g. data validation)
-tests/                 pytest suite
-docs/                  mvp_spec.md (spec and architecture), handoff.md (status)
+app.py                       Streamlit entry point (placeholder until Phase 7)
+src/projectpulse/models.py   Typed domain models
+src/projectpulse/data/       Schema parser, loader, validator, repository (internal, unfiltered)
+src/projectpulse/...         core, services, llm, integrations (later phases)
+ui/                          Streamlit presentation components
+data/global/                 Roles, employees, demo personas, permission matrix (generated)
+data/projects/<slug>/        Per-project synthetic knowledge base (generated)
+data/fixtures/               Knowledge-gap fixtures, NOT searchable (generated)
+data/runtime/                Local chat history, favourites, approved KB updates (git-ignored)
+scripts/                     Data builder, validator, matrix renderer; synthetic_content/ authoring
+tests/                       pytest suite (incl. negative validation tests)
+docs/                        mvp_spec.md (spec and architecture), handoff.md (status)
 ```
 
 ## Documentation

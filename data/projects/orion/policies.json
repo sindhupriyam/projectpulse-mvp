@@ -1,0 +1,156 @@
+{
+  "collection": "policies",
+  "synthetic": true,
+  "notice": "SYNTHETIC DEMO DATA. All people, projects, systems, policies and documents are fictional and created for the ProjectPulse prototype. This is not real corporate information, policy or legal guidance.",
+  "records": [
+    {
+      "id": "POL-ORN-DATA-01",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "POL-ORN-DATA-01",
+        "title": "Orion Data Classification",
+        "locator": "sim://sharepoint/orion/policies/POL-ORN-DATA-01"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.policy",
+        "summary_id": "SUM-POL-ORN-DATA-01",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ZARA-AHMED",
+      "version": "1.0",
+      "created_at": "2026-02-09T09:00:00Z",
+      "updated_at": "2026-02-09T09:00:00Z",
+      "related_ids": [],
+      "title": "Orion Data Classification",
+      "statement": "Orion data is T0 Public, T1 Internal or T2 Customer-Contact.",
+      "requirements": [
+        "T0 and T1 may move between UK and NA.",
+        "T2 within its region needs no approval."
+      ],
+      "applies_to_tiers": [
+        "T0",
+        "T1",
+        "T2"
+      ],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "disclaimer": "Fictional demo document for the ProjectPulse prototype. Not a real corporate procedure or policy."
+    },
+    {
+      "id": "POL-ORN-DATA-02",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "POL-ORN-DATA-02",
+        "title": "UK Customer Contact Data for NA Support",
+        "locator": "sim://sharepoint/orion/policies/POL-ORN-DATA-02"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.policy",
+        "summary_id": "SUM-POL-ORN-DATA-02",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ZARA-AHMED",
+      "version": "1.0",
+      "created_at": "2026-02-09T09:00:00Z",
+      "updated_at": "2026-02-09T09:00:00Z",
+      "related_ids": [],
+      "title": "UK Customer Contact Data for NA Support",
+      "statement": "UK customer contact data may be used by NA support only with Compliance approval and masking.",
+      "requirements": [
+        "Mask phone numbers to the last four digits.",
+        "Compliance Officer decides within 48 hours."
+      ],
+      "applies_to_tiers": [
+        "T2"
+      ],
+      "approval_authority_id": "AUTH-ORN-CUST-DATA",
+      "approver_id": "EMP-ZARA-AHMED",
+      "sla_hours": 48,
+      "disclaimer": "Fictional demo document for the ProjectPulse prototype. Not a real corporate procedure or policy."
+    },
+    {
+      "id": "POL-ORN-DATA-03",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "POL-ORN-DATA-03",
+        "title": "NA Customer Data Residency",
+        "locator": "sim://sharepoint/orion/policies/POL-ORN-DATA-03"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "EXPORT_CONTROLLED",
+      "access": {
+        "resource": "export.policy",
+        "summary_id": "SUM-POL-ORN-DATA-03",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-ZARA-AHMED",
+      "version": "1.0",
+      "created_at": "2026-02-09T09:00:00Z",
+      "updated_at": "2026-02-09T09:00:00Z",
+      "related_ids": [],
+      "title": "NA Customer Data Residency",
+      "statement": "NA customer contact data must remain in NA under customer contract commitments.",
+      "requirements": [
+        "NA-origin T2 data may not leave NA.",
+        "No approval route exists."
+      ],
+      "applies_to_tiers": [
+        "T2"
+      ],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "disclaimer": "Fictional demo document for the ProjectPulse prototype. Not a real corporate procedure or policy."
+    },
+    {
+      "id": "POL-ORN-SEC-01",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "POL-ORN-SEC-01",
+        "title": "Authentication and Session Security",
+        "locator": "sim://sharepoint/orion/policies/POL-ORN-SEC-01"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "policy.general",
+        "summary_id": "SUM-POL-ORN-SEC-01",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-LIAM-OCONNOR",
+      "version": "1.0",
+      "created_at": "2026-02-09T09:00:00Z",
+      "updated_at": "2026-02-09T09:00:00Z",
+      "related_ids": [],
+      "title": "Authentication and Session Security",
+      "statement": "All portal access uses OIDC with role claims; sessions expire after 8 hours on shared devices.",
+      "requirements": [
+        "Least-privilege role claims for dispatcher and technician",
+        "No tokens in local storage",
+        "Re-authentication for customer sign-off capture"
+      ],
+      "applies_to_tiers": [],
+      "approval_authority_id": null,
+      "approver_id": null,
+      "sla_hours": null,
+      "disclaimer": "Fictional demo document for the ProjectPulse prototype. Not a real corporate procedure or policy."
+    }
+  ]
+}

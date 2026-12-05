@@ -1,0 +1,605 @@
+{
+  "collection": "summaries",
+  "synthetic": true,
+  "notice": "SYNTHETIC DEMO DATA. All people, projects, systems, policies and documents are fictional and created for the ProjectPulse prototype. This is not real corporate information, policy or legal guidance.",
+  "records": [
+    {
+      "id": "SUM-SOP-ATL-GEN-01",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "SOP-ATL-GEN-01",
+        "title": "Summary: Atlas Delivery Lifecycle",
+        "locator": "sim://sharepoint/atlas/sops/SOP-ATL-GEN-01#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sop.general",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DL",
+      "owner_id": "EMP-JAMES-HOLLOWAY",
+      "version": "1.0",
+      "created_at": "2026-03-09T09:00:00Z",
+      "updated_at": "2026-03-09T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "SOP-ATL-GEN-01",
+      "text": "Atlas changes go through discovery, architecture review, build and test on sample data, Tech Lead-approved release, and a post-release accuracy review."
+    },
+    {
+      "id": "SUM-SOP-ATL-REL-01",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "SOP-ATL-REL-01",
+        "title": "Summary: Atlas Production Release",
+        "locator": "sim://sharepoint/atlas/sops/SOP-ATL-REL-01#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sop.release",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-KENJI-WATANABE",
+      "version": "1.0",
+      "created_at": "2026-03-09T09:00:00Z",
+      "updated_at": "2026-03-09T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "SOP-ATL-REL-01",
+      "text": "Releases need a release record with backtests and Tech Lead approval within 12 hours, happen after the Monday run, and roll back if accuracy worsens materially."
+    },
+    {
+      "id": "SUM-SOP-ATL-ENV-01",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "SOP-ATL-ENV-01",
+        "title": "Summary: Atlas Non-Production Access",
+        "locator": "sim://sharepoint/atlas/sops/SOP-ATL-ENV-01#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "env.nonprod",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-KENJI-WATANABE",
+      "version": "1.0",
+      "created_at": "2026-03-09T09:00:00Z",
+      "updated_at": "2026-03-09T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "SOP-ATL-ENV-01",
+      "text": "Dev/test access is requested via the portal with Tech Lead approval; dev uses anonymised sample suppliers."
+    },
+    {
+      "id": "SUM-SOP-ATL-DQ-01",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "SOP-ATL-DQ-01",
+        "title": "Summary: Supplier Data-Quality Scorecard Operations",
+        "locator": "sim://sharepoint/atlas/sops/SOP-ATL-DQ-01#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "sop.engineering",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-SIOBHAN-KELLY",
+      "version": "1.0",
+      "created_at": "2026-03-09T09:00:00Z",
+      "updated_at": "2026-03-09T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "SOP-ATL-DQ-01",
+      "text": "The weekly scorecard flags suppliers below 85% completeness to the Product Owner and feeds the monthly supplier review; credentials are handled only through the vault."
+    },
+    {
+      "id": "SUM-POL-ATL-EXP-01",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "POL-ATL-EXP-01",
+        "title": "Summary: Atlas Data Classification",
+        "locator": "sim://sharepoint/atlas/policies/POL-ATL-EXP-01#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "export.policy",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-CLARA-DUBOIS",
+      "version": "1.0",
+      "created_at": "2026-03-09T09:00:00Z",
+      "updated_at": "2026-03-09T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "POL-ATL-EXP-01",
+      "text": "Public and internal Atlas data move freely between regions; supplier-commercial data within one region needs no approval."
+    },
+    {
+      "id": "SUM-POL-ATL-EXP-02",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "POL-ATL-EXP-02",
+        "title": "Summary: Supplier-Commercial Data and APAC",
+        "locator": "sim://sharepoint/atlas/policies/POL-ATL-EXP-02#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "export.policy",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-CLARA-DUBOIS",
+      "version": "1.0",
+      "created_at": "2026-03-09T09:00:00Z",
+      "updated_at": "2026-03-09T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "POL-ATL-EXP-02",
+      "text": "Supplier-commercial data entering or leaving APAC needs Compliance Officer approval within 72 hours (EU terms to APAC are blocked)."
+    },
+    {
+      "id": "SUM-POL-ATL-EXP-03",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "POL-ATL-EXP-03",
+        "title": "Summary: EU Supplier Contract Restrictions",
+        "locator": "sim://sharepoint/atlas/policies/POL-ATL-EXP-03#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "export.policy",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-CO",
+      "owner_id": "EMP-CLARA-DUBOIS",
+      "version": "1.0",
+      "created_at": "2026-03-09T09:00:00Z",
+      "updated_at": "2026-03-09T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "POL-ATL-EXP-03",
+      "text": "EU supplier commercial terms may not go to APAC; EU-UK exchange is permitted."
+    },
+    {
+      "id": "SUM-POL-ATL-FC-01",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "POL-ATL-FC-01",
+        "title": "Summary: Forecast Override Governance",
+        "locator": "sim://sharepoint/atlas/policies/POL-ATL-FC-01#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "policy.general",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PO",
+      "owner_id": "EMP-INGRID-NILSEN",
+      "version": "1.0",
+      "created_at": "2026-03-09T09:00:00Z",
+      "updated_at": "2026-03-09T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "POL-ATL-FC-01",
+      "text": "Manual forecast overrides are logged, reviewed weekly and need Product Owner sign-off above 20%."
+    },
+    {
+      "id": "SUM-TR-ATL-KT-01",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "TEAMS",
+        "document_id": "TR-ATL-KT-01",
+        "title": "Summary: KT: Atlas forecasting pipeline",
+        "locator": "sim://teams/atlas/transcripts/TR-ATL-KT-01#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "handover.transcripts",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DS",
+      "owner_id": "EMP-MATEO-ROSSI",
+      "version": "1.0",
+      "created_at": "2026-11-18T09:00:00Z",
+      "updated_at": "2026-11-18T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "TR-ATL-KT-01",
+      "text": "Explains weekly SKU-by-location forecasting, rolling-origin backtests with WAPE, hierarchical reconciliation, and the rule to release only after the Monday run."
+    },
+    {
+      "id": "SUM-TR-ATL-KT-02",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "TEAMS",
+        "document_id": "TR-ATL-KT-02",
+        "title": "Summary: KT: Supplier data-quality scorecard",
+        "locator": "sim://teams/atlas/transcripts/TR-ATL-KT-02#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "handover.transcripts",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-SIOBHAN-KELLY",
+      "version": "1.0",
+      "created_at": "2026-11-25T09:00:00Z",
+      "updated_at": "2026-11-25T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "TR-ATL-KT-02",
+      "text": "Covers how the weekly supplier scorecard is computed, the 85% completeness threshold, duplicate ASN resends, and the APAC supplier approval dependency."
+    },
+    {
+      "id": "SUM-WIKI-ATL-01",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WIKI-ATL-01",
+        "title": "Summary: Atlas Architecture Overview",
+        "locator": "sim://ado/atlas/architecture-docs/WIKI-ATL-01#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "architecture",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-AISHA-BELLO",
+      "version": "1.0",
+      "created_at": "2026-03-16T09:00:00Z",
+      "updated_at": "2026-03-16T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "WIKI-ATL-01",
+      "text": "Supplier and ERP data land in the UK planning workspace, feeding weekly forecasts and planner reports."
+    },
+    {
+      "id": "SUM-WIKI-ATL-02",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WIKI-ATL-02",
+        "title": "Summary: Forecasting Model",
+        "locator": "sim://ado/atlas/architecture-docs/WIKI-ATL-02#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "architecture",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DS",
+      "owner_id": "EMP-MATEO-ROSSI",
+      "version": "1.0",
+      "created_at": "2026-03-16T09:00:00Z",
+      "updated_at": "2026-03-16T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "WIKI-ATL-02",
+      "text": "Category-level gradient-boosted forecasts evaluated by rolling-origin WAPE backtests."
+    },
+    {
+      "id": "SUM-WIKI-ATL-03",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WIKI-ATL-03",
+        "title": "Summary: Supplier Data-Quality Scorecard",
+        "locator": "sim://ado/atlas/architecture-docs/WIKI-ATL-03#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "architecture",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-SIOBHAN-KELLY",
+      "version": "1.0",
+      "created_at": "2026-03-16T09:00:00Z",
+      "updated_at": "2026-03-16T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "WIKI-ATL-03",
+      "text": "Weekly supplier completeness and timeliness metrics with an 85% flag threshold."
+    },
+    {
+      "id": "SUM-ADR-ATL-001",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "ADR-ATL-001",
+        "title": "Summary: Hierarchical reconciliation of forecasts",
+        "locator": "sim://ado/atlas/decision-records/ADR-ATL-001#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "architecture",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-AISHA-BELLO",
+      "version": "1.0",
+      "created_at": "2026-04-06T09:00:00Z",
+      "updated_at": "2026-04-06T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "ADR-ATL-001",
+      "text": "Chose reconciled hierarchical forecasts so SKU forecasts add up to category and region totals."
+    },
+    {
+      "id": "SUM-ADR-ATL-002",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "ADR-ATL-002",
+        "title": "Summary: Weekly forecast grain",
+        "locator": "sim://ado/atlas/decision-records/ADR-ATL-002#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "architecture",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-AISHA-BELLO",
+      "version": "1.0",
+      "created_at": "2026-03-23T09:00:00Z",
+      "updated_at": "2026-03-23T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "ADR-ATL-002",
+      "text": "Chose a weekly forecast grain for stability."
+    },
+    {
+      "id": "SUM-INC-ATL-2026-001",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "INC-ATL-2026-001",
+        "title": "Summary: Duplicate ASN lines inflated inbound supply",
+        "locator": "sim://sharepoint/atlas/incidents/INC-ATL-2026-001#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "incidents",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-SIOBHAN-KELLY",
+      "version": "1.0",
+      "created_at": "2026-11-12T09:00:00Z",
+      "updated_at": "2026-11-12T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "INC-ATL-2026-001",
+      "text": "Supplier resends duplicated inbound supply until deduplication included line numbers."
+    },
+    {
+      "id": "SUM-INC-ATL-2026-002",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "SHAREPOINT",
+        "document_id": "INC-ATL-2026-002",
+        "title": "Summary: Forecast run overlapped with release",
+        "locator": "sim://sharepoint/atlas/incidents/INC-ATL-2026-002#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "incidents",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-SIOBHAN-KELLY",
+      "version": "1.0",
+      "created_at": "2026-10-05T09:00:00Z",
+      "updated_at": "2026-10-05T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "INC-ATL-2026-002",
+      "text": "A release during the weekly forecast run produced mixed output; releases now wait for the run."
+    },
+    {
+      "id": "SUM-DC-ATL-01",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "DC-ATL-01",
+        "title": "Summary: Supplier ASN feed",
+        "locator": "sim://ado/atlas/data-contracts/DC-ATL-01#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "data_contracts",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-SIOBHAN-KELLY",
+      "version": "1.0",
+      "created_at": "2026-03-16T09:00:00Z",
+      "updated_at": "2026-03-16T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "DC-ATL-01",
+      "text": "Supplier advance shipping notices with ASN, line, SKU, quantity and promised date; deduplicated on ASN plus line."
+    },
+    {
+      "id": "SUM-DC-ATL-02",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "DC-ATL-02",
+        "title": "Summary: ERP inventory snapshot",
+        "locator": "sim://ado/atlas/data-contracts/DC-ATL-02#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "data_contracts",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-ROHAN-GUPTA",
+      "version": "1.0",
+      "created_at": "2026-03-16T09:00:00Z",
+      "updated_at": "2026-03-16T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "DC-ATL-02",
+      "text": "Daily stock-on-hand per SKU and location from the ERP."
+    },
+    {
+      "id": "SUM-KB-ATL-001",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_KB",
+        "document_id": "KB-ATL-001",
+        "title": "Summary: When can Atlas releases go out?",
+        "locator": "sim://kb/atlas/kb-entries/KB-ATL-001#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "kb.entries",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-KENJI-WATANABE",
+      "version": "1.0",
+      "created_at": "2026-11-26T09:00:00Z",
+      "updated_at": "2026-11-26T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "KB-ATL-001",
+      "text": "Release after the Monday run with Tech Lead approval within 12 hours."
+    },
+    {
+      "id": "SUM-KB-ATL-002",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_KB",
+        "document_id": "KB-ATL-002",
+        "title": "Summary: Why is the supplier scorecard threshold 85%?",
+        "locator": "sim://kb/atlas/kb-entries/KB-ATL-002#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "kb.entries",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-KENJI-WATANABE",
+      "version": "1.0",
+      "created_at": "2026-11-26T09:00:00Z",
+      "updated_at": "2026-11-26T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "KB-ATL-002",
+      "text": "Below 85% completeness, forecast error rises sharply."
+    },
+    {
+      "id": "SUM-KB-ATL-003",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_KB",
+        "document_id": "KB-ATL-003",
+        "title": "Summary: Can APAC supplier lead times be used in the UK workspace?",
+        "locator": "sim://kb/atlas/kb-entries/KB-ATL-003#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "kb.entries",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-KENJI-WATANABE",
+      "version": "1.0",
+      "created_at": "2026-11-26T09:00:00Z",
+      "updated_at": "2026-11-26T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "KB-ATL-003",
+      "text": "APAC supplier data needs POL-ATL-EXP-02 approval; EU terms never go to APAC."
+    },
+    {
+      "id": "SUM-KB-ATL-004",
+      "project_id": "PRJ-ATL",
+      "synthetic": true,
+      "source": {
+        "system": "PROJECT_KB",
+        "document_id": "KB-ATL-004",
+        "title": "Summary: How do I dedupe supplier ASN resends?",
+        "locator": "sim://kb/atlas/kb-entries/KB-ATL-004#summary"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "kb.entries",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-KENJI-WATANABE",
+      "version": "1.0",
+      "created_at": "2026-11-26T09:00:00Z",
+      "updated_at": "2026-11-26T09:00:00Z",
+      "related_ids": [],
+      "summarises_id": "KB-ATL-004",
+      "text": "Deduplicate ASNs on ASN number plus line number."
+    }
+  ]
+}

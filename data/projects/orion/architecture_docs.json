@@ -1,0 +1,122 @@
+{
+  "collection": "architecture_docs",
+  "synthetic": true,
+  "notice": "SYNTHETIC DEMO DATA. All people, projects, systems, policies and documents are fictional and created for the ProjectPulse prototype. This is not real corporate information, policy or legal guidance.",
+  "records": [
+    {
+      "id": "WIKI-ORN-01",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WIKI-ORN-01",
+        "title": "Orion Architecture and Job Workflow",
+        "locator": "sim://ado/orion/architecture-docs/WIKI-ORN-01"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "architecture",
+        "summary_id": "SUM-WIKI-ORN-01",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-YUSUF-DEMIR",
+      "version": "1.0",
+      "created_at": "2026-02-16T09:00:00Z",
+      "updated_at": "2026-02-16T09:00:00Z",
+      "related_ids": [
+        "ADR-ORN-001"
+      ],
+      "title": "Orion Architecture and Job Workflow",
+      "doc_type": "wiki",
+      "sections": [
+        {
+          "heading": "Components",
+          "body": "Single-page web app for dispatchers and technicians; backend REST API; job workflow state machine; parts service integration (mock)."
+        },
+        {
+          "heading": "Workflow",
+          "body": "Requested -> Scheduled -> Dispatched -> OnSite -> Completed, with Cancelled from any pre-OnSite state."
+        }
+      ]
+    },
+    {
+      "id": "WIKI-ORN-02",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WIKI-ORN-02",
+        "title": "Authentication and Authorisation",
+        "locator": "sim://ado/orion/architecture-docs/WIKI-ORN-02"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "architecture",
+        "summary_id": "SUM-WIKI-ORN-02",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-LIAM-OCONNOR",
+      "version": "1.0",
+      "created_at": "2026-02-16T09:00:00Z",
+      "updated_at": "2026-02-16T09:00:00Z",
+      "related_ids": [
+        "POL-ORN-SEC-01"
+      ],
+      "title": "Authentication and Authorisation",
+      "doc_type": "wiki",
+      "sections": [
+        {
+          "heading": "Sign-in",
+          "body": "OIDC against a simulated identity provider; role claims for dispatcher and technician."
+        },
+        {
+          "heading": "Sessions",
+          "body": "8-hour sessions on shared devices; silent refresh for long jobs."
+        }
+      ]
+    },
+    {
+      "id": "WIKI-ORN-03",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WIKI-ORN-03",
+        "title": "Deployment Topology",
+        "locator": "sim://ado/orion/architecture-docs/WIKI-ORN-03"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "architecture",
+        "summary_id": "SUM-WIKI-ORN-03",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-LIAM-OCONNOR",
+      "version": "1.0",
+      "created_at": "2026-02-16T09:00:00Z",
+      "updated_at": "2026-02-16T09:00:00Z",
+      "related_ids": [
+        "SOP-ORN-REL-01",
+        "ADR-ORN-002"
+      ],
+      "title": "Deployment Topology",
+      "doc_type": "wiki",
+      "sections": [
+        {
+          "heading": "Blue/green",
+          "body": "Two identical production environments; traffic switches after Tech Lead approval."
+        },
+        {
+          "heading": "Staging",
+          "body": "Mirrors production with test identities and synthetic jobs."
+        }
+      ]
+    }
+  ]
+}

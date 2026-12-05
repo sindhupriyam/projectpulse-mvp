@@ -1,0 +1,419 @@
+{
+  "collection": "architecture_docs",
+  "synthetic": true,
+  "notice": "SYNTHETIC DEMO DATA. All people, projects, systems, policies and documents are fictional and created for the ProjectPulse prototype. This is not real corporate information, policy or legal guidance.",
+  "records": [
+    {
+      "id": "WIKI-PHX-01",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WIKI-PHX-01",
+        "title": "Phoenix Solution Architecture Overview",
+        "locator": "sim://ado/phoenix/architecture-docs/WIKI-PHX-01"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "architecture",
+        "summary_id": "SUM-WIKI-PHX-01",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-PA",
+      "owner_id": "EMP-MEERA-IYER",
+      "version": "2.3",
+      "created_at": "2026-05-25T09:00:00Z",
+      "updated_at": "2026-11-16T09:00:00Z",
+      "related_ids": [
+        "ADR-PHX-001",
+        "ADR-PHX-002",
+        "ADR-PHX-004",
+        "ADR-PHX-005"
+      ],
+      "title": "Phoenix Solution Architecture Overview",
+      "doc_type": "wiki",
+      "sections": [
+        {
+          "heading": "Context",
+          "body": "Phoenix scores subscription customers for 90-day churn risk. Consumers are the retention team (dashboard), CRM (offer feed and API) and analysts."
+        },
+        {
+          "heading": "Logical flow",
+          "body": "Sources -> EU bronze -> EU silver -> EU gold -> EU tokenisation -> IN feature workspace -> training and registry -> batch scoring -> gold churn_scores -> API, dashboard and CRM feed."
+        },
+        {
+          "heading": "Regions",
+          "body": "EU hosts raw and personal data. IN hosts features, data science compute and the model registry. No personal data crosses the regional boundary untokenised."
+        },
+        {
+          "heading": "Key decisions",
+          "body": "Medallion lakehouse (ADR-PHX-001), feature store in IN (ADR-PHX-002), tokenise before transfer (ADR-PHX-004), batch-first scoring (ADR-PHX-005)."
+        }
+      ]
+    },
+    {
+      "id": "WIKI-PHX-02",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WIKI-PHX-02",
+        "title": "Ingestion Layer (Bronze)",
+        "locator": "sim://ado/phoenix/architecture-docs/WIKI-PHX-02"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "architecture",
+        "summary_id": "SUM-WIKI-PHX-02",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-PRIYA-NAIR",
+      "version": "1.0",
+      "created_at": "2026-05-25T09:00:00Z",
+      "updated_at": "2026-05-25T09:00:00Z",
+      "related_ids": [
+        "SOP-ING-01",
+        "DC-PHX-01",
+        "DC-PHX-02",
+        "DC-PHX-03"
+      ],
+      "title": "Ingestion Layer (Bronze)",
+      "doc_type": "wiki",
+      "sections": [
+        {
+          "heading": "Feeds",
+          "body": "CRM lifecycle events (streaming, EU), billing extracts (nightly SFTP drop at 01:30 IST), product usage telemetry (hourly batches)."
+        },
+        {
+          "heading": "Mechanics",
+          "body": "The orchestrator lands raw files and events into bronze Delta tables partitioned by ingest date. Billing uses a high-watermark; reprocessing uses reprocess_from."
+        },
+        {
+          "heading": "Operational notes",
+          "body": "Checkpoint resets replay up to 7 days of events. A 06:00 catch-up run collects late billing files."
+        }
+      ]
+    },
+    {
+      "id": "WIKI-PHX-03",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WIKI-PHX-03",
+        "title": "Transformation and Medallion Model",
+        "locator": "sim://ado/phoenix/architecture-docs/WIKI-PHX-03"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "architecture",
+        "summary_id": "SUM-WIKI-PHX-03",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-PRIYA-NAIR",
+      "version": "1.0",
+      "created_at": "2026-05-25T09:00:00Z",
+      "updated_at": "2026-05-25T09:00:00Z",
+      "related_ids": [
+        "WI-4012",
+        "WI-4011"
+      ],
+      "title": "Transformation and Medallion Model",
+      "doc_type": "wiki",
+      "sections": [
+        {
+          "heading": "Silver",
+          "body": "Cleansed, typed and deduplicated tables. Customer dimension is SCD2. Deduplication key: customer_id + event_ts."
+        },
+        {
+          "heading": "Gold",
+          "body": "customer360, billing_monthly, usage_daily and churn_scores. Gold refresh is gated on BLOCK-level DQ rules."
+        },
+        {
+          "heading": "Incremental loads",
+          "body": "billing_monthly is moving from full rebuild to incremental merge (story 4012)."
+        }
+      ]
+    },
+    {
+      "id": "WIKI-PHX-04",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WIKI-PHX-04",
+        "title": "Data Quality Framework",
+        "locator": "sim://ado/phoenix/architecture-docs/WIKI-PHX-04"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "architecture",
+        "summary_id": "SUM-WIKI-PHX-04",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-RAVI-KULKARNI",
+      "version": "1.0",
+      "created_at": "2026-05-25T09:00:00Z",
+      "updated_at": "2026-05-25T09:00:00Z",
+      "related_ids": [
+        "SOP-DQ-01"
+      ],
+      "title": "Data Quality Framework",
+      "doc_type": "wiki",
+      "sections": [
+        {
+          "heading": "Rules",
+          "body": "YAML-defined rules per table: completeness, uniqueness, freshness, range and referential checks."
+        },
+        {
+          "heading": "Severities",
+          "body": "BLOCK stops downstream refresh; WARN raises an alert to the team channel."
+        },
+        {
+          "heading": "Time zones",
+          "body": "Freshness rules evaluate in UTC. Source schedules are in IST, so convert before setting thresholds."
+        }
+      ]
+    },
+    {
+      "id": "WIKI-PHX-05",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WIKI-PHX-05",
+        "title": "EU PII Tokenisation Pipeline",
+        "locator": "sim://ado/phoenix/architecture-docs/WIKI-PHX-05"
+      },
+      "classification": "RESTRICTED",
+      "sensitivity": "PII_RELATED",
+      "access": {
+        "resource": "architecture.restricted",
+        "summary_id": "SUM-WIKI-PHX-05",
+        "restricted_terms": [
+          "sim-vault://phx-kv-eu/tokenisation/salt-v3",
+          "phx-tok-salt-v3",
+          "tok_lookup_eu"
+        ]
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-PRIYA-NAIR",
+      "version": "1.4",
+      "created_at": "2026-05-25T09:00:00Z",
+      "updated_at": "2026-11-18T09:00:00Z",
+      "related_ids": [
+        "ADR-PHX-004",
+        "POL-EXP-09",
+        "SOP-PII-01",
+        "WI-4015",
+        "DC-PHX-04"
+      ],
+      "title": "EU PII Tokenisation Pipeline",
+      "doc_type": "wiki",
+      "sections": [
+        {
+          "heading": "Purpose",
+          "body": "Allow EU behavioural features to be used in the IN workspace without moving direct identifiers out of the EU."
+        },
+        {
+          "heading": "Mechanism",
+          "body": "A keyed HMAC-SHA256 is applied in the EU to customer name, email, phone and postcode. Key material: phx-tok-salt-v3 in sim-vault://phx-kv-eu/tokenisation/salt-v3. The output token is deterministic for a given salt version."
+        },
+        {
+          "heading": "Re-identification",
+          "body": "The tok_lookup_eu mapping table remains in the EU, readable only by the PII-cleared group."
+        },
+        {
+          "heading": "Governance",
+          "body": "Every transfer requires POL-EXP-09 approval from the Compliance Officer and is logged against the approval reference."
+        },
+        {
+          "heading": "Status",
+          "body": "Production enablement for EU behavioural features is tracked in story 4015 (blocked on compliance sign-off)."
+        }
+      ]
+    },
+    {
+      "id": "WIKI-PHX-06",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WIKI-PHX-06",
+        "title": "Feature Store and Feature Engineering",
+        "locator": "sim://ado/phoenix/architecture-docs/WIKI-PHX-06"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "architecture",
+        "summary_id": "SUM-WIKI-PHX-06",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DS",
+      "owner_id": "EMP-CHEN-WEI",
+      "version": "1.0",
+      "created_at": "2026-05-25T09:00:00Z",
+      "updated_at": "2026-05-25T09:00:00Z",
+      "related_ids": [
+        "ADR-PHX-002",
+        "WI-4014",
+        "KB-PHX-007"
+      ],
+      "title": "Feature Store and Feature Engineering",
+      "doc_type": "wiki",
+      "sections": [
+        {
+          "heading": "Location",
+          "body": "IN analytics workspace, alongside data science compute (ADR-PHX-002)."
+        },
+        {
+          "heading": "Features",
+          "body": "tenure_months, arpu_3m, usage_decline_30d, support_tickets_90d, payment_failures_6m, plan_downgrade_flag."
+        },
+        {
+          "heading": "Correctness",
+          "body": "Point-in-time joins on event time; ingest time must never be used for training joins."
+        }
+      ]
+    },
+    {
+      "id": "WIKI-PHX-07",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WIKI-PHX-07",
+        "title": "Model Training and Registry",
+        "locator": "sim://ado/phoenix/architecture-docs/WIKI-PHX-07"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "architecture",
+        "summary_id": "SUM-WIKI-PHX-07",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DS",
+      "owner_id": "EMP-RAHUL-SHARMA",
+      "version": "1.0",
+      "created_at": "2026-05-25T09:00:00Z",
+      "updated_at": "2026-05-25T09:00:00Z",
+      "related_ids": [
+        "SOP-ML-01",
+        "ADR-PHX-003",
+        "POL-ML-04"
+      ],
+      "title": "Model Training and Registry",
+      "doc_type": "wiki",
+      "sections": [
+        {
+          "heading": "Training",
+          "body": "Gradient-boosted trees trained on tagged feature snapshots; runs logged with parameters, metrics and snapshot ID."
+        },
+        {
+          "heading": "Registry",
+          "body": "Stages: Candidate -> Staging -> Production. Promotion only via pipeline with model card and Tech Lead approval."
+        },
+        {
+          "heading": "Evaluation",
+          "body": "AUC and decile calibration on a holdout month; champion/challenger comparison."
+        }
+      ]
+    },
+    {
+      "id": "WIKI-PHX-08",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WIKI-PHX-08",
+        "title": "Serving, Deployment and Environments",
+        "locator": "sim://ado/phoenix/architecture-docs/WIKI-PHX-08"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "architecture",
+        "summary_id": "SUM-WIKI-PHX-08",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-FSD",
+      "owner_id": "EMP-TOM-WHITAKER",
+      "version": "1.0",
+      "created_at": "2026-05-25T09:00:00Z",
+      "updated_at": "2026-05-25T09:00:00Z",
+      "related_ids": [
+        "SOP-REL-04",
+        "ADR-PHX-005",
+        "INC-PHX-2026-004"
+      ],
+      "title": "Serving, Deployment and Environments",
+      "doc_type": "wiki",
+      "sections": [
+        {
+          "heading": "Serving",
+          "body": "Daily batch scoring writes churn_scores to gold. The read-only churn API serves the latest score per tokenised key. The dashboard reads gold aggregates."
+        },
+        {
+          "heading": "Environments",
+          "body": "Dev (synthetic samples), test (tokenised data), prod. Promotion follows SOP-REL-04."
+        },
+        {
+          "heading": "Configuration",
+          "body": "Environment-specific settings live outside the container image."
+        }
+      ]
+    },
+    {
+      "id": "WIKI-PHX-09",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "WIKI-PHX-09",
+        "title": "Monitoring and Observability",
+        "locator": "sim://ado/phoenix/architecture-docs/WIKI-PHX-09"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "architecture",
+        "summary_id": "SUM-WIKI-PHX-09",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DS",
+      "owner_id": "EMP-FATIMA-ZAHRA",
+      "version": "1.0",
+      "created_at": "2026-05-25T09:00:00Z",
+      "updated_at": "2026-05-25T09:00:00Z",
+      "related_ids": [
+        "SOP-ML-02",
+        "ADR-PHX-006"
+      ],
+      "title": "Monitoring and Observability",
+      "doc_type": "wiki",
+      "sections": [
+        {
+          "heading": "Signals",
+          "body": "Pipeline run status, DQ results, data freshness, PSI drift, API latency and error rate."
+        },
+        {
+          "heading": "Thresholds",
+          "body": "PSI WARN 0.2; retrain trigger 0.3 on any top-five feature; API error rate alert at 1% over 5 minutes."
+        },
+        {
+          "heading": "Triage",
+          "body": "Check freshness before treating drift as real."
+        }
+      ]
+    }
+  ]
+}

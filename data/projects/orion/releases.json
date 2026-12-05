@@ -1,0 +1,80 @@
+{
+  "collection": "releases",
+  "synthetic": true,
+  "notice": "SYNTHETIC DEMO DATA. All people, projects, systems, policies and documents are fictional and created for the ProjectPulse prototype. This is not real corporate information, policy or legal guidance.",
+  "records": [
+    {
+      "id": "REL-ORN-2026.11.1",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "REL-ORN-2026.11.1",
+        "title": "Orion release 2026.11.1",
+        "locator": "sim://ado/orion/releases/REL-ORN-2026.11.1"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "releases",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-LIAM-OCONNOR",
+      "version": "1.0",
+      "created_at": "2026-11-25T09:00:00Z",
+      "updated_at": "2026-11-25T09:00:00Z",
+      "related_ids": [],
+      "version_label": "2026.11.1",
+      "environment": "production",
+      "status": "DEPLOYED",
+      "released_on": "2026-11-25",
+      "change_summary": "Parts request flow and offline updates.",
+      "work_item_ids": [
+        "WI-8201",
+        "WI-8202",
+        "WI-8203"
+      ],
+      "approval_reference_id": "SOP-ORN-REL-01",
+      "approved_by_id": "EMP-LIAM-OCONNOR",
+      "rollback_plan": "Switch traffic back to previous colour."
+    },
+    {
+      "id": "REL-ORN-2026.12.1",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "REL-ORN-2026.12.1",
+        "title": "Orion release 2026.12.1",
+        "locator": "sim://ado/orion/releases/REL-ORN-2026.12.1"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "releases",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-LIAM-OCONNOR",
+      "version": "1.0",
+      "created_at": "2026-12-03T09:00:00Z",
+      "updated_at": "2026-12-03T09:00:00Z",
+      "related_ids": [],
+      "version_label": "2026.12.1",
+      "environment": "production",
+      "status": "PENDING_APPROVAL",
+      "released_on": null,
+      "change_summary": "Customer sign-off capture.",
+      "work_item_ids": [
+        "WI-8205",
+        "WI-8211"
+      ],
+      "approval_reference_id": "SOP-ORN-REL-01",
+      "approved_by_id": null,
+      "rollback_plan": "Keep previous colour warm for 2 hours."
+    }
+  ]
+}

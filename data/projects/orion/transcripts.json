@@ -1,0 +1,170 @@
+{
+  "collection": "transcripts",
+  "synthetic": true,
+  "notice": "SYNTHETIC DEMO DATA. All people, projects, systems, policies and documents are fictional and created for the ProjectPulse prototype. This is not real corporate information, policy or legal guidance.",
+  "records": [
+    {
+      "id": "TR-ORN-KT-01",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "TEAMS",
+        "document_id": "TR-ORN-KT-01",
+        "title": "KT: Orion authentication and roles",
+        "locator": "sim://teams/orion/transcripts/TR-ORN-KT-01"
+      },
+      "classification": "RESTRICTED",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "handover.transcripts",
+        "summary_id": "SUM-TR-ORN-KT-01",
+        "restricted_terms": [
+          "orion-portal-oidc-client-prod"
+        ]
+      },
+      "owner_role_id": "ROLE-TL",
+      "owner_id": "EMP-LIAM-OCONNOR",
+      "version": "1.0",
+      "created_at": "2026-11-20T09:00:00Z",
+      "updated_at": "2026-11-20T09:00:00Z",
+      "related_ids": [
+        "WIKI-ORN-02"
+      ],
+      "title": "KT: Orion authentication and roles",
+      "meeting_date": "2026-11-20",
+      "duration_minutes": 35,
+      "participant_ids": [
+        "EMP-LIAM-OCONNOR",
+        "EMP-ELENA-PETROVA",
+        "EMP-DIEGO-FERNANDEZ"
+      ],
+      "topic": "Authentication",
+      "segments": [
+        {
+          "seq": 1,
+          "timestamp": "00:00:30",
+          "speaker_id": "EMP-LIAM-OCONNOR",
+          "kind": "EXPLANATION",
+          "text": "The portal uses OIDC; production uses the client registration orion-portal-oidc-client-prod.",
+          "refs": [
+            "WIKI-ORN-02"
+          ]
+        },
+        {
+          "seq": 2,
+          "timestamp": "00:06:40",
+          "speaker_id": "EMP-LIAM-OCONNOR",
+          "kind": "EXPLANATION",
+          "text": "Role claims are dispatcher and technician; the API checks them on every call.",
+          "refs": [
+            "POL-ORN-SEC-01"
+          ]
+        },
+        {
+          "seq": 3,
+          "timestamp": "00:12:15",
+          "speaker_id": "EMP-ELENA-PETROVA",
+          "kind": "GOTCHA",
+          "text": "Sessions expire after 8 hours on shared devices; long jobs need silent refresh, which is bug 8209.",
+          "refs": [
+            "WI-8209"
+          ]
+        },
+        {
+          "seq": 4,
+          "timestamp": "00:20:00",
+          "speaker_id": "EMP-DIEGO-FERNANDEZ",
+          "kind": "QUESTION",
+          "text": "Why re-authenticate for sign-off?",
+          "refs": []
+        },
+        {
+          "seq": 5,
+          "timestamp": "00:20:20",
+          "speaker_id": "EMP-LIAM-OCONNOR",
+          "kind": "ANSWER",
+          "text": "So the signature is tied to the technician present, not a shared session.",
+          "refs": [
+            "WI-8205"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TR-ORN-KT-02",
+      "project_id": "PRJ-ORN",
+      "synthetic": true,
+      "source": {
+        "system": "TEAMS",
+        "document_id": "TR-ORN-KT-02",
+        "title": "KT: Job workflow and end-to-end tests",
+        "locator": "sim://teams/orion/transcripts/TR-ORN-KT-02"
+      },
+      "classification": "CONFIDENTIAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "handover.transcripts",
+        "summary_id": "SUM-TR-ORN-KT-02",
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-FSD",
+      "owner_id": "EMP-DIEGO-FERNANDEZ",
+      "version": "1.0",
+      "created_at": "2026-11-26T09:00:00Z",
+      "updated_at": "2026-11-26T09:00:00Z",
+      "related_ids": [
+        "WIKI-ORN-01"
+      ],
+      "title": "KT: Job workflow and end-to-end tests",
+      "meeting_date": "2026-11-26",
+      "duration_minutes": 40,
+      "participant_ids": [
+        "EMP-DIEGO-FERNANDEZ",
+        "EMP-ELENA-PETROVA",
+        "EMP-HANNAH-COLE"
+      ],
+      "topic": "Job workflow",
+      "segments": [
+        {
+          "seq": 1,
+          "timestamp": "00:00:30",
+          "speaker_id": "EMP-DIEGO-FERNANDEZ",
+          "kind": "EXPLANATION",
+          "text": "Jobs move Requested, Scheduled, Dispatched, OnSite, Completed, or Cancelled.",
+          "refs": [
+            "WIKI-ORN-01"
+          ]
+        },
+        {
+          "seq": 2,
+          "timestamp": "00:08:00",
+          "speaker_id": "EMP-DIEGO-FERNANDEZ",
+          "kind": "GOTCHA",
+          "text": "Offline sync must be idempotent; we replayed events twice before the fix in 8203.",
+          "refs": [
+            "WI-8203",
+            "INC-ORN-2026-001"
+          ]
+        },
+        {
+          "seq": 3,
+          "timestamp": "00:16:30",
+          "speaker_id": "EMP-HANNAH-COLE",
+          "kind": "QUESTION",
+          "text": "Do end-to-end tests cover accessibility?",
+          "refs": []
+        },
+        {
+          "seq": 4,
+          "timestamp": "00:16:45",
+          "speaker_id": "EMP-ELENA-PETROVA",
+          "kind": "ANSWER",
+          "text": "Automated WCAG checks run on every UI change; manual audits for new screens.",
+          "refs": [
+            "SOP-ORN-TEST-01"
+          ]
+        }
+      ]
+    }
+  ]
+}

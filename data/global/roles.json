@@ -1,0 +1,138 @@
+{
+  "collection": "roles",
+  "synthetic": true,
+  "notice": "SYNTHETIC DEMO DATA. All people, projects, systems, policies and documents are fictional and created for the ProjectPulse prototype. This is not real corporate information, policy or legal guidance.",
+  "records": [
+    {
+      "id": "ROLE-DE",
+      "code": "DE",
+      "name": "Data Engineer",
+      "description": "Builds and operates ingestion, transformation and data-quality pipelines.",
+      "responsibilities": [
+        "Pipeline development",
+        "Data quality rules",
+        "Operational runbooks"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "ROLE-DS",
+      "code": "DS",
+      "name": "Data Scientist",
+      "description": "Builds features and models, and evaluates and monitors model performance.",
+      "responsibilities": [
+        "Feature engineering",
+        "Model training and evaluation",
+        "Model monitoring"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "ROLE-FSD",
+      "code": "FSD",
+      "name": "Full Stack Developer",
+      "description": "Builds APIs, services and web front ends.",
+      "responsibilities": [
+        "API development",
+        "Front-end development",
+        "Automated testing"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "ROLE-UX",
+      "code": "UX",
+      "name": "UI/UX Developer",
+      "description": "Designs and builds user experiences and accessible interfaces.",
+      "responsibilities": [
+        "User research",
+        "Interaction design",
+        "Accessibility"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "ROLE-PA",
+      "code": "PA",
+      "name": "Project Architect",
+      "description": "Owns solution architecture, design decisions and non-functional requirements.",
+      "responsibilities": [
+        "Solution architecture",
+        "Architecture decision records",
+        "Design reviews"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "ROLE-DL",
+      "code": "DL",
+      "name": "Delivery Lead",
+      "description": "Plans and tracks delivery, risks, dependencies and stakeholder communication.",
+      "responsibilities": [
+        "Sprint planning",
+        "Risk and issue management",
+        "Status reporting"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "ROLE-PO",
+      "code": "PO",
+      "name": "Product Owner",
+      "description": "Owns the product backlog, priorities and business outcomes.",
+      "responsibilities": [
+        "Backlog prioritisation",
+        "Acceptance of work",
+        "Stakeholder alignment"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "ROLE-PM",
+      "code": "PM",
+      "name": "People Manager",
+      "description": "Supports direct reports' onboarding, growth and wellbeing.",
+      "responsibilities": [
+        "Onboarding support",
+        "Readiness follow-up",
+        "Career development"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "ROLE-FL",
+      "code": "FL",
+      "name": "Factory Lead",
+      "description": "Oversees delivery health across the projects they are authorised for.",
+      "responsibilities": [
+        "Portfolio health",
+        "Capacity and escalation oversight"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "ROLE-TL",
+      "code": "TL",
+      "name": "Tech Lead",
+      "description": "Technical authority for the team: production deployment approvals and technical knowledge validation.",
+      "responsibilities": [
+        "Production deployment approval",
+        "Technical knowledge validation",
+        "Code and design quality"
+      ],
+      "synthetic": true
+    },
+    {
+      "id": "ROLE-CO",
+      "code": "CO",
+      "name": "Compliance Officer",
+      "description": "Approval authority for cross-border data exchange and data-handling compliance.",
+      "responsibilities": [
+        "Cross-border transfer approval",
+        "Data-handling compliance",
+        "Policy interpretation"
+      ],
+      "synthetic": true
+    }
+  ]
+}

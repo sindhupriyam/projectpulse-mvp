@@ -1,0 +1,227 @@
+{
+  "collection": "releases",
+  "synthetic": true,
+  "notice": "SYNTHETIC DEMO DATA. All people, projects, systems, policies and documents are fictional and created for the ProjectPulse prototype. This is not real corporate information, policy or legal guidance.",
+  "records": [
+    {
+      "id": "REL-PHX-2026.11.1",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "REL-PHX-2026.11.1",
+        "title": "Phoenix release 2026.11.1",
+        "locator": "sim://ado/phoenix/releases/REL-PHX-2026.11.1"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "releases",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DE",
+      "owner_id": "EMP-PRIYA-NAIR",
+      "version": "1.0",
+      "created_at": "2026-11-05T09:00:00Z",
+      "updated_at": "2026-11-05T09:00:00Z",
+      "related_ids": [],
+      "version_label": "2026.11.1",
+      "environment": "production",
+      "status": "DEPLOYED",
+      "released_on": "2026-11-05",
+      "change_summary": "Bronze ingestion for CRM and billing, silver dedup fix.",
+      "work_item_ids": [
+        "WI-4001",
+        "WI-4002",
+        "WI-4004"
+      ],
+      "approval_reference_id": "SOP-REL-04",
+      "approved_by_id": "EMP-VIKRAM-MENON",
+      "rollback_plan": "Disable new pipelines; previous version remains scheduled."
+    },
+    {
+      "id": "REL-PHX-2026.11.2",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "REL-PHX-2026.11.2",
+        "title": "Phoenix release 2026.11.2",
+        "locator": "sim://ado/phoenix/releases/REL-PHX-2026.11.2"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "releases",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-FSD",
+      "owner_id": "EMP-TOM-WHITAKER",
+      "version": "1.0",
+      "created_at": "2026-11-12T09:00:00Z",
+      "updated_at": "2026-11-12T09:00:00Z",
+      "related_ids": [
+        "INC-PHX-2026-004"
+      ],
+      "version_label": "2026.11.2",
+      "environment": "production",
+      "status": "ROLLED_BACK",
+      "released_on": "2026-11-12",
+      "change_summary": "Churn API v1.0 initial release (rolled back after INC-PHX-2026-004).",
+      "work_item_ids": [
+        "WI-4017"
+      ],
+      "approval_reference_id": "SOP-REL-04",
+      "approved_by_id": "EMP-VIKRAM-MENON",
+      "rollback_plan": "Redeploy previous image and configuration."
+    },
+    {
+      "id": "REL-PHX-2026.11.3",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "REL-PHX-2026.11.3",
+        "title": "Phoenix release 2026.11.3",
+        "locator": "sim://ado/phoenix/releases/REL-PHX-2026.11.3"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "releases",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-FSD",
+      "owner_id": "EMP-TOM-WHITAKER",
+      "version": "1.0",
+      "created_at": "2026-11-17T09:00:00Z",
+      "updated_at": "2026-11-17T09:00:00Z",
+      "related_ids": [],
+      "version_label": "2026.11.3",
+      "environment": "production",
+      "status": "DEPLOYED",
+      "released_on": "2026-11-17",
+      "change_summary": "Churn API v1.1 with externalised configuration; baseline model v1 batch scoring.",
+      "work_item_ids": [
+        "WI-4017",
+        "WI-4005"
+      ],
+      "approval_reference_id": "SOP-REL-04",
+      "approved_by_id": "EMP-VIKRAM-MENON",
+      "rollback_plan": "Revert to v1.0 configuration; disable scoring job."
+    },
+    {
+      "id": "REL-PHX-2026.11.4",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "REL-PHX-2026.11.4",
+        "title": "Phoenix release 2026.11.4",
+        "locator": "sim://ado/phoenix/releases/REL-PHX-2026.11.4"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "releases",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-FSD",
+      "owner_id": "EMP-GRACE-MENSAH",
+      "version": "1.0",
+      "created_at": "2026-11-26T09:00:00Z",
+      "updated_at": "2026-11-26T09:00:00Z",
+      "related_ids": [],
+      "version_label": "2026.11.4",
+      "environment": "production",
+      "status": "DEPLOYED",
+      "released_on": "2026-11-26",
+      "change_summary": "Customer 360 gold, gold DQ checks, retention dashboard v1.",
+      "work_item_ids": [
+        "WI-4011",
+        "WI-4013",
+        "WI-4020"
+      ],
+      "approval_reference_id": "SOP-REL-04",
+      "approved_by_id": "EMP-VIKRAM-MENON",
+      "rollback_plan": "Restore previous gold snapshot; hide dashboard."
+    },
+    {
+      "id": "REL-PHX-2026.11.5",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "REL-PHX-2026.11.5",
+        "title": "Phoenix release 2026.11.5",
+        "locator": "sim://ado/phoenix/releases/REL-PHX-2026.11.5"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "releases",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-DS",
+      "owner_id": "EMP-CHEN-WEI",
+      "version": "1.0",
+      "created_at": "2026-11-27T09:00:00Z",
+      "updated_at": "2026-11-27T09:00:00Z",
+      "related_ids": [],
+      "version_label": "2026.11.5",
+      "environment": "production",
+      "status": "DEPLOYED",
+      "released_on": "2026-11-27",
+      "change_summary": "Feature store v1 and drift alert fix.",
+      "work_item_ids": [
+        "WI-4014",
+        "WI-4022"
+      ],
+      "approval_reference_id": "SOP-REL-04",
+      "approved_by_id": "EMP-VIKRAM-MENON",
+      "rollback_plan": "Revert feature views to previous version."
+    },
+    {
+      "id": "REL-PHX-2026.12.1",
+      "project_id": "PRJ-PHX",
+      "synthetic": true,
+      "source": {
+        "system": "AZURE_DEVOPS",
+        "document_id": "REL-PHX-2026.12.1",
+        "title": "Phoenix release 2026.12.1",
+        "locator": "sim://ado/phoenix/releases/REL-PHX-2026.12.1"
+      },
+      "classification": "INTERNAL",
+      "sensitivity": "STANDARD",
+      "access": {
+        "resource": "releases",
+        "summary_id": null,
+        "restricted_terms": []
+      },
+      "owner_role_id": "ROLE-FSD",
+      "owner_id": "EMP-TOM-WHITAKER",
+      "version": "1.0",
+      "created_at": "2026-12-03T09:00:00Z",
+      "updated_at": "2026-12-03T09:00:00Z",
+      "related_ids": [
+        "WI-4027"
+      ],
+      "version_label": "2026.12.1",
+      "environment": "production",
+      "status": "PENDING_APPROVAL",
+      "released_on": null,
+      "change_summary": "Churn API v1.2 with batch lookup endpoint; awaiting Tech Lead approval under SOP-REL-04 (24-hour SLA).",
+      "work_item_ids": [
+        "WI-4027"
+      ],
+      "approval_reference_id": "SOP-REL-04",
+      "approved_by_id": null,
+      "rollback_plan": "Redeploy v1.1 image and configuration."
+    }
+  ]
+}
