@@ -1,0 +1,7 @@
+# Project-level Streamlit settings (safe to commit; no secrets here).
+[browser]
+# Offline/enterprise prototype: do not send usage telemetry.
+gatherUsageStats = false
+
+[server]
+headless = true

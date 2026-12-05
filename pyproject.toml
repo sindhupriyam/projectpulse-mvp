@@ -1,0 +1,11 @@
+[project]
+name = "projectpulse"
+version = "0.0.1"
+description = "ProjectPulse: project-aware, role-aware intelligence skill (synthetic-data MVP)"
+readme = "README.md"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+addopts = "-q"

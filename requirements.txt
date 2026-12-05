@@ -1,0 +1,4 @@
+# ProjectPulse runtime dependencies (kept deliberately minimal).
+# Ranges rather than exact pins so the app stays installable on Python 3.10+:
+# pip resolves an older compatible Streamlit on 3.10 (Streamlit 1.68 needs >=3.11).
+streamlit>=1.40,<2

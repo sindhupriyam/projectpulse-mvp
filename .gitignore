@@ -1,0 +1,42 @@
+# ---------------------------------------------------------------
+# ProjectPulse .gitignore
+# Never commit runtime data, secrets or local environments.
+# ---------------------------------------------------------------
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python artefacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Test / tooling caches
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets and local configuration (use .env.example as the template)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.toml
+.streamlit/secrets.toml
+
+# Runtime data: chat history, favourites, approved KB updates
+data/runtime/*
+!data/runtime/.gitkeep
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.idea/
