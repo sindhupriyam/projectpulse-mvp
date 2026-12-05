@@ -127,9 +127,10 @@ CASES = {
     # --- summaries ---
     "summary-strategy record without summary": ("SUMMARY_MISSING", _apply(
         f"{PHX}/sops.json", "SOP-REL-04", lambda r: r["access"].update(summary_id=None))),
-    "restricted term leaks into summary": ("SUMMARY_LEAK", _apply(
-        f"{PHX}/summaries.json", "SUM-WIKI-PHX-05",
-        lambda r: r.update(text=r["text"] + " Salt is phx-tok-salt-v3."))),
+    "restricted term leaks into summary": ("SUMMARY_LEAK", (
+        f"{PHX}/summaries.json",
+        lambda d: next(r for r in d["records"] if r["summarises_id"] == "WIKI-PHX-05").update(
+            text="Salt is phx-tok-salt-v3."))),
     "restricted term in allow-listed field": ("SUMMARY_LEAK", _apply(
         f"{PHX}/work_items.json", "WI-4015",
         lambda r: r.update(classification="CONFIDENTIAL",

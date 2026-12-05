@@ -1,0 +1,95 @@
+"""Framework-independent conversation session.
+
+A ``PulseSession`` holds only: the selected persona ID, the active project ID,
+a request counter and per-(persona, project) history. It holds no identity
+claims and no cached retrieval results. Every turn goes back through
+``PulseSkill.handle``, which re-resolves identity and re-validates the project.
+
+Isolation rules:
+
+* History is keyed by (persona, project). ``history()`` returns only the
+  current key's turns, so switching persona or project never shows another
+  scope's answers.
+* Switching persona resets the active project to the new persona's home
+  project, and drops the last response.
+* Re-opening a citation calls ``PulseSkill.open_citation`` with the CURRENT
+  context, so it is re-authorised every time.
+
+Nothing here is module-level or global; two sessions never share state.
+Streamlit (Phase 7) will keep one ``PulseSession`` per browser session.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+from projectpulse.core.contracts import PulseRequest, PulseResponse, RequestContext
+
+
+@dataclass(frozen=True)
+class Turn:
+    text: str
+    response: PulseResponse
+
+
+class PulseSession:
+    def __init__(self, skill, persona_id: str | None = None, session_id: str = "session"):
+        self._skill = skill
+        self.session_id = session_id
+        self._persona_id = persona_id or skill.default_persona_id()
+        self._active_project_id = skill.home_project(self._persona_id)
+        self._counter = 0
+        self._history: dict[tuple[str, str | None], list[Turn]] = {}
+        self.last_response: PulseResponse | None = None
+
+    # -- state ---------------------------------------------------------- #
+
+    @property
+    def persona_id(self) -> str:
+        return self._persona_id
+
+    @property
+    def active_project_id(self) -> str | None:
+        return self._active_project_id
+
+    def context(self) -> RequestContext:
+        return RequestContext(self.session_id, self._next_request_id(), self._persona_id, self._active_project_id)
+
+    def history(self) -> tuple[Turn, ...]:
+        return tuple(self._history.get((self._persona_id, self._active_project_id), ()))
+
+    # -- turns ---------------------------------------------------------- #
+
+    def ask(self, text: str) -> PulseResponse:
+        resp = self._skill.handle(PulseRequest(text), self.context())
+        if resp.active_project_id != self._active_project_id:
+            self._set_project(resp.active_project_id)
+        self._history.setdefault((self._persona_id, self._active_project_id), []).append(Turn(text, resp))
+        self.last_response = resp
+        return resp
+
+    def open_citation(self, record_id: str) -> PulseResponse:
+        return self._skill.open_citation(record_id, self.context())
+
+    # -- switching -------------------------------------------------------- #
+
+    def select_persona(self, persona_id: str) -> None:
+        """Demo persona switch: a different seeded persona, never an edited role."""
+        self._persona_id = persona_id
+        self._set_project(self._skill.home_project(persona_id))
+
+    def switch_role(self, role_id: str, project_id: str) -> bool:
+        """Role-switcher convenience: pick the seeded persona for (role, project)."""
+        persona = self._skill.persona_for_role(role_id, project_id)
+        if persona is None:
+            return False
+        self.select_persona(persona)
+        return True
+
+    def _set_project(self, project_id: str | None) -> None:
+        self._active_project_id = project_id
+        self.last_response = None
+
+    def _next_request_id(self) -> str:
+        self._counter += 1
+        return f"{self.session_id}-{self._counter:04d}"

@@ -17,7 +17,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "incidents",
-        "summary_id": "SUM-INC-ORN-2026-001",
+        "summary_id": "SUM-ORN-016",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-FSD",
@@ -51,7 +51,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "incidents",
-        "summary_id": "SUM-INC-ORN-2026-002",
+        "summary_id": "SUM-ORN-017",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-FSD",

@@ -177,12 +177,19 @@ class AccessMeta:
 
 @dataclass(frozen=True, kw_only=True)
 class Citation:
-    """A traceable citation returned with future answers (used from Phase 4)."""
+    """A traceable, *authorised* citation.
+
+    Built only by the retrieval service from content the caller may see. For
+    summary-level access, ``record_id``/``locator`` identify the pre-sanitised
+    Summary record, never the (possibly restricted) parent.
+    """
 
     record_id: str
     title: str
     source_system: SourceSystem
     locator: str
+    project_id: str
+    version: str
     section: str | None = None
 
 

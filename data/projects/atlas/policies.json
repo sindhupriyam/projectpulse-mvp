@@ -17,7 +17,7 @@
       "sensitivity": "EXPORT_CONTROLLED",
       "access": {
         "resource": "export.policy",
-        "summary_id": "SUM-POL-ATL-EXP-01",
+        "summary_id": "SUM-ATL-005",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-CO",
@@ -56,7 +56,7 @@
       "sensitivity": "EXPORT_CONTROLLED",
       "access": {
         "resource": "export.policy",
-        "summary_id": "SUM-POL-ATL-EXP-02",
+        "summary_id": "SUM-ATL-006",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-CO",
@@ -93,7 +93,7 @@
       "sensitivity": "EXPORT_CONTROLLED",
       "access": {
         "resource": "export.policy",
-        "summary_id": "SUM-POL-ATL-EXP-03",
+        "summary_id": "SUM-ATL-007",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-CO",
@@ -130,7 +130,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "policy.general",
-        "summary_id": "SUM-POL-ATL-FC-01",
+        "summary_id": "SUM-ATL-008",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-PO",

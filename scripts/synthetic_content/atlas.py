@@ -262,7 +262,7 @@ def _knowledge(b: ProjectBuilder) -> None:
               seg(5, "00:22:20", MR, "ANSWER", "Planners need SKU forecasts that add up to category and region totals.", ["ADR-ATL-001"]),
           ])
     b.add("transcripts", "TR-ATL-KT-02", title="KT: Supplier data-quality scorecard", system=TEAMS,
-          resource="handover.transcripts", owner_role="ROLE-DE", owner=SK, classification="CONFIDENTIAL",
+          resource="handover.transcripts.compliance", owner_role="ROLE-DE", owner=SK, classification="CONFIDENTIAL",
           created="2026-11-25", related=("SOP-ATL-DQ-01",),
           sanitised="Covers how the weekly supplier scorecard is computed, the 85% completeness threshold, duplicate ASN resends, and the APAC supplier approval dependency.",
           meeting_date="2026-11-25", duration_minutes=30, participant_ids=[SK, RG, CD], topic="Supplier DQ",

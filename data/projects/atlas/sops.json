@@ -17,7 +17,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "sop.general",
-        "summary_id": "SUM-SOP-ATL-GEN-01",
+        "summary_id": "SUM-ATL-001",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-DL",
@@ -55,7 +55,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "sop.release",
-        "summary_id": "SUM-SOP-ATL-REL-01",
+        "summary_id": "SUM-ATL-002",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-TL",
@@ -94,7 +94,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "env.nonprod",
-        "summary_id": "SUM-SOP-ATL-ENV-01",
+        "summary_id": "SUM-ATL-003",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-TL",
@@ -131,7 +131,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "sop.engineering",
-        "summary_id": "SUM-SOP-ATL-DQ-01",
+        "summary_id": "SUM-ATL-004",
         "restricted_terms": [
           "atl-supplier-sftp-key-02"
         ]

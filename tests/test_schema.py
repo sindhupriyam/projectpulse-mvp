@@ -19,7 +19,8 @@ def test_parses_valid_object_and_converts_lists_to_tuples():
 
 
 def test_optional_defaults_and_enums():
-    c = parse(Citation, {"record_id": "R", "title": "T", "source_system": "TEAMS", "locator": "sim://teams/x/y/R"})
+    c = parse(Citation, {"record_id": "R", "title": "T", "source_system": "TEAMS", "locator": "sim://teams/x/y/R",
+                            "project_id": "PRJ-PHX", "version": "1.0"})
     assert c.section is None and c.source_system is SourceSystem.TEAMS
 
 

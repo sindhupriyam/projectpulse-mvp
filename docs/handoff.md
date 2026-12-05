@@ -5,10 +5,102 @@
 | | |
 |---|---|
 | Date | 2026-12-05 |
-| Branch | `feat/phase-1-synthetic-data` (from `feat/phase-0-scaffold`; local commits only, **not pushed**) |
-| Phase | **1: Synthetic data foundation and domain models: complete, awaiting review.** Phase 2 not started. |
-| Tests | 150 passed (20 Phase 0 + 130 Phase 1) |
+| Branch | `feat/phase-2-core-intelligence` (from `feat/phase-1-synthetic-data`; local commits only, **not pushed**) |
+| Phase | **2: Core intelligence infrastructure: complete, awaiting review.** Phase 3 not started. |
+| Tests | 389 passed (150 Phase 0/1, of which 3 were updated for the sign-off; 6 new sign-off tests; 233 new Phase 2 tests) |
 | Data validator | VALID, 0 issues |
+| Permission matrix | v1.0 **APPROVED** and enforced |
+
+---
+
+## Session 3: Phase 2 (core intelligence infrastructure)
+
+### Completed
+
+- **RBAC sign-off applied in the generator** (`scripts/synthetic_content/global_data.py`, `phoenix.py`, `atlas.py`, `common.py`), then data regenerated:
+  - The matrix is v1.0 APPROVED.
+  - New resource `handover.transcripts.compliance` (TR-PHX-KT-03, TR-PHX-KT-09, TR-ATL-KT-02). CO has RS on it only, and was removed from `handover.transcripts`.
+  - PA has KG RA on `knowledge_gap`.
+  - Two new principles: actions are independent of reads; `take_quiz` is separate from reading results.
+  - Summary IDs are now opaque (`SUM-PHX-001`), so a summary's ID never reveals its parent's ID.
+- **`Citation`** gained required `project_id` and `version` fields.
+- **Core services**, pure Python with no Streamlit or network:
+  - `core/contracts.py`: typed request, context, response, intent and status.
+  - `core/identity.py`: simulated identity from fixtures only.
+  - `core/access_control.py`: resource/action RBAC with record-level rules; internal reason codes; generic denials.
+  - `core/retrieval.py`: BM25 over the authorised corpus only, opaque summary citations, citation re-open with re-authorisation.
+  - `core/aggregates.py`: aggregate and team-level projections; Factory Lead portfolio.
+  - `core/commands.py`, `core/intent.py`, `core/session.py`, `core/text.py`.
+- **Provider layer:** `llm/base.py` (`TextProvider`, `RenderPayload`), `llm/offline.py` (`OfflineTemplateProvider`), `config.py` (only `offline`; any other value raises).
+- **Facade:** `skill.py` provides `PulseSkill.handle(request, context) -> PulseResponse` with the documented 10-step secure sequence (spec §3.1), `open_citation`, persona helpers and capability placeholders.
+- **Demo:** `scripts/pulse_demo.py` runs 8 scenarios offline (`--json` for full output).
+- **Tests (233 new):**
+  - `test_identity_and_commands.py` (51)
+  - `test_access_control.py` (26, including an exhaustive 29 personas × 37 resources × 11 actions sweep)
+  - `test_retrieval.py` (35, with a spy ranker)
+  - `test_intent_and_facade.py` (60, with spy and hostile providers, a no-network test and aggregates)
+  - `test_session_and_adversarial.py` (61)
+- **Docs:** spec v0.3 (§3.1 flow, §4 tree, §5 commands, §9 matrix v1.0 regenerated, §9.6 resolved, new §11 Phase 2 core); README (status, demo, core usage); CLAUDE.md §8.1 (sign-off rules; facade is the only UI entry point).
+
+### Changes to existing tests (necessary, explained)
+
+| Test | Change | Why |
+|---|---|---|
+| `test_permission_matrix.py::test_matrix_is_signed_off` | Asserts version `1.0` and status `APPROVED` (previously the draft status) | Matrix sign-off |
+| `test_validation_negative.py` (summary-leak case) | Finds the summary by `summarises_id == "WIKI-PHX-05"` instead of the hardcoded `SUM-WIKI-PHX-05` | Summary IDs are now opaque |
+| `test_schema.py` (Citation) | Adds `project_id` and `version` | Citation contract extended |
+| `test_architecture_guard.py` | Streamlit and network guards now also cover `core/`, `llm/`, `skill.py` and `config.py` (same test names) | Widened scope; nothing relaxed |
+
+Also added: 6 sign-off tests in `test_permission_matrix.py` and Phase 2 fixtures in `conftest.py`. No existing assertion was weakened.
+
+### Verification results
+
+| Check | Result |
+|---|---|
+| `python scripts/build_synthetic_data.py --check` | In sync, 62 files ✅ |
+| `python scripts/validate_data.py` | VALID, 0 issues ✅ |
+| `pytest` | 389 passed ✅ |
+| `python scripts/pulse_demo.py` | All 8 scenarios behave as specified ✅ |
+| Demo with sockets disabled | Runs; no network attempted ✅ (also `test_no_network_needed`) |
+| `app.py` placeholder | Unchanged ✅ |
+
+### Commands (run from `/workspaces/projectpulse-mvp` with `source .venv/bin/activate`)
+
+```bash
+python scripts/build_synthetic_data.py --check
+python scripts/validate_data.py
+pytest
+python scripts/pulse_demo.py            # or: python scripts/pulse_demo.py 3 --json
+```
+
+### Design decisions and deviations
+
+- **Capabilities are placeholders.** Navigator, export, sprint and handover requests return `NOT_IMPLEMENTED` with authorised citations and say that no analysis or decision was made. An export check returns parsed parameters with `decision: null`. Permitted actions return `permitted: true, recorded: false`. The sprint placeholder already returns the authorised blocker projection, and the Factory Lead portfolio returns `SUCCESS` because it is a pure aggregate.
+- **Explicit actions are checked first,** before reads and independently of them: "approve this export" goes to `export.approval:approve` whatever the persona can read.
+- **Summary units for non-restricted parents are matchable by the parent's ID** ("What does SOP-REL-04 say?" finds the Product Owner's summary). The citation still shows only the opaque `SUM-` ID and `sim://summary/...` locator. Restricted parents' IDs are not indexed.
+- **No retrieval cache.** The authorised corpus is rebuilt per request (milliseconds at this size). This removes the risk of a stale cache across identities.
+- **History is kept per (persona, project)** rather than cleared. Switching back shows only that scope's turns.
+- **Unknown or unresolvable personas** return `ACCESS_DENIED / IDENTITY_UNRESOLVED`, not `INVALID_REQUEST`, so callers treat them as an authorisation failure.
+- **Ambiguous requests** where Export ties with another capability return `CLARIFICATION_REQUIRED`. An explicit action phrase pins the owning intent and is permission-checked.
+
+### Limitations
+
+- **Simulated security:** no authentication, no audit log, and a single trusted process (spec §11.7).
+- **Lexical retrieval only:** BM25 length normalisation can rank a long SOP below short glossary entries for vague keyword queries (exact IDs always rank first). Phase 4 can add field boosts if needed.
+- **Restricted terms can still appear in other records a persona may read:** for example, a vault path appears in both WIKI-PHX-05 (restricted architecture) and TR-PHX-KT-03 (compliance KT, RF for DL and DS). This follows the approved matrix, not a leak through the summary path. Review whether that transcript segment should be redacted at the source.
+- **Intent router is keyword-based:** unusual phrasings fall back to `GENERAL_KNOWLEDGE` (authorised search) and never to a capability with side effects.
+- Readiness and knowledge-gap aggregates report `available: false` until Phase 6.
+- Python 3.10 is still untested (no interpreter here).
+
+## Next steps
+
+1. Review the Phase 2 commit on `feat/phase-2-core-intelligence`. Push and open PRs only when approved.
+2. **Phase 3, after approval:** deterministic export compliance service (frozen `Decision` from `export_rules`, policy citation, anonymisation requirements, approver), plugged into the `EXPORT_GATEKEEPER` placeholder. The LLM provider only explains the decision.
+
+## Open issues
+
+- Possible source redaction of the vault path in TR-PHX-KT-03 (see Limitations): a content decision for the user.
+- Python 3.10 check is deferred to Phase 9.
 
 ---
 
@@ -77,7 +169,7 @@ pytest
 - Atlas and Orion are intentionally small: 2 KT transcripts each, and no onboarding-progress records.
 - Python 3.10 compatibility is untested (no 3.10 interpreter in this Codespace). The code uses only 3.10-compatible features (`kw_only` dataclasses, `X | None`).
 
-## Next steps
+### Next steps (at end of Phase 1)
 
 1. **Review and sign off permission matrix v0.2,** especially spec §9.6 (six points).
 2. Review the Phase 1 commit. Push and open PRs only when approved.
@@ -88,9 +180,9 @@ pytest
    - authorised retrieval
    - isolation and least-privilege tests
 
-## Open issues
+### Open issues (at end of Phase 1)
 
-- Matrix v0.2 status is `DRAFT_PENDING_FINAL_SIGNOFF`.
+- Matrix v0.2 status was `DRAFT_PENDING_FINAL_SIGNOFF` (resolved in Phase 2).
 - Python 3.10 check is deferred to Phase 9.
 
 ---

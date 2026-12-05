@@ -17,7 +17,7 @@
       "sensitivity": "PII_RELATED",
       "access": {
         "resource": "data_contracts",
-        "summary_id": "SUM-DC-ORN-01",
+        "summary_id": "SUM-ORN-018",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-PA",

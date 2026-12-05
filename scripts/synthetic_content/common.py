@@ -101,7 +101,12 @@ class ProjectBuilder:
         restricted: tuple[str, ...] | list[str] = (), sanitised: str | None = None,
         **content: Any,
     ) -> dict[str, Any]:
-        summary_id = f"SUM-{rid}" if sanitised else None
+        # Opaque, sequential summary IDs: a summary citation must not reveal the
+        # identifier of a (possibly restricted) parent record.
+        summary_id = (
+            f"SUM-{self.project_id.removeprefix('PRJ-')}-{len(self.collections['summaries']) + 1:03d}"
+            if sanitised else None
+        )
         rec = self._base(
             collection, rid, title=title, system=system, resource=resource,
             owner_role=owner_role, owner=owner, classification=classification,

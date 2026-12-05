@@ -17,7 +17,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "kb.entries",
-        "summary_id": "SUM-KB-ATL-001",
+        "summary_id": "SUM-ATL-020",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-TL",
@@ -49,7 +49,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "kb.entries",
-        "summary_id": "SUM-KB-ATL-002",
+        "summary_id": "SUM-ATL-021",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-TL",
@@ -81,7 +81,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "kb.entries",
-        "summary_id": "SUM-KB-ATL-003",
+        "summary_id": "SUM-ATL-022",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-TL",
@@ -113,7 +113,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "kb.entries",
-        "summary_id": "SUM-KB-ATL-004",
+        "summary_id": "SUM-ATL-023",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-TL",

@@ -17,7 +17,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "sop.general",
-        "summary_id": "SUM-SOP-GEN-01",
+        "summary_id": "SUM-PHX-001",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-DL",
@@ -61,7 +61,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "sop.general",
-        "summary_id": "SUM-SOP-GEN-02",
+        "summary_id": "SUM-PHX-002",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-TL",
@@ -101,7 +101,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "escalation",
-        "summary_id": "SUM-SOP-GEN-03",
+        "summary_id": "SUM-PHX-003",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-DL",
@@ -143,7 +143,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "env.nonprod",
-        "summary_id": "SUM-SOP-ENV-01",
+        "summary_id": "SUM-PHX-004",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-DE",
@@ -183,7 +183,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "env.prod",
-        "summary_id": "SUM-SOP-ENV-02",
+        "summary_id": "SUM-PHX-005",
         "restricted_terms": [
           "phx-prod-breakglass"
         ]
@@ -225,7 +225,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "sop.release",
-        "summary_id": "SUM-SOP-REL-04",
+        "summary_id": "SUM-PHX-006",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-TL",
@@ -267,7 +267,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "sop.engineering",
-        "summary_id": "SUM-SOP-ING-01",
+        "summary_id": "SUM-PHX-007",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-DE",
@@ -309,7 +309,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "sop.engineering",
-        "summary_id": "SUM-SOP-DQ-01",
+        "summary_id": "SUM-PHX-008",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-DE",
@@ -350,7 +350,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "sop.engineering",
-        "summary_id": "SUM-SOP-ML-01",
+        "summary_id": "SUM-PHX-009",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-DS",
@@ -392,7 +392,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "sop.engineering",
-        "summary_id": "SUM-SOP-ML-02",
+        "summary_id": "SUM-PHX-010",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-DS",
@@ -433,7 +433,7 @@
       "sensitivity": "PII_RELATED",
       "access": {
         "resource": "sop.data_handling",
-        "summary_id": "SUM-SOP-PII-01",
+        "summary_id": "SUM-PHX-011",
         "restricted_terms": [
           "sim-vault://phx-kv-eu/tokenisation/salt-v3",
           "phx-tok-salt-v3",
@@ -479,7 +479,7 @@
       "sensitivity": "EXPORT_CONTROLLED",
       "access": {
         "resource": "export.policy",
-        "summary_id": "SUM-SOP-EXP-01",
+        "summary_id": "SUM-PHX-012",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-CO",
@@ -520,7 +520,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "sop.general",
-        "summary_id": "SUM-SOP-ONB-01",
+        "summary_id": "SUM-PHX-013",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-PM",
@@ -561,7 +561,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "sop.engineering",
-        "summary_id": "SUM-SOP-INC-01",
+        "summary_id": "SUM-PHX-014",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-TL",

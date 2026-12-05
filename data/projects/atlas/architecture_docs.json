@@ -17,7 +17,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "architecture",
-        "summary_id": "SUM-WIKI-ATL-01",
+        "summary_id": "SUM-ATL-011",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-PA",
@@ -56,7 +56,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "architecture",
-        "summary_id": "SUM-WIKI-ATL-02",
+        "summary_id": "SUM-ATL-012",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-DS",
@@ -92,7 +92,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "architecture",
-        "summary_id": "SUM-WIKI-ATL-03",
+        "summary_id": "SUM-ATL-013",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-DE",

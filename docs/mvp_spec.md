@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| Version | 0.2 (Phase 1) |
-| Status | Architecture approved. RBAC decisions A1–A13 applied. **Permission matrix v0.2 awaits final sign-off before Phase 2 enforcement.** |
+| Version | 0.3 (Phase 2) |
+| Status | Architecture approved. **Permission matrix v1.0 signed off and enforced** by the Phase 2 core (access control, authorised retrieval, PulseSkill facade). The four capabilities are placeholders until Phases 3–6. |
 | Data | Synthetic and fictional only. Policies are fictional demo policies, not real corporate policy or legal guidance. |
 
 ---
@@ -31,45 +31,49 @@ It is built as a **skill for an existing enterprise AI assistant**. The Streamli
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│ UI layer (Streamlit): app.py + ui/                          │
+│ UI layer (Streamlit): app.py + ui/            (Phase 7)     │
 │  sidebar: history/search/favourites, project + role switch  │
 │  chat, composer, /pulse discovery, status cards, citations  │
 └──────────────────────────┬──────────────────────────────────┘
-                           │ one entry point only
+                           │ PulseSession (one per browser session)
 ┌──────────────────────────▼──────────────────────────────────┐
-│ Skill facade: PulseSkill.handle(command, query, ctx)        │
-│  → typed PulseResponse (text, cards, citations, decision)   │
+│ Skill facade: PulseSkill.handle(PulseRequest, RequestContext)│
+│  → PulseResponse(status, intent, message, data, citations…) │
 │  This is the future enterprise /pulse integration surface.  │
 └──────────────────────────┬──────────────────────────────────┘
 ┌──────────────────────────▼──────────────────────────────────┐
-│ Service layer (pure Python, no Streamlit imports)           │
-│  core/: command_router · project_context · access_control   │
-│         retrieval · intent_router              (Phase 2)    │
-│  services/: navigator · compliance · sprint_pulse · handover│
-│  llm/: provider interface; OfflineTemplateProvider default  │
+│ Core (Phase 2, pure Python, no Streamlit, no network)       │
+│  core/commands · identity · access_control · retrieval      │
+│       intent · aggregates · session · contracts · text      │
+│  services/: compliance · navigator · sprint · handover (3–6)│
+│  llm/: TextProvider protocol; OfflineTemplateProvider       │
 └──────────────────────────┬──────────────────────────────────┘
 ┌──────────────────────────▼──────────────────────────────────┐
 │ Data layer (Phase 1, INTERNAL, UNFILTERED)                  │
 │  models.py · data/schema · loader · validation · repository │
 │  over data/global, data/projects/<slug>, data/fixtures      │
 ├─────────────────────────────────────────────────────────────┤
-│ Integration layer: integrations/ado/                        │
+│ Integration layer: integrations/ado/          (Phase 8)     │
 │  MockAdoClient (default) · LiveAdoClient (optional)         │
 └─────────────────────────────────────────────────────────────┘
 ```
 
-### 3.1 Request flow (Phase 2+)
+### 3.1 Request flow (implemented in Phase 2, `src/projectpulse/skill.py`)
 
-1. **Command routing.** `/pulse` lists the projects the current persona is a member of. `/pulse_project_N` selects one.
-2. **Membership gate (deny by default).** The persona must hold a membership on the project, with a role the project provisions. Otherwise the request is refused and **nothing is retrieved**.
-3. **Intent routing.** Deterministic keyword and command rules choose a capability.
-4. **Authorised retrieval.** Candidates are the project's records whose `access.resource` grants the persona's role a read action:
-   - `read_full`: the record itself
-   - `read_summary`: the pre-sanitised `Summary` record (`access.summary_id`) or only the resource's allow-listed fields. The raw record is never passed on.
-   - `read_own` / `read_direct_reports` / `read_aggregate`: filtered or aggregated by the service; no document text.
-5. **Capability service.** Produces structured results. For compliance, the `Decision` is computed from `export_rules` first and frozen.
-6. **Rendering.** The LLM provider (offline templates by default) receives only authorised content and the read-only decision.
-7. **Response.** `PulseResponse` with cards and citations built from each record's `source` metadata.
+Every step fails closed. Steps 1–7 run before any content is touched.
+
+1. **Validate the context.** Session ID and request ID must be present and well formed (`INVALID_REQUEST`).
+2. **Resolve the simulated identity** from the persona ID only, using trusted fixtures: persona → employee → role → memberships. Role claims in the text or the context are never consulted (`ACCESS_DENIED / IDENTITY_UNRESOLVED`).
+3. **Bound the untrusted text** (≤ 1,000 characters).
+4. **Commands.** `/pulse` lists only projects where the persona holds a provisioned membership. `/pulse_project_N` checks membership **before** the project becomes active. On denial the response is generic and the active project is unchanged. Text after a command is processed as a question in the newly selected project.
+5. **Require and re-validate the active project** on every request. A forged, stale or unknown project ID is rejected (`PROJECT_NOT_AUTHORISED`). A project is never inferred from a question.
+6. **Classify the intent** (deterministic rules; classification grants nothing).
+7. **Permission check.** Explicit action requests (approve, request approval, take quiz, submit knowledge gap, approve KB update) are checked against their action resource first, independently of any read. Export checks require `export.check:execute_check`. Portfolio views require `portfolio.aggregate:read_aggregate`.
+8. **Authorised retrieval** from the authorised corpus only (§11.3), or a dedicated aggregate projection (§11.4).
+9. **Build the response in the backend:** status, data, citations and error code.
+10. **Rendering.** The provider receives only authorised snippets and the already-decided outcome, and returns prose only. It cannot change step 9.
+
+Phases 3–6 replace the capability placeholders at step 8. The compliance `Decision` will be computed from `export_rules` and frozen before step 10.
 
 ### 3.2 Key design rules
 
@@ -87,15 +91,28 @@ It is built as a **skill for an existing enterprise AI assistant**. The Streamli
 
 ```
 projectpulse-mvp/
-├── app.py                         Streamlit placeholder (Phase 0)
+├── app.py                         Streamlit placeholder (Phase 0, unchanged)
 ├── pyproject.toml  requirements.txt  requirements-dev.txt  .env.example  .gitignore
 ├── .streamlit/config.toml         telemetry off
 ├── README.md  CLAUDE.md
 ├── docs/  mvp_spec.md  handoff.md
 ├── src/projectpulse/
 │   ├── models.py                  typed domain models (frozen dataclasses)
-│   ├── data/  schema.py  loader.py  validation.py  repository.py  paths.py
-│   ├── core/  services/  llm/  integrations/ado/     (empty until later phases)
+│   ├── skill.py                   PulseSkill facade (Phase 2)
+│   ├── config.py                  provider selection from env (offline only)
+│   ├── core/                      Phase 2 core services
+│   │   ├── contracts.py           PulseRequest, RequestContext, PulseResponse, Intent, ResponseStatus
+│   │   ├── identity.py            simulated identity resolution (NOT authentication)
+│   │   ├── access_control.py      resource/action RBAC + record-level rules
+│   │   ├── retrieval.py           authorised-corpus BM25 retrieval, citation re-open
+│   │   ├── aggregates.py          aggregate-only and team-level projections, FL portfolio
+│   │   ├── commands.py            /pulse command parsing
+│   │   ├── intent.py              deterministic intent router
+│   │   ├── session.py             framework-independent session context
+│   │   └── text.py                normalisation, stemming, synonyms, identifiers
+│   ├── llm/  base.py  offline.py  provider protocol + OfflineTemplateProvider
+│   ├── data/  schema.py  loader.py  validation.py  repository.py  paths.py   (internal, unfiltered)
+│   ├── services/  integrations/ado/                (later phases)
 ├── ui/                            (Phase 7)
 ├── data/                          GENERATED, do not edit by hand
 │   ├── global/    roles · employees · personas · permission_matrix
@@ -106,7 +123,8 @@ projectpulse-mvp/
 │   ├── synthetic_content/  common · global_data · phoenix · atlas · orion · gaps · build
 │   ├── build_synthetic_data.py    regenerate data/ (or --check)
 │   ├── validate_data.py           validate data/
-│   └── render_rbac_matrix.py      print §9.4 table from the matrix
+│   ├── render_rbac_matrix.py      print §9.4 table from the matrix
+│   └── pulse_demo.py              offline Phase 2 demo (8 scenarios)
 └── tests/
 ```
 
@@ -114,10 +132,12 @@ projectpulse-mvp/
 
 | Command | Behaviour |
 |---|---|
-| `/pulse` | Command discovery: lists projects the persona is a member of, plus capability hints |
+| `/pulse` | Command discovery: lists only projects the persona is a member of, with capability descriptions filtered by the persona's grants on each project |
 | `/pulse_project_1` | Project Phoenix: Customer Churn Analytics |
 | `/pulse_project_2` | Project Atlas: Supply Chain Forecasting |
 | `/pulse_project_3` | Project Orion: Field Service Portal |
+
+Matching ignores case and surrounding whitespace and treats `-` as `_` (`/PULSE-PROJECT-1` works). `/pulse_project_1 <question>` selects the project and then answers the question in it. Unknown commands return `INVALID_REQUEST / UNKNOWN_COMMAND`. Selecting a project the persona is not a member of returns a generic `ACCESS_DENIED` that does not reveal whether the project exists or anything about it. A command mentioned mid-sentence is not executed.
 
 ## 6. Demo projects (fictional)
 
@@ -187,9 +207,9 @@ There are no live integrations. Locators are `sim://` references only; the valid
 | Data contracts / releases | 5 / 6 | 2 / 2 | 1 / 2 |
 | Onboarding checklists / progress | 6 / 2 | 2 / 0 | 2 / 0 |
 | Glossary / KB entries | 34 / 13 | 8 / 4 | 8 / 4 |
-| Pre-sanitised summaries | 69 | 23 | 22 |
+| Pre-sanitised summaries (opaque IDs `SUM-<code>-NNN`) | 69 | 23 | 22 |
 
-Global: 11 roles, 37 employees, 29 demo personas (one per provisioned role per project), 36 permission resources, 1 knowledge-gap fixture.
+Global: 11 roles, 37 employees, 29 demo personas (one per provisioned role per project), 37 permission resources, 1 knowledge-gap fixture.
 
 ### 7.5 Interconnected scenarios (Phoenix)
 
@@ -224,9 +244,9 @@ Global: 11 roles, 37 employees, 29 demo personas (one per provisioned role per p
 
 The validator checks: schema and types · unique IDs · referential integrity · cross-project references · project membership · role and permission references · RACI (exactly one A, at least one R, role matches membership) · sprint and work-item relationships · dependency cycles · policy, authority and approver consistency · export-rule coverage, uniqueness and internal consistency · synthetic flags · classification metadata · simulated source metadata · timestamps · summary linkage and restricted-term leakage · forbidden content (URLs, emails, secrets, PAT-like strings, real organisation names) · knowledge-gap isolation. Each issue carries a stable code. `tests/test_validation_negative.py` proves each check with an intentionally corrupted copy of the dataset.
 
-## 9. RBAC: permission matrix v0.2
+## 9. RBAC: permission matrix v1.0
 
-> Applies approved decisions A1–A13. **Status: `DRAFT_PENDING_FINAL_SIGNOFF`.** Phase 2 enforces it after sign-off. The source of truth is `data/global/permission_matrix.json`; the table below is generated by `scripts/render_rbac_matrix.py`.
+> Applies approved decisions A1–A13 and the Phase 2 sign-off (§9.6). **Status: `APPROVED`, enforced by `core/access_control.py`.** The source of truth is `data/global/permission_matrix.json`; the table below is generated by `scripts/render_rbac_matrix.py`.
 
 ### 9.1 Principles
 
@@ -237,6 +257,8 @@ The validator checks: schema and types · unique IDs · referential integrity ·
 5. **Summaries are pre-sanitised.** `read_summary` serves a separately authorised `Summary` record or allow-listed fields. Restricted raw documents are never retrieved and summarised by an LLM for a user without `read_full`.
 6. **Aggregates expose counts and statuses only.**
 7. **Individual results** (quiz, onboarding progress) go to the individual and their authorised People Manager. Leads see aggregates.
+8. **Actions are independent of reads.** No read grant implies any action, and no action implies a read.
+9. **Taking the quiz is separate from reading results** (`take_quiz` ≠ `read_*` on `handover.quiz_results`).
 
 ### 9.2 Actions
 
@@ -252,7 +274,7 @@ The validator checks: schema and types · unique IDs · referential integrity ·
 | AP | `approve` | Decide an approval (named approver only) |
 | KG | `submit_knowledge_gap` | Ping the Tech Lead with an unanswered question |
 | AK | `approve_kb_update` | Approve a KB entry |
-| TQ | `take_quiz` | Take the readiness quiz *(addition, see 9.6)* |
+| TQ | `take_quiz` | Take the readiness quiz (approved addition, §9.6) |
 
 ### 9.3 Provisioning (approved)
 
@@ -301,13 +323,14 @@ Roles: DE Data Engineer · DS Data Scientist · FSD Full Stack Developer · UX U
 | `sprint.blockers` | allow-listed fields | RF | RF | RF | RF | RF | RF | RF | RS | RA | RF | RS |
 | `sprint.workload` | — | RO | RO | RO | RO | RA | RF | RF | RD | RA | RF | — |
 | **handover** | | | | | | | | | | | | |
-| `handover.transcripts` | sanitised record | RF | RF | RS | — | RF | RF | — | — | — | RF | RS |
+| `handover.transcripts` | sanitised record | RF | RF | RS | — | RF | RF | — | — | — | RF | — |
+| `handover.transcripts.compliance` | sanitised record | RF | RF | RS | — | RF | RF | — | — | — | RF | RS |
 | `handover.walkthrough` | sanitised record | RF | RF | RF | RS | RF | RF | RS | — | — | RF | — |
 | `onboarding.checklists` | — | RF | RF | RF | RF | RF | RF | RF | RF | — | RF | RF |
 | `onboarding.progress` | — | RO | RO | RO | RO | RO | RO RA | RO | RD | — | RO RA | RO |
 | `handover.quiz` | — | TQ | TQ | TQ | TQ | — | — | — | — | — | — | — |
 | `handover.quiz_results` | — | RO | RO | RO | RO | RA | RA | — | RD | — | RA | — |
-| `knowledge_gap` | sanitised record | KG | KG | KG | KG | KG | RA | — | RS | — | RF | — |
+| `knowledge_gap` | sanitised record | KG | KG | KG | KG | KG RA | RA | — | RS | — | RF | — |
 | `kb.entries` | sanitised record | RF | RF | RF | RF | RF | RF | RS | RS | — | RF AK | RS |
 | **portfolio** | | | | | | | | | | | | |
 | `portfolio.aggregate` | — | — | — | — | — | — | — | — | — | RA | — | — |
@@ -332,26 +355,114 @@ Allow-listed fields: `risks` → id, kind, title, status, impact · `releases` �
 
 `tests/test_permission_matrix.py` asserts each of these.
 
-### 9.6 Points for final sign-off
+### 9.6 Sign-off decisions (resolved in Phase 2)
 
-1. **`take_quiz` action** was added. The approved action list had no action for taking the quiz.
-2. **PA counts as a "technical lead"** for aggregate quiz readiness (RA). Remove it if only TL and DL should see readiness.
-3. **FL in-project summaries.** FL has RS on `sop.general`, `sop.release` and `policy.general` (pre-sanitised summaries of non-restricted documents) besides aggregates. Remove these for a strictly aggregate-only FL.
-4. **CO reads transcript summaries** (RS on `handover.transcripts`), because the Compliance Officer speaks in compliance KTs.
-5. **Who may request approvals.** `request_approval` on `export.approval` is held by DE, DS, DL and TL. On `deployment.approval` it is held by DE, DS, FSD and DL.
-6. **PM reads onboarding checklist templates in full** (RF; templates contain no personal data).
+| # | Point | Decision |
+|---|---|---|
+| 1 | `take_quiz` action | **Approved.** Taking the quiz is separate from reading quiz results. |
+| 2 | PA and quiz readiness | **Approved:** PA gets aggregate readiness (RA on `handover.quiz_results`) and aggregate knowledge-gap statistics (RA on `knowledge_gap`) only. |
+| 3 | FL in-project summaries | **Approved:** aggregates for explicitly authorised projects, plus pre-sanitised high-level summaries (RS on `sop.general`, `sop.release`, `policy.general`). |
+| 4 | CO transcripts | **Narrowed:** CO no longer has access to all transcripts. A new resource, `handover.transcripts.compliance`, holds the compliance-relevant KTs (TR-PHX-KT-03, TR-PHX-KT-09, TR-ATL-KT-02); CO has RS on it only. |
+| 5 | Approval requests | **Approved:** export requests by DE, DS, DL and TL; deployment requests by DE, DS, FSD and DL. Requesting stays separate from approving. |
+| 6 | PM checklists | **Approved:** RF on onboarding checklist templates plus RD on direct-report progress. |
 
 ## 10. Implementation roadmap
 
 | Phase | Scope | Status |
 |---|---|---|
 | **0. Scaffold** | venv, layout, requirements, docs, placeholder app | ✅ |
-| **1. Data and domain** | Models, schema, three synthetic projects, repository, validator, negative tests | ✅ (awaiting review) |
-| **2. Core** | Commands, project context, RBAC enforcement (after sign-off), authorised retrieval | Next |
-| **3. Compliance gatekeeper** | Deterministic decision service, frozen `Decision`, citations, explanations | |
-| **4. Navigator** | SDLC, SOP, RACI, environment and escalation Q&A with citations | |
+| **1. Data and domain** | Models, schema, three synthetic projects, repository, validator, negative tests | ✅ |
+| **2. Core** | Commands, identity, project context, RBAC enforcement, authorised retrieval, intent routing, citations, offline provider, PulseSkill facade, session isolation | ✅ (awaiting review) |
+| **3. Compliance gatekeeper** | Deterministic decision service, frozen `Decision`, citations, explanations, export approval request (no write-back) | Next |
+| **4. Navigator** | SDLC, SOP, RACI, environment and escalation Q&A with citations; deployment approval request | |
 | **5. Sprint Pulse** | Mock ADO client, blockers, dependency chains, grouping | |
 | **6. Handover** | Walkthrough, gotchas, checklist, quiz, gap ping, KB approval workflow | |
 | **7. Streamlit UI** | Sidebar, history, search, favourites, switches, discovery, cards | |
 | **8. Optional integrations** | LLM provider adapters, live ADO client (off by default) | |
 | **9. Hardening** | End-to-end demo script, docs, fresh-clone check, Python 3.10 check | |
+
+## 11. Phase 2 core (implemented)
+
+### 11.1 Public interfaces
+
+```python
+from projectpulse.skill import PulseSkill
+from projectpulse.core.session import PulseSession
+from projectpulse.core.contracts import PulseRequest, RequestContext, PulseResponse, Intent, ResponseStatus
+
+skill = PulseSkill()                                   # loads + validates data/, offline provider
+resp  = skill.handle(PulseRequest("/pulse_project_1 What does SOP-REL-04 say?"),
+                     RequestContext(session_id="s1", request_id="s1-0001", persona_id="PER-PHX-DE"))
+skill.open_citation("SOP-REL-04", ctx)                 # re-authorised against the current context
+skill.persona_options(); skill.default_persona_id(); skill.persona_for_role("ROLE-PM", "PRJ-PHX")
+
+session = PulseSession(skill)                          # default persona, home project active
+session.ask("Who approves production deployments?"); session.switch_role("ROLE-PM", "PRJ-PHX")
+session.history(); session.open_citation("OBP-PHX-KARTHIK-S")
+```
+
+| Type | Fields |
+|---|---|
+| `PulseResponse` | `status`, `intent`, `message`, `request_id`, `active_project_id`, `data`, `citations`, `follow_ups`, `clarification`, `error_code`; `to_dict()` for JSON |
+| `ResponseStatus` | `SUCCESS`, `NO_EVIDENCE`, `ACCESS_DENIED`, `CLARIFICATION_REQUIRED`, `NOT_IMPLEMENTED`, `INVALID_REQUEST` |
+| `Intent` | `NAVIGATOR`, `EXPORT_GATEKEEPER`, `SPRINT_PULSE`, `HANDOVER`, `GENERAL_KNOWLEDGE`, `PROJECT_HELP`, `UNKNOWN` |
+| `Citation` | `record_id`, `title`, `source_system`, `locator` (`sim://`), `project_id`, `version`, `section` (doc section or transcript segment) |
+
+Error codes: `INVALID_CONTEXT`, `INVALID_TEXT`, `QUERY_TOO_LONG`, `IDENTITY_UNRESOLVED`, `UNKNOWN_COMMAND`, `PROJECT_NOT_AUTHORISED`, `NO_ACTIVE_PROJECT`, `ACTION_NOT_PERMITTED`, `AMBIGUOUS_INTENT`, `EMPTY_QUESTION`, `SOURCE_UNAVAILABLE`, `NOT_IMPLEMENTED`, `UNSUPPORTED_ACTION`.
+
+Capability placeholders return `NOT_IMPLEMENTED` with authorised citations and say plainly that no analysis was performed and no decision was made. An export check returns its parsed parameters with `decision: null`. Permitted actions return `permitted: true, recorded: false`.
+
+### 11.2 Access-control decision flow (`AccessControlService`)
+
+```
+check(identity, project, resource, action)
+  1 action is a known Action ............... else UNKNOWN_ACTION
+  2 resource exists in the matrix .......... else UNKNOWN_RESOURCE
+  3 project given and known ................ else NO_PROJECT / UNKNOWN_PROJECT
+  4 employee holds membership with role .... else NOT_A_MEMBER
+  5 role provisioned on project ............ else ROLE_NOT_PROVISIONED
+  6 matrix grants (role, action) ........... else NO_GRANT
+record_access(identity, project, record)  → View FULL | SUMMARY | FIELDS | NONE
+  Summary records directly ................. NONE (reachable only via the parent's SUMMARY view)
+  record.project_id ≠ project .............. NONE / CROSS_PROJECT
+  membership (steps 3–5) ................... NONE
+  PERSONAL record: subject = self + read_own → FULL; subject's real manager + read_direct_reports → FULL; else NONE
+  read_full → FULL
+  read_summary + SUMMARY_RECORD → SUMMARY (the linked Summary only; missing link → NONE / NO_SUMMARY)
+  read_summary + FIELD_ALLOWLIST → FIELDS (allow-listed fields only; RESTRICTED record → NONE)
+  otherwise (read_aggregate / read_own on non-personal records) → NONE: served by projections only
+```
+
+Reason codes are internal. Users see one of a few generic messages, which never name the project, record or rule.
+
+### 11.3 Retrieval algorithm (`RetrievalService`)
+
+1. Membership is checked first (`AccessDeniedError` otherwise).
+2. The **authorised corpus** is built per request: for every record in the project's retrievable collections (manifest plus 17 collections; summaries excluded), `record_access` decides the view, and only FULL, SUMMARY and FIELDS views produce units. Units are architecture-doc **sections**, transcript **segments**, manifest overview/governance/team, and whole records elsewhere.
+3. **Okapi BM25** (k1 = 1.5, b = 0.75) ranks the authorised units only, so term statistics never include unauthorised content. Tokens are lower-cased, stop-word filtered and lightly stemmed, with UK/US folding (`tokenize` → `tokenise`) and a domain synonym table (release/rollout → deploy, sign-off → approv, pseudonymisation/HMAC → token, export/move/send → transfer, and so on). Upper-case region codes become `region_xx`; `Tier 3` becomes `t3`.
+4. **Exact identifiers** in the question (`SOP-REL-04`, `POL-EXP-09`, `ADO #4015`/`story 4015` → `WI-4015`) add a +1000 bonus to units carrying that ID, so they rank first.
+5. Hits below `min_score` (default 1.0) are dropped unless they are exact matches. Results are deduplicated by record and by normalised text, capped at `top_k` (default 5, maximum 20), and snippets are clipped to 500 characters. Ties break on (record ID, unit index), so output is fully deterministic.
+6. **Summary units** contain only the `Summary` text and are cited by the summary's own opaque ID and `sim://summary/<project>/<SUM-id>` locator. For a RESTRICTED parent the title is generic and the parent's ID is not indexed at all. For a non-restricted parent the parent's ID is matchable (so "What does SOP-REL-04 say?" finds its summary), but it never appears in the citation.
+7. `open(record_id)` re-runs membership and `record_access`. A summary opens only its own text. A record whose view is SUMMARY is never opened by its own ID.
+
+**Limitations.** Lexical only: no semantic similarity beyond the synonym table. Long records (for example SOPs with many steps) are penalised by BM25 length normalisation, so a short glossary entry can outrank them on keyword-only queries. IDF is computed per persona and project, so scores are not comparable across personas. The corpus is rebuilt on every request (no cache), which is fine at this data size.
+
+### 11.4 Summary-only and aggregate access
+
+- **Summary-only** roles receive only the pre-sanitised `Summary` text, never the parent's title (if restricted), ID or locator, and never anything linked from it.
+- **Aggregate-only** data comes from `ProjectionService`, never from retrieval: counts and status distributions for sprint, risks, incidents, releases and onboarding, each gated by RA or RF on its resource. There are no record IDs, names, titles or text.
+- **Blocker projection:** RF gives full detail (assignee, reason). RS gives allow-listed fields (`ado_id`, `title`, `state`, `blocked_by`; no reason or assignee). RA gives only `blocked_count`.
+- **Factory Lead portfolio:** iterates only over the persona's own memberships, and checks `portfolio.aggregate:read_aggregate` and membership per contributing project. Helen Brooks sees Phoenix and Atlas, never Orion. It does not touch or widen the single-project retrieval path.
+- Readiness and knowledge-gap aggregates report `available: false` until Phase 6.
+
+### 11.5 Sessions and isolation
+
+`PulseSession` holds the persona ID, active project ID, a request counter and history keyed by (persona, project). It holds no identity claims and no cached results. Every turn re-resolves identity and re-validates the project. Switching persona resets the active project to the persona's home project and clears `last_response`. `history()` shows only the current (persona, project) turns. Citations are re-authorised on every reopen. `PulseSkill` holds only immutable services; there is no global mutable state.
+
+### 11.6 Provider boundary
+
+`TextProvider.render(RenderPayload) -> str`. The payload holds the already-decided outcome and authorised snippets only. The facade sets status, data, citations and error code **before** rendering and never reads them back, so a hostile provider can change only the prose (tested). `PULSE_LLM_PROVIDER` accepts only `offline`; any other value raises an error instead of calling a network service.
+
+### 11.7 Simulated vs production security
+
+This is in-process enforcement over synthetic fixtures. **It is not authentication.** A persona ID is trusted as-is (no credentials), there is no tamper-proof audit log, and code in the same process could bypass the service layer. In production, identity would come from an identity provider (for example Entra ID claims mapped to project memberships), and the same checks would sit behind an authenticated service boundary with audit logging.

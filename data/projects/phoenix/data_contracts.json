@@ -17,7 +17,7 @@
       "sensitivity": "PII_RELATED",
       "access": {
         "resource": "data_contracts",
-        "summary_id": "SUM-DC-PHX-01",
+        "summary_id": "SUM-PHX-052",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-DE",
@@ -100,7 +100,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "data_contracts",
-        "summary_id": "SUM-DC-PHX-02",
+        "summary_id": "SUM-PHX-053",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-DE",
@@ -171,7 +171,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "data_contracts",
-        "summary_id": "SUM-DC-PHX-03",
+        "summary_id": "SUM-PHX-054",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-DE",
@@ -234,7 +234,7 @@
       "sensitivity": "PII_RELATED",
       "access": {
         "resource": "data_contracts",
-        "summary_id": "SUM-DC-PHX-04",
+        "summary_id": "SUM-PHX-055",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-DE",
@@ -307,7 +307,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "data_contracts",
-        "summary_id": "SUM-DC-PHX-05",
+        "summary_id": "SUM-PHX-056",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-FSD",

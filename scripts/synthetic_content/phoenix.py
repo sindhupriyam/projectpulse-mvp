@@ -603,8 +603,8 @@ def _seg(seq, ts, who, kind, text, refs=()):
 
 def _transcripts(b: ProjectBuilder) -> None:
     def tr(rid, title, date, mins, people, topic, segs, summary, *, classification="CONFIDENTIAL",
-           sensitivity="STANDARD", restricted=(), related=(), owner=P):
-        b.add("transcripts", rid, title=title, system=TEAMS, resource="handover.transcripts",
+           sensitivity="STANDARD", restricted=(), related=(), owner=P, resource="handover.transcripts"):
+        b.add("transcripts", rid, title=title, system=TEAMS, resource=resource,
               owner_role=f"ROLE-{ROLE_OF[owner]}", owner=owner, classification=classification,
               sensitivity=sensitivity, restricted=restricted, created=date, related=related, sanitised=summary,
               meeting_date=date, duration_minutes=mins, participant_ids=list(people), topic=topic,
@@ -654,7 +654,7 @@ def _transcripts(b: ProjectBuilder) -> None:
         (11, "00:58:00", V, ACT, "Karthik, raise the rotation question as a knowledge-gap ping so the answer gets into the KB.")],
        "Explains why EU direct identifiers are tokenised in the EU before transfer to the IN workspace, the compliance approval needed under POL-EXP-09 (48-hour SLA), where re-identification is allowed, a sandbox near-miss lesson, and an open question about salt rotation.",
        classification="RESTRICTED", sensitivity="PII_RELATED", restricted=TOKEN_RESTRICTED,
-       related=("WIKI-PHX-05", "WI-4015", "POL-EXP-09"))
+       related=("WIKI-PHX-05", "WI-4015", "POL-EXP-09"), resource="handover.transcripts.compliance")
 
     tr("TR-PHX-KT-04", "KT 4: Data-quality framework and thresholds", "2026-12-02", 40, [RA, K],
        "DQ rules, severities and triage",
@@ -719,7 +719,8 @@ def _transcripts(b: ProjectBuilder) -> None:
         (5, "00:18:30", AR, E, "From a delivery view, a 48-hour SLA means compliance requests go in at the start of the sprint. That's why 4015 is on the risk register.", ["RSK-PHX-01", "WI-4015"]),
         (6, "00:27:00", AN, ACT, "Unknown combinations are treated as blocked. If you need something not covered, ask me before you design it.")],
        "Explains the three export outcomes based on tier and regions, why EU-to-IN personal data needs approval and US transfers are blocked, that a check is never an approval, and why compliance requests go in early in the sprint.",
-       sensitivity="EXPORT_CONTROLLED", related=("POL-EXP-09",), owner=AN)
+       sensitivity="EXPORT_CONTROLLED", related=("POL-EXP-09",), owner=AN,
+       resource="handover.transcripts.compliance")
 
 
 # --------------------------------------------------------------------------- #

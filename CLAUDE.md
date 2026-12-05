@@ -165,7 +165,12 @@ The permission matrix lives in `data/global/permission_matrix.json`, and `docs/m
 - **Product Owner:** may run export checks and read authorised policy summaries; may not approve transfers.
 - **Quiz results:** individual results go to the employee and their authorised People Manager only. Technical and delivery leads see aggregates.
 - **Approved provisioning gaps:** Atlas has no Full Stack or UI/UX roles; Orion has no Data Engineer or Data Scientist roles.
-- The UI must never import the unfiltered data layer (`projectpulse.data`). All UI-facing retrieval goes through the authorised service layer.
+- **Compliance Officer:** pre-sanitised summaries of compliance-relevant KT transcripts only (`handover.transcripts.compliance`), not every transcript.
+- **Project Architect:** aggregate readiness and knowledge-gap statistics only; may submit knowledge gaps.
+- **Approval requests:** export (DE, DS, DL, TL) and deployment (DE, DS, FSD, DL). Requesting never implies approving; actions never follow from reads.
+- The matrix is **v1.0 APPROVED** (sign-off recorded in `docs/mvp_spec.md` §9.6). Change it only in `scripts/synthetic_content/global_data.py`, then regenerate.
+- The UI must never import the unfiltered data layer (`projectpulse.data`). All UI-facing retrieval goes through the authorised service layer: `PulseSkill.handle(request, context)` (`src/projectpulse/skill.py`), usually via `PulseSession`.
+- Identity comes only from the selected persona ID and the trusted fixtures. Never accept role or project claims from user text or request fields.
 
 ## 9. Commands and Project Selection
 

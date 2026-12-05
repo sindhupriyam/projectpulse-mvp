@@ -17,7 +17,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "architecture",
-        "summary_id": "SUM-ADR-PHX-001",
+        "summary_id": "SUM-PHX-040",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-PA",
@@ -58,7 +58,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "architecture",
-        "summary_id": "SUM-ADR-PHX-002",
+        "summary_id": "SUM-PHX-041",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-PA",
@@ -101,7 +101,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "architecture",
-        "summary_id": "SUM-ADR-PHX-003",
+        "summary_id": "SUM-PHX-042",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-DS",
@@ -142,7 +142,7 @@
       "sensitivity": "PII_RELATED",
       "access": {
         "resource": "architecture",
-        "summary_id": "SUM-ADR-PHX-004",
+        "summary_id": "SUM-PHX-043",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-PA",
@@ -186,7 +186,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "architecture",
-        "summary_id": "SUM-ADR-PHX-005",
+        "summary_id": "SUM-PHX-044",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-PA",
@@ -227,7 +227,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "architecture",
-        "summary_id": "SUM-ADR-PHX-006",
+        "summary_id": "SUM-PHX-045",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-DS",

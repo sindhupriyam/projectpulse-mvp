@@ -4,7 +4,7 @@
   "notice": "SYNTHETIC DEMO DATA. All people, projects, systems, policies and documents are fictional and created for the ProjectPulse prototype. This is not real corporate information, policy or legal guidance.",
   "records": [
     {
-      "id": "SUM-SOP-ATL-GEN-01",
+      "id": "SUM-ATL-001",
       "project_id": "PRJ-ATL",
       "synthetic": true,
       "source": {
@@ -30,7 +30,7 @@
       "text": "Atlas changes go through discovery, architecture review, build and test on sample data, Tech Lead-approved release, and a post-release accuracy review."
     },
     {
-      "id": "SUM-SOP-ATL-REL-01",
+      "id": "SUM-ATL-002",
       "project_id": "PRJ-ATL",
       "synthetic": true,
       "source": {
@@ -56,7 +56,7 @@
       "text": "Releases need a release record with backtests and Tech Lead approval within 12 hours, happen after the Monday run, and roll back if accuracy worsens materially."
     },
     {
-      "id": "SUM-SOP-ATL-ENV-01",
+      "id": "SUM-ATL-003",
       "project_id": "PRJ-ATL",
       "synthetic": true,
       "source": {
@@ -82,7 +82,7 @@
       "text": "Dev/test access is requested via the portal with Tech Lead approval; dev uses anonymised sample suppliers."
     },
     {
-      "id": "SUM-SOP-ATL-DQ-01",
+      "id": "SUM-ATL-004",
       "project_id": "PRJ-ATL",
       "synthetic": true,
       "source": {
@@ -108,7 +108,7 @@
       "text": "The weekly scorecard flags suppliers below 85% completeness to the Product Owner and feeds the monthly supplier review; credentials are handled only through the vault."
     },
     {
-      "id": "SUM-POL-ATL-EXP-01",
+      "id": "SUM-ATL-005",
       "project_id": "PRJ-ATL",
       "synthetic": true,
       "source": {
@@ -134,7 +134,7 @@
       "text": "Public and internal Atlas data move freely between regions; supplier-commercial data within one region needs no approval."
     },
     {
-      "id": "SUM-POL-ATL-EXP-02",
+      "id": "SUM-ATL-006",
       "project_id": "PRJ-ATL",
       "synthetic": true,
       "source": {
@@ -160,7 +160,7 @@
       "text": "Supplier-commercial data entering or leaving APAC needs Compliance Officer approval within 72 hours (EU terms to APAC are blocked)."
     },
     {
-      "id": "SUM-POL-ATL-EXP-03",
+      "id": "SUM-ATL-007",
       "project_id": "PRJ-ATL",
       "synthetic": true,
       "source": {
@@ -186,7 +186,7 @@
       "text": "EU supplier commercial terms may not go to APAC; EU-UK exchange is permitted."
     },
     {
-      "id": "SUM-POL-ATL-FC-01",
+      "id": "SUM-ATL-008",
       "project_id": "PRJ-ATL",
       "synthetic": true,
       "source": {
@@ -212,7 +212,7 @@
       "text": "Manual forecast overrides are logged, reviewed weekly and need Product Owner sign-off above 20%."
     },
     {
-      "id": "SUM-TR-ATL-KT-01",
+      "id": "SUM-ATL-009",
       "project_id": "PRJ-ATL",
       "synthetic": true,
       "source": {
@@ -238,7 +238,7 @@
       "text": "Explains weekly SKU-by-location forecasting, rolling-origin backtests with WAPE, hierarchical reconciliation, and the rule to release only after the Monday run."
     },
     {
-      "id": "SUM-TR-ATL-KT-02",
+      "id": "SUM-ATL-010",
       "project_id": "PRJ-ATL",
       "synthetic": true,
       "source": {
@@ -250,7 +250,7 @@
       "classification": "INTERNAL",
       "sensitivity": "STANDARD",
       "access": {
-        "resource": "handover.transcripts",
+        "resource": "handover.transcripts.compliance",
         "summary_id": null,
         "restricted_terms": []
       },
@@ -264,7 +264,7 @@
       "text": "Covers how the weekly supplier scorecard is computed, the 85% completeness threshold, duplicate ASN resends, and the APAC supplier approval dependency."
     },
     {
-      "id": "SUM-WIKI-ATL-01",
+      "id": "SUM-ATL-011",
       "project_id": "PRJ-ATL",
       "synthetic": true,
       "source": {
@@ -290,7 +290,7 @@
       "text": "Supplier and ERP data land in the UK planning workspace, feeding weekly forecasts and planner reports."
     },
     {
-      "id": "SUM-WIKI-ATL-02",
+      "id": "SUM-ATL-012",
       "project_id": "PRJ-ATL",
       "synthetic": true,
       "source": {
@@ -316,7 +316,7 @@
       "text": "Category-level gradient-boosted forecasts evaluated by rolling-origin WAPE backtests."
     },
     {
-      "id": "SUM-WIKI-ATL-03",
+      "id": "SUM-ATL-013",
       "project_id": "PRJ-ATL",
       "synthetic": true,
       "source": {
@@ -342,7 +342,7 @@
       "text": "Weekly supplier completeness and timeliness metrics with an 85% flag threshold."
     },
     {
-      "id": "SUM-ADR-ATL-001",
+      "id": "SUM-ATL-014",
       "project_id": "PRJ-ATL",
       "synthetic": true,
       "source": {
@@ -368,7 +368,7 @@
       "text": "Chose reconciled hierarchical forecasts so SKU forecasts add up to category and region totals."
     },
     {
-      "id": "SUM-ADR-ATL-002",
+      "id": "SUM-ATL-015",
       "project_id": "PRJ-ATL",
       "synthetic": true,
       "source": {
@@ -394,7 +394,7 @@
       "text": "Chose a weekly forecast grain for stability."
     },
     {
-      "id": "SUM-INC-ATL-2026-001",
+      "id": "SUM-ATL-016",
       "project_id": "PRJ-ATL",
       "synthetic": true,
       "source": {
@@ -420,7 +420,7 @@
       "text": "Supplier resends duplicated inbound supply until deduplication included line numbers."
     },
     {
-      "id": "SUM-INC-ATL-2026-002",
+      "id": "SUM-ATL-017",
       "project_id": "PRJ-ATL",
       "synthetic": true,
       "source": {
@@ -446,7 +446,7 @@
       "text": "A release during the weekly forecast run produced mixed output; releases now wait for the run."
     },
     {
-      "id": "SUM-DC-ATL-01",
+      "id": "SUM-ATL-018",
       "project_id": "PRJ-ATL",
       "synthetic": true,
       "source": {
@@ -472,7 +472,7 @@
       "text": "Supplier advance shipping notices with ASN, line, SKU, quantity and promised date; deduplicated on ASN plus line."
     },
     {
-      "id": "SUM-DC-ATL-02",
+      "id": "SUM-ATL-019",
       "project_id": "PRJ-ATL",
       "synthetic": true,
       "source": {
@@ -498,7 +498,7 @@
       "text": "Daily stock-on-hand per SKU and location from the ERP."
     },
     {
-      "id": "SUM-KB-ATL-001",
+      "id": "SUM-ATL-020",
       "project_id": "PRJ-ATL",
       "synthetic": true,
       "source": {
@@ -524,7 +524,7 @@
       "text": "Release after the Monday run with Tech Lead approval within 12 hours."
     },
     {
-      "id": "SUM-KB-ATL-002",
+      "id": "SUM-ATL-021",
       "project_id": "PRJ-ATL",
       "synthetic": true,
       "source": {
@@ -550,7 +550,7 @@
       "text": "Below 85% completeness, forecast error rises sharply."
     },
     {
-      "id": "SUM-KB-ATL-003",
+      "id": "SUM-ATL-022",
       "project_id": "PRJ-ATL",
       "synthetic": true,
       "source": {
@@ -576,7 +576,7 @@
       "text": "APAC supplier data needs POL-ATL-EXP-02 approval; EU terms never go to APAC."
     },
     {
-      "id": "SUM-KB-ATL-004",
+      "id": "SUM-ATL-023",
       "project_id": "PRJ-ATL",
       "synthetic": true,
       "source": {

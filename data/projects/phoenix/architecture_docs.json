@@ -17,7 +17,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "architecture",
-        "summary_id": "SUM-WIKI-PHX-01",
+        "summary_id": "SUM-PHX-031",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-PA",
@@ -66,7 +66,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "architecture",
-        "summary_id": "SUM-WIKI-PHX-02",
+        "summary_id": "SUM-PHX-032",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-DE",
@@ -111,7 +111,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "architecture",
-        "summary_id": "SUM-WIKI-PHX-03",
+        "summary_id": "SUM-PHX-033",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-DE",
@@ -154,7 +154,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "architecture",
-        "summary_id": "SUM-WIKI-PHX-04",
+        "summary_id": "SUM-PHX-034",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-DE",
@@ -196,7 +196,7 @@
       "sensitivity": "PII_RELATED",
       "access": {
         "resource": "architecture.restricted",
-        "summary_id": "SUM-WIKI-PHX-05",
+        "summary_id": "SUM-PHX-035",
         "restricted_terms": [
           "sim-vault://phx-kv-eu/tokenisation/salt-v3",
           "phx-tok-salt-v3",
@@ -254,7 +254,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "architecture",
-        "summary_id": "SUM-WIKI-PHX-06",
+        "summary_id": "SUM-PHX-036",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-DS",
@@ -298,7 +298,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "architecture",
-        "summary_id": "SUM-WIKI-PHX-07",
+        "summary_id": "SUM-PHX-037",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-DS",
@@ -342,7 +342,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "architecture",
-        "summary_id": "SUM-WIKI-PHX-08",
+        "summary_id": "SUM-PHX-038",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-FSD",
@@ -386,7 +386,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "architecture",
-        "summary_id": "SUM-WIKI-PHX-09",
+        "summary_id": "SUM-PHX-039",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-DS",

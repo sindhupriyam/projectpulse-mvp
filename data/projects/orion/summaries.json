@@ -4,7 +4,7 @@
   "notice": "SYNTHETIC DEMO DATA. All people, projects, systems, policies and documents are fictional and created for the ProjectPulse prototype. This is not real corporate information, policy or legal guidance.",
   "records": [
     {
-      "id": "SUM-SOP-ORN-GEN-01",
+      "id": "SUM-ORN-001",
       "project_id": "PRJ-ORN",
       "synthetic": true,
       "source": {
@@ -30,7 +30,7 @@
       "text": "Orion changes go through discovery, UX prototyping, build with tests, end-to-end testing in staging, and a blue/green release."
     },
     {
-      "id": "SUM-SOP-ORN-REL-01",
+      "id": "SUM-ORN-002",
       "project_id": "PRJ-ORN",
       "synthetic": true,
       "source": {
@@ -56,7 +56,7 @@
       "text": "Deploy to the idle environment, test it, get Tech Lead approval within 24 hours, switch traffic, and keep the old environment warm for rollback."
     },
     {
-      "id": "SUM-SOP-ORN-ENV-01",
+      "id": "SUM-ORN-003",
       "project_id": "PRJ-ORN",
       "synthetic": true,
       "source": {
@@ -82,7 +82,7 @@
       "text": "Dev and staging access is requested via the portal with Tech Lead approval; staging uses test identities only."
     },
     {
-      "id": "SUM-SOP-ORN-TEST-01",
+      "id": "SUM-ORN-004",
       "project_id": "PRJ-ORN",
       "synthetic": true,
       "source": {
@@ -108,7 +108,7 @@
       "text": "Unit and contract tests on every PR, nightly and pre-release end-to-end tests, accessibility checks, and quick quarantine of flaky tests."
     },
     {
-      "id": "SUM-POL-ORN-DATA-01",
+      "id": "SUM-ORN-005",
       "project_id": "PRJ-ORN",
       "synthetic": true,
       "source": {
@@ -134,7 +134,7 @@
       "text": "Public and internal Orion data move between UK and NA freely; customer contact data within its region needs no approval."
     },
     {
-      "id": "SUM-POL-ORN-DATA-02",
+      "id": "SUM-ORN-006",
       "project_id": "PRJ-ORN",
       "synthetic": true,
       "source": {
@@ -160,7 +160,7 @@
       "text": "UK customer contact data can reach NA support only with masking and Compliance Officer approval within 48 hours."
     },
     {
-      "id": "SUM-POL-ORN-DATA-03",
+      "id": "SUM-ORN-007",
       "project_id": "PRJ-ORN",
       "synthetic": true,
       "source": {
@@ -186,7 +186,7 @@
       "text": "NA customer contact data must stay in NA; there is no approval route."
     },
     {
-      "id": "SUM-POL-ORN-SEC-01",
+      "id": "SUM-ORN-008",
       "project_id": "PRJ-ORN",
       "synthetic": true,
       "source": {
@@ -212,7 +212,7 @@
       "text": "Portal access uses OIDC with least-privilege role claims, short sessions on shared devices and no tokens in local storage."
     },
     {
-      "id": "SUM-TR-ORN-KT-01",
+      "id": "SUM-ORN-009",
       "project_id": "PRJ-ORN",
       "synthetic": true,
       "source": {
@@ -238,7 +238,7 @@
       "text": "Explains OIDC sign-in against the simulated identity provider, dispatcher and technician role claims, session lifetime on shared devices, and re-authentication for customer sign-off."
     },
     {
-      "id": "SUM-TR-ORN-KT-02",
+      "id": "SUM-ORN-010",
       "project_id": "PRJ-ORN",
       "synthetic": true,
       "source": {
@@ -264,7 +264,7 @@
       "text": "Walks through the job state machine, idempotent offline sync, and how end-to-end tests run against staging."
     },
     {
-      "id": "SUM-WIKI-ORN-01",
+      "id": "SUM-ORN-011",
       "project_id": "PRJ-ORN",
       "synthetic": true,
       "source": {
@@ -290,7 +290,7 @@
       "text": "Web app plus REST API with a job state machine and a mock parts integration."
     },
     {
-      "id": "SUM-WIKI-ORN-02",
+      "id": "SUM-ORN-012",
       "project_id": "PRJ-ORN",
       "synthetic": true,
       "source": {
@@ -316,7 +316,7 @@
       "text": "OIDC sign-in with role claims and limited sessions on shared devices."
     },
     {
-      "id": "SUM-WIKI-ORN-03",
+      "id": "SUM-ORN-013",
       "project_id": "PRJ-ORN",
       "synthetic": true,
       "source": {
@@ -342,7 +342,7 @@
       "text": "Blue/green production with a staging mirror using test identities."
     },
     {
-      "id": "SUM-ADR-ORN-001",
+      "id": "SUM-ORN-014",
       "project_id": "PRJ-ORN",
       "synthetic": true,
       "source": {
@@ -368,7 +368,7 @@
       "text": "Job lifecycle is an explicit, API-enforced state machine."
     },
     {
-      "id": "SUM-ADR-ORN-002",
+      "id": "SUM-ORN-015",
       "project_id": "PRJ-ORN",
       "synthetic": true,
       "source": {
@@ -394,7 +394,7 @@
       "text": "Chose blue/green releases for zero downtime."
     },
     {
-      "id": "SUM-INC-ORN-2026-001",
+      "id": "SUM-ORN-016",
       "project_id": "PRJ-ORN",
       "synthetic": true,
       "source": {
@@ -420,7 +420,7 @@
       "text": "Offline sync duplicated job events until idempotency keys were added."
     },
     {
-      "id": "SUM-INC-ORN-2026-002",
+      "id": "SUM-ORN-017",
       "project_id": "PRJ-ORN",
       "synthetic": true,
       "source": {
@@ -446,7 +446,7 @@
       "text": "A login loop followed a signing-key rollover until automatic key refresh was added."
     },
     {
-      "id": "SUM-DC-ORN-01",
+      "id": "SUM-ORN-018",
       "project_id": "PRJ-ORN",
       "synthetic": true,
       "source": {
@@ -472,7 +472,7 @@
       "text": "Job payload served to the portal, including customer contact fields that are masked for cross-region support."
     },
     {
-      "id": "SUM-KB-ORN-001",
+      "id": "SUM-ORN-019",
       "project_id": "PRJ-ORN",
       "synthetic": true,
       "source": {
@@ -498,7 +498,7 @@
       "text": "Blue/green release with Tech Lead approval and a warm rollback window."
     },
     {
-      "id": "SUM-KB-ORN-002",
+      "id": "SUM-ORN-020",
       "project_id": "PRJ-ORN",
       "synthetic": true,
       "source": {
@@ -524,7 +524,7 @@
       "text": "8-hour shared-device sessions; silent refresh is in progress."
     },
     {
-      "id": "SUM-KB-ORN-003",
+      "id": "SUM-ORN-021",
       "project_id": "PRJ-ORN",
       "synthetic": true,
       "source": {
@@ -550,7 +550,7 @@
       "text": "UK contact data reaches NA only masked and approved; NA data stays in NA."
     },
     {
-      "id": "SUM-KB-ORN-004",
+      "id": "SUM-ORN-022",
       "project_id": "PRJ-ORN",
       "synthetic": true,
       "source": {

@@ -17,7 +17,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "incidents",
-        "summary_id": "SUM-INC-PHX-2026-001",
+        "summary_id": "SUM-PHX-046",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-DE",
@@ -55,7 +55,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "incidents",
-        "summary_id": "SUM-INC-PHX-2026-002",
+        "summary_id": "SUM-PHX-047",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-DE",
@@ -92,7 +92,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "incidents",
-        "summary_id": "SUM-INC-PHX-2026-003",
+        "summary_id": "SUM-PHX-048",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-DS",
@@ -129,7 +129,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "incidents",
-        "summary_id": "SUM-INC-PHX-2026-004",
+        "summary_id": "SUM-PHX-049",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-FSD",
@@ -168,7 +168,7 @@
       "sensitivity": "PII_RELATED",
       "access": {
         "resource": "incidents",
-        "summary_id": "SUM-INC-PHX-2026-005",
+        "summary_id": "SUM-PHX-050",
         "restricted_terms": [
           "landing/in-sandbox/tmp_billing_eu.csv"
         ]
@@ -208,7 +208,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "incidents",
-        "summary_id": "SUM-INC-PHX-2026-006",
+        "summary_id": "SUM-PHX-051",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-DE",

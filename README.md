@@ -1,6 +1,6 @@
 # ProjectPulse
 
-> **Status:** Phase 1 (synthetic data foundation and domain models). Prototype. **All demo content is synthetic and fictional. Policies are fictional demo policies, not real corporate policy or legal guidance.**
+> **Status:** Phase 2 (core intelligence infrastructure: commands, simulated identity, RBAC, authorised retrieval, intent routing, PulseSkill facade). Prototype. The four capabilities are honest placeholders until Phases 3–6. **All demo content is synthetic and fictional. Policies are fictional demo policies, not real corporate policy or legal guidance.**
 
 ProjectPulse is a project-aware, role-aware intelligence assistant. It is designed as a modular **skill** for an existing enterprise AI assistant, not as a standalone chatbot. A command such as `/pulse_project_1` selects a project and loads only the context the current (simulated) role is authorised to see.
 
@@ -47,15 +47,31 @@ cp .env.example .env                # optional; defaults already work offline
 ## Run
 
 ```bash
-streamlit run app.py
+streamlit run app.py                 # Streamlit placeholder (the chat UI arrives in Phase 7)
+python scripts/pulse_demo.py         # offline Phase 2 core demo: 8 scenarios, no UI
+python scripts/pulse_demo.py 5 --json  # one scenario, full JSON responses
 ```
 
 Open the URL Streamlit prints (Codespaces forwards port 8501 automatically).
 
+## Using the core from Python
+
+```python
+from projectpulse.skill import PulseSkill
+from projectpulse.core.session import PulseSession
+
+session = PulseSession(PulseSkill())            # Karthik S., Data Engineer, Phoenix
+r = session.ask("/pulse_project_1 What does SOP-REL-04 say?")
+print(r.status, r.intent, [c.record_id for c in r.citations])
+session.switch_role("ROLE-PM", "PRJ-PHX")       # simulated persona switch, not authentication
+```
+
+Every request passes through `PulseSkill.handle(request, context)`: context validation → simulated identity from fixtures → command → membership re-check → intent → permission check → authorised retrieval → typed `PulseResponse` with citations. See [docs/mvp_spec.md](docs/mvp_spec.md) §3.1 and §11.
+
 ## Test
 
 ```bash
-pytest
+pytest                    # full suite, offline (includes a no-network test)
 ```
 
 ## Synthetic data
@@ -71,28 +87,31 @@ python scripts/render_rbac_matrix.py             # print the permission matrix a
 
 It contains 3 projects (Phoenix, Atlas, Orion), 11 roles, 37 fictional employees and 531 project records across five simulated sources: SharePoint, Azure DevOps, Teams, Project Manifest and Project KB. Source references are `sim://` locators only; no live integration exists. See [docs/mvp_spec.md](docs/mvp_spec.md) §7.
 
-> The data layer (`projectpulse.data`) is internal and **unfiltered**. The UI must never import it. All UI-facing retrieval goes through the authorised service layer (Phase 2), which enforces project membership and RBAC.
+> The data layer (`projectpulse.data`) is internal and **unfiltered**. The UI must never import it. All UI-facing retrieval goes through `PulseSkill` (Phase 2), which enforces project membership and the signed-off permission matrix v1.0.
 
 ## Repository layout
 
 ```
 app.py                       Streamlit entry point (placeholder until Phase 7)
 src/projectpulse/models.py   Typed domain models
+src/projectpulse/skill.py    PulseSkill facade: the single entry point for UI / host assistant
+src/projectpulse/core/       Commands, identity, access control, retrieval, intent, aggregates, session
+src/projectpulse/llm/        Provider protocol + deterministic OfflineTemplateProvider (default)
 src/projectpulse/data/       Schema parser, loader, validator, repository (internal, unfiltered)
-src/projectpulse/...         core, services, llm, integrations (later phases)
+src/projectpulse/...         services, integrations (later phases)
 ui/                          Streamlit presentation components
 data/global/                 Roles, employees, demo personas, permission matrix (generated)
 data/projects/<slug>/        Per-project synthetic knowledge base (generated)
 data/fixtures/               Knowledge-gap fixtures, NOT searchable (generated)
 data/runtime/                Local chat history, favourites, approved KB updates (git-ignored)
-scripts/                     Data builder, validator, matrix renderer; synthetic_content/ authoring
+scripts/                     Data builder, validator, matrix renderer, pulse_demo.py; synthetic_content/ authoring
 tests/                       pytest suite (incl. negative validation tests)
 docs/                        mvp_spec.md (spec and architecture), handoff.md (status)
 ```
 
 ## Documentation
 
-- [docs/mvp_spec.md](docs/mvp_spec.md): functionality, architecture, roadmap and draft RBAC matrix
+- [docs/mvp_spec.md](docs/mvp_spec.md): functionality, architecture, roadmap, RBAC matrix v1.0 and the Phase 2 core design
 - [docs/handoff.md](docs/handoff.md): current status, verification results and next steps
 - [CLAUDE.md](CLAUDE.md): engineering instructions for the AI pair-programmer
 

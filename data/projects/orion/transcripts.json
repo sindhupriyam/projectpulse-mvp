@@ -17,7 +17,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "handover.transcripts",
-        "summary_id": "SUM-TR-ORN-KT-01",
+        "summary_id": "SUM-ORN-009",
         "restricted_terms": [
           "orion-portal-oidc-client-prod"
         ]
@@ -104,7 +104,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "handover.transcripts",
-        "summary_id": "SUM-TR-ORN-KT-02",
+        "summary_id": "SUM-ORN-010",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-FSD",

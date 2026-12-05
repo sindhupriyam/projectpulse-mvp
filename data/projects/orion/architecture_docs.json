@@ -17,7 +17,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "architecture",
-        "summary_id": "SUM-WIKI-ORN-01",
+        "summary_id": "SUM-ORN-011",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-PA",
@@ -55,7 +55,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "architecture",
-        "summary_id": "SUM-WIKI-ORN-02",
+        "summary_id": "SUM-ORN-012",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-TL",
@@ -93,7 +93,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "architecture",
-        "summary_id": "SUM-WIKI-ORN-03",
+        "summary_id": "SUM-ORN-013",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-TL",

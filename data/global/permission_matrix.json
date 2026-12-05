@@ -4,8 +4,8 @@
   "notice": "SYNTHETIC DEMO DATA. All people, projects, systems, policies and documents are fictional and created for the ProjectPulse prototype. This is not real corporate information, policy or legal guidance.",
   "records": [
     {
-      "version": "0.2",
-      "status": "DRAFT_PENDING_FINAL_SIGNOFF",
+      "version": "1.0",
+      "status": "APPROVED",
       "principles": [
         "Deny by default: a role not listed for a resource has no access.",
         "Project-scoped: a grant applies only on projects where the persona holds a membership with that role on a provisioned role. Role membership alone never grants project access.",
@@ -13,7 +13,9 @@
         "Checking is not approving: execute_check on export never grants, implies or records transfer approval.",
         "Summary-level access is served only from separately authorised, pre-sanitised Summary records or allow-listed structured fields. Restricted raw documents are never retrieved and summarised by an LLM for a user without read_full.",
         "Aggregate access exposes counts and statuses only. Never document text, transcripts, individual quiz results or detailed work items.",
-        "Individual results (quiz, onboarding progress) are visible to the individual and their authorised People Manager. Leads see aggregates only."
+        "Individual results (quiz, onboarding progress) are visible to the individual and their authorised People Manager. Leads see aggregates only.",
+        "Action permissions are independent of read permissions: requesting approval never grants approval, and no read permission grants deployment or data-transfer authority.",
+        "Taking the quiz (take_quiz) is separate from reading individual or aggregate quiz results."
       ],
       "resources": [
         {
@@ -1045,7 +1047,35 @@
         {
           "id": "handover.transcripts",
           "category": "handover",
-          "description": "Raw synthetic Teams KT transcripts.",
+          "description": "Raw synthetic Teams KT transcripts (general engineering topics).",
+          "summary_strategy": "SUMMARY_RECORD",
+          "summary_fields": [],
+          "grants": {
+            "ROLE-DE": [
+              "read_full"
+            ],
+            "ROLE-DS": [
+              "read_full"
+            ],
+            "ROLE-PA": [
+              "read_full"
+            ],
+            "ROLE-DL": [
+              "read_full"
+            ],
+            "ROLE-TL": [
+              "read_full"
+            ],
+            "ROLE-FSD": [
+              "read_summary"
+            ]
+          },
+          "notes": []
+        },
+        {
+          "id": "handover.transcripts.compliance",
+          "category": "handover",
+          "description": "KT transcripts flagged as compliance-relevant (export, PII handling). Separately authorised so the Compliance Officer can read their summaries without access to every transcript.",
           "summary_strategy": "SUMMARY_RECORD",
           "summary_fields": [],
           "grants": {
@@ -1071,7 +1101,9 @@
               "read_summary"
             ]
           },
-          "notes": []
+          "notes": [
+            "Compliance Officer access is summary-only and limited to transcripts on this resource."
+          ]
         },
         {
           "id": "handover.walkthrough",
@@ -1267,7 +1299,8 @@
               "submit_knowledge_gap"
             ],
             "ROLE-PA": [
-              "submit_knowledge_gap"
+              "submit_knowledge_gap",
+              "read_aggregate"
             ],
             "ROLE-TL": [
               "read_full"
@@ -1279,7 +1312,9 @@
               "read_aggregate"
             ]
           },
-          "notes": []
+          "notes": [
+            "Project Architect and Delivery Lead see aggregate knowledge-gap statistics only."
+          ]
         },
         {
           "id": "kb.entries",

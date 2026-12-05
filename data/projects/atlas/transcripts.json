@@ -17,7 +17,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "handover.transcripts",
-        "summary_id": "SUM-TR-ATL-KT-01",
+        "summary_id": "SUM-ATL-009",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-DS",
@@ -101,8 +101,8 @@
       "classification": "CONFIDENTIAL",
       "sensitivity": "STANDARD",
       "access": {
-        "resource": "handover.transcripts",
-        "summary_id": "SUM-TR-ATL-KT-02",
+        "resource": "handover.transcripts.compliance",
+        "summary_id": "SUM-ATL-010",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-DE",

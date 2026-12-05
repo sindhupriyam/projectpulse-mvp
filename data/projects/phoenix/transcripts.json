@@ -17,7 +17,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "handover.transcripts",
-        "summary_id": "SUM-TR-PHX-KT-01",
+        "summary_id": "SUM-PHX-022",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-TL",
@@ -142,7 +142,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "handover.transcripts",
-        "summary_id": "SUM-TR-PHX-KT-02",
+        "summary_id": "SUM-PHX-023",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-DE",
@@ -258,8 +258,8 @@
       "classification": "RESTRICTED",
       "sensitivity": "PII_RELATED",
       "access": {
-        "resource": "handover.transcripts",
-        "summary_id": "SUM-TR-PHX-KT-03",
+        "resource": "handover.transcripts.compliance",
+        "summary_id": "SUM-PHX-024",
         "restricted_terms": [
           "sim-vault://phx-kv-eu/tokenisation/salt-v3",
           "phx-tok-salt-v3",
@@ -412,7 +412,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "handover.transcripts",
-        "summary_id": "SUM-TR-PHX-KT-04",
+        "summary_id": "SUM-PHX-025",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-DE",
@@ -505,7 +505,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "handover.transcripts",
-        "summary_id": "SUM-TR-PHX-KT-05",
+        "summary_id": "SUM-PHX-026",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-DS",
@@ -601,7 +601,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "handover.transcripts",
-        "summary_id": "SUM-TR-PHX-KT-06",
+        "summary_id": "SUM-PHX-027",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-DS",
@@ -688,7 +688,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "handover.transcripts",
-        "summary_id": "SUM-TR-PHX-KT-07",
+        "summary_id": "SUM-PHX-028",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-TL",
@@ -783,7 +783,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "handover.transcripts",
-        "summary_id": "SUM-TR-PHX-KT-08",
+        "summary_id": "SUM-PHX-029",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-DS",
@@ -877,8 +877,8 @@
       "classification": "CONFIDENTIAL",
       "sensitivity": "EXPORT_CONTROLLED",
       "access": {
-        "resource": "handover.transcripts",
-        "summary_id": "SUM-TR-PHX-KT-09",
+        "resource": "handover.transcripts.compliance",
+        "summary_id": "SUM-PHX-030",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-CO",

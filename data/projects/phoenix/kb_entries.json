@@ -17,7 +17,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "kb.entries",
-        "summary_id": "SUM-KB-PHX-001",
+        "summary_id": "SUM-PHX-057",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-TL",
@@ -53,7 +53,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "kb.entries",
-        "summary_id": "SUM-KB-PHX-002",
+        "summary_id": "SUM-PHX-058",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-TL",
@@ -89,7 +89,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "kb.entries",
-        "summary_id": "SUM-KB-PHX-003",
+        "summary_id": "SUM-PHX-059",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-TL",
@@ -123,7 +123,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "kb.entries",
-        "summary_id": "SUM-KB-PHX-004",
+        "summary_id": "SUM-PHX-060",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-TL",
@@ -160,7 +160,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "kb.entries",
-        "summary_id": "SUM-KB-PHX-005",
+        "summary_id": "SUM-PHX-061",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-TL",
@@ -195,7 +195,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "kb.entries",
-        "summary_id": "SUM-KB-PHX-006",
+        "summary_id": "SUM-PHX-062",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-TL",
@@ -231,7 +231,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "kb.entries",
-        "summary_id": "SUM-KB-PHX-007",
+        "summary_id": "SUM-PHX-063",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-TL",
@@ -266,7 +266,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "kb.entries",
-        "summary_id": "SUM-KB-PHX-008",
+        "summary_id": "SUM-PHX-064",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-TL",
@@ -302,7 +302,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "kb.entries",
-        "summary_id": "SUM-KB-PHX-009",
+        "summary_id": "SUM-PHX-065",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-TL",
@@ -337,7 +337,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "kb.entries",
-        "summary_id": "SUM-KB-PHX-010",
+        "summary_id": "SUM-PHX-066",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-TL",
@@ -374,7 +374,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "kb.entries",
-        "summary_id": "SUM-KB-PHX-011",
+        "summary_id": "SUM-PHX-067",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-TL",
@@ -409,7 +409,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "kb.entries",
-        "summary_id": "SUM-KB-PHX-012",
+        "summary_id": "SUM-PHX-068",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-TL",
@@ -445,7 +445,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "kb.entries",
-        "summary_id": "SUM-KB-PHX-013",
+        "summary_id": "SUM-PHX-069",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-TL",

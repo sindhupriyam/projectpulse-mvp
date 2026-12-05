@@ -19,12 +19,21 @@ def test_ui_does_not_import_unfiltered_repository():
         assert not DATA_IMPORT.search(path.read_text()), f"{path} imports projectpulse.data directly"
 
 
+def _core_files():
+    """Domain, data, core services, LLM interface, config and the PulseSkill facade."""
+    src = ROOT / "src/projectpulse"
+    return [src / "models.py", src / "skill.py", src / "config.py",
+            *sorted((src / "data").rglob("*.py")), *sorted((src / "core").rglob("*.py")),
+            *sorted((src / "llm").rglob("*.py"))]
+
+
 def test_domain_and_data_layers_do_not_import_streamlit():
-    for path in [ROOT / "src/projectpulse/models.py", *sorted((ROOT / "src/projectpulse/data").rglob("*.py"))]:
+    for path in _core_files():
         assert "streamlit" not in path.read_text(), path
 
 
 def test_no_network_libraries_in_data_layer():
-    for path in sorted((ROOT / "src/projectpulse/data").rglob("*.py")):
+    """Data layer plus core services, LLM interface, config and facade (widened in Phase 2)."""
+    for path in _core_files():
         text = path.read_text()
         assert not re.search(r"^\s*import (requests|urllib|http|socket)|^\s*from (requests|urllib|http)", text, re.M), path

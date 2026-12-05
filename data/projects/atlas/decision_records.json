@@ -17,7 +17,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "architecture",
-        "summary_id": "SUM-ADR-ATL-001",
+        "summary_id": "SUM-ATL-014",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-PA",
@@ -55,7 +55,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "architecture",
-        "summary_id": "SUM-ADR-ATL-002",
+        "summary_id": "SUM-ATL-015",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-PA",

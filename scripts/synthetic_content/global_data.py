@@ -171,6 +171,8 @@ PRINCIPLES = [
     "Summary-level access is served only from separately authorised, pre-sanitised Summary records or allow-listed structured fields. Restricted raw documents are never retrieved and summarised by an LLM for a user without read_full.",
     "Aggregate access exposes counts and statuses only. Never document text, transcripts, individual quiz results or detailed work items.",
     "Individual results (quiz, onboarding progress) are visible to the individual and their authorised People Manager. Leads see aggregates only.",
+    "Action permissions are independent of read permissions: requesting approval never grants approval, and no read permission grants deployment or data-transfer authority.",
+    "Taking the quiz (take_quiz) is separate from reading individual or aggregate quiz results.",
 ]
 
 # (id, category, description, strategy, summary_fields, grants, notes)
@@ -259,9 +261,14 @@ RESOURCES: list[tuple[str, str, str, str, list[str], dict[str, list[str]], list[
      "NONE", [],
      _g(DE="RO", DS="RO", FSD="RO", UX="RO", PA="RA", DL="RF", PO="RF", TL="RF", PM="RD", FL="RA"), []),
     # --- D. Handover ---
-    ("handover.transcripts", "handover", "Raw synthetic Teams KT transcripts.",
+    ("handover.transcripts", "handover", "Raw synthetic Teams KT transcripts (general engineering topics).",
      "SUMMARY_RECORD", [],
-     _g(DE="RF", DS="RF", PA="RF", DL="RF", TL="RF", FSD="RS", CO="RS"), []),
+     _g(DE="RF", DS="RF", PA="RF", DL="RF", TL="RF", FSD="RS"), []),
+    ("handover.transcripts.compliance", "handover",
+     "KT transcripts flagged as compliance-relevant (export, PII handling). Separately authorised so the Compliance Officer can read their summaries without access to every transcript.",
+     "SUMMARY_RECORD", [],
+     _g(DE="RF", DS="RF", PA="RF", DL="RF", TL="RF", FSD="RS", CO="RS"),
+     ["Compliance Officer access is summary-only and limited to transcripts on this resource."]),
     ("handover.walkthrough", "handover", "Generated architecture walkthroughs and pipeline gotchas (Phase 6).",
      "SUMMARY_RECORD", [],
      _g(DE="RF", DS="RF", FSD="RF", PA="RF", DL="RF", TL="RF", UX="RS", PO="RS"), []),
@@ -279,7 +286,8 @@ RESOURCES: list[tuple[str, str, str, str, list[str], dict[str, list[str]], list[
      ["Leads see aggregate readiness only; individual results go to the employee and their authorised People Manager."]),
     ("knowledge_gap", "handover", "Knowledge-gap pings to the Tech Lead and their approved summaries.",
      "SUMMARY_RECORD", [],
-     _g(DE="KG", DS="KG", FSD="KG", UX="KG", PA="KG", TL="RF", PM="RS", DL="RA"), []),
+     _g(DE="KG", DS="KG", FSD="KG", UX="KG", PA="KG RA", TL="RF", PM="RS", DL="RA"),
+     ["Project Architect and Delivery Lead see aggregate knowledge-gap statistics only."]),
     ("kb.entries", "handover", "Approved knowledge-base entries.",
      "SUMMARY_RECORD", [],
      _g(DE="RF", DS="RF", FSD="RF", UX="RF", PA="RF", DL="RF", TL="RF AK", PO="RS", PM="RS", CO="RS"),
@@ -293,8 +301,8 @@ RESOURCES: list[tuple[str, str, str, str, list[str], dict[str, list[str]], list[
 
 def permission_matrix() -> list[dict[str, Any]]:
     return [{
-        "version": "0.2",
-        "status": "DRAFT_PENDING_FINAL_SIGNOFF",
+        "version": "1.0",
+        "status": "APPROVED",
         "principles": PRINCIPLES,
         "resources": [
             {"id": rid, "category": cat, "description": desc, "summary_strategy": strat,

@@ -17,7 +17,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "incidents",
-        "summary_id": "SUM-INC-ATL-2026-001",
+        "summary_id": "SUM-ATL-016",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-DE",
@@ -51,7 +51,7 @@
       "sensitivity": "STANDARD",
       "access": {
         "resource": "incidents",
-        "summary_id": "SUM-INC-ATL-2026-002",
+        "summary_id": "SUM-ATL-017",
         "restricted_terms": []
       },
       "owner_role_id": "ROLE-DE",

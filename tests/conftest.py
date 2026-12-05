@@ -45,3 +45,44 @@ def mutate(root: Path, rel: str, fn: Callable[[dict[str, Any]], None]) -> None:
     doc = load(root, rel)
     fn(doc)
     save(root, rel, doc)
+
+
+# --------------------------------------------------------------------------- #
+# Phase 2 core fixtures
+# --------------------------------------------------------------------------- #
+
+
+@pytest.fixture(scope="session")
+def repo():
+    from projectpulse.data.repository import KnowledgeRepository
+    return KnowledgeRepository.load(DATA)
+
+
+@pytest.fixture(scope="session")
+def skill(repo):
+    from projectpulse.skill import PulseSkill
+    return PulseSkill(repo)
+
+
+@pytest.fixture(scope="session")
+def resolver(repo):
+    from projectpulse.core.identity import IdentityResolver
+    return IdentityResolver(repo)
+
+
+@pytest.fixture(scope="session")
+def access(repo):
+    from projectpulse.core.access_control import AccessControlService
+    return AccessControlService(repo)
+
+
+@pytest.fixture
+def ident(resolver):
+    """Resolve a persona ID to an Identity."""
+    return resolver.resolve
+
+
+def ask(skill, text: str, persona: str = "PER-PHX-DE", project: str | None = "PRJ-PHX", rid: str = "r-1"):
+    """One stateless facade call."""
+    from projectpulse.core.contracts import PulseRequest, RequestContext
+    return skill.handle(PulseRequest(text), RequestContext("s-test", rid, persona, project))

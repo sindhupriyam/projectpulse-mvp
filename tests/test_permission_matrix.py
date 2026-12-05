@@ -32,8 +32,9 @@ def test_eleven_roles_including_tl_and_co(roles):
     assert roles["ROLE-TL"].name == "Tech Lead" and roles["ROLE-CO"].name == "Compliance Officer"
 
 
-def test_matrix_is_draft_pending_signoff():
-    assert KnowledgeRepository.load().permission_matrix.status == "DRAFT_PENDING_FINAL_SIGNOFF"
+def test_matrix_is_signed_off():
+    m = KnowledgeRepository.load().permission_matrix
+    assert (m.version, m.status) == ("1.0", "APPROVED")
 
 
 def test_tech_lead_and_architect_are_distinct(matrix):
@@ -125,3 +126,47 @@ def test_principles_state_deny_by_default_and_project_scope():
     text = " ".join(KnowledgeRepository.load().permission_matrix.principles).lower()
     assert "deny by default" in text and "project-scoped" in text
     assert "never retrieved and summarised by an llm" in text
+
+
+# --------------------------------------------------------------------------- #
+# Final sign-off decisions (Phase 2, A1-A7)
+# --------------------------------------------------------------------------- #
+
+def test_take_quiz_is_separate_from_reading_results(matrix):
+    assert {res for res, _ in holders(matrix, Action.TAKE_QUIZ)} == {"handover.quiz"}
+    assert all(Action.TAKE_QUIZ not in a for a in matrix["handover.quiz_results"].grants.values())
+
+
+def test_architect_gets_aggregate_readiness_and_gap_statistics_only(matrix):
+    assert set(matrix["handover.quiz_results"].grants["ROLE-PA"]) == {Action.READ_AGGREGATE}
+    assert set(matrix["knowledge_gap"].grants["ROLE-PA"]) == {Action.SUBMIT_KNOWLEDGE_GAP, Action.READ_AGGREGATE}
+
+
+def test_compliance_officer_reads_only_compliance_transcript_summaries(matrix):
+    assert "ROLE-CO" not in matrix["handover.transcripts"].grants
+    assert set(matrix["handover.transcripts.compliance"].grants["ROLE-CO"]) == {Action.READ_SUMMARY}
+    repo = KnowledgeRepository.load()
+    flagged = {t.id for pid in repo.project_ids() for t in repo.collection(pid, "transcripts")
+               if t.access.resource == "handover.transcripts.compliance"}
+    assert flagged == {"TR-PHX-KT-03", "TR-PHX-KT-09", "TR-ATL-KT-02"}
+
+
+def test_request_approval_is_separate_from_approval(matrix):
+    def with_action(res, action):
+        return {r for r, a in matrix[res].grants.items() if action in a}
+    assert with_action("export.approval", Action.REQUEST_APPROVAL) == {"ROLE-DE", "ROLE-DS", "ROLE-DL", "ROLE-TL"}
+    assert with_action("deployment.approval", Action.REQUEST_APPROVAL) == {"ROLE-DE", "ROLE-DS", "ROLE-FSD", "ROLE-DL"}
+    assert with_action("export.approval", Action.APPROVE) == {"ROLE-CO"}
+    assert with_action("deployment.approval", Action.APPROVE) == {"ROLE-TL"}
+    for res in ("export.approval", "deployment.approval"):
+        for acts in matrix[res].grants.values():
+            assert not {Action.REQUEST_APPROVAL, Action.APPROVE} <= set(acts)
+
+
+def test_factory_lead_high_level_summaries_only(matrix):
+    for res in ("sop.general", "sop.release", "policy.general"):
+        assert set(matrix[res].grants["ROLE-FL"]) == {Action.READ_SUMMARY}
+
+
+def test_people_manager_reads_checklist_templates(matrix):
+    assert set(matrix["onboarding.checklists"].grants["ROLE-PM"]) == {Action.READ_FULL}

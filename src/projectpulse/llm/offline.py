@@ -1,0 +1,29 @@
+"""Deterministic offline provider (the default). No network, no model, no randomness."""
+
+from __future__ import annotations
+
+from projectpulse.llm.base import RenderPayload
+
+
+class OfflineTemplateProvider:
+    name = "offline"
+
+    def render(self, payload: RenderPayload) -> str:
+        proj = payload.project_name or "the selected project"
+        if payload.kind == "evidence":
+            lines = [f"Authorised sources from {proj} that match your question:"]
+            lines += [f"- {e.title} [{e.record_id}]: {e.snippet}" for e in payload.evidence]
+            return "\n".join(lines)
+        if payload.kind == "not_implemented":
+            text = (f"The {payload.capability} capability is not implemented yet. "
+                    "No analysis has been performed and no decision has been made.")
+            if payload.evidence:
+                text += (f" These {len(payload.evidence)} authorised source(s) from {proj} look relevant "
+                         "and are listed as citations.")
+            return text
+        if payload.kind == "no_evidence":
+            return (f"I could not find authorised content in {proj} that answers this. "
+                    "Try rephrasing, or name a document ID such as an SOP or policy reference.")
+        if payload.kind == "facts":
+            return "\n".join(f"{k}: {v}" for k, v in payload.facts.items())
+        return payload.facts.get("message", "")
