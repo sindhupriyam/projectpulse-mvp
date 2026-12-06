@@ -58,6 +58,9 @@ HIERARCHY_PARENT = "System.LinkTypes.Hierarchy-Reverse"
 RETRYABLE = {429, 500, 502, 503, 504}
 BACKOFF_CAP_S = 5.0
 CACHE_TTL_S = 30.0
+#: Phase 9: live mode must be deliberately declared a synthetic or non-sensitive sandbox, because the simulated
+#: persona switcher is not real authentication and must never front real corporate data.
+SANDBOX_CONFIRMATION = "synthetic-or-non-sensitive-sandbox"
 _ORG = re.compile(r"^[A-Za-z0-9][A-Za-z0-9-]{0,49}$")
 _NAME = re.compile(r"^[^/\\?#%:*<>|\"'\x00-\x1f]{1,128}$")
 _WI_URL = re.compile(r"/_apis/wit/workItems/(\d+)$", re.I)
@@ -66,7 +69,7 @@ _WI_URL = re.compile(r"/_apis/wit/workItems/(\d+)$", re.I)
 class ADOUnavailable(Exception):
     """Live Azure DevOps could not be used. ``reason`` is a fixed, display-safe code."""
 
-    REASONS = ("NOT_CONFIGURED", "INVALID_CONFIGURATION", "AUTH_FAILED", "NOT_FOUND", "RATE_LIMITED", "TIMEOUT",
+    REASONS = ("NOT_CONFIGURED", "SANDBOX_NOT_CONFIRMED", "INVALID_CONFIGURATION", "AUTH_FAILED", "NOT_FOUND", "RATE_LIMITED", "TIMEOUT",
                "NETWORK", "SERVICE_UNAVAILABLE", "BAD_REQUEST", "MALFORMED_RESPONSE", "PROJECT_NOT_MAPPED")
 
     def __init__(self, reason: str):
@@ -109,12 +112,17 @@ def load_live_settings(env: Mapping[str, str], repo) -> LiveADOSettings:
     ``PULSE_ADO_PROJECT_MAP``  JSON ``{"PRJ-PHX": {"project": "...", "team": "..."}}``; known project IDs only
     ``PULSE_ADO_IDENTITY_MAP`` JSON ``{"user@example.invalid": "EMP-..."}``; known employees only (optional)
     ``PULSE_ADO_TIMEOUT_S`` (1-60, default 15), ``PULSE_ADO_MAX_RETRIES`` (0-3, default 1)
+    ``PULSE_ADO_SANDBOX_CONFIRMATION`` must equal ``synthetic-or-non-sensitive-sandbox`` (Phase 9). Simulated
+    personas are not authentication, so live mode is restricted to an approved sandbox; without the exact
+    confirmation no request is made (SANDBOX_NOT_CONFIRMED).
     """
     org = (env.get("PULSE_ADO_ORG") or "").strip()
     pat = (env.get("PULSE_ADO_PAT") or "").strip()
     raw_map = (env.get("PULSE_ADO_PROJECT_MAP") or "").strip()
     if not org or not pat or not raw_map:
         raise ADOUnavailable("NOT_CONFIGURED")
+    if (env.get("PULSE_ADO_SANDBOX_CONFIRMATION") or "").strip() != SANDBOX_CONFIRMATION:
+        raise ADOUnavailable("SANDBOX_NOT_CONFIRMED")
     if not _ORG.match(org):
         raise ADOUnavailable("INVALID_CONFIGURATION")
     try:

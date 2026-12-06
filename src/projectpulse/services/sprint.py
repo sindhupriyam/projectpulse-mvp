@@ -52,7 +52,8 @@ from projectpulse.services.sprint_params import SprintQuery, parse_sprint_questi
 MOCK_LABEL = "Mock Azure DevOps data (synthetic). This is not live Azure DevOps data."
 LIVE_LABEL = "Live Azure DevOps data (read-only)."
 UNAVAILABLE_REASON = {
-    "NOT_CONFIGURED": "live mode is not configured", "INVALID_CONFIGURATION": "the live configuration is invalid",
+    "NOT_CONFIGURED": "live mode is not configured",
+    "SANDBOX_NOT_CONFIRMED": "live mode is restricted to a confirmed synthetic or non-sensitive sandbox", "INVALID_CONFIGURATION": "the live configuration is invalid",
     "PROJECT_NOT_MAPPED": "this project has no Azure DevOps mapping", "AUTH_FAILED": "authentication failed",
     "NOT_FOUND": "the mapped project or team was not found", "RATE_LIMITED": "Azure DevOps rate limit",
     "TIMEOUT": "the request timed out", "NETWORK": "network unavailable",

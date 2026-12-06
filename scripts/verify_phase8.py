@@ -124,7 +124,8 @@ class FakeADO:
 
 
 ADO_ENV = {"PULSE_ADO_MODE": "live", "PULSE_ADO_ORG": "example-org", "PULSE_ADO_PAT": PLACEHOLDER,
-           "PULSE_ADO_PROJECT_MAP": json.dumps({"PRJ-PHX": {"project": "Example Phoenix", "team": "Example Team"}})}
+           "PULSE_ADO_PROJECT_MAP": json.dumps({"PRJ-PHX": {"project": "Example Phoenix", "team": "Example Team"}}),
+           "PULSE_ADO_SANDBOX_CONFIRMATION": "synthetic-or-non-sensitive-sandbox"}
 
 NAV_Q = "Who approves production deployments?"
 EXPORT_Q = "Can I transfer Tier 4 data from EU to India?"

@@ -1,7 +1,8 @@
 """ProjectPulse: project-aware, role-aware intelligence skill.
 
-Phase 0 scaffold. Business logic arrives in later phases.
+Release candidate v1.0.0-mvp (Phase 9). An MVP prototype, not production software.
 All demo content is SYNTHETIC.
 """
 
-__version__ = "0.0.1"
+#: Release name. The PEP 440 package version in pyproject.toml is "1.0.0+mvp".
+__version__ = "1.0.0-mvp"

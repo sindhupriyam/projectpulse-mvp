@@ -29,6 +29,18 @@ def md_escape(text: str) -> str:
     return out
 
 
+def md_safe(text: str) -> str:
+    """Backend messages may contain Markdown formatting, but never active links or images (Phase 9).
+
+    Defence in depth for generated or retrieved text: an image would make the browser fetch an external URL,
+    and a link could disguise its target. Sources are shown only as re-authorised citations.
+    """
+    out = str(text)
+    for seq, repl in (("![", "!\\["), ("](", "]\\("), ("<http", "\\<http"), ("<ftp", "\\<ftp")):
+        out = out.replace(seq, repl)
+    return out
+
+
 # --------------------------------------------------------------------------- #
 # Retrieval
 # --------------------------------------------------------------------------- #

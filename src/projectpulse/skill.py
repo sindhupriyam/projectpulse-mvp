@@ -775,8 +775,10 @@ class PulseSkill(HandoverFacadeMixin):
                                  error_code="INSUFFICIENT_EVIDENCE")
         kept = _gated(result, text)
         # Similarity-led evidence (v1 "semantic", v2 "semantic_corroborated") is shown but never phrased by an LLM.
+        similarity_led = bool(gate.bases) and set(gate.bases) <= SEMANTIC_BASES
         payload = RenderPayload("evidence", name, question=text, evidence=_evidence(kept),
-                                llm_eligible=not set(gate.bases) <= SEMANTIC_BASES)
+                                facts={"similarity_led": "yes"} if similarity_led else {},
+                                llm_eligible=not similarity_led)
         kind = SCORE_KIND.get(result.mode_used, "custom")
         return PulseResponse(ResponseStatus.SUCCESS, intent, self._provider.render(payload), rid, pid,
                              data={"evidence_count": len(kept.hits),

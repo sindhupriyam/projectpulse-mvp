@@ -118,3 +118,14 @@ def test_phase6_flagship_with_real_hybrid_retrieval(encoder, tmp_path):
             r = sk.handle(PulseRequest(GAP_QUESTION, retrieval_mode=mode), ctx(persona))
             assert not any(c.record_id == "KB-PHX-014" for c in r.citations)
             assert "phx_rekey_backfill" not in r.message
+
+
+def test_phase9_similarity_led_answer_is_worded_as_related(encoder, tmp_path):
+    """Phase 9 wording fix: when only similarity-led bases support the hits, the headline says the material is
+    related (it may not answer), consistent with the POSSIBLE_GAP note. Status and gate are unchanged."""
+    from conftest import GAP_QUESTION, ctx, fresh_skill
+    from projectpulse.core.contracts import PulseRequest
+    sk = fresh_skill(tmp_path, encoder=encoder)
+    r = sk.handle(PulseRequest(GAP_QUESTION, retrieval_mode="hybrid"), ctx())
+    if r.data.get("knowledge_gap", {}).get("category") == "POSSIBLE_GAP" and r.data.get("hits"):
+        assert r.message.startswith("Related authorised sources") and "that match your question" not in r.message

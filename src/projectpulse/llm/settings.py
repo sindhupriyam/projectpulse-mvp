@@ -4,7 +4,9 @@ Variables (all optional; ``offline`` needs none):
 
 ==============================  =====================================================================
 ``PULSE_LLM_PROVIDER``          offline (default) | gemini | openai | azure_openai
-``PULSE_LLM_ENABLED``           true (default when a cloud provider is selected) | false
+``PULSE_LLM_ENABLED``           false (default) | true. Phase 9: a cloud provider is used ONLY when this is
+                                explicitly true AND provider, model and key are configured. A key present
+                                in the environment never selects or enables a provider on its own.
 ``PULSE_LLM_MODEL``             provider model identifier (for Azure OpenAI: the deployment name).
                                 Required for a cloud provider: no model is hardcoded.
 ``PULSE_LLM_ENDPOINT``          base URL override (Gemini / OpenAI); required for Azure OpenAI
@@ -89,7 +91,8 @@ def load_settings(env: Mapping[str, str] | None = None) -> LLMSettings:
         raise ValueError(f"Unsupported PULSE_LLM_PROVIDER {provider!r}; supported: {', '.join(SUPPORTED_PROVIDERS)}")
     if provider == "offline":
         return LLMSettings()
-    enabled = (env.get("PULSE_LLM_ENABLED") or "true").strip().lower() not in ("0", "false", "no", "off")
+    # Deliberate enablement (Phase 9): only an explicit true value enables a cloud provider.
+    enabled = (env.get("PULSE_LLM_ENABLED") or "").strip().lower() in ("1", "true", "yes", "on")
     return LLMSettings(
         provider=provider, enabled=enabled,
         model=(env.get("PULSE_LLM_MODEL") or "").strip() or None,

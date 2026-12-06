@@ -18,7 +18,7 @@ import streamlit as st
 from projectpulse import __version__
 from projectpulse.core.contracts import Intent, ResponseStatus
 from ui import commands as cmdmod
-from ui.components import (FALLBACK_REASON, GENERATION_REASON, MODE_LABEL, MODE_SHORT, md_escape,
+from ui.components import (FALLBACK_REASON, GENERATION_REASON, MODE_LABEL, MODE_SHORT, md_escape, md_safe,
                            render_decision_card, render_generation_caption,
                            render_handover, render_navigator, render_portfolio, render_retrieval_caption,
                            render_sprint)
@@ -226,14 +226,14 @@ def _evidence(conv, record_id: str, citations, key: str) -> None:
     resp = conv.session.open_citation(record_id)          # re-authorised against the CURRENT context
     with st.container(key=f"evidence_{key}"):
         if resp.status is not ResponseStatus.SUCCESS:
-            st.caption(resp.message)
+            st.caption(md_safe(resp.message))
             return
         c = resp.citations[0] if resp.citations else next((x for x in citations if x.record_id == record_id), None)
         section = f" · {c.section}" if c and c.section else ""
         st.markdown(f"**{c.title if c else record_id}** `{record_id}` v{c.version if c else ''}{section}")
         st.caption(f"{c.locator if c else ''} · view: {str(resp.data.get('view', '')).lower()} · re-authorised for "
                    "your current persona and project")
-        text = resp.message
+        text = md_safe(resp.message)
         st.markdown((text[:1500] + " …") if len(text) > 1500 else text)
 
 
@@ -277,23 +277,23 @@ def render_body(conv, resp, key: str, latest: bool) -> None:
     if nav:
         render_navigator(nav, key)
         with st.expander("Text answer"):
-            st.markdown(resp.message.replace("\n", "  \n"))
+            st.markdown(md_safe(resp.message).replace("\n", "  \n"))
     elif sprint and data.get("view") == "PORTFOLIO_AGGREGATE":
-        st.markdown(resp.message.split("\n\n")[0])
+        st.markdown(md_safe(resp.message).split("\n\n")[0])
         render_portfolio(data)
     elif sprint and resp.status is ResponseStatus.SUCCESS:
-        st.markdown(resp.message.split("\n\n")[0])
+        st.markdown(md_safe(resp.message).split("\n\n")[0])
         render_sprint(sprint)
         with st.expander("Text answer"):
-            st.markdown(resp.message.replace("\n", "  \n"))
+            st.markdown(md_safe(resp.message).replace("\n", "  \n"))
     elif data.get("handover") and resp.status is ResponseStatus.SUCCESS:
         render_handover(data["handover"])
     elif card:
         # The backend's explanation (policy context and disclaimer) stays available, one click away.
         with st.expander("Explanation and policy context"):
-            st.markdown(resp.message.replace("\n", "  \n"))
+            st.markdown(md_safe(resp.message).replace("\n", "  \n"))
     else:
-        st.markdown(resp.message.replace("\n", "  \n"))
+        st.markdown(md_safe(resp.message).replace("\n", "  \n"))
     if data.get("onboarding") and resp.status is ResponseStatus.SUCCESS:
         render_onboarding(conv, data["onboarding"], data.get("can_update_own", False), key, latest)
     if data.get("quiz") and resp.status is ResponseStatus.SUCCESS:
@@ -347,7 +347,7 @@ def render_workspace(skill, store, catalogue: dict) -> None:
     if conv.notice:
         with st.container(key="notice"):
             status, message = conv.notice
-            (st.success if status == "SUCCESS" else st.error)(message)
+            (st.success if status == "SUCCESS" else st.error)(md_safe(message))
     if conv.project_id:
         render_quiz_feedback(conv)
         render_workflow_items(conv)

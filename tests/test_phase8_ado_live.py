@@ -26,6 +26,7 @@ ORG, PROJECT, TEAM = "example-org", "Example Phoenix", "Example Team"
 CUR_PATH = "Example Phoenix\\Sprint 2"
 ENV = {"PULSE_ADO_MODE": "live", "PULSE_ADO_ORG": ORG, "PULSE_ADO_PAT": PAT,
        "PULSE_ADO_PROJECT_MAP": json.dumps({"PRJ-PHX": {"project": PROJECT, "team": TEAM}}),
+       "PULSE_ADO_SANDBOX_CONFIRMATION": "synthetic-or-non-sensitive-sandbox",   # Phase 9: deliberate sandbox
        "PULSE_ADO_IDENTITY_MAP": json.dumps({"priya@example.invalid": "EMP-PRIYA-NAIR",
                                              "rahul@example.invalid": "EMP-RAHUL-SHARMA"})}
 

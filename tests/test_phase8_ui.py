@@ -37,7 +37,8 @@ def test_offline_default_shows_offline_deterministic(app):
 
 
 def test_configured_provider_without_key_starts_and_falls_back(monkeypatch):
-    at = _configured_app(monkeypatch, PULSE_LLM_PROVIDER="openai", PULSE_LLM_MODEL="example-model")
+    at = _configured_app(monkeypatch, PULSE_LLM_PROVIDER="openai", PULSE_LLM_MODEL="example-model",
+                         PULSE_LLM_ENABLED="true")
     _ask(at, "Who approves production deployments?")
     text = _all_text(at)
     assert "Answer: offline fallback (provider credentials not configured)" in text

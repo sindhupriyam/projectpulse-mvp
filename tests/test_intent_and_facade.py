@@ -238,9 +238,12 @@ def test_provider_config():
             build_provider({"PULSE_LLM_PROVIDER": bad})
     # Phase 8: the supported cloud providers build an optional synthesiser. Without a key it is reported as
     # unavailable (no start-up failure, no network call) and every answer stays offline.
+    # Phase 9: enablement is explicit, so the key check is reached only with PULSE_LLM_ENABLED=true.
     for name in ("openai", "gemini", "azure_openai"):
-        p = build_provider({"PULSE_LLM_PROVIDER": name})
+        p = build_provider({"PULSE_LLM_PROVIDER": name, "PULSE_LLM_ENABLED": "true"})
         assert p.status()["available"] is False and p.status()["unavailable_reason"] == "MISSING_CREDENTIALS"
+        p = build_provider({"PULSE_LLM_PROVIDER": name})
+        assert p.status()["unavailable_reason"] == "DISABLED_BY_CONFIGURATION"
 
 
 def test_offline_provider_is_deterministic(skill):

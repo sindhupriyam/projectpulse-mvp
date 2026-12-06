@@ -40,6 +40,11 @@ _ACTION = re.compile(
     r"|\b(?:has|have)\s+been\s+(?:approved|rejected|published|submitted|transferred|deployed|unblocked|granted)\b"
     r"|\bis\s+now\s+(?:approved|published|unblocked|allowed|permitted|granted)\b"
     r"|\b(?:shall|should)\s+i\s+(?:approve|submit|publish|transfer)\b", re.I)
+#: Phase 9 security fix: links, images and URLs. The UI renders Markdown, so an injected image or link
+#: (e.g. from retrieved text that tells the model to add one) could make the browser fetch an external URL
+#: and leak data. Generated prose never needs a link: sources are shown as re-authorised citations.
+_LINK = re.compile(r"!\[|\]\(|\b(?:https?|ftp|file)\s*:\s*/|\bdata:[\w.+-]+/[\w.+-]+|\bmailto:\S|\bwww\.\w|"
+                   r"<\s*https?|\b[\w-]+(?:\.[\w-]+)*\.(?:com|net|org|io|ai|dev|app|co|info|biz|xyz|ru|cn)\b/?", re.I)
 _MARKUP = re.compile(r"<\s*/?\s*(?:script|iframe|img|a|div|span|style|html|body)\b|javascript:", re.I)
 _DECISION = {"ALLOWED": re.compile(r"(?<!not )(?<!never )\ballowed\b", re.I),
              "BLOCKED": re.compile(r"\bblocked\b", re.I),
@@ -84,6 +89,8 @@ def validate(raw: str, *, allowed_ids, source_text: str, kind: str, decision_sta
         return _fail("UNKNOWN_CITATION")
     if _MARKUP.search(answer):
         return _fail("MARKUP")
+    if _LINK.search(answer):
+        return _fail("LINK")
     if _ACTION.search(answer):
         return _fail("ACTION_CLAIM")
     source = source_text or ""

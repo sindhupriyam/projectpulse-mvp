@@ -15,7 +15,12 @@ class OfflineTemplateProvider:
     def _render(self, payload: RenderPayload) -> str:
         proj = payload.project_name or "the selected project"
         if payload.kind == "evidence":
-            lines = [f"Authorised sources from {proj} that match your question:"]
+            if payload.facts.get("similarity_led"):
+                # Phase 9 wording fix: similarity-led material is related, not a confirmed answer.
+                lines = [f"Related authorised sources from {proj}. They were matched mainly by meaning, so check "
+                         "whether they answer your question:"]
+            else:
+                lines = [f"Authorised sources from {proj} that match your question:"]
             lines += [f"- {e.title} [{e.record_id}]: {e.snippet}" for e in payload.evidence]
             return "\n".join(lines)
         if payload.kind == "not_implemented":

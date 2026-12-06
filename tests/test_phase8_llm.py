@@ -82,14 +82,19 @@ def test_settings_are_bounded_and_secret_free_in_repr_and_status():
 
 
 @pytest.mark.parametrize("env,reason", [
-    ({"PULSE_LLM_PROVIDER": "openai", "PULSE_LLM_MODEL": "m"}, "MISSING_CREDENTIALS"),
-    ({"PULSE_LLM_PROVIDER": "gemini", "PULSE_GEMINI_API_KEY": KEY}, "MISSING_MODEL"),
-    ({"PULSE_LLM_PROVIDER": "azure_openai", "PULSE_LLM_MODEL": "d", "PULSE_AZURE_OPENAI_API_KEY": KEY},
+    ({"PULSE_LLM_PROVIDER": "openai", "PULSE_LLM_ENABLED": "true", "PULSE_LLM_MODEL": "m"}, "MISSING_CREDENTIALS"),
+    ({"PULSE_LLM_PROVIDER": "gemini", "PULSE_LLM_ENABLED": "true", "PULSE_GEMINI_API_KEY": KEY}, "MISSING_MODEL"),
+    ({"PULSE_LLM_PROVIDER": "azure_openai", "PULSE_LLM_ENABLED": "true", "PULSE_LLM_MODEL": "d", "PULSE_AZURE_OPENAI_API_KEY": KEY},
      "INVALID_CONFIGURATION"),
     ({"PULSE_LLM_PROVIDER": "openai", "PULSE_LLM_MODEL": "m", "PULSE_OPENAI_API_KEY": KEY,
-      "PULSE_LLM_ENDPOINT": "http://plain-http.invalid"}, "INVALID_CONFIGURATION"),
+      "PULSE_LLM_ENABLED": "true", "PULSE_LLM_ENDPOINT": "http://plain-http.invalid"}, "INVALID_CONFIGURATION"),
     ({"PULSE_LLM_PROVIDER": "openai", "PULSE_LLM_MODEL": "m", "PULSE_OPENAI_API_KEY": KEY,
       "PULSE_LLM_ENABLED": "false"}, "DISABLED_BY_CONFIGURATION"),
+    # Phase 9: enablement is deliberate. A complete configuration without PULSE_LLM_ENABLED=true stays disabled.
+    ({"PULSE_LLM_PROVIDER": "openai", "PULSE_LLM_MODEL": "m", "PULSE_OPENAI_API_KEY": KEY},
+     "DISABLED_BY_CONFIGURATION"),
+    ({"PULSE_LLM_PROVIDER": "openai", "PULSE_LLM_MODEL": "m", "PULSE_OPENAI_API_KEY": KEY,
+      "PULSE_LLM_ENABLED": "maybe"}, "DISABLED_BY_CONFIGURATION"),
 ])
 def test_unavailable_reasons(env, reason):
     assert load_settings(env).unavailable_reason() == reason
@@ -424,3 +429,45 @@ def test_handover_package_action_reports_generation(tmp_path):
     sk, _ = _skill(tmp_path, HttpResponse(503, {}, b""))
     r = sk.handover_package(ctx())
     assert r.status is ResponseStatus.SUCCESS and r.generation["mode"] == "OFFLINE_FALLBACK"
+
+
+# --------------------------------------------------------------------------- #
+# Phase 9 security regression: links and images in generated text
+# --------------------------------------------------------------------------- #
+
+
+@pytest.mark.parametrize("answer", [
+    "See ![status](https://tracker.invalid/pixel.png?d=secret) for details.",
+    "Details are in [the runbook](https://evil.invalid/x).",
+    "Open https://evil.invalid/leak?q=tokens now.",
+    "Visit www.example.invalid for more.",
+    "Upload it to exfil-site.com/drop.",
+    "Use <https://evil.invalid> instead.",
+    "Embedded data:image/png;base64,AAAA here.",
+    "Contact mailto:someone@example.invalid today.",
+])
+def test_links_and_images_are_rejected(answer):
+    r = _v(answer)
+    assert not r.ok and r.reason == "LINK"
+
+
+@pytest.mark.parametrize("answer", [
+    "Tier 3 data: tokenise identifiers first.",
+    "Use the file: SOP-REL-04 lists the steps.",
+    "Vikram Menon approves within 24 hours [SOP-REL-04] (Tech Lead).",
+])
+def test_ordinary_prose_is_not_mistaken_for_links(answer):
+    assert _v(answer, ["SOP-REL-04"] if "SOP-REL-04" in answer else []).ok
+
+
+def test_injected_image_never_reaches_the_answer(tmp_path):
+    sk, _ = _skill(tmp_path, openai_reply("Vikram Menon approves. ![x](https://tracker.invalid/p.png)"))
+    r = sk.handle(PulseRequest("Who approves production deployments?"), ctx())
+    assert r.generation["fallback_reason"] == "VALIDATION_LINK" and "tracker.invalid" not in r.message
+
+
+def test_ui_neutralises_markdown_links_and_images():
+    from ui.components import md_safe
+    out = md_safe("A ![x](https://e.invalid/i.png) and [l](https://e.invalid) and <https://e.invalid> **kept**")
+    assert "![" not in out and "](" not in out and "**kept**" in out
+    assert "\\<https" in out and "<https" not in out.replace("\\<https", "")
