@@ -1,0 +1,154 @@
+{
+  "notice": "DOMAIN-PROBE retrieval evaluation set (synthetic). Written in Phase 6 BEFORE the project-domain relevance condition was measured on it, to check that condition on questions it was not designed against: off-topic questions that share one word with a project, and genuine paraphrases. Never used to tune thresholds, synonyms or rules.",
+  "questions": [
+    {
+      "id": "P-PHX-01",
+      "project_id": "PRJ-PHX",
+      "persona_id": "PER-PHX-TL",
+      "question": "Which customers churned from my gym membership last year?",
+      "category": "unanswerable",
+      "relevant": [],
+      "forbidden": [],
+      "expect_no_answer": true
+    },
+    {
+      "id": "P-PHX-02",
+      "project_id": "PRJ-PHX",
+      "persona_id": "PER-PHX-TL",
+      "question": "What is the release date of the new superhero film?",
+      "category": "unanswerable",
+      "relevant": [],
+      "forbidden": [],
+      "expect_no_answer": true
+    },
+    {
+      "id": "P-PHX-03",
+      "project_id": "PRJ-PHX",
+      "persona_id": "PER-PHX-TL",
+      "question": "How do I tokenise a crypto coin on a blockchain?",
+      "category": "unanswerable",
+      "relevant": [],
+      "forbidden": [],
+      "expect_no_answer": true
+    },
+    {
+      "id": "P-PHX-04",
+      "project_id": "PRJ-PHX",
+      "persona_id": "PER-PHX-TL",
+      "question": "How do we stop customer emails being visible to data scientists in India?",
+      "category": "paraphrase",
+      "relevant": [
+        "WIKI-PHX-05",
+        "ADR-PHX-004",
+        "KB-PHX-010"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "P-PHX-05",
+      "project_id": "PRJ-PHX",
+      "persona_id": "PER-PHX-TL",
+      "question": "What should happen after a churn scoring job breaks in production?",
+      "category": "paraphrase",
+      "relevant": [
+        "SOP-INC-01"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "P-ATL-01",
+      "project_id": "PRJ-ATL",
+      "persona_id": "PER-ATL-TL",
+      "question": "What is the supply of eggs at my local supermarket?",
+      "category": "unanswerable",
+      "relevant": [],
+      "forbidden": [],
+      "expect_no_answer": true
+    },
+    {
+      "id": "P-ATL-02",
+      "project_id": "PRJ-ATL",
+      "persona_id": "PER-ATL-TL",
+      "question": "Can you forecast the lottery numbers for Saturday?",
+      "category": "unanswerable",
+      "relevant": [],
+      "forbidden": [],
+      "expect_no_answer": true
+    },
+    {
+      "id": "P-ATL-03",
+      "project_id": "PRJ-ATL",
+      "persona_id": "PER-ATL-TL",
+      "question": "How do planners justify changing forecast numbers by hand?",
+      "category": "paraphrase",
+      "relevant": [
+        "POL-ATL-FC-01"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "P-ATL-04",
+      "project_id": "PRJ-ATL",
+      "persona_id": "PER-ATL-TL",
+      "question": "Why is the supplier quality bar set where it is?",
+      "category": "paraphrase",
+      "relevant": [
+        "KB-ATL-002",
+        "WIKI-ATL-03"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "P-ORN-01",
+      "project_id": "PRJ-ORN",
+      "persona_id": "PER-ORN-TL",
+      "question": "How do I deploy my holiday photos to a social network?",
+      "category": "unanswerable",
+      "relevant": [],
+      "forbidden": [],
+      "expect_no_answer": true
+    },
+    {
+      "id": "P-ORN-02",
+      "project_id": "PRJ-ORN",
+      "persona_id": "PER-ORN-TL",
+      "question": "What is the job market like for technicians in Spain?",
+      "category": "unanswerable",
+      "relevant": [],
+      "forbidden": [],
+      "expect_no_answer": true
+    },
+    {
+      "id": "P-ORN-03",
+      "project_id": "PRJ-ORN",
+      "persona_id": "PER-ORN-TL",
+      "question": "Why do field engineers lose their session in the middle of a visit?",
+      "category": "paraphrase",
+      "relevant": [
+        "KB-ORN-002",
+        "INC-ORN-2026-002",
+        "WIKI-ORN-02"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "P-ORN-04",
+      "project_id": "PRJ-ORN",
+      "persona_id": "PER-ORN-TL",
+      "question": "How are new versions of the portal switched over without downtime?",
+      "category": "paraphrase",
+      "relevant": [
+        "SOP-ORN-REL-01",
+        "ADR-ORN-002",
+        "KB-ORN-001"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    }
+  ]
+}

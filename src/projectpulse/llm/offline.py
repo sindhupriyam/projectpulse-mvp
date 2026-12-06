@@ -60,6 +60,15 @@ class OfflineTemplateProvider:
                     lines += [f"{title}:", f[key], ""]
             lines += [f.get("source", ""), "Computed deterministically by ProjectPulse; no LLM was used."]
             return "\n".join(x for x in lines).strip()
+        if payload.kind == "handover":
+            # Arranges authorised, backend-built sections in order; it adds no facts.
+            lines = []
+            for title, text in payload.facts.items():
+                if text:
+                    lines += [f"{title}:", text, ""]
+            lines.append("Assembled from authorised synthetic records by the offline template provider; "
+                         "no LLM was used.")
+            return "\n".join(lines).strip()
         if payload.kind == "facts":
             return "\n".join(f"{k}: {v}" for k, v in payload.facts.items())
         return payload.facts.get("message", "")

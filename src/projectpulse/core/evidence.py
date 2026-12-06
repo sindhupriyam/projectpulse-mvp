@@ -16,11 +16,21 @@ A hit is SUFFICIENT evidence when at least one of these holds, checked in order:
                       ``MIN_TERM_COVERAGE`` (50%) of the question's topic terms
                       (stemmed tokens minus question words such as "who",
                       "process", "show");
-3. ``semantic``       a semantic mode actually ran and the hit's cosine
+3. ``semantic``       a semantic mode actually ran, the hit's cosine
                       similarity to the question is at least
-                      ``MIN_SEMANTIC_SUPPORT`` (0.45). The cosine value is
-                      measured on the cached embeddings, independent of the
-                      fused rank.
+                      ``MIN_SEMANTIC_SUPPORT`` (0.45), AND the question is
+                      about this project's domain: at least
+                      ``MIN_DOMAIN_COVERAGE`` (50%) of its topic terms occur
+                      somewhere in the caller's authorised corpus
+                      (``Hit.domain_coverage``). The cosine value is measured
+                      on the cached embeddings, independent of the fused rank.
+
+The domain condition (Phase 6) is a general project-relevance check: a question
+whose topic is mostly foreign to the project ("What is the weather forecast
+for tomorrow?" asked in a forecasting project) can still sit close to a
+document in embedding space because of one shared word. It uses no word lists
+and no per-question rules; the 50% threshold is the existing term-coverage
+constant. When coverage was not measured (``None``), the condition is skipped.
 
 The rule is the same for the general-knowledge path, the Navigator and the
 placeholder capabilities. It is deterministic, never consults an LLM and never
@@ -35,6 +45,7 @@ from projectpulse.core.text import tokens
 
 MIN_TERM_COVERAGE = 0.5
 MIN_SEMANTIC_SUPPORT = 0.45
+MIN_DOMAIN_COVERAGE = MIN_TERM_COVERAGE
 
 #: Words that describe the question rather than its topic (ignored for coverage).
 QUESTION_WORDS = frozenset(tokens(
@@ -64,7 +75,9 @@ def support_basis(hit, question: str) -> str | None:
             return "term_coverage"
     sim = getattr(hit, "semantic_similarity", None)
     if sim is not None and sim >= MIN_SEMANTIC_SUPPORT:
-        return "semantic"
+        cov = getattr(hit, "domain_coverage", None)
+        if cov is None or cov >= MIN_DOMAIN_COVERAGE:
+            return "semantic"
     return None
 
 
@@ -82,7 +95,8 @@ class EvidenceAssessment:
         return {"candidates": self.candidates, "supported": len(self.supported), "abstained": self.abstain,
                 "bases": list(self.bases),
                 "rule": f"exact ID, or topic-term coverage >= {MIN_TERM_COVERAGE:.0%}, or cosine >= "
-                        f"{MIN_SEMANTIC_SUPPORT} (semantic modes only)"}
+                        f"{MIN_SEMANTIC_SUPPORT} with project-domain coverage >= {MIN_DOMAIN_COVERAGE:.0%} "
+                        "(semantic modes only)"}
 
 
 def assess(hits, question: str) -> EvidenceAssessment:

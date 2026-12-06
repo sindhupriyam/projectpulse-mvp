@@ -141,6 +141,9 @@ class Hit:
     collection: str
     exact_match: bool
     semantic_similarity: float | None = None   # set only when a semantic mode actually ran
+    # Share of the question's topic terms that occur anywhere in the caller's AUTHORISED corpus
+    # for this search (Phase 6). Set together with ``semantic_similarity``; a number, never content.
+    domain_coverage: float | None = None
 
 
 @dataclass(frozen=True)
@@ -213,20 +216,34 @@ class RetrievalService:
         self._encoder = encoder
         self._encoder_reason = encoder_unavailable_reason or (None if encoder else "EMBEDDING_MODEL_UNAVAILABLE")
         self._strategies: dict[str, object] = {}
+        self._vocab_memo: dict[tuple, frozenset[str]] = {}   # unit text -> tokens (domain coverage only)
         self._names = {e.id: e.display_name for e in repo.employees.values()}
         self._roles = {r.id: r.name for r in repo.roles.values()}
         # Reverse links (record -> same-project records that list it in related_ids),
         # used only by authorised traversal; holds IDs, never content.
         self._incoming: dict[str, tuple[str, ...]] = {}
+        self.corpus_version = ""
+        self.refresh()
+
+    def refresh(self) -> str:
+        """Rebuild derived, content-free state after the approved corpus changed (Phase 6 write-back).
+
+        The authorised corpus itself is rebuilt from the repository on every request, so a newly
+        approved entry is searchable by BM25 at once. Embedding vectors are keyed by (project,
+        model, text): a new entry is embedded only when it enters an authorised corpus, and a
+        removed entry's vector can never be ranked because only units of the current authorised
+        corpus are scored. Nothing global or unrestricted is rebuilt."""
         incoming: dict[str, list[str]] = {}
-        for pid in repo.project_ids():
+        for pid in self._repo.project_ids():
             for cname in RETRIEVABLE_COLLECTIONS:
                 if cname == "manifest":
                     continue
-                for rec in repo.collection(pid, cname):
+                for rec in self._repo.collection(pid, cname):
                     for target in rec.related_ids:
                         incoming.setdefault(target, []).append(rec.id)
         self._incoming = {k: tuple(sorted(set(v))) for k, v in incoming.items()}
+        self.corpus_version = getattr(self._repo, "corpus_version", "baseline")
+        return self.corpus_version
 
     # -- modes ------------------------------------------------------------ #
 
@@ -329,9 +346,34 @@ class RetrievalService:
             from projectpulse.core.ranking import _similarities, encode_query, unit_text
             enc = self._scoped_encoder(project_id)                # cached vectors; no new content
             sims = _similarities(encode_query(enc, query), enc.encode([unit_text(u) for u in picked]))
-            hits = [Hit(h.citation, h.snippet, h.score, h.view, h.collection, h.exact_match, round(sim, 4))
+            cov = self._domain_coverage(units, query)
+            hits = [Hit(h.citation, h.snippet, h.score, h.view, h.collection, h.exact_match, round(sim, 4), cov)
                     for h, sim in zip(hits, sims)]
         return RetrievalResult(tuple(hits), identifiers(query), len(units), requested, used, fallback)
+
+    def domain_coverage(self, identity: Identity | None, project_id: str | None, query: str) -> float | None:
+        """Project-domain coverage of ``query`` over the caller's authorised corpus (None if not a member).
+        Returns a number only; reveals no content."""
+        if identity is None or not self._access.membership(identity, project_id).allowed:
+            return None
+        return self._domain_coverage(self.authorised_units(identity, project_id), query)
+
+    def _domain_coverage(self, units: list[Unit], query: str) -> float:
+        """Share of the query's topic terms present in the vocabulary of ``units`` (the caller's
+        authorised corpus for this search). Token sets are memoised per unit text, in memory."""
+        from projectpulse.core.evidence import topic_terms
+        from projectpulse.core.text import tokens
+        terms = topic_terms(query)
+        if not terms:
+            return 1.0
+        memo = self._vocab_memo
+        vocab: set[str] = set()
+        for u in units:
+            key = (u.citation.record_id, u.citation.version, u.text)
+            if key not in memo:
+                memo[key] = frozenset(tokens(f"{u.citation.title} {u.text}"))
+            vocab |= memo[key]
+        return round(len(terms & vocab) / len(terms), 4)
 
     def open(self, identity: Identity | None, project_id: str | None, record_id: str) -> Unit | None:
         """Re-authorise and return the content behind a citation, or None.

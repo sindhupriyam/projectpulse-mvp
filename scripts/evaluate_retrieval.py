@@ -62,7 +62,8 @@ from projectpulse.data.repository import KnowledgeRepository  # noqa: E402
 
 DATASET = ROOT / "eval" / "retrieval_questions.json"
 HELDOUT = ROOT / "eval" / "heldout_questions.json"
-DATASETS = {"original": DATASET, "heldout": HELDOUT}
+PROBE = ROOT / "eval" / "domain_probe_questions.json"
+DATASETS = {"original": DATASET, "heldout": HELDOUT, "probe": PROBE}
 K = 5
 
 
@@ -206,15 +207,16 @@ def main() -> int:
     ap.add_argument("--sweep", action="store_true", help="sweep the semantic similarity threshold")
     ap.add_argument("--detail", choices=RETRIEVAL_MODES, help="print per-question ranks for one mode")
     ap.add_argument("--threshold", type=float, default=None)
-    ap.add_argument("--dataset", choices=("original", "heldout", "both"), default="original")
+    ap.add_argument("--dataset", choices=("original", "heldout", "probe", "both", "all"),
+                    default="original", help="both = original + heldout; all = original + heldout + probe")
     ap.add_argument("--no-cold", action="store_true", help="skip the cold-start measurement")
     args = ap.parse_args()
-    if args.dataset == "both" and not (args.sweep or args.detail):
-        for name in ("original", "heldout"):
+    if args.dataset in ("both", "all") and not (args.sweep or args.detail):
+        for name in ("original", "heldout") + (("probe",) if args.dataset == "all" else ()):
             results, meta = run(args.threshold, dataset=name, measure_cold=not args.no_cold)
             print(_table([summarise(r["raw"]) if "raw" in r else r for r in results], meta), "\n")
         return 0
-    dataset = "original" if args.dataset == "both" else args.dataset
+    dataset = "original" if args.dataset in ("both", "all") else args.dataset
     if args.sweep:
         for t in (0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5):
             results, meta = run(t, modes=("semantic", "hybrid"), dataset=dataset, measure_cold=False)
