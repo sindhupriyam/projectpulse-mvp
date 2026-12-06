@@ -5,17 +5,88 @@
 | | |
 |---|---|
 | Date | 2026-12-06 |
-| Branch | `feat/phase-8-llm-live-integrations`, created from the approved Phase 7 acceptance commit `2cdf49b`. Local only: not pushed, not merged, no PR. |
-| Phase | **8: implemented, awaiting approval.** Phase 7 approved (`c704619`, `2cdf49b`); Phase 6 approved (`bd551b0`). Phase 9 not started. |
-| Tests | **1319 passed** with the local model. With no model: **1313 passed, 6 skipped** (all in `test_semantic_model.py`). Phase 7 baseline: 1192. |
-| Verification | `scripts/verify_phase8.py`: 9 of 9 rows PASS with sockets blocked; 0 connection attempts (with and without the model) |
+| Branch | `feat/phase-9-release-readiness`, created from the approved Phase 8 commit `00b6077`. Local only: not pushed, not merged, no PR, no tag. |
+| Phase | **9: release candidate v1.0.0-mvp, awaiting the owner's final approval.** Phases 0–8 approved. No further phase has started. |
+| Tests | **1356 passed** with the local model. Without it: **1349 passed, 7 skipped**. The Phase 8 baseline was 1319 (+37 new tests). |
+| Verification | `verify_phase9.py`: 64/64 (hybrid and BM25) and 32/32 without the model. `verify_phase8.py`: exit 0. `check_streamlit_offline.py`: healthy, 0 attempts. All with 0 network attempts, and `data/runtime` unchanged. |
 | Data validator | VALID, 0 issues; generator in sync (62 files) |
-| Permission matrix | **v1.1** (unchanged in Phase 8) |
-| Evidence rule | **v2** default (awaiting approval); `PULSE_EVIDENCE_RULE=v1` restores the earlier rule |
-| External calls | **None.** No LLM provider or Azure DevOps endpoint was contacted, and nothing was installed. |
+| Permission matrix | **v1.1** (unchanged) |
+| Defaults (approved) | Evidence rule **v2** (v1 configurable), **hybrid** with BM25 fallback, **offline** generation, **mock** ADO, simulated persona, synthetic data |
+| External calls | No LLM provider or ADO endpoint was contacted and nothing was installed. One read-only `git fetch --dry-run` contacted the GitHub remote early in Phase 9 (disclosed in `phase9_plan.md` §13.3). |
 | Streamlit | pinned to the tested **1.68.0** on Python ≥ 3.11 |
 
 ---
+
+## Session 11: Phase 9 (final verification and release readiness)
+
+The plan and outcome are in `docs/phase9_plan.md`, the specification in `docs/mvp_spec.md` §19, and the checklist in `docs/release_checklist.md`.
+
+### Completed
+- **Approved defaults** made explicit: `config.APPROVED_DEFAULTS` and `effective_configuration()`. `.env.example` documents every variable.
+- **Deliberate enablement:**
+  - `PULSE_LLM_ENABLED=true` is required for any cloud LLM; a key alone gives `DISABLED_BY_CONFIGURATION`.
+  - Live ADO requires `PULSE_ADO_SANDBOX_CONFIRMATION`; otherwise `SANDBOX_NOT_CONFIRMED`, with no requests.
+- **Security fixes:**
+  - Links and images in generated text are rejected (`VALIDATION_LINK`), with UI `md_safe()` as a second guard.
+  - UI start-up makes no external requests: a local favicon and `server.address = localhost`.
+- **Wording:** similarity-led evidence is labelled "Related authorised sources … check whether they answer your question".
+- **Release utilities:**
+  - `scripts/preflight.py`;
+  - `scripts/reset_demo.py` (confirmation phrase; archives only the 5 synthetic stores);
+  - `scripts/verify_phase9.py`;
+  - `scripts/check_streamlit_offline.py`;
+  - `constraints-tested.txt`.
+- **Version** 1.0.0-mvp (package 1.0.0+mvp).
+- **Audits:** architecture, security (19 areas), hygiene (files and history), portability, performance and UI at 1280 and 1440 px. All recorded in `phase9_plan.md` §13.
+- **Documents:**
+  - `demo_script.md`;
+  - `integration_blueprint.md`;
+  - `knowledge_onboarding.md`;
+  - `business_case.md` (recalculated: implied 194.6 days, $50/h, an FTE basis inconsistency, BCR 36.4 vs net ROI 35.4x, double counting removed; conservative, base and optimistic scenarios);
+  - `pitch_storyboard.md` (30 questions and answers);
+  - `release_checklist.md`;
+  - updates to README, CLAUDE.md and `mvp_spec.md` §19.
+
+### Changes to existing tests
+- Six cases in `test_phase8_llm.py`, `test_intent_and_facade.py` and `test_phase8_ui.py` now set `PULSE_LLM_ENABLED=true` explicitly, because a provider is no longer enabled implicitly. New tests assert the disabled case.
+- `test_phase8_ado_live.py` `ENV` gained the sandbox confirmation.
+- No assertion was removed or weakened.
+
+### Evidence rule v2: acceptance record
+v2 is the approved default as a conservative MVP decision. Its accepted trade-offs (`mvp_spec.md` §19.4):
+- Better correct abstention.
+- Higher probe false abstention (hybrid 0.17 → 0.50).
+- 40 % false abstention in BM25-only mode on the Phase 8 set.
+- The PHX-10 and PHX-12 vocabulary gaps, and the P-ORN-04 failure.
+- Ranking is not answer support.
+- Zero observed leaks does not prove production security.
+
+The datasets and expected answers are unchanged, and nothing was tuned.
+
+### Remaining limitations
+- **Release blockers:** none known for an MVP demonstration on synthetic data.
+- **Acceptable MVP limitations:**
+  - simulated identity;
+  - single-process JSON stores;
+  - the single-approver exception (labelled);
+  - fictional policies;
+  - the v2 false-abstention trade-off;
+  - a cold first hybrid query of about 4–7 s (warm it up);
+  - Python 3.10 and 3.11, Windows, and a PyPI clean install all untested;
+  - the app must be restarted after a reset.
+- **Future production requirements:** see `release_checklist.md` §6 and `integration_blueprint.md`.
+
+### Next steps (awaiting the owner's approval)
+1. Review the Phase 9 commits.
+2. Confirm the repository's visibility and corporate policy. This has not been verified.
+3. If approved, fast-forward `main` and push using the commands below. No force-push, no branch deletion.
+   ```bash
+   git switch main
+   git merge --ff-only feat/phase-9-release-readiness
+   git log --oneline -1                       # expect the final Phase 9 commit
+   git push origin main                       # only after confirming visibility and policy
+   ```
+4. Optionally, and only if approved: `git tag -a v1.0.0-mvp -m "ProjectPulse v1.0.0-mvp (synthetic-data MVP)"` then `git push origin v1.0.0-mvp`.
 
 ## Session 10: Phase 8 (evidence rule v2, optional grounded LLM wording, optional live ADO)
 

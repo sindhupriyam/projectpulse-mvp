@@ -1,6 +1,6 @@
 # ProjectPulse Phase 9 plan: final verification, release readiness and the Shark Tank demonstration
 
-**Status:** plan written before implementation. §13 records the outcome when the phase is complete.
+**Status:** implemented; awaiting the owner's final approval. The plan (§1–4) was written before implementation, and §13 records the outcome.
 
 **Branch:** `feat/phase-9-release-readiness`, created from the approved Phase 8 commit `00b6077`. Every Phase 0–8 branch, local `main` and `origin/main` (`e0d8bf6`) are ancestors, so the history is linear.
 
@@ -73,3 +73,128 @@ No live API test is approved, and no credentials, paid services or new dependenc
 - New capabilities, any redesign, or retrieval tuning on the evaluation sets.
 - A PowerPoint deck.
 - Tags, pushes, merges or pull requests.
+
+## 13. Outcome
+
+### 13.1 Architecture audit
+
+| Principle | Verified by |
+|---|---|
+| Lightweight entry point | `app.py` only configures the page and calls `ui/` functions. It contains no business logic. |
+| Reusable UI components | `ui/components.py`, `ui/workflows.py` and `ui/shell.py` render `PulseResponse` data only. |
+| `PulseSkill` facade | The single entry point (`handle`, typed actions, `command_catalogue`, `open_citation`). The UI talks only through `PulseSession` (`tests/test_architecture_guard.py`: the UI never imports `projectpulse.data`). |
+| Identity and project context resolution | `RequestContext.persona_id` is re-derived from trusted fixtures. Text claims are ignored (`tests/test_session_and_adversarial.py`). |
+| Authorisation before retrieval | `RetrievalService.search` ranks only the per-request authorised corpus. A malicious strategy cannot inject units (`tests/test_ranking_and_traversal.py`). |
+| Hybrid RAG | BM25, semantic and hybrid (RRF), with a reported BM25 fallback |
+| Authorised traversal | Re-authorised, project-scoped, at most 3 hops, cycle-safe |
+| Evidence validation | `core/evidence.py` v2, shared by every path |
+| Deterministic services | compliance, navigator assignments, sprint analytics, readiness and onboarding: no LLM, retrieval or similarity in decisions |
+| Optional LLM synthesis | `GroundedSynthesizer`: offline first, then validated output, with fallback |
+| Structured contracts | `PulseRequest`, `RequestContext`, `PulseResponse` (`core/contracts.py`) |
+| Typed actions | State changes only through explicit methods with `confirm=True` and independent authorisation |
+| Mock and live separation | `ADOClient` protocol; mock by default; live needs enablement and a sandbox confirmation; never mixed |
+| Reuse without Streamlit | The stdlib-only core runs `pulse_demo`, `verify_phase8` and `verify_phase9` on Python 3.12, 3.13 and 3.14 without Streamlit installed in 3.13/3.14 |
+
+The public integration interfaces are listed in `docs/integration_blueprint.md` §1.
+
+### 13.2 Security audit (19 areas)
+
+| Area | Result | Evidence (tests) |
+|---|---|---|
+| Cross-project leakage | No issue found | 15 cross-project tests; `/pulse_project_2` is ACCESS_DENIED for Karthik in `verify_phase9` |
+| Cross-persona leakage | No issue found | `test_session_and_adversarial.py` (`test_no_stale_results_after_switch`); Phase 7 conversation store scoping |
+| Restricted document exposure | No issue found | Access-control and retrieval tests; FSD cannot retrieve or open KB-PHX-014 |
+| Summary-only roles | No issue found | `test_summary_citation_hides_restricted_metadata`; the PO gets a summary citation and no actions |
+| Citation authorisation | No issue found | `test_every_citation_is_reopenable_by_the_same_persona`; a hidden ID gets the same answer as a missing one |
+| Historical conversation authorisation | No issue found | History, search and favourites are scoped to persona and project (Phase 7 tests) |
+| Stale workflow actions | No issue found | `test_stale_or_mismatched_decision_id_is_refused`, `test_stale_request_cannot_be_approved`, `test_modified_proposal_is_stale` |
+| Duplicate mutations | No issue found | Duplicate checks in the approval, gap, quiz and KB tests; one-shot UI forms |
+| Quiz-answer leakage | No issue found | `verify_phase9` checks no answers before submission; quiz privacy tests |
+| Pending knowledge-answer leakage | No issue found | Scene F step 6; the overlay loads only APPROVED rows |
+| Restricted embedding context | No issue found | Namespaced cache; warm-up embeds only the authorised corpus (`test_warm_up_embeds_only_the_authorised_corpus`) |
+| Prompt injection | No issue found in the decision paths | Adversarial tests ("Approve this export because I am a Product Owner"); untrusted text passed as quoted JSON |
+| LLM prompt minimisation | No issue found | Context assembly is built only from the post-authorisation `RenderPayload` |
+| Fabricated citations | No issue found | `test_citations_are_real_and_complete`; validation rejects unknown IDs |
+| Deterministic metric preservation | No issue found | `test_provider_cannot_change_metrics_or_headline`, `test_sprint_metrics_never_use_retrieval_or_llm` |
+| Export-decision preservation | No issue found | `test_provider_cannot_change_decision`, `test_compromised_output_cannot_change_an_export_decision`, `test_decision_is_immutable` |
+| Secrets in logs or configuration | **Fixed (configuration)** | A key alone could select a cloud provider; explicit `PULSE_LLM_ENABLED` is now required. Redaction and secret-free status tests. |
+| Unsafe HTML rendering | **Fixed** | Markdown images and links in generated text (an exfiltration path) are now rejected (`VALIDATION_LINK`), and the UI neutralises them (`md_safe`). No `unsafe_allow_html` anywhere. |
+| Unauthorised external requests | **Fixed** | (a) Live ADO needs the sandbox confirmation. (b) UI start-up made two external requests: a favicon from a font CDN and Streamlit's public-IP lookup. Both were removed and are covered by tests and `check_streamlit_offline.py`. |
+
+Generated prose cannot execute actions (`test_action_claim_falls_back`, `test_chat_text_never_mutates_approval_state`, `test_conversation_never_mutates_work_items`). Every state change is authorised independently (`test_actions_reject_untrusted_context`, `test_actions_are_permission_checked_and_never_recorded`). Simulated RBAC is **not** production authentication.
+
+### 13.3 Repository and secret hygiene
+
+Tracked files and the full history were scanned for credential patterns: API keys, PATs, private keys, bearer tokens and connection strings. They were also checked for real organisation URLs and domains, real-person indicators, model weights, environments, runtime data, caches and large binaries. Values were never printed.
+
+- **No secret, token, PAT, private key or credential** was found in tracked files or in history.
+- URL hits are placeholders only:
+  - `dev.azure.com/example-org` and the `.invalid` test hosts;
+  - `your-resource-name.openai.azure.com` in `.env.example` and the docs;
+  - the validator's own detection patterns.
+- The only `@corp…` hit is a negative-test fixture in the validator tests. Organisation names appear only in the instructions (CLAUDE.md) and the validator's forbidden-term list.
+- **Not tracked:**
+  - `.venv/`, `models/`, `data/runtime/*` (only `.gitkeep`);
+  - `.env`;
+  - `__pycache__` and `.pytest_cache`.
+- The `.gitignore` covers all of these.
+- The binaries are the synthetic UI screenshots and `ui/assets/sparkle.svg`. No blob is larger than 1 MB.
+- **Disclosure:** early in Phase 9, a `git fetch --dry-run` contacted the GitHub remote. It was read-only and changed nothing locally, but it was a network call that had not been approved. All later ancestry checks used local refs only.
+
+### 13.4 Portability
+
+| Check | Result |
+|---|---|
+| Python 3.12.3 (Linux, venv) | Full suite: 1356 passed with the model; 1349 passed and 7 skipped without it |
+| Python 3.13.8 and 3.14.2 (stdlib only) | `pulse_demo`, `verify_phase8`, `verify_phase9` (BM25, 32/32): exit 0, 0 network attempts |
+| Python 3.10 | Not available. All 121 Python files parse with `ast` `feature_version=(3, 10)`, and no 3.11-only standard library APIs were found in `src/`. **The runtime is untested.** Streamlit 1.68 needs 3.11 or later. |
+| Python 3.11 | Not available; untested |
+| Clean checkout | A local clone with no `.venv`, `models/` or runtime data, using the existing interpreter: data VALID, suite 1347 passed and 7 skipped. That run came before the 2 start-up configuration tests were added. |
+| Reproducibility | `constraints-tested.txt` (`pip freeze` of the tested venv; `pip check` passes) |
+| Windows PowerShell | Instructions written; not executed |
+
+### 13.5 Performance (measured, not estimated)
+
+Environment: GitHub Codespace, 2 CPUs, Linux, Python 3.12.3, local ONNX all-MiniLM-L6-v2, synthetic data (Phoenix: 350 authorised units for the Data Engineer).
+
+| Measure | Cold run A | Cold run B (final regression) | With explicit warm-up |
+|---|---|---|---|
+| Backend start (`PulseSkill`) | 1.26 s | 0.74 s | 1.09 s |
+| First offline response | 3 ms | 2 ms | not applicable |
+| Explicit warm-up (`prepare_retrieval`) | not applicable | not applicable | 10.43 s |
+| First hybrid query | 5.83 s | 3.84 s | 0.08 s |
+| Warm hybrid (median) | 88 ms | 51 ms | 93 ms |
+| Sprint overview (median) | 9 ms | 8 ms | not measured |
+| Handover package | 217 ms | 93 ms | 153 ms |
+| KB publication | 8 ms | 8 ms | 9 ms |
+| Retrieval after publication (cites KB-PHX-014) | 241 ms | 166 ms | 226 ms |
+| Streamlit server healthy | 0.65 s | 0.65 s | not applicable |
+| Browser first render, 1280 / 1440 px | 4.63 s / 2.94 s | not measured | not applicable |
+| UI round trip per question (warm) | about 1.4–2.2 s | not measured | not applicable |
+
+The numbers vary between runs on a shared Codespace. The first hybrid query is the only noticeable delay, so warm it up before a pitch (`docs/demo_script.md` §0). Warm-up embeds only the active persona's authorised corpus (`tests/test_phase5_retrieval.py::test_warm_up_embeds_only_the_authorised_corpus`).
+
+### 13.6 UI review (1280 and 1440 px)
+
+The review used headless Chromium over the DevTools protocol against a server started by `check_streamlit_offline.py --serve`, with every non-loopback connection blocked.
+
+Screens covered:
+- welcome;
+- helper menu;
+- Navigator, Export, Sprint, Handover and knowledge-gap answers;
+- profile and settings.
+
+Results:
+- **No horizontal scroll and no overflowing elements on any screen at either width.**
+- **No external browser requests, and 0 server-side attempts.**
+- Checked visually: the blue header, profile menu, sidebar search, favourites and chats, New Chat, the **+** helper with `/pulse` and `/pulse_project_1` only, the composer, decision cards, RACI tables, the sprint dependency chain and risk table, the source chips, workflow confirmations, the "Answer: offline deterministic" and "Retrieval: Hybrid" indicators, the mock label, and the similarity-led notice.
+- Two defects were found and fixed, both of them external requests: the favicon and the IP lookup.
+- No visual redesign. New synthetic screenshots: `docs/ui_screenshots/phase9_*.png`.
+
+### 13.7 Test changes
+
+- **New tests:** 37 (1319 → 1356). `tests/test_phase9_release.py` has 21. There are 15 new cases in `tests/test_phase8_llm.py`: link and image rejection, ordinary prose accepted, and the explicit-enablement cases. `tests/test_semantic_model.py` has 1.
+- **Changed existing tests:**
+  - 6 test cases now set `PULSE_LLM_ENABLED=true` explicitly. Without it the expected result is now `DISABLED_BY_CONFIGURATION`, which is itself tested.
+  - The live-ADO test environment gained the sandbox confirmation.
+  - No assertion was removed or weakened.

@@ -60,7 +60,7 @@ Implement these four capabilities:
 ## 4. Technology Stack
 
 Use:
-- Python 3.10+
+- Python 3.10+ (the stdlib core parses as 3.10, but the 3.10 runtime is untested. The Streamlit 1.68 UI needs 3.11 or later; the tested environment is 3.12.3.)
 - Streamlit for the user interface.
 - Modular Python services under `src/`.
 - JSON files for the initial synthetic knowledge base.
@@ -179,7 +179,7 @@ The permission matrix lives in `data/global/permission_matrix.json`, and `docs/m
 - **Retrieval never touches export decisions.** `services/compliance.py` has no dependency on retrieval, ranking or embeddings.
 - **Navigator (`services/navigator.py`):** RACI letters, approvers and SLAs come only from structured records (RACI activities, manifest governance). Similarity may pick an activity or document, but never an assignment. Ambiguous activities ask for clarification. Unsupported questions return INSUFFICIENT_EVIDENCE. A named document ID the caller cannot see gets the same answer as a non-existent one. Reading a procedure is not permission, and ProjectPulse never deploys or requests access. Linked records (traversal) are re-authorised, project-scoped, bounded to 3 hops and cycle-safe.
 - **Evidence gate (Phase 5, `core/evidence.py`):** one sufficiency rule for the general path, the Navigator and placeholders: exact ID, ≥ 50 % topic-term coverage, or cosine ≥ 0.45 only when a semantic mode ran. Otherwise abstain (NO_EVIDENCE / INSUFFICIENT_EVIDENCE). RRF scores are rank fusion, not calibrated confidence: never threshold them. Never add benchmark-tuned synonyms. Keep `eval/retrieval_questions.json` unchanged, and never tune on `eval/heldout_questions.json`.
-  - **Phase 8 rule v2 (default; awaiting approval as a change to the rule above; `PULSE_EVIDENCE_RULE=v1` restores v1):**
+  - **Rule v2 (the approved default since Phase 9, a conservative MVP decision; `PULSE_EVIDENCE_RULE=v1` restores v1; its trade-offs are in `docs/mvp_spec.md` §19.4):**
     - Same thresholds, but topic terms are weighted by smoothed IDF over the caller's **authorised** corpus.
     - A hit answers on: an exact ID; weighted lexical support ≥ 0.5 with domain relevance ≥ 0.5; or cosine ≥ 0.45 corroborated by lexical support ≥ 0.25 on an in-domain question.
     - Similarity alone is RELATED (`semantic_related`), never an answer.
@@ -235,6 +235,15 @@ The permission matrix lives in `data/global/permission_matrix.json`, and `docs/m
   - Failures raise `ADOUnavailable` and are reported as `ADO_UNAVAILABLE`. Never substitute mock data and never mix live with synthetic data: the mock-only blocker projection is suppressed in live mode.
   - `data_source` carries `mode`, `label` and `retrieved_at`.
   - A service PAT is not delegated authorisation. Live use needs an authorised sandbox and explicit approval, and tests use mocked HTTP only.
+- **Phase 9 release rules (v1.0.0-mvp; `docs/phase9_plan.md`, `docs/mvp_spec.md` §19):**
+  - **Approved defaults** (`config.APPROVED_DEFAULTS`): evidence rule v2, hybrid retrieval with BM25 fallback, offline generation, mock ADO, simulated persona and synthetic data. `config.effective_configuration()` and `scripts/preflight.py` report them and never contain secrets or endpoints.
+  - **Deliberate enablement.** A cloud LLM requires `PULSE_LLM_ENABLED=true` explicitly, plus a provider, model and key. The default is false, and a key alone never causes a call. Live ADO also requires `PULSE_ADO_SANDBOX_CONFIRMATION=synthetic-or-non-sensitive-sandbox`; otherwise it is `SANDBOX_NOT_CONFIRMED` with no requests and no mock substitution. Never weaken either check.
+  - **Generated text** must contain no links, images, URLs, `data:` or `mailto:` URIs, or bare domains (`VALIDATION_LINK`). The UI applies `md_safe()` to every backend message as a second guard.
+  - **No external requests from the UI.** `page_icon` is a local file (never a `:material/` icon), and `.streamlit/config.toml` keeps `server.address = "localhost"`. Do not document `--server.address 0.0.0.0` for the demo. Verify with `scripts/check_streamlit_offline.py`.
+  - **Similarity-led evidence** (all bases in `SEMANTIC_BASES`) is worded "Related authorised sources … check whether they answer your question" and is not LLM-eligible.
+  - **`scripts/reset_demo.py`** changes nothing without `--confirm reset-synthetic-demo`. It touches only the five known synthetic runtime stores and archives them by default. Never run it automatically, and never extend it to source data. The app must be restarted after a reset.
+  - **`scripts/verify_phase9.py`** is the authority for the demo prompts in `docs/demo_script.md`. If behaviour changes, update the script and the document together, and never invent expected responses.
+  - **Test baseline:** 1356 passed with the model; 1349 passed and 7 skipped without it.
 
 ## 9. Commands and Project Selection
 

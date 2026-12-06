@@ -404,10 +404,10 @@ Allow-listed fields: `risks` → id, kind, title, status, impact · `releases` �
 | **3. Compliance gatekeeper** | Deterministic decision service, frozen `ComplianceDecision`, parameter extraction, role-aware projection, citations, simulated approval workflow, Streamlit developer preview, hybrid-RAG extension points | ✅ approved |
 | **4. Navigator + hybrid RAG** | SDLC, SOP, RACI, approvals, environment and escalation Q&A with citations; section-aware chunking; local semantic and hybrid retrieval; bounded authorised traversal; retrieval evaluation | ✅ approved. The deployment approval **request** workflow is deferred (§14.6). |
 | **5. Sprint Pulse** | Provider-neutral ADO client + mock adapter, deterministic metrics, role-aware views, dependency graph, blocker analysis, rule-based risk indicators, Factory Lead portfolio, preview card; retrieval follow-ups (evidence gate, cache isolation, held-out evaluation) | ✅ approved. Live ADO adapter deferred to Phase 8. |
-| **6. Handover** | 14-section onboarding package, role learning paths, KT processing, gotchas, checklist and self-service progress, readiness quiz, gap detection, expert routing, simulated expert response, human approval, restricted KB publication, retrieval refresh, preview cards; domain-coverage gate condition | ✅ (awaiting review) |
-| **7. Streamlit UI** | Enterprise chat shell: header and profile menu, sidebar history/search/favourites, workspace, composer, two-column `/pulse` helper menu, capability components, interactive workflows, footer; read-only `command_catalogue`; `can_respond` hint; regression tests and screenshots (§17) | ✅ (awaiting review) |
-| **8. Optional integrations** | LLM provider adapters, live ADO client (off by default) | |
-| **9. Hardening** | End-to-end demo script, docs, fresh-clone check, Python 3.10 check | |
+| **6. Handover** | 14-section onboarding package, role learning paths, KT processing, gotchas, checklist and self-service progress, readiness quiz, gap detection, expert routing, simulated expert response, human approval, restricted KB publication, retrieval refresh, preview cards; domain-coverage gate condition | ✅ approved |
+| **7. Streamlit UI** | Enterprise chat shell: header and profile menu, sidebar history/search/favourites, workspace, composer, two-column `/pulse` helper menu, capability components, interactive workflows, footer; read-only `command_catalogue`; `can_respond` hint; regression tests and screenshots (§17) | ✅ approved |
+| **8. Optional integrations** | Evidence rule v2, grounded LLM wording adapters, read-only live ADO client (off by default; fakes and mocked HTTP only) (§18) | ✅ approved |
+| **9. Hardening** | Approved defaults, deliberate enablement, security fixes, preflight and reset, verified demo script, fresh-clone check, Python 3.10 parse check (runtime untested), release docs (§19) | ✅ release candidate v1.0.0-mvp (awaiting final approval) |
 
 ## 11. Phase 2 core (implemented)
 
@@ -1161,3 +1161,69 @@ The architecture guard also gained a check that the transport is the only networ
 - Live tests against any real provider or organisation (none were approved).
 - Production multi-user persistence.
 - Re-confirmation of the Gemini request-body field names against a live call: the reference pages fetched did not show them.
+
+## 19. Phase 9: release readiness (v1.0.0-mvp release candidate)
+
+The plan and outcome are in [`phase9_plan.md`](phase9_plan.md). Phase 9 adds no capabilities, and the permission matrix stays at v1.1.
+
+### 19.1 Approved defaults
+
+| Setting | Default | Variable | Alternative |
+|---|---|---|---|
+| Evidence rule | **v2** | `PULSE_EVIDENCE_RULE` | `v1` (configurable; an unknown value falls back to v2) |
+| Retrieval | **hybrid** | `PULSE_RETRIEVAL_MODE` | `bm25`, `semantic`. Without the local model it falls back to BM25, with a reason. |
+| Answer generation | **offline deterministic** | `PULSE_LLM_PROVIDER`, `PULSE_LLM_ENABLED` (default false) | Grounded wording only with deliberate enablement |
+| Sprint data | **mock ADO** | `PULSE_ADO_MODE` | `live`, only with the full configuration and `PULSE_ADO_SANDBOX_CONFIRMATION` |
+| Identity | simulated persona | none | none (no real authentication) |
+| Data | synthetic | none | none |
+
+`config.APPROVED_DEFAULTS` holds these values. `config.effective_configuration()` reports the effective values without secrets or endpoints, and `scripts/preflight.py` prints them.
+
+### 19.2 Deliberate enablement of external integrations
+
+- **LLM.** A cloud provider is used only when `PULSE_LLM_ENABLED` is `1`, `true`, `yes` or `on` **and** a provider, model and key are set. Otherwise the status is offline with the reason `DISABLED_BY_CONFIGURATION`. A key in the environment on its own causes no network call (`tests/test_phase9_release.py`).
+- **Live ADO.** In addition to the Phase 8 configuration, `PULSE_ADO_SANDBOX_CONFIRMATION=synthetic-or-non-sensitive-sandbox` must be set exactly. Otherwise the client is unavailable with `SANDBOX_NOT_CONFIRMED`, makes no request and substitutes no mock data. The confirmation is an operator statement. It is not technical proof that the organisation is a sandbox.
+
+### 19.3 Security fixes
+
+- **Links in generated text.** Validation rejects Markdown links and images, URLs, `data:` and `mailto:` URIs, and bare domains (`VALIDATION_LINK`), then falls back to offline. As a second guard, the UI `md_safe()` neutralises image and link syntax in every backend message. This closes an image-fetch exfiltration path if a provider were enabled.
+- **No external requests at UI start-up.** The page icon is a local SVG; a `:material/` icon made the browser fetch a favicon from a font CDN. `.streamlit/config.toml` sets `server.address = "localhost"`, because a headless server otherwise looks up its public IP. `scripts/check_streamlit_offline.py` verifies that the app starts with every non-loopback connection blocked and records zero attempts.
+- **Honest wording for similarity-led evidence.** When every accepted basis is semantic, the headline reads "Related authorised sources … matched mainly by meaning, so check whether they answer your question". It is not LLM-eligible. The status and gate are unchanged.
+
+### 19.4 Evidence rule v2: accepted as a conservative MVP decision
+
+The v2 rule (§18.2) is the approved default. It was accepted knowing these trade-offs, all measured in [`phase8_evaluation.md`](phase8_evaluation.md):
+
+- **Better correct abstention.**
+  - Probe set, hybrid: appropriate abstention 0.57 → 1.00.
+  - Phase 8 set, hybrid: 0.77 → 0.92, with outcome accuracy 0.82 → 0.89.
+- **More false abstention on paraphrases.**
+  - Probe set, hybrid: 0.17 → 0.50.
+  - Original set: 0.02 → 0.05.
+  - Held-out set: 0.00 → 0.06.
+  - An abstention leads to the clarification, possible-gap or knowledge-gap path, never to a wrong answer. It is still a real loss of recall.
+- **Keyword-only (BM25) mode on the Phase 8 set abstains on 40 % of answerable questions.** Most of those paraphrases need the semantic route, so hybrid is the default and BM25 is the fallback.
+- **PHX-10 and PHX-12 are vocabulary gaps.** The relevant SOP is not in the top 5 in any mode. No synonyms were added, because that would tune to the evaluation set.
+- **P-ORN-04 is still a false abstention** ("switched over without downtime", a blue/green paraphrase).
+- **Ranking is not answer support.** Hit@5, MRR and P@5 measure whether the relevant record is ranked; the gate decides whether a hit *answers*. RRF scores are rank fusion and are never thresholded. MiniLM similarity does not separate "related" from "answers", which is why v2 requires lexical corroboration.
+- **Zero observed leaks** across every mode, rule and dataset **does not prove production security.** It shows that the tested paths filter by authorisation before ranking. Production needs penetration testing and red-teaming on the integrated system.
+
+All four evaluation datasets and their expected answers are unchanged, and nothing was tuned in Phase 9. When evidence is insufficient, the user sees one of three outcomes, all verified in the demo scenes:
+
+- CLARIFICATION_REQUIRED, for example "Can I send PII from EU to IN?" asks for the tier;
+- POSSIBLE_GAP, which shows related sources labelled as not an answer and offers a knowledge-gap request;
+- KNOWLEDGE_GAP or NO_EVIDENCE, which says nothing answers the question and offers a knowledge-gap request.
+
+### 19.5 Release utilities
+
+| Script | Purpose | Changes state? |
+|---|---|---|
+| `scripts/preflight.py [--json]` | Readiness: Python, packages, Streamlit version, data validity, model, configured and effective retrieval, provider, ADO mode, evidence rule, runtime store, offline mode. Never prints secrets. | No |
+| `scripts/reset_demo.py [--confirm reset-synthetic-demo] [--no-backup]` | Archives (default) or deletes the five synthetic runtime stores. Refuses anything that is not a recognisable synthetic store and any source directory. Never runs automatically. | Only with the confirmation phrase |
+| `scripts/verify_phase9.py [--measure cold\|warmup] [--json]` | All demo scenes in hybrid and BM25, with the network blocked and a temporary runtime. Checks that `data/runtime` is unchanged. | No (temporary runtime) |
+| `scripts/check_streamlit_offline.py [--serve PORT]` | Starts the UI with non-loopback connections blocked and recorded | No (temporary runtime) |
+| `constraints-tested.txt` | Exact versions of the tested Python 3.12.3 environment (`pip install -r requirements-dev.txt -c constraints-tested.txt`) | Not applicable |
+
+### 19.6 Version
+
+The release candidate is **v1.0.0-mvp**: `projectpulse.__version__ = "1.0.0-mvp"`, and the package version is `1.0.0+mvp` (PEP 440). No git tag has been created.
