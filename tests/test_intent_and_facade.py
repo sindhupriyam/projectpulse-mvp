@@ -233,9 +233,14 @@ def test_provider_cannot_change_status_data_or_citations(repo, tmp_path):
 def test_provider_config():
     assert isinstance(build_provider({}), OfflineTemplateProvider)
     assert isinstance(build_provider({"PULSE_LLM_PROVIDER": " Offline "}), OfflineTemplateProvider)
-    for bad in ("anthropic", "openai", "azure", "gemini", "http://evil"):
+    for bad in ("anthropic", "azure", "http://evil"):
         with pytest.raises(ValueError):
             build_provider({"PULSE_LLM_PROVIDER": bad})
+    # Phase 8: the supported cloud providers build an optional synthesiser. Without a key it is reported as
+    # unavailable (no start-up failure, no network call) and every answer stays offline.
+    for name in ("openai", "gemini", "azure_openai"):
+        p = build_provider({"PULSE_LLM_PROVIDER": name})
+        assert p.status()["available"] is False and p.status()["unavailable_reason"] == "MISSING_CREDENTIALS"
 
 
 def test_offline_provider_is_deterministic(skill):

@@ -34,10 +34,14 @@ Chat stays read-only; every state change is an explicit typed action.
 
 from __future__ import annotations
 
+import dataclasses
+
 import re
 from dataclasses import dataclass
 
 from projectpulse.config import build_provider, retrieval_mode
+from projectpulse.llm.synthesis import generation_scope, offline_status
+from projectpulse.llm.synthesis import summarise as summarise_generation
 from projectpulse.core.access_control import AccessControlService, public_denial_message
 from projectpulse.core.aggregates import ProjectionService
 from projectpulse.core.commands import CommandKind, CommandRouter
@@ -184,7 +188,12 @@ class PulseSkill(HandoverFacadeMixin):
         self._sprints = SprintPulseService(self._repo, self._access, self._retrieval, self._ado, clock=clock)
         self._commands = CommandRouter(self._repo)
         self._intents = IntentRouter()
-        self._provider = provider or build_provider()
+        # Offline by default; an optional grounded synthesiser when PULSE_LLM_PROVIDER names a cloud provider.
+        # Known synthetic employee names let output validation reject invented approvers.
+        names = tuple(e.display_name for e in self._repo.employees.values())
+        self._provider = provider or build_provider(known_names=names)
+        if hasattr(self._provider, "known_names") and not self._provider.known_names:
+            self._provider.known_names = names
         self._compliance = ComplianceService(self._repo, self._access, clock=clock)
         store = ApprovalStore(approvals_path or (runtime_root() / "export_approvals.json"))
         self._approvals = ApprovalService(self._repo, self._access, self._compliance, store, clock=clock)
@@ -219,6 +228,20 @@ class PulseSkill(HandoverFacadeMixin):
     @property
     def provider_name(self) -> str:
         return getattr(self._provider, "name", "unknown")
+
+    def provider_status(self) -> dict:
+        """Display-safe provider status for the UI (never a key or an endpoint)."""
+        status = getattr(self._provider, "status", None)
+        return status() if callable(status) else offline_status()
+
+    def _with_generation(self, fn, *args, **kwargs) -> PulseResponse:
+        """Run one request and attach how its prose was produced (``PulseResponse.generation``)."""
+        with generation_scope() as records:
+            resp = fn(*args, **kwargs)
+        # Only when prose was rendered (denials and errors have none). Never written into ``data``.
+        if records and isinstance(resp, PulseResponse):
+            resp = dataclasses.replace(resp, generation=summarise_generation(records, self.provider_status()))
+        return resp
 
     def retrieval_status(self) -> dict:
         """What retrieval can actually do here (for the UI indicator). Reveals no content."""
@@ -293,6 +316,9 @@ class PulseSkill(HandoverFacadeMixin):
     # ------------------------------------------------------------------ #
 
     def handle(self, request: PulseRequest, context: RequestContext) -> PulseResponse:
+        return self._with_generation(self._handle, request, context)
+
+    def _handle(self, request: PulseRequest, context: RequestContext) -> PulseResponse:
         rid = context.request_id if isinstance(getattr(context, "request_id", None), str) else ""
         # 1. context
         if not (_valid_id(getattr(context, "session_id", None)) and _valid_id(rid)):
@@ -434,7 +460,8 @@ class PulseSkill(HandoverFacadeMixin):
         payload = RenderPayload("navigator", name, capability=_CAP_BY_INTENT[Intent.NAVIGATOR].title, question=text,
                                 evidence=tuple(Evidence(h.citation.title, h.citation.record_id, h.snippet)
                                                for h in ans.evidence),
-                                facts=_navigator_facts(ans))
+                                facts=_navigator_facts(ans),
+                                llm_eligible=ans.answer_type not in self._NAV_STATUS)
         retrieval = ans.retrieval or {"mode_requested": None, "mode_used": "structured_lookup", "fallback": False,
                                       "fallback_reason": None}
         if "fallback" not in retrieval:
@@ -526,6 +553,8 @@ class PulseSkill(HandoverFacadeMixin):
                          if h.collection == "policies")
         # 5. backend-built headline; the provider adds explanation only
         facts = {"rationale": view["rationale"]} if view.get("rationale") else {}
+        # The decision is passed as a fact so output validation can reject any contradicting wording.
+        facts["decision_status"] = view["status"]
         prose = self._provider.render(RenderPayload("export_decision", self._repo.manifest(pid).name,
                                                     capability="Export Control & Data Exchange Gatekeeper",
                                                     evidence=evidence, facts=facts))
@@ -743,7 +772,9 @@ class PulseSkill(HandoverFacadeMixin):
                                        "retrieval": _retrieval_info(result)},
                                  error_code="INSUFFICIENT_EVIDENCE")
         kept = _gated(result, text)
-        payload = RenderPayload("evidence", name, question=text, evidence=_evidence(kept))
+        # Similarity-led evidence (v1 "semantic", v2 "semantic_corroborated") is shown but never phrased by an LLM.
+        payload = RenderPayload("evidence", name, question=text, evidence=_evidence(kept),
+                                llm_eligible=not set(gate.bases) <= SEMANTIC_BASES)
         kind = SCORE_KIND.get(result.mode_used, "custom")
         return PulseResponse(ResponseStatus.SUCCESS, intent, self._provider.render(payload), rid, pid,
                              data={"evidence_count": len(kept.hits),

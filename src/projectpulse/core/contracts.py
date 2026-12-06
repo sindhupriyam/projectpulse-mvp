@@ -82,6 +82,10 @@ class PulseResponse:
     follow_ups: tuple[str, ...] = ()
     clarification: Clarification | None = None
     error_code: str | None = None
+    #: Phase 8: how the prose in ``message`` was produced (mode OFFLINE | LLM_GROUNDED | OFFLINE_FALLBACK,
+    #: provider_used, model, fallback_reason). Kept out of ``data`` on purpose: ``data`` holds the backend's
+    #: deterministic facts and never depends on the text provider. None when no prose was rendered.
+    generation: dict[str, Any] | None = None
 
     def to_dict(self) -> dict[str, Any]:
         """JSON-friendly representation (enums as values)."""

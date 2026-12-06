@@ -7,25 +7,27 @@ from typing import Mapping
 
 from projectpulse.llm.base import TextProvider
 from projectpulse.llm.offline import OfflineTemplateProvider
-
-SUPPORTED_PROVIDERS = ("offline",)
+from projectpulse.llm.settings import SUPPORTED_PROVIDERS, load_settings  # noqa: F401 (re-export)
 RETRIEVAL_MODES = ("bm25", "semantic", "hybrid")
 #: Chosen from the Phase 4 evaluation (docs/mvp_spec.md §14): hybrid had the best
 #: Hit@5, Recall@5 and MRR. Without the optional model it falls back to BM25.
 DEFAULT_RETRIEVAL_MODE = "hybrid"
 
 
-def build_provider(env: Mapping[str, str] | None = None) -> TextProvider:
-    """``PULSE_LLM_PROVIDER``: unset or "offline" gives the deterministic provider.
+def build_provider(env: Mapping[str, str] | None = None, *, transport=None, known_names=()) -> TextProvider:
+    """``PULSE_LLM_PROVIDER``: unset or "offline" gives the deterministic provider (the default).
 
-    Any other value is rejected (fail closed) instead of silently calling a
-    network service. Live adapters are not part of Phase 2.
+    gemini | openai | azure_openai give a ``GroundedSynthesizer``: offline text first, optional validated
+    generated wording, offline fallback. A missing key or model never stops start-up; it is reported as
+    unavailable and every answer falls back to offline. An unknown provider name is rejected (fail closed)
+    instead of silently calling a network service. See ``llm/settings.py`` for every variable.
     """
-    env = os.environ if env is None else env
-    name = (env.get("PULSE_LLM_PROVIDER") or "offline").strip().lower()
-    if name == "offline":
+    settings = load_settings(os.environ if env is None else env)
+    if settings.provider == "offline":
         return OfflineTemplateProvider()
-    raise ValueError(f"Unsupported PULSE_LLM_PROVIDER {name!r}; supported: {', '.join(SUPPORTED_PROVIDERS)}")
+    from projectpulse.llm.providers import build_adapter
+    from projectpulse.llm.synthesis import GroundedSynthesizer
+    return GroundedSynthesizer(settings, build_adapter(settings, transport), known_names=known_names)
 
 
 def retrieval_mode(env: Mapping[str, str] | None = None) -> str:

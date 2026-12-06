@@ -268,7 +268,7 @@ class HandoverFacadeMixin:
         if isinstance(ctx, PulseResponse):
             return ctx
         identity, pid = ctx
-        return self._handover(identity, pid, "onboarding package", context.request_id, mode)
+        return self._with_generation(self._handover, identity, pid, "onboarding package", context.request_id, mode)
 
     def onboarding_progress(self, context: RequestContext, scope: str = "own") -> PulseResponse:
         ctx = self._hctx(context)

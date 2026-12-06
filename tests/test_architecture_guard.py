@@ -32,8 +32,22 @@ def test_domain_and_data_layers_do_not_import_streamlit():
         assert "streamlit" not in path.read_text(), path
 
 
+NETWORK = re.compile(r"^\s*import (requests|urllib|http|socket)|^\s*from (requests|urllib|http)", re.M)
+#: Phase 8: the ONLY module that may open a network connection (stdlib urllib, https only). Provider and live
+#: ADO adapters receive it as an injected transport; tests always inject a fake.
+NETWORK_ALLOWED = {ROOT / "src/projectpulse/llm/transport.py"}
+
+
 def test_no_network_libraries_in_data_layer():
-    """Data layer plus core services, LLM interface, config and facade (widened in Phase 2)."""
+    """Data layer plus core services, LLM interface, config and facade (widened in Phase 2).
+    Phase 8: only the injected transport module may import a network library."""
     for path in _core_files():
-        text = path.read_text()
-        assert not re.search(r"^\s*import (requests|urllib|http|socket)|^\s*from (requests|urllib|http)", text, re.M), path
+        if path in NETWORK_ALLOWED:
+            continue
+        assert not NETWORK.search(path.read_text()), path
+
+
+def test_transport_is_the_only_network_module():
+    src = ROOT / "src/projectpulse"
+    users = {p for p in src.rglob("*.py") if NETWORK.search(p.read_text())}
+    assert users == NETWORK_ALLOWED, users

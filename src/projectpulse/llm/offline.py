@@ -2,13 +2,17 @@
 
 from __future__ import annotations
 
-from projectpulse.llm.base import RenderPayload
+from projectpulse.llm.base import RenderPayload, record_generation
 
 
 class OfflineTemplateProvider:
     name = "offline"
 
     def render(self, payload: RenderPayload) -> str:
+        record_generation({"mode": "OFFLINE", "kind": payload.kind, "fallback_reason": None})
+        return self._render(payload)
+
+    def _render(self, payload: RenderPayload) -> str:
         proj = payload.project_name or "the selected project"
         if payload.kind == "evidence":
             lines = [f"Authorised sources from {proj} that match your question:"]
