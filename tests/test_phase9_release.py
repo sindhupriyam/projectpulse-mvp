@@ -230,3 +230,23 @@ def test_similarity_led_evidence_headline_is_honest():
     plain = p.render(RenderPayload("evidence", "Project Phoenix", evidence=ev))
     assert related.startswith("Related authorised sources") and "check whether they answer" in related
     assert plain.startswith("Authorised sources from Project Phoenix that match your question")
+
+
+def test_streamlit_start_up_makes_no_external_requests_by_configuration():
+    """Phase 9: the page icon is a local file (a ``:material/...:`` icon makes the browser fetch a favicon from a
+    font CDN) and the server binds to localhost (otherwise Streamlit looks up the public IP on start-up)."""
+    import re
+    import tomllib
+    app = (ROOT / "app.py").read_text()
+    icon = re.search(r"page_icon\s*=\s*([^,]+),", app).group(1)
+    assert ":material/" not in icon and "sparkle.svg" in icon and "http" not in icon
+    assert (ROOT / "ui" / "assets" / "sparkle.svg").is_file()
+    cfg = tomllib.loads((ROOT / ".streamlit" / "config.toml").read_text())
+    assert cfg["server"]["address"] == "localhost"
+    assert cfg.get("browser", {}).get("gatherUsageStats") is False
+
+
+def test_offline_start_up_check_blocks_and_records_external_connections():
+    src = (ROOT / "scripts" / "check_streamlit_offline.py").read_text()
+    assert "socket.socket.connect = _guarded" in src and "PULSE_RUNTIME_DIR" in src
+    assert "return 0 if healthy and not attempts else 1" in src

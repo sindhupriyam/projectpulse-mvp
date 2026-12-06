@@ -1,0 +1,56 @@
+# Exact package versions of the environment ProjectPulse v1.0.0-mvp was verified in (Phase 9):
+# Python 3.12.3, Linux x86_64 (GitHub Codespaces), pip freeze of requirements-dev.txt + requirements-semantic.txt.
+# OPTIONAL. Use it to reproduce the tested set, for example:
+#   pip install -r requirements-dev.txt -c constraints-tested.txt
+#   pip install -r requirements-semantic.txt -c constraints-tested.txt     # only if you want hybrid retrieval
+# Other platforms and Python versions may need different wheels: if a pin fails to install there, drop -c.
+altair==6.3.0
+anyio==4.16.0
+attrs==26.1.0
+certifi==2026.11.20
+charset-normalizer==3.5.3
+click==8.5.1
+filelock==4.3.3
+flatbuffers==25.12.19
+fsspec==2026.9.0
+h11==0.16.0
+hf-xet==1.8.0
+httpcore2==2.18.0
+httpx2==2.18.0
+huggingface_hub==2.6.0
+idna==3.21
+iniconfig==2.3.1
+itsdangerous==2.2.0
+Jinja2==3.1.6
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+MarkupSafe==3.0.4
+narwhals==2.30.0
+numpy==2.5.5
+onnxruntime==1.32.0
+packaging==26.4
+pandas==3.1.2
+pillow==13.0.0
+pluggy==1.7.0
+protobuf==7.36.2
+pyarrow==26.0.1
+pydeck==0.9.3
+Pygments==2.21.0
+pytest==9.2.0
+python-dateutil==4.0.0
+python-multipart==0.0.34
+PyYAML==6.0.4
+referencing==0.37.0
+requests==2.34.2
+rpds-py==2026.9.1
+starlette==1.10.0
+streamlit==1.68.0
+tokenizers==0.23.3
+tqdm==4.70.1
+truststore==0.10.5
+typing_extensions==4.16.0
+tzdata==2026.6
+urllib3==2.8.0
+uvicorn==0.55.0
+watchdog==7.1.1
+websockets==17.4

@@ -5,6 +5,11 @@ gatherUsageStats = false
 
 [server]
 headless = true
+# Phase 9: bind to this machine only. Without a specific address, a headless Streamlit server looks up its
+# public IP (checkip.amazonaws.com) at start-up to print an "External URL": an outbound call the offline demo
+# must not make. localhost also keeps the demo off other network interfaces. GitHub Codespaces still forwards
+# the port. To serve on a network deliberately, override with --server.address (not recommended for the demo).
+address = "localhost"
 
 # Phase 7 design tokens (docs/ui_design_spec.md §4); ui/theme.py adds the scoped layout CSS.
 [theme]

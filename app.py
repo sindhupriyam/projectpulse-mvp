@@ -42,8 +42,10 @@ from ui.commands import EXAMPLES  # noqa: E402,F401  (stable example order, re-e
 from ui.conversations import ConversationStore  # noqa: E402
 from ui.shell import render_bottom, render_chrome, render_profile, render_sidebar, render_workspace  # noqa: E402
 
-st.set_page_config(page_title="ProjectPulse Assist", page_icon=":material/monitor_heart:", layout="wide",
-                   initial_sidebar_state="expanded")
+# Phase 9: the favicon is a LOCAL file. A ":material/...:" page icon makes Streamlit point the favicon at
+# fonts.gstatic.com, i.e. an external request on every page load.
+st.set_page_config(page_title="ProjectPulse Assist", page_icon=str(ROOT / "ui" / "assets" / "sparkle.svg"),
+                   layout="wide", initial_sidebar_state="expanded")
 
 
 @st.cache_resource
