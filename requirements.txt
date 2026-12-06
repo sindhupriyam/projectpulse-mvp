@@ -1,4 +1,7 @@
 # ProjectPulse runtime dependencies (kept deliberately minimal).
-# Ranges rather than exact pins so the app stays installable on Python 3.10+:
-# pip resolves an older compatible Streamlit on 3.10 (Streamlit 1.68 needs >=3.11).
-streamlit>=1.40,<2
+# Streamlit is pinned to the version the Phase 7 UI was built and tested against: its scoped CSS
+# targets Streamlit data-testid attributes and st-key-* classes, which can change between releases.
+# Streamlit 1.68 needs Python >= 3.11; on Python 3.10 pip resolves an older compatible release,
+# on which the Phase 7 UI is untested (the Python 3.10 check is a Phase 9 task).
+streamlit==1.68.0; python_version >= "3.11"
+streamlit>=1.40,<1.69; python_version < "3.11"

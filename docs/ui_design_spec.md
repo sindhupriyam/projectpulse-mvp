@@ -1,6 +1,6 @@
 # ProjectPulse Assist: Phase 7 UI design specification
 
-Status: **v1.1, implemented and verified in Phase 7** · Authoritative design reference: the textual Phase 7 specification (no screenshots were supplied or requested) · Synthetic demo only.
+Status: **v1.2, implemented, verified and acceptance-audited in Phase 7** · Design reference: the Phase 7 design override and the consolidated acceptance requirements (no screenshots were supplied or requested) · Synthetic demo only.
 
 ProjectPulse is a modular skill for a host enterprise assistant. The prototype UI therefore shows a **familiar corporate-assistant shell**: a blue header, a light-grey history sidebar, a white conversation workspace and a bottom composer with a two-column helper command menu. The skill's four capabilities render as compact components inside assistant messages. The design is original: no third-party logos, no proprietary branding, and no claim of integration with any real assistant product.
 
@@ -293,3 +293,15 @@ Known limitations (accepted):
 - Commands are activated rather than inserted into the composer.
 - Copy goes through a code box.
 - Chats are kept in memory only and are lost on page reload.
+
+## 11. Acceptance audit (v1.2)
+
+The consolidated Phase 7 acceptance requirements were audited against the implementation; the matrix is in `docs/handoff.md` (Session 9). Refinements made:
+
+- **Project commands in a used chat** (`/pulse_project_n …` typed or sent from a helper example) now open a new chat in that project, so a thread never mixes projects (`ConversationStore.ask`). In an empty chat the command switches in place; a denied command changes nothing.
+- **One-shot forms.** The quiz, export request and knowledge-gap forms are recorded per conversation once their explicit action succeeds (`Conversation.submitted_forms`) and are not offered again on rerun. A quiz retake issues a new quiz form. The backend's own duplicate checks remain.
+- **Actual retrieval mode** of the last answer is shown in the context strip ("last answer: …") next to the preference; each answer's caption still states the mode used and any fallback reason.
+- **Missing estimates** are stated in the Sprint Pulse card ("Estimates complete" or "Missing estimates … not counted as zero").
+- **Streamlit pinned** to the tested 1.68.0 on Python ≥ 3.11 (`requirements.txt`), because the scoped CSS depends on Streamlit's `data-testid` attributes and `st-key-*` classes.
+
+Screenshots were regenerated after these changes at both widths.

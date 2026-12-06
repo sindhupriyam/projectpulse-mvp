@@ -199,9 +199,10 @@ The permission matrix lives in `data/global/permission_matrix.json`, and `docs/m
 - **Phase 6 modules:** `services/handover.py` (14-section package, role learning paths), `services/kt_analysis.py`, `services/onboarding.py`, `services/readiness.py`, `services/knowledge_gaps.py`, `services/knowledge_base.py`, `data/overlay.py` and `handover_facade.py` (a `PulseSkill` mixin of typed actions).
 - **Phase 7 UI (`app.py`, `ui/`; design in `docs/ui_design_spec.md`):**
   - Presentation only. It never imports `projectpulse.data`, never decides or filters, and talks to the backend only through `PulseSession`.
-  - Each conversation owns one `PulseSession` (`ui/conversations.ConversationStore`). History, search and favourites cover only the current persona and active project, and other personas' chats are never listed, searched or opened. A thread never mixes projects: switching project in a non-empty chat opens a new one.
+  - Each conversation owns one `PulseSession` (`ui/conversations.ConversationStore`). History, search and favourites cover only the current persona and active project, and other personas' chats are never listed, searched or opened. A thread never mixes projects: switching project in a non-empty chat, by the profile menu or a typed or helper project command, opens a new one.
   - The helper menu lists only `PulseSkill.command_catalogue(context)`: read-only, records no turn, and returns the same membership- and role-filtered data as `/pulse`. Never add aliases or fake host commands.
-  - Retry re-sends question text only; forms and actions are never replayed.
+  - Retry re-sends question text only; forms and actions are never replayed. One-shot forms (quiz, export request, knowledge gap) are not offered again once their action succeeded (`Conversation.submitted_forms`); the backend's duplicate checks stay authoritative.
+  - Streamlit is pinned to the tested version (1.68.0 on Python ≥ 3.11) in `requirements.txt`; re-verify the scoped CSS before changing it.
   - Show only working controls. Approve and reject need `can_decide`/`can_review`, and releasing an expert response needs the per-request `can_respond` hint; the backend still enforces all three.
   - Sources open through `open_citation` (re-authorised).
   - `st.html` receives only the static `css()` and `header_html()`. User text is Markdown-escaped (`md_escape`). Never use `unsafe_allow_html`.

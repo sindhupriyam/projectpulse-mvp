@@ -23,14 +23,25 @@ def set_notice(conv, resp) -> None:
 # --------------------------------------------------------------------------- #
 
 
+def _once(conv, key: str, resp) -> None:
+    """Remember a one-shot form whose explicit action succeeded, so a rerun never offers it again."""
+    if resp.status is ResponseStatus.SUCCESS:
+        conv.submitted_forms.add(key)
+
+
 def render_request_action(conv, action: dict, key: str) -> None:
+    if f"req-{key}" in conv.submitted_forms:
+        st.caption("Simulated approval request submitted. Its state is under Workflow items.")
+        return
     with st.form(f"req-{key}", border=True):
         st.markdown("**Request approval** · explicit simulated action")
         st.caption("Checking is not approving: this only records a simulated request for the designated approver. "
                    "Nothing is transferred and no one is notified.")
         ack = st.checkbox("I confirm the required controls above will be applied (they cannot be waived).")
         if st.form_submit_button("Submit simulated approval request", type="primary"):
-            set_notice(conv, conv.session.submit_export_approval(action["decision_id"], action["parameters"], ack))
+            resp = conv.session.submit_export_approval(action["decision_id"], action["parameters"], ack)
+            _once(conv, f"req-{key}", resp)
+            set_notice(conv, resp)
             st.rerun()
 
 
@@ -104,6 +115,10 @@ def render_quiz(conv, quiz: dict, key: str, latest: bool) -> None:
     st.caption(quiz["notice"])
     if not latest:
         return
+    if key in conv.submitted_forms:
+        # One submission per issued quiz: a rerun or a second click never records another attempt.
+        st.caption("Answers submitted. Ask for the readiness quiz again to retake it.")
+        return
     with st.form(f"quiz-{key}", border=True):
         answers = {}
         for n, q in enumerate(quiz["questions"], 1):
@@ -113,6 +128,8 @@ def render_quiz(conv, quiz: dict, key: str, latest: bool) -> None:
         ok = st.checkbox("I confirm I want to submit these answers")
         if st.form_submit_button("Submit answers", type="primary"):
             resp = conv.session.submit_quiz(quiz["quiz_id"], answers, confirm=ok)
+            if (resp.data or {}).get("quiz_result"):          # an attempt was recorded
+                conv.submitted_forms.add(key)
             set_notice(conv, resp)
             conv.quiz_feedback = (resp.data.get("quiz_result"), [c.record_id for c in resp.citations])
             st.rerun()
@@ -143,13 +160,17 @@ def render_quiz_results(qr: dict) -> None:
 def render_gap_action(conv, gap: dict, key: str) -> None:
     st.info(gap["note"])
     action = gap.get("suggested_action")
-    if gap["category"] in ("KNOWLEDGE_GAP", "POSSIBLE_GAP") and action:
+    if f"gap-{key}" in conv.submitted_forms:
+        st.caption("Knowledge-gap request submitted. Its state is under Workflow items.")
+    elif gap["category"] in ("KNOWLEDGE_GAP", "POSSIBLE_GAP") and action:
         with st.form(f"gap-{key}", border=True):
             st.markdown("**Submit a knowledge-gap request** · explicit simulated action")
             st.caption("Nothing is sent automatically. No Teams message, e-mail or notification is sent.")
             ok = st.checkbox("I confirm I want to submit this question")
             if st.form_submit_button("Submit knowledge-gap request", type="primary"):
-                set_notice(conv, conv.session.submit_knowledge_gap(action["question"], confirm=ok))
+                resp = conv.session.submit_knowledge_gap(action["question"], confirm=ok)
+                _once(conv, f"gap-{key}", resp)
+                set_notice(conv, resp)
                 st.rerun()
 
 

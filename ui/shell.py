@@ -18,8 +18,9 @@ import streamlit as st
 from projectpulse import __version__
 from projectpulse.core.contracts import Intent, ResponseStatus
 from ui import commands as cmdmod
-from ui.components import (MODE_SHORT, FALLBACK_REASON, md_escape, render_decision_card, render_handover,
-                           render_navigator, render_portfolio, render_retrieval_caption, render_sprint)
+from ui.components import (FALLBACK_REASON, MODE_LABEL, MODE_SHORT, md_escape, render_decision_card,
+                           render_handover, render_navigator, render_portfolio, render_retrieval_caption,
+                           render_sprint)
 from ui.theme import css, header_html
 from ui.workflows import (render_gap_action, render_onboarding, render_quiz, render_quiz_feedback,
                           render_quiz_results, render_request_action, render_workflow_items)
@@ -181,9 +182,14 @@ def render_context(skill, store, catalogue: dict) -> None:
     entry = _project_entry(catalogue, store.project_id)
     persona = catalogue.get("persona") or {}
     project = entry["name"] if entry else "No active project"
+    # The mode the last answer ACTUALLY used (after any fallback), not only the preference.
+    last = next((t.response.data.get("retrieval") for t in reversed(store.current.turns())
+                 if isinstance(t.response.data, dict) and t.response.data.get("retrieval")), None)
+    used = f" · last answer: {MODE_SHORT.get(last.get('mode_used'), MODE_LABEL.get(last.get('mode_used'), '-'))}" \
+        if last and last.get("mode_used") else ""
     with st.container(key="context"):
         st.markdown(f":blue[:material/folder_open:] **{md_escape(project)}** · {persona.get('role', '')} · "
-                    f"Retrieval: {retrieval_label(skill)} · :gray-badge[SYNTHETIC DEMO: fictional data]")
+                    f"Retrieval: {retrieval_label(skill)}{used} · :gray-badge[SYNTHETIC DEMO: fictional data]")
 
 
 def render_welcome(store, catalogue: dict) -> None:

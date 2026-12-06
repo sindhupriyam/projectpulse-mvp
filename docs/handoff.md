@@ -5,11 +5,99 @@
 | | |
 |---|---|
 | Date | 2026-12-06 |
-| Branch | `feat/phase-7-enterprise-ui`, based on the Phase 6 commit `bd551b0` (`feat/phase-6-handover-knowledge-loop`). The Phase 7 commit is **local only, not pushed, not merged, no PR**. |
-| Phase | **7: ProjectPulse Assist enterprise UI: complete, awaiting review.** Phase 6 is also still awaiting review. |
-| Tests | **1179 passed** with the local model installed (1136 + 43 new). With no model: **1173 passed, 6 skipped** (all in `test_semantic_model.py`). |
-| Data validator | VALID, 0 issues; generator in sync |
+| Branch | `feat/phase-7-enterprise-ui`: Phase 7 commit `c704619` plus a local **Phase 7 acceptance refinement** commit on top. Local only: not pushed, not merged, no PR. |
+| Phase | **7: provisionally approved; acceptance audit complete, awaiting final approval.** Phase 6 approved at `bd551b0`. Phase 8 not started. |
+| Tests | **1192 passed** with the local model installed (1179 baseline + 13 acceptance tests). With no model: **1186 passed, 6 skipped** (all in `test_semantic_model.py`). |
+| Data validator | VALID, 0 issues; generator in sync (62 files) |
 | Permission matrix | **v1.1** (unchanged in Phase 7) |
+| Streamlit | pinned to the tested **1.68.0** on Python ≥ 3.11 |
+
+---
+
+## Session 9: Phase 7 acceptance audit
+
+The user provisionally approved Phase 7 (`c704619`), approved Phase 6 (`bd551b0`), supplied consolidated acceptance requirements, and asked for an audit that fixes only genuine gaps. The interface was not rebuilt. Approved limitations: direct command execution, copy through a code box, a fully hidden collapsed sidebar, in-memory history, desktop-first layout, version-dependent styling with Streamlit pinned.
+
+### Gaps found and fixed (audit changes)
+
+| Gap | Fix | Test |
+|---|---|---|
+| A project command typed into a used chat (or sent from another project's helper example) switched project **inside** the thread; the earlier turns dropped out of the history list. No content leaked (session history is keyed by persona and project), but the thread mixed projects. | `ConversationStore.ask` opens a new chat when a used chat receives an authorised command for another project; empty chats switch in place; denied commands change nothing. | `test_project_command_in_a_used_chat_opens_a_new_chat`, `…_empty_chat_switches_in_place`, `test_same_project_or_unauthorised_command_stays_in_the_thread` |
+| The same quiz form could be submitted twice (rerun or second click), recording a duplicate attempt. `quiz_id` is deterministic, so the backend cannot refuse repeats without breaking retakes. | One-shot forms: `Conversation.submitted_forms`; the quiz, export request and knowledge-gap forms are not offered again after their action succeeds. Retake = ask again (new form). Backend duplicate checks remain. | `test_quiz_form_submits_once_and_retake_issues_a_new_quiz`, `test_approval_controls_do_not_survive_a_persona_switch` |
+| The context strip showed the retrieval **preference** only; the actual mode was shown per answer. | Context strip adds "last answer: <mode used>". | `test_context_strip_reports_the_mode_the_last_answer_used`, `test_missing_model_shows_a_visible_bm25_fallback` |
+| Missing estimates were stated only when child estimates were excluded. | Separate "Estimates complete / Missing estimates … not counted as zero" caption (backend fields only). | `test_missing_estimates_are_stated` |
+| Streamlit was a range (`>=1.40,<2`). | `streamlit==1.68.0` on Python ≥ 3.11; Python 3.10 keeps a bounded range, documented as untested for the Phase 7 UI. | install dry-run |
+
+New coverage for existing behaviour: restricted sprint payloads (every element proto, including chart specs and Arrow tables, for FL and PM), the authorised 4015 → 4018 dependency edge, the flagship loop's pending restriction, duplicate refusal and Full Stack denial by retrieval and by direct ID, the BM25 fallback with no model, and the stale quiz form after a persona switch.
+
+### Acceptance matrix
+
+E = already implemented before the audit; A = changed or added during the audit. Tests are in `tests/` unless noted.
+
+| § | Requirement | Result | Where | Verification | Limitation |
+|---|---|---|---|---|---|
+| 2 | `app.py` lightweight entry point | PASS (E) | `app.py` (85 lines) | inspection | |
+| 2 | Reusable UI modules | PASS (E) | `ui/theme, conversations, commands, components, workflows, shell` | inspection | |
+| 2 | UI consumes facade responses and typed actions only; no raw JSON, fixtures, approval or runtime stores | PASS (E) | `ui/*` via `PulseSession` | grep: no `projectpulse.data`, `open(`, `json`; `test_no_fake_or_unsafe_controls` | |
+| 2 | No unsafe HTML from user text | PASS (E) | `md_escape`; `st.html` static only | `test_user_text_is_never_rendered_as_html`, `test_no_fake_or_unsafe_controls` | |
+| 2 | Tested Streamlit version pinned | PASS (A) | `requirements.txt` | dry-run install | Python 3.10 UI untested (Phase 9) |
+| 3 | History isolated by persona and project | PASS (E, A) | `ConversationStore` | shell-model isolation tests; `test_project_command_in_a_used_chat_opens_a_new_chat` | in memory only (approved) |
+| 3 | Search and favourites never expose other personas | PASS (E) | `visible`, `favourites`, `get` | `test_other_personas_conversations_are_never_listed_searched_or_opened`, `test_history_and_search_never_cross_personas` | |
+| 3 | Historical content re-authorised or invalidated | PASS (E) | conversations are bound to one persona and one project and rendered only in that context; identities are fixed fixtures | isolation tests | no persona's grants change at runtime in the MVP |
+| 3 | Historical citations re-checked | PASS (E) | `_evidence` → `open_citation` with the current context | `test_source_opens_reauthorised_evidence` | |
+| 3 | Persona/project switch isolates actions, quizzes, citations | PASS (E, A) | per-conversation notices, feedback and forms | `test_quiz_form_is_not_shown_to_another_persona`, `test_approval_controls_do_not_survive_a_persona_switch` | |
+| 3 | Stale controls cannot execute under another persona | PASS (E, A) | controls rendered only in the owning persona's thread; backend re-checks every action | same; Phase 3/6 backend tests | |
+| 3 | New Chat independent | PASS (E) | `new_chat` | `test_each_conversation_has_its_own_session_and_history` | rename/delete not implemented (optional) |
+| 4 | Plus opens and closes the helper | PASS (E) | `render_bottom`, `render_helper` | `test_helper_menu_toggles_and_closes` | |
+| 4 | Filtering; selection updates description; How to use, What it does, examples | PASS (E) | `ui/commands.py`, `render_helper` | `test_filter_narrows_the_list`, `test_selecting_a_command_updates_the_detail_panel` | |
+| 4 | Only supported commands and authorised projects | PASS (E) | `PulseSkill.command_catalogue` | `test_helper_lists_only_authorised_commands`, `test_factory_lead_helper_shows_only_authorised_projects` | |
+| 4 | Activation through the command handler | PASS (E) | `store.ask` → `PulseSkill.handle` | `test_activate_runs_the_command_through_the_backend`, `test_every_helper_command_is_handled_by_the_backend` | direct execution (approved) |
+| 4 | Role-appropriate examples | PASS (E) | `examples_for`, `suggestions` | `test_examples_follow_the_roles_capabilities`, `test_suggestions_are_role_appropriate` | |
+| 4 | Active project and persona visible | PASS (E) | context strip, avatar menu | `test_shell_regions_are_present` | |
+| 5 | Steps, roles, approvals, escalation, RACI, summary-only, no-evidence, citations | PASS (E) | `render_navigator`, `render_raci_table` | `test_streamlit_preview` Navigator tests (incl. `test_product_owner_sees_summary_only`) | |
+| 5 | No reconstruction from hidden metadata | PASS (E) | renders backend fields only | Phase 4 backend tests | |
+| 6 | ALLOWED / APPROVAL_REQUIRED / BLOCKED | PASS (E) | `render_decision_card` | parametrised decision-state test in `test_streamlit_preview` | |
+| 6 | Tier, regions, rationale, controls, approver, SLA, policy citation | PASS (E) | decision card, explanation expander, Sources | preview tests; `05_export_gatekeeper` screenshots | |
+| 6 | Control acknowledgement before request; typed approve/reject | PASS (E) | `render_request_action`, `approvals_panel` | `test_full_approval_flow_through_explicit_controls` | |
+| 6 | Retry never repeats a mutation | PASS (E, A) | retry re-sends text only; one-shot forms | `test_retry_resends_only_the_question_never_an_action` | |
+| 6 | Simulated approval ≠ permission to transfer | PASS (E) | "Transfer authorised? No", disclaimers | approval flow test ("NOT authorised", "no data has been transferred") | |
+| 7 | Overview, item % and point %, state distribution, workload, blockers, next actions, citations | PASS (E) | `render_sprint`, `render_dependency_chain` | `test_streamlit_sprint` | |
+| 7 | Missing estimates | PASS (A) | `render_sprint` | `test_missing_estimates_are_stated` | |
+| 7 | No UI-side metric calculation | PASS (E) | displays backend values only | inspection | |
+| 7 | No restricted data in chart metadata or payloads | PASS (E; test A) | aggregates and charts from backend projections | `test_aggregate_sprint_views_carry_no_restricted_payload` | the simulated persona switcher lists all demo personas by design |
+| 7 | 4015 → 4018 dependency visible to authorised personas | PASS (E; test A) | graphviz chain | `test_authorised_dependency_chain_shows_4015_blocking_4018` | |
+| 8 | All applicable handover sections in expanders; summary-only and denied roles restricted | PASS (E) | `render_handover`, `_package_section` | `test_streamlit_handover`, Phase 6 tests | |
+| 9 | Checklist: explicit, own only, PM view only, backend counts | PASS (E) | `render_onboarding` | `test_checklist_update_is_an_explicit_form`, `test_people_manager_progress_view_has_no_update_form` | |
+| 9 | Three questions, answers hidden, explicit submission, feedback after | PASS (E) | `render_quiz`, `render_quiz_feedback` | `test_quiz_has_no_answers_before_submission_and_feedback_after` | |
+| 9 | Retakes; no duplicate attempt from reruns | PASS (A) | `submitted_forms` | `test_quiz_form_submits_once_and_retake_issues_a_new_quiz` | |
+| 9 | Attempts isolated by persona and project; learning self-check label | PASS (E) | backend; `QUIZ_NOTICE` | quiz tests | |
+| 10 | Flagship steps 1–11 | PASS (E; test A) | workflows, knowledge loop | `test_full_knowledge_loop_in_the_ui`, `test_flagship_loop_pending_duplicates_and_full_stack_denial` | in hybrid mode the gap shows as POSSIBLE_GAP (Phase 6, documented) |
+| 10 | Separate release and approval; classification and readers visible; pending restricted; duplicates refused; MVP exception shown | PASS (E; test A) | `knowledge_loop_panel` | same | single-approver MVP exception |
+| 11 | Actual retrieval mode shown; visible BM25 fallback | PASS (E, A) | per-answer caption, context strip, settings | `test_context_strip_reports_…`, `test_missing_model_shows_a_visible_bm25_fallback` | |
+| 11 | Semantic preparation optional and authorised; no auto-download | PASS (E) | `render_retrieval_settings`; `prepare_retrieval` | Phase 4/5 tests | |
+| 11 | Loading states; understandable error states | PASS (E) | spinners; `STATUS_BADGE` labels | preview tests ("Access denied", "No authorised evidence", "Clarification needed") | |
+| 11 | Offline, mock ADO and simulated identity clearly indicated | PASS (E) | profile caption, sprint data-source caption, footer | `test_shell_regions_are_present`, sprint tests | |
+| 12 | Approved visual design; no overlap, clipping or horizontal scroll | PASS (E) | `ui/theme.py` | screenshot review at 1280 and 1440 px (regenerated after the audit) | desktop-first |
+| 13 | Security regression focus areas | PASS (E, A) | as above | `tests/test_phase7_acceptance.py` and earlier suites | |
+
+### Verification
+
+- Generator in sync (62 files); validator VALID, 0 issues.
+- pytest: **1192 passed** with the model; **1186 passed, 6 skipped** with `PULSE_EMBEDDING_MODEL_DIR` pointing at an empty directory. No existing assertion was weakened or removed.
+- `scripts/pulse_demo.py` without the model and with a temporary runtime directory: exit 0. `data/runtime/` untouched.
+- Streamlit interaction tests (AppTest): `test_phase7_ui`, `test_phase7_acceptance`, `test_streamlit_preview`, `test_streamlit_sprint` and `test_streamlit_handover` all pass.
+- Screenshots regenerated at 1280 and 1440 px and reviewed.
+
+### Remaining limitations
+
+- Rename and delete of chats are not implemented (optional).
+- The persona switcher lists every demo persona by design (simulated identity, not authentication).
+- Python 3.10 compatibility of the Phase 7 UI is untested (Phase 9).
+
+### Next steps
+
+1. Final Phase 7 approval. Push or merge only on explicit instruction.
+2. Phase 8 only after approval.
 
 ---
 

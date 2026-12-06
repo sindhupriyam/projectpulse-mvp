@@ -193,7 +193,15 @@ def render_sprint(sp: dict) -> None:
             c[3].metric("Point completion", f"{pts['point_completion_pct']}%")
             if pts["child_estimates_excluded"]["items"]:
                 st.caption(f"{pts['child_estimates_excluded']['items']} child task estimate(s) excluded to avoid "
-                           f"double counting. Unestimated units: {pts['unestimated_units']}.")
+                           "double counting.")
+            if pts.get("unestimated_units"):
+                st.caption(f"Missing estimates: {pts['unestimated_units']} item(s) "
+                           + (f"({', '.join('#' + str(i) for i in pts.get('unestimated_ids', []))}) "
+                              if pts.get("unestimated_ids") else "")
+                           + "are not counted as zero.")
+            else:
+                st.caption(f"Estimates complete: {pts['estimated_units']} of {pts['estimation_units']} "
+                           "estimation units estimated.")
         elif m["level"] == "FIELDS":
             st.caption("Story points are not available to your role.")
         chart = (sp.get("charts") or {}).get("state_distribution")

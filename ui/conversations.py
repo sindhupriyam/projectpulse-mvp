@@ -33,6 +33,7 @@ class Conversation:
     favourite: bool = False
     notice: tuple | None = None          # (status, message) from the last explicit action
     quiz_feedback: tuple | None = None   # (quiz_result, citation IDs)
+    submitted_forms: set = field(default_factory=set)   # one-shot forms already submitted (rerun-safe)
 
     @property
     def project_id(self) -> str | None:
@@ -143,8 +144,22 @@ class ConversationStore:
             self._current[self.persona_id] = cur.conv_id
         return resp
 
+    def _switches_project(self, conv: Conversation, text: str) -> bool:
+        """Whether ``text`` starts with an authorised project command for a project other than this thread's."""
+        words = text.split()
+        if not words or not words[0].startswith("/"):
+            return False
+        first = words[0].lower()
+        return any(e.get("kind") == "PROJECT" and e.get("command", "").lower() == first
+                   and e.get("project_id") != conv.project_id
+                   for e in conv.session.command_catalogue()["commands"])
+
     def ask(self, text: str, retrieval_mode: str | None = None):
         conv = self.current
+        if not conv.is_empty and self._switches_project(conv, text):
+            # A thread never mixes projects: a project command in a used chat continues in a new chat
+            # (the command itself still goes through the backend's membership-checked handler).
+            conv = self._create()
         conv.session.retrieval_mode = retrieval_mode
         resp = conv.session.ask(text)
         conv.order = next(self._clock)

@@ -999,8 +999,8 @@ The design, wireframes, tokens, Streamlit limitations, backend mapping and sessi
 ### 17.1 Principles
 
 - Presentation only. `app.py` and `ui/` never import `projectpulse.data`, never decide or filter, and reach the backend only through `PulseSession`.
-- One `PulseSession` per conversation (`ui/conversations.ConversationStore`). Listing, search and favourites are scoped to the current persona and active project; other personas' chats are never listed, searched or opened. Switching project in a non-empty chat opens a new one; a denied switch changes nothing.
-- Only working controls. No uploaders, feedback, download or export controls. Retry re-sends question text only; forms and actions are never replayed, and retry is hidden for commands.
+- One `PulseSession` per conversation (`ui/conversations.ConversationStore`). Listing, search and favourites are scoped to the current persona and active project; other personas' chats are never listed, searched or opened. Switching project in a non-empty chat (profile menu, or a typed or helper project command) opens a new one; a denied switch changes nothing.
+- Only working controls. No uploaders, feedback, download or export controls. Retry re-sends question text only; forms and actions are never replayed, and retry is hidden for commands. One-shot forms (quiz, export request, knowledge gap) are not offered again once their action succeeded.
 - `st.html` receives only the static `css()` and `header_html()`; user text is Markdown-escaped; `unsafe_allow_html` is never used. The icon font is served locally and the UI makes no external requests.
 
 ### 17.2 Backend additions
@@ -1012,7 +1012,7 @@ The design, wireframes, tokens, Streamlit limitations, backend mapping and sessi
 
 ### 17.3 Tests
 
-`tests/test_phase7_shell_model.py` (22: store, isolation, project switch, catalogue, helper filter, examples, suggestions, `can_respond`) and `tests/test_phase7_ui.py` (21 AppTest: shell regions, no unsafe or fake controls, helper, history and favourites, cross-persona isolation, sources re-authorised, retry never repeats an action, escaped text, role-gated workflow controls). Earlier AppTest suites were updated for the new layout (commands and examples now live in the helper menu; status badges use plain-language labels).
+`tests/test_phase7_shell_model.py` (22: store, isolation, project switch, catalogue, helper filter, examples, suggestions, `can_respond`) and `tests/test_phase7_ui.py` (21 AppTest: shell regions, no unsafe or fake controls, helper, history and favourites, cross-persona isolation, sources re-authorised, retry never repeats an action, escaped text, role-gated workflow controls). The acceptance audit added `tests/test_phase7_acceptance.py` (13: project commands in used chats, one-shot quiz and retake, stale controls after a persona switch, restricted sprint payloads, the flagship loop with pending restriction and Full Stack denial, actual retrieval mode and BM25 fallback). Earlier AppTest suites were updated for the new layout (commands and examples now live in the helper menu; status badges use plain-language labels).
 
 ### 17.4 Not implemented in Phase 7
 
