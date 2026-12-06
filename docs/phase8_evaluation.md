@@ -23,6 +23,54 @@ Thresholds are the existing constants (0.5 lexical and domain, 0.45 cosine). The
 
 ## Results (final v2)
 
+Encoder available: True · model load 371 ms (excluded)
+Cold first semantic query, empty cache, PRJ-ATL (112 authorised units): 1819 ms
+Cold first semantic query, empty cache, PRJ-ORN (94 authorised units): 1720 ms
+Cold first semantic query, empty cache, PRJ-PHX (350 authorised units): 6992 ms
+
+### original (55 questions; 43 answerable; 5 should abstain)
+
+| Mode | Rule | Hit@5 | MRR | P@5 | Supported Hit@5 | Wrong support | False abstention | Appropriate abstention | Outcome accuracy | Verdict accuracy | Leaks | Warm mean / p95 ms |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| bm25 | v1 | 0.86 | 0.66 | 0.27 | 0.74 | 0.19 | 0.07 | 1.00 | 0.69 | - | 0 | 22 / 46 |
+| bm25 | v2 | 0.86 | 0.66 | 0.27 | 0.67 | 0.19 | 0.14 | 1.00 | 0.65 | - | 0 | 22 / 46 |
+| semantic | v1 | 0.91 | 0.71 | 0.29 | 0.86 | 0.07 | 0.07 | 1.00 | 0.80 | - | 0 | 39 / 59 |
+| semantic | v2 | 0.91 | 0.71 | 0.29 | 0.84 | 0.05 | 0.12 | 1.00 | 0.78 | - | 0 | 39 / 59 |
+| hybrid | v1 | 0.93 | 0.78 | 0.33 | 0.86 | 0.12 | 0.02 | 1.00 | 0.78 | - | 0 | 46 / 94 |
+| hybrid | v2 | 0.93 | 0.78 | 0.33 | 0.84 | 0.12 | 0.05 | 1.00 | 0.76 | - | 0 | 46 / 94 |
+
+### heldout (24 questions; 18 answerable; 4 should abstain)
+
+| Mode | Rule | Hit@5 | MRR | P@5 | Supported Hit@5 | Wrong support | False abstention | Appropriate abstention | Outcome accuracy | Verdict accuracy | Leaks | Warm mean / p95 ms |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| bm25 | v1 | 0.94 | 0.89 | 0.23 | 0.83 | 0.00 | 0.17 | 1.00 | 0.79 | - | 0 | 21 / 33 |
+| bm25 | v2 | 0.94 | 0.89 | 0.23 | 0.83 | 0.00 | 0.17 | 1.00 | 0.83 | - | 0 | 21 / 33 |
+| semantic | v1 | 1.00 | 0.94 | 0.23 | 1.00 | 0.00 | 0.00 | 1.00 | 0.92 | - | 0 | 43 / 75 |
+| semantic | v2 | 1.00 | 0.94 | 0.23 | 0.94 | 0.00 | 0.06 | 1.00 | 0.88 | - | 0 | 43 / 75 |
+| hybrid | v1 | 1.00 | 0.91 | 0.23 | 1.00 | 0.00 | 0.00 | 1.00 | 0.92 | - | 0 | 46 / 62 |
+| hybrid | v2 | 1.00 | 0.91 | 0.23 | 0.94 | 0.00 | 0.06 | 1.00 | 0.88 | - | 0 | 46 / 62 |
+
+### probe (13 questions; 6 answerable; 7 should abstain)
+
+| Mode | Rule | Hit@5 | MRR | P@5 | Supported Hit@5 | Wrong support | False abstention | Appropriate abstention | Outcome accuracy | Verdict accuracy | Leaks | Warm mean / p95 ms |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| bm25 | v1 | 0.67 | 0.28 | 0.17 | 0.17 | 0.33 | 0.50 | 0.71 | 0.46 | - | 0 | 17 / 33 |
+| bm25 | v2 | 0.67 | 0.28 | 0.17 | 0.00 | 0.33 | 0.67 | 1.00 | 0.54 | - | 0 | 17 / 33 |
+| semantic | v1 | 0.50 | 0.29 | 0.17 | 0.50 | 0.33 | 0.17 | 0.71 | 0.62 | - | 0 | 38 / 66 |
+| semantic | v2 | 0.50 | 0.29 | 0.17 | 0.17 | 0.33 | 0.50 | 1.00 | 0.62 | - | 0 | 38 / 66 |
+| hybrid | v1 | 0.83 | 0.40 | 0.27 | 0.50 | 0.33 | 0.17 | 0.57 | 0.54 | - | 0 | 39 / 59 |
+| hybrid | v2 | 0.83 | 0.40 | 0.27 | 0.17 | 0.33 | 0.50 | 1.00 | 0.62 | - | 0 | 39 / 59 |
+
+### phase8 (36 questions; 15 answerable; 13 should abstain)
+
+| Mode | Rule | Hit@5 | MRR | P@5 | Supported Hit@5 | Wrong support | False abstention | Appropriate abstention | Outcome accuracy | Verdict accuracy | Leaks | Warm mean / p95 ms |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| bm25 | v1 | 0.87 | 0.57 | 0.17 | 0.67 | 0.20 | 0.13 | 1.00 | 0.82 | - | 0 | 19 / 29 |
+| bm25 | v2 | 0.87 | 0.57 | 0.17 | 0.53 | 0.07 | 0.40 | 0.92 | 0.71 | 0.54 | 0 | 19 / 29 |
+| semantic | v1 | 0.87 | 0.75 | 0.17 | 0.87 | 0.07 | 0.07 | 0.77 | 0.82 | - | 0 | 46 / 78 |
+| semantic | v2 | 0.87 | 0.75 | 0.17 | 0.87 | 0.07 | 0.07 | 0.92 | 0.89 | 0.71 | 0 | 46 / 78 |
+| hybrid | v1 | 0.87 | 0.71 | 0.19 | 0.87 | 0.07 | 0.07 | 0.77 | 0.82 | - | 0 | 52 / 97 |
+| hybrid | v2 | 0.87 | 0.71 | 0.19 | 0.87 | 0.07 | 0.07 | 0.92 | 0.89 | 0.71 | 0 | 52 / 97 |
 
 ## Reading the results
 
