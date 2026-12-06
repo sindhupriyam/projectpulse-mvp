@@ -34,6 +34,41 @@ def md_escape(text: str) -> str:
 # --------------------------------------------------------------------------- #
 
 
+#: Phase 8: display text for the backend's safe generation reason codes (never provider payloads).
+GENERATION_REASON = {
+    "MISSING_CREDENTIALS": "provider credentials not configured", "MISSING_MODEL": "model not configured",
+    "INVALID_CONFIGURATION": "invalid provider configuration", "DISABLED_BY_CONFIGURATION": "provider disabled",
+    "TIMEOUT": "provider timed out", "NETWORK": "network unavailable", "RATE_LIMITED": "provider rate limit",
+    "AUTH_FAILED": "provider rejected the credentials", "BAD_REQUEST": "provider rejected the request",
+    "PROVIDER_UNAVAILABLE": "provider unavailable", "MALFORMED_RESPONSE": "malformed provider output",
+    "BLOCKED_BY_PROVIDER": "provider declined to answer", "TRUNCATED": "provider output truncated",
+    "NOT_ELIGIBLE_RELATED_EVIDENCE": "related material only, not sent to a provider",
+}
+
+
+def generation_text(gen: dict | None) -> str | None:
+    """One caption saying how the answer's prose was produced. None when nothing was rendered."""
+    if not gen:
+        return None
+    mode = gen.get("mode")
+    reason = gen.get("fallback_reason") or ""
+    if mode == "LLM_GROUNDED":
+        return f"Answer: LLM-assisted (grounded) · {gen.get('provider_label') or gen.get('provider_used')}"
+    if mode == "OFFLINE_FALLBACK":
+        why = ("generated text failed validation" if reason.startswith("VALIDATION_")
+               else GENERATION_REASON.get(reason, "provider unavailable"))
+        return f"Answer: offline fallback ({why})"
+    if reason in GENERATION_REASON:
+        return f"Answer: offline deterministic ({GENERATION_REASON[reason]})"
+    return "Answer: offline deterministic"
+
+
+def render_generation_caption(gen: dict | None) -> None:
+    text = generation_text(gen)
+    if text:
+        st.caption(text)
+
+
 def render_retrieval_caption(info: dict | None) -> None:
     if not info:
         return
@@ -167,10 +202,19 @@ def render_dependency_chain(a: dict) -> None:
         st.caption(f"{a['hidden_dependencies']} linked item(s) are not visible to your role and are not shown.")
 
 
+def source_caption(src: dict | None) -> str:
+    """Provenance line for Sprint Pulse: mock (synthetic) or live, plus when the data was read."""
+    if not src:
+        return ""
+    icon = "🧪" if src.get("mode") == "mock" else "🔗"
+    when = f" · retrieved {src['retrieved_at']}" if src.get("retrieved_at") else ""
+    return f"{icon} {src.get('label', '')}{when}"
+
+
 def render_sprint(sp: dict) -> None:
     src = sp.get("data_source") or {}
     if src:
-        st.caption(f"🧪 {src.get('label', '')}")
+        st.caption(source_caption(src))
     sprint = sp.get("sprint") or {}
     if sprint:
         dates = f" · {sprint['start_date']} → {sprint['end_date']}" if sprint.get("start_date") else ""
@@ -278,7 +322,7 @@ def render_sprint(sp: dict) -> None:
 
 
 def render_portfolio(data: dict) -> None:
-    st.caption("🧪 " + ((data.get("sprint_pulse") or {}).get("data_source") or {}).get("label", ""))
+    st.caption(source_caption((data.get("sprint_pulse") or {}).get("data_source")))
     st.dataframe([{"Project": p["project_name"], "Sprint": p.get("sprint"),
                    "Blocked work": p.get("has_blocked_work"),
                    "Items": (p.get("metrics") or {}).get("total_items"),

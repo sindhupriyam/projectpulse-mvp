@@ -18,7 +18,8 @@ import streamlit as st
 from projectpulse import __version__
 from projectpulse.core.contracts import Intent, ResponseStatus
 from ui import commands as cmdmod
-from ui.components import (FALLBACK_REASON, MODE_LABEL, MODE_SHORT, md_escape, render_decision_card,
+from ui.components import (FALLBACK_REASON, GENERATION_REASON, MODE_LABEL, MODE_SHORT, md_escape,
+                           render_decision_card, render_generation_caption,
                            render_handover, render_navigator, render_portfolio, render_retrieval_caption,
                            render_sprint)
 from ui.theme import css, header_html
@@ -97,7 +98,22 @@ def render_profile(skill, store, catalogue: dict) -> None:
             st.divider()
             st.markdown("**Settings**")
             render_retrieval_settings(skill, store)
-            st.caption(f"Mode: offline · provider `{skill.provider_name}` · no network calls")
+            render_provider_settings(skill)
+
+
+def provider_summary(status: dict) -> str:
+    """Display-safe provider line. Never shows a key or an endpoint (the status never contains them)."""
+    if status.get("provider", "offline") == "offline":
+        return "Answers: offline deterministic · no LLM configured · no network calls"
+    state = ("available" if status.get("available")
+             else f"unavailable ({GENERATION_REASON.get(status.get('unavailable_reason'), 'not configured')})")
+    creds = "credentials present" if status.get("credentials_present") else "no credentials"
+    return (f"Answers: {status.get('label')} (optional, grounded) · {state} · model `{status.get('model') or '-'}` "
+            f"· {creds}. Offline answers are used whenever it is unavailable or its output fails validation.")
+
+
+def render_provider_settings(skill) -> None:
+    st.caption(provider_summary(skill.provider_status()))
 
 
 def render_retrieval_settings(skill, store) -> None:
@@ -298,6 +314,7 @@ def render_body(conv, resp, key: str, latest: bool) -> None:
         for i, action in enumerate(data.get("available_actions", [])):
             if action.get("action") == "request_approval":
                 render_request_action(conv, action, f"{key}-{i}")
+    render_generation_caption(getattr(resp, "generation", None))
     render_retrieval_caption(data.get("retrieval"))
 
 
@@ -393,7 +410,9 @@ def render_helper(store, catalogue: dict) -> None:
 
 def render_footer(skill) -> None:
     with st.container(key="footer", horizontal=True, vertical_alignment="center"):
-        st.markdown(f"ProjectPulse Assist · prototype v{__version__} · synthetic demo · offline")
+        status = skill.provider_status()
+        mode = "offline" if status.get("provider") == "offline" else f"optional LLM: {status.get('label')}"
+        st.markdown(f"ProjectPulse Assist · prototype v{__version__} · synthetic demo · {mode}")
         with st.popover("About", type="tertiary"):
             st.markdown("**ProjectPulse Assist** is a prototype of a project-aware, role-aware skill designed to "
                         "plug into an existing enterprise AI assistant.")
@@ -411,10 +430,18 @@ def render_footer(skill) -> None:
                         "- **Sources are re-authorised** every time you open one.\n"
                         "- Explicit simulated actions are stored locally under `data/runtime/`. Chats are kept in "
                         "this browser session's memory only.")
-            st.caption(f"Offline provider `{skill.provider_name}`; no network calls; no external embedding service.")
+            if status.get("provider") == "offline":
+                st.caption(f"Offline provider `{skill.provider_name}`; no network calls; no external embedding "
+                           "service.")
+            else:
+                st.caption(f"Optional {status.get('label')} wording only: it receives authorised evidence and "
+                           "backend facts for this answer, never decides, and is validated before use. No external "
+                           "embedding service.")
         with st.popover("Demo limitations", type="tertiary"):
-            st.markdown("- Sprint data is **mock** Azure DevOps data, not live.\n"
-                        "- No live LLM, Teams, SharePoint write-back, e-mail or notifications.\n"
+            st.markdown("- Sprint data is **mock** Azure DevOps data by default. The optional read-only live "
+                        "adapter is labelled as live wherever it is used, and is never mixed with mock data.\n"
+                        "- No Teams, SharePoint write-back, e-mail or notifications. An LLM is optional and off by "
+                        "default; it only rewords grounded answers.\n"
                         "- Approvals are simulated: nothing is ever transferred, deployed or published "
                         "automatically.\n"
                         "- Knowledge-base review uses a single approver as a documented MVP exception.\n"
