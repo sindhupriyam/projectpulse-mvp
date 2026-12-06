@@ -5,14 +5,102 @@
 | | |
 |---|---|
 | Date | 2026-12-06 |
-| Branch | `feat/phase-7-enterprise-ui`: Phase 7 commit `c704619` plus a local **Phase 7 acceptance refinement** commit on top. Local only: not pushed, not merged, no PR. |
-| Phase | **7: provisionally approved; acceptance audit complete, awaiting final approval.** Phase 6 approved at `bd551b0`. Phase 8 not started. |
-| Tests | **1192 passed** with the local model installed (1179 baseline + 13 acceptance tests). With no model: **1186 passed, 6 skipped** (all in `test_semantic_model.py`). |
+| Branch | `feat/phase-8-llm-live-integrations`, created from the approved Phase 7 acceptance commit `2cdf49b`. Local only: not pushed, not merged, no PR. |
+| Phase | **8: implemented, awaiting approval.** Phase 7 approved (`c704619`, `2cdf49b`); Phase 6 approved (`bd551b0`). Phase 9 not started. |
+| Tests | **1319 passed** with the local model. With no model: **1313 passed, 6 skipped** (all in `test_semantic_model.py`). Phase 7 baseline: 1192. |
+| Verification | `scripts/verify_phase8.py`: 9 of 9 rows PASS with sockets blocked; 0 connection attempts (with and without the model) |
 | Data validator | VALID, 0 issues; generator in sync (62 files) |
-| Permission matrix | **v1.1** (unchanged in Phase 7) |
+| Permission matrix | **v1.1** (unchanged in Phase 8) |
+| Evidence rule | **v2** default (awaiting approval); `PULSE_EVIDENCE_RULE=v1` restores the earlier rule |
+| External calls | **None.** No LLM provider or Azure DevOps endpoint was contacted, and nothing was installed. |
 | Streamlit | pinned to the tested **1.68.0** on Python ≥ 3.11 |
 
 ---
+
+## Session 10: Phase 8 (evidence rule v2, optional grounded LLM wording, optional live ADO)
+
+Specification: `docs/mvp_spec.md` §18. Plan and status: `docs/phase8_plan.md`. Measurements: `docs/phase8_evaluation.md`.
+
+### Completed
+
+| Stage | Commit | Summary |
+|---|---|---|
+| Plan and held-out set | `368b8e3` | `docs/phase8_plan.md`; `eval/phase8_heldout_questions.json` (36 questions), written before any tuning |
+| 8A | `08c8c42`, `059b21c` | Evidence rule v2 with verdicts, used by the general path, gap detection and the Navigator overview route; `scripts/evaluate_evidence.py`; reproduced tables |
+| 8B | `0083ab4` | `llm/settings.py`, `transport.py`, `providers.py` (Gemini, OpenAI, Azure OpenAI), `context.py`, `validation.py`, `synthesis.py`; `PulseResponse.generation` |
+| 8B UI | `873a83c` | Per-answer generation caption, provider line in Settings, footer, sprint source and time caption |
+| 8C | `01c1af6` | `integrations/ado/live.py` (`LiveADOClient`, `UnavailableADOClient`, `ADOUnavailable`); `build_ado_client` supports live mode; Sprint Pulse reports an unavailable source with no substitution |
+| 8D and docs | final commit | `scripts/verify_phase8.py`; README, CLAUDE.md, mvp_spec §18, this log, plan status, `.env.example` |
+
+### Changes to existing tests (all explained)
+
+| Test | Change | Reason |
+|---|---|---|
+| `test_phase5_retrieval.py::test_gate_bases` and `test_phase6_infrastructure.py::test_semantic_basis_requires_domain_coverage` | Pinned to `rule="v1"` | They assert the v1 rule, which is still selectable. v2 has its own tests. |
+| `test_intent_and_facade.py::test_provider_config` | `openai` and `gemini` are no longer rejected names; the rejected list is now `anthropic`, `azure` and `http://evil` | These providers are supported in Phase 8. Without keys they build an unavailable synthesiser, report MISSING_CREDENTIALS and answer offline. |
+| `test_sprint_analytics.py::test_live_and_unknown_modes_fail_closed` | `live` removed from the parameter list | Live is now a supported mode. Unconfigured live mode is covered by `test_phase8_ado_live.py`, where it is unavailable and never mock. Unknown modes still raise. |
+| `test_architecture_guard.py` | `NETWORK_ALLOWED = {llm/transport.py}` plus a new test | Exactly one module may import a network library. |
+
+No existing assertion was weakened, and no expected answer in any evaluation set was changed.
+
+### New tests (127)
+
+| File | Count | Covers |
+|---|---|---|
+| `test_phase8_evidence.py` | 20 | Evidence rule v2 |
+| `test_phase8_llm.py` | 66 | Settings and redaction; adapter request contracts; parsing; retries; context assembly; every validation reason; end-to-end grounded and fallback answers; restricted and pending content never in prompts; injection |
+| `test_phase8_ui.py` | 5 | AppTest indicators; keys and endpoints never displayed |
+| `test_phase8_ado_live.py` | 36 | REST 7.1 contract; batching; mapping; errors; retries; RBAC; no mixing; no substitution; export approval never unblocks |
+
+The architecture guard adds 1 more test.
+
+### Verification
+
+- **pytest:** 1319 passed with the model. With `PULSE_EMBEDDING_MODEL_DIR` pointing at an empty directory: 1313 passed, 6 skipped.
+- **`scripts/verify_phase8.py`:** PASS on every row, with sockets blocked and 0 connection attempts. Without the model, the hybrid row reports a BM25 fallback (MODEL_FILES_MISSING). Rows:
+  - offline + BM25 (four capabilities);
+  - offline + hybrid;
+  - mocked LLM (grounded);
+  - mocked LLM failure (decision contradiction, timeout);
+  - mock ADO;
+  - live ADO over mocked HTTP;
+  - live ADO unavailable;
+  - the flagship gap workflow with a mocked LLM;
+  - export approval does not unblock.
+- **`scripts/pulse_demo.py`:** exit 0, run without the model and with a temporary runtime directory. `data/runtime/` untouched.
+- **Data:** generator `--check` in sync (62 files); validator VALID with 0 issues.
+- **Streamlit:** `streamlit run app.py` headless; `/_stcore/health` returns `ok` and the page returns 200.
+
+### Retrieval and evidence (hybrid; full tables in `phase8_evaluation.md`)
+
+| Dataset | Appropriate abstention, v1 → v2 | False abstention, v1 → v2 | Other |
+|---|---|---|---|
+| Original | 1.00 → 1.00 | 0.02 → 0.05 | Outcome accuracy 0.78 → 0.76 |
+| Held-out | 1.00 → 1.00 | 0.00 → 0.06 | |
+| Probe | 0.57 → 1.00 | 0.17 → 0.50 | |
+| Phase 8 set | 0.77 → 0.92 | 0.07 → 0.07 | Outcome accuracy 0.82 → 0.89; verdict accuracy 0.71 |
+
+- Leakage is 0 everywhere.
+- Ranking is unchanged by design: original Hit@5 0.93, MRR 0.78; Phase 8 set Hit@5 0.87, MRR 0.71.
+- Latency: warm about 20 ms (BM25) and 45–55 ms (hybrid); the first semantic query for Phoenix takes about 7 s cold.
+
+### Remaining limitations
+
+- **Unresolved retrieval cases.** PHX-10 and PHX-12 (vocabulary gaps) and P-ORN-04 remain. v2 abstains more often on paraphrases, and BM25-only false abstention on the Phase 8 set is 0.40.
+- **No live calls.** Provider adapters and the live ADO adapter are verified against mocked HTTP only. The Gemini request-body field names still need confirming before any approved live test.
+- **Validation is heuristic.** It detects unsupported numbers, IDs, names, action claims and decision contradictions, but it cannot prove a paraphrase is faithful.
+- **Live ADO scope.**
+  - Members come from ProjectPulse fixtures.
+  - The live adapter does not read a blocked-reason field.
+  - Other capabilities keep using synthetic records in live mode.
+  - The response cache is in-memory, for 30 s, in a single process.
+- **Single-approver KB review.** The `MVP_EXCEPTION_SINGLE_APPROVER` exception is unchanged.
+
+### Next steps (awaiting approval)
+
+1. Approve or reject evidence rule v2 as the new default; v1 stays available for rollback.
+2. Optional, only with explicit approval: one live provider test and one live sandbox ADO test, using the user's own credentials in their environment.
+3. Phase 9 is not started.
 
 ## Session 9: Phase 7 acceptance audit
 

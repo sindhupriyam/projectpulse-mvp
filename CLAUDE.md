@@ -179,6 +179,13 @@ The permission matrix lives in `data/global/permission_matrix.json`, and `docs/m
 - **Retrieval never touches export decisions.** `services/compliance.py` has no dependency on retrieval, ranking or embeddings.
 - **Navigator (`services/navigator.py`):** RACI letters, approvers and SLAs come only from structured records (RACI activities, manifest governance). Similarity may pick an activity or document, but never an assignment. Ambiguous activities ask for clarification. Unsupported questions return INSUFFICIENT_EVIDENCE. A named document ID the caller cannot see gets the same answer as a non-existent one. Reading a procedure is not permission, and ProjectPulse never deploys or requests access. Linked records (traversal) are re-authorised, project-scoped, bounded to 3 hops and cycle-safe.
 - **Evidence gate (Phase 5, `core/evidence.py`):** one sufficiency rule for the general path, the Navigator and placeholders: exact ID, ≥ 50 % topic-term coverage, or cosine ≥ 0.45 only when a semantic mode ran. Otherwise abstain (NO_EVIDENCE / INSUFFICIENT_EVIDENCE). RRF scores are rank fusion, not calibrated confidence: never threshold them. Never add benchmark-tuned synonyms. Keep `eval/retrieval_questions.json` unchanged, and never tune on `eval/heldout_questions.json`.
+  - **Phase 8 rule v2 (default; awaiting approval as a change to the rule above; `PULSE_EVIDENCE_RULE=v1` restores v1):**
+    - Same thresholds, but topic terms are weighted by smoothed IDF over the caller's **authorised** corpus.
+    - A hit answers on: an exact ID; weighted lexical support ≥ 0.5 with domain relevance ≥ 0.5; or cosine ≥ 0.45 corroborated by lexical support ≥ 0.25 on an in-domain question.
+    - Similarity alone is RELATED (`semantic_related`), never an answer.
+    - Verdicts: ANSWERS, RELATED_INSUFFICIENT, NO_EVIDENCE, AMBIGUOUS, OUT_OF_DOMAIN.
+    - `SEMANTIC_BASES` (similarity-led) are a POSSIBLE_GAP in gap detection and are never sent to an LLM.
+    - v2 may only remove or downgrade evidence. Never tune it on `eval/phase8_heldout_questions.json`, and never change expected answers.
 - **Embedding cache:** project-namespaced (`CachedEncoder.scoped`), queries never cached, in-memory only. Warm-up (`prepare_retrieval`) embeds only the caller's authorised corpus; never warm up on unrestricted data. Use `cache if cache is not None` (an empty cache is falsy).
 - **Sprint Pulse (Phase 5):** the adapter `integrations/ado` (`ADOClient` protocol; `MockADOClient` default via `PULSE_ADO_MODE=mock`; `live` fails closed and is not implemented) is backend-only and never imported by the UI. Never present mock data as live. Never hardcode a PAT. Sprint Pulse is read-only: no conversational request mutates work items, and a simulated export approval never unblocks a work item.
 - **Sprint metrics** (`services/sprint_analytics.py`) are pure and deterministic: no LLM, retrieval or similarity. Item % and point % are distinct. Child estimates under an in-sprint parent are excluded (no double counting). Missing estimates are not zero. No velocity, burndown, forecasts or trends. "Current" sprint comes from the source, never the highest number. A missing sprint is never substituted.
@@ -209,6 +216,25 @@ The permission matrix lives in `data/global/permission_matrix.json`, and `docs/m
   - No uploaders, feedback, download or export controls.
   - CSS targets only `data-testid` attributes and `st-key-*` classes. Never set a font on `*`: it breaks the icon font.
   - Keep the `ex-N` example order (`ui/commands.EXAMPLES`) stable.
+- **Phase 8 optional grounded LLM wording (`llm/`; spec in `docs/mvp_spec.md` §18):**
+  - Offline is the default. Gemini, OpenAI and Azure OpenAI are opt-in through `PULSE_LLM_*` variables.
+  - The LLM is never an authority: status, `data`, citations, decisions and actions are built first and never read back.
+  - `GroundedSynthesizer` always computes the offline text first, then validates the provider's output (`llm/validation.py`) and falls back to offline on any failure. There is no cross-provider fallback.
+  - The prompt is assembled only from the post-authorisation `RenderPayload` (`llm/context.py`), with untrusted text passed as quoted JSON data. It never contains repository data, fixtures, pending responses, runtime stores, other chats or credentials.
+  - Abstentions, placeholders and similarity-led evidence are never sent to a provider.
+  - `PulseResponse.generation` reports OFFLINE, LLM_GROUNDED or OFFLINE_FALLBACK with a safe reason. Keep it out of `data`.
+  - `llm/transport.py` is the **only** module in `src/` that may import a network library (architecture guard), and adapters receive it as an injected transport.
+  - Tests use fake transports only. A live provider test needs explicit user approval and the user's own credentials in their environment. Never ask for credentials in chat, and never print or commit keys or real endpoints.
+  - No SDKs, PyTorch, Ollama or local generative models without approval.
+- **Phase 8 live ADO (`integrations/ado/live.py`):**
+  - Read-only REST 7.1 behind `ADOClient`; mock stays the default.
+  - Requests: the current iteration via `teamsettings/iterations?$timeframe=current`; WIQL on the explicit iteration path (never `@CurrentIteration`) for User Story, Task and Bug; hydration in batches of at most 200 with `$expand=relations` and `errorPolicy=Omit`, plus an in-memory field allow-list.
+  - The organisation, PAT (Work Items (Read) only), project map and identity map come from validated environment variables. No URL comes from chat.
+  - Cross-project links are dropped, unmapped users are unassigned, and unknown states are UNKNOWN.
+  - Members come from ProjectPulse memberships.
+  - Failures raise `ADOUnavailable` and are reported as `ADO_UNAVAILABLE`. Never substitute mock data and never mix live with synthetic data: the mock-only blocker projection is suppressed in live mode.
+  - `data_source` carries `mode`, `label` and `retrieved_at`.
+  - A service PAT is not delegated authorisation. Live use needs an authorised sandbox and explicit approval, and tests use mocked HTTP only.
 
 ## 9. Commands and Project Selection
 
@@ -236,6 +262,8 @@ Follow Azure DevOps REST API 7.1:
 5. Use a PAT with Work Items (Read) scope and HTTP Basic authentication.
 
 Do not make the application dependent on live Azure DevOps access.
+
+Phase 8 implements this as the read-only `LiveADOClient` (see §8.1). It has been verified only against mocked HTTP.
 
 ## 11. User Interface
 

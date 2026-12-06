@@ -1,6 +1,6 @@
 # ProjectPulse Phase 8 plan: LLM integration, retrieval intelligence and optional live Azure DevOps
 
-Status: **plan, written before implementation** (branch `feat/phase-8-llm-live-integrations` from the approved Phase 7 acceptance commit `2cdf49b`). Synthetic data only. This document separates what Phase 8 implements from future enterprise proposals (§9).
+Status: **implemented** (see §10 for what changed from this plan). Originally a **plan, written before implementation** (branch `feat/phase-8-llm-live-integrations` from the approved Phase 7 acceptance commit `2cdf49b`). Synthetic data only. This document separates what Phase 8 implements from future enterprise proposals (§9).
 
 ## 1. What the inspection found
 
@@ -85,3 +85,21 @@ None. All provider and ADO tests use mocked transports. Any live call (LLM or AD
 ## 9. Future enterprise proposals (not implemented)
 
 Entra ID authentication and on-behalf-of delegated ADO access; per-user authorisation from the host assistant; managed secret storage (Key Vault); data-processing agreements and regional endpoints for cloud LLMs; prompt and output logging with retention controls; multi-process stores; an independently reviewed sanitised KB tier.
+
+## 10. Implementation status (end of Phase 8)
+
+| Stage | Status | Commits |
+|---|---|---|
+| A: evidence rule v2 + held-out set | Done | `368b8e3` (plan and held-out set, before tuning), `08c8c42` (rule v2), `059b21c` (reproduced tables) |
+| B: providers, context assembly, validation, fallback | Done | `0083ab4` |
+| B: UI indicators | Done | `873a83c` |
+| C: read-only live ADO adapter (mocked HTTP only) | Done | `01c1af6` |
+| D: verification matrix, documentation | Done | the final Phase 8 docs commit |
+
+How the implementation differs from the plan:
+
+- **IDF formula.** The first draft of v2 used `ln((N+1)/(df+0.5))` and was too strict: false abstention reached 0.53. It was rejected; see `phase8_evaluation.md`. The final rule uses the smoothed `ln((1+N)/(1+df))+1`, together with semantic corroboration (cosine ≥ 0.45 plus lexical support ≥ 0.25 on an in-domain question). It was designed on the development set only.
+- **Adapter interface.** The adapters return raw text (`generate(system, user) -> str`) rather than a `ProviderReply` object. Validation happens in `synthesis.py`.
+- **Generation record.** It is exposed as `PulseResponse.generation` rather than inside `data`, so `data` stays the provider-independent deterministic payload. An existing test compares `data` between an honest and a hostile provider, and it continues to hold.
+- **Unconfigured live ADO.** `PULSE_ADO_MODE=live` without a valid configuration starts the app and returns `ADO_UNAVAILABLE` for sprint questions; it no longer raises at start-up. Unknown modes still raise.
+- **Run-wide network block.** `scripts/verify_phase8.py` blocks sockets for the whole run.

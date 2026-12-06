@@ -895,7 +895,7 @@ A `LiveADOClient` implements the same `ADOClient` protocol and is selected by `b
 2. WIQL (`POST {org}/{project}/{team}/_apis/wit/wiql?api-version=7.1`) with the **explicit iteration path** from step 1, `[System.IterationPath] = '<path>'`, not `@CurrentIteration`, and `[System.WorkItemType] IN ('User Story','Task','Bug')`.
 3. Hydrate the IDs with `GET _apis/wit/workitems?ids=…&fields=…&$expand=relations&api-version=7.1` in batches of **at most 200**.
 4. Fields: `System.Id`, `System.WorkItemType`, `System.Title`, `System.State`, `System.AssignedTo`, `System.IterationPath`, `Microsoft.VSTS.Scheduling.StoryPoints`, `Microsoft.VSTS.Common.Priority`, `System.Parent` / hierarchy relations, `System.Tags`, and dependency relations (`System.LinkTypes.Dependency-Reverse` for predecessors).
-5. Auth: a PAT with **Work Items (Read)** scope only, via HTTP Basic (empty user, PAT as password). It comes from the environment (`PULSE_ADO_ORG`, `PULSE_ADO_PROJECT`, `PULSE_ADO_TEAM`, `PULSE_ADO_PAT`) and is never hardcoded, logged or committed.
+5. Auth: a PAT with **Work Items (Read)** scope only, via HTTP Basic (empty user, PAT as password). It comes from the environment (`PULSE_ADO_ORG`, `PULSE_ADO_PAT`, with the project and team in `PULSE_ADO_PROJECT_MAP`; see §18.6) and is never hardcoded, logged or committed.
 6. Map raw states with `normalise_state`. Unknown states stay UNKNOWN.
 7. The adapter performs no authorisation; ProjectPulse applies the same project-scoped matrix. Responses must label the source as live only when it is live. Mock data is never presented as live.
 8. Writes are never implemented: read-only scope, no create, update or transition methods.
@@ -1017,3 +1017,147 @@ The design, wireframes, tokens, Streamlit limitations, backend mapping and sessi
 ### 17.4 Not implemented in Phase 7
 
 Persistent chat history (chats live in the browser session only), inserting a command into the composer (the helper activates it instead), clipboard copy (a code box with Streamlit's copy button), a collapsed icon rail (the sidebar collapses fully), real authentication, live integrations and mobile layouts.
+
+## 18. Phase 8: evidence rule v2, optional grounded LLM wording and optional live Azure DevOps (implemented)
+
+The plan, written before implementation, is in [`phase8_plan.md`](phase8_plan.md). The full evaluation, including a rejected first draft of v2, is in [`phase8_evaluation.md`](phase8_evaluation.md). Phase 8 does not change the permission matrix (v1.1), the export rules, the sprint metrics or any workflow. Everything still works offline, without keys, the internet or the embedding model.
+
+### 18.1 Deterministic authority
+
+The LLM is an optional **wording** layer. It is never the authority for identity, membership, permissions, export decisions, compliance, sprint metrics, RACI, approvals, workflow mutations, knowledge publication, quiz scoring or onboarding progress.
+
+- The facade builds status, `data`, citations, decisions and actions **before** any text is rendered, and never reads them back from the provider.
+- The provider has no tools and cannot call workflow methods.
+
+### 18.2 Evidence rule v2 (changes the approved Phase 5 gate)
+
+`core/evidence.py` keeps the same thresholds (0.5 coverage, 0.45 cosine) but changes how support is counted.
+
+**How it works:**
+
+- Each topic term is weighted by smoothed IDF over the caller's **authorised** corpus for the request.
+- A hit **answers** on one of three bases:
+  - an exact ID;
+  - weighted lexical support ≥ 0.5 together with domain relevance ≥ 0.5;
+  - cosine ≥ 0.45 corroborated by lexical support ≥ 0.25 on an in-domain question.
+- Similarity alone is `semantic_related`: shown as related material, never as an answer.
+- Verdicts: ANSWERS, RELATED_INSUFFICIENT, NO_EVIDENCE, AMBIGUOUS, OUT_OF_DOMAIN.
+- RRF scores are still never thresholded.
+- No synonyms were added. The original, held-out and probe datasets are unchanged.
+- `PULSE_EVIDENCE_RULE=v1` restores the earlier rule.
+
+**Rationale.** Under v1, frequent project words ("customer", "data", "pipeline") could carry an off-domain question past the coverage checks, and semantic similarity on its own counted as support.
+
+**Security.** v2 only removes or downgrades evidence. It never adds a hit, widens a corpus or reads unauthorised content. Corpus statistics are numbers taken from the caller's authorised units.
+
+**Gap detection.** Similarity-led bases (`semantic`, `semantic_corroborated`) are treated as related material: a POSSIBLE_GAP, never an answer. They are never sent to an LLM.
+
+**Measured effect (hybrid).** On the Phase 8 held-out set, appropriate abstention rose from 0.77 to 0.92 with false abstention unchanged at 0.07. On the original set, false abstention rose from 0.02 to 0.05. Leakage is 0 everywhere. The remaining failures are listed in `phase8_evaluation.md`.
+
+### 18.3 Providers (`llm/`)
+
+| Module | Role |
+|---|---|
+| `settings.py` | `LLMSettings` from `PULSE_LLM_*` environment variables, with bounded timeout, token and retry values. Keys are never shown in `repr` or `status()`. An unknown provider fails closed. |
+| `transport.py` | The only network module in `src/` (stdlib `urllib`, https only; enforced by the architecture guard). Every adapter receives it as an injected transport, and tests inject fakes. |
+| `providers.py` | Gemini (`v1beta/models/{model}:generateContent`, `x-goog-api-key`), OpenAI (`/v1/chat/completions`, Bearer, `max_completion_tokens`, strict `json_schema`) and Azure OpenAI (v1 `{endpoint}/openai/v1/chat/completions` with `api-key`, or the legacy deployments route when `PULSE_LLM_API_VERSION` is set). Retries happen only on 429, 5xx, timeouts and network errors, are bounded, and cap `Retry-After` at 5 s. There is no cross-provider fallback. |
+| `context.py` | Builds the prompt from the `RenderPayload` only. The fixed system rules come first. The question, evidence excerpts, permitted citation IDs and backend facts follow as one JSON document marked as untrusted data. The question is capped at 500 characters and at most 6 excerpts of 700 characters are included. |
+| `validation.py` | Rejects the output on any of these: invalid structure, a citation outside the permitted set, a record ID not in the payload, a number not in the payload, a person not in the payload, an action claim, markup, or a contradiction of the backend's export decision. Passing validation does not prove the text is correct. |
+| `synthesis.py` | `GroundedSynthesizer` (a `TextProvider`) always computes the offline text first. It then calls the adapter, validates the output, and falls back to the offline text on any failure. |
+
+**Eligible answer types:** evidence, navigator, export_decision, sprint and handover. Abstentions (`no_evidence`), placeholders, RACI clarifications and similarity-led evidence always stay offline.
+
+**What the provider never receives:** unrestricted JSON, fixtures, pending responses, runtime stores, other personas' chats, credentials, or anything the caller cannot read. This holds because the payload is built after authorisation.
+
+**Reporting.** Every response that rendered prose carries `PulseResponse.generation`: `mode` (OFFLINE, LLM_GROUNDED or OFFLINE_FALLBACK), `provider_used`, `model` and a safe `fallback_reason`. It is kept out of `data`, so the deterministic payload never depends on the provider. An accepted LLM answer ends with a fixed notice stating that decisions, figures, citations and actions come from ProjectPulse.
+
+### 18.4 UI
+
+The Phase 7 layout is unchanged.
+
+- **Profile Settings:** one line showing the provider, its availability, the model and whether credentials are present. It never shows a key or an endpoint.
+- **Each answer:** a caption reading "Answer: offline deterministic", "Answer: LLM-assisted (grounded) · <provider>" or "Answer: offline fallback (<reason>)", next to the existing retrieval caption.
+- **Sprint answers:** show the data source (🧪 mock or 🔗 live) and the retrieval time.
+- No streaming is shown.
+
+### 18.5 Live Azure DevOps (`integrations/ado/live.py`)
+
+`LiveADOClient` implements the existing `ADOClient` protocol. It is read-only and uses REST API 7.1.
+
+**Requests:**
+
+1. The current iteration: `GET https://dev.azure.com/{org}/{project}/{team}/_apis/work/teamsettings/iterations?$timeframe=current&api-version=7.1`. If there is no current iteration, or more than one, the sprint is reported as not determined; it is never guessed.
+2. WIQL: `POST …/_apis/wit/wiql` filtered on the explicit iteration path (single quotes doubled, never `@CurrentIteration`) and on the types User Story, Task and Bug.
+3. Hydration: `GET …/_apis/wit/workitems?ids=…&$expand=relations&errorPolicy=Omit` in batches of at most 200. ADO does not accept `fields` together with `$expand`, so the adapter projects an allow-list of fields in memory.
+
+**Mapping rules:**
+
+| ADO data | ProjectPulse mapping |
+|---|---|
+| `Dependency-Reverse` link | Predecessor |
+| `System.Parent` field or `Hierarchy-Reverse` link | Parent |
+| Link to a cross-project or unreadable item | Dropped |
+| Unmapped ADO user | Unassigned (never guessed) |
+| Unknown state | UNKNOWN |
+| Missing estimate | None (not zero) |
+
+**Members** come from ProjectPulse memberships, which are the authorisation source, never from ADO team membership.
+
+**Errors** raise a typed `ADOUnavailable`. Sprint Pulse returns `NO_EVIDENCE` / `ADO_UNAVAILABLE` with the message "No mock or cached data was substituted". If live mode is selected but not configured, the app still starts, and every sprint answer says so.
+
+**Provenance.** Every sprint answer's `data_source` includes `mode`, `label` and `retrieved_at`. Live and mock data are never mixed: the Phase 2 blocker projection, which reads the synthetic fixtures, is suppressed in live mode.
+
+### 18.6 Configuration
+
+All configuration comes from environment variables; see `.env.example`, which contains placeholders only.
+
+| Area | Variables |
+|---|---|
+| LLM | `PULSE_LLM_PROVIDER`, `PULSE_LLM_ENABLED`, `PULSE_LLM_MODEL`, `PULSE_LLM_ENDPOINT`, `PULSE_LLM_API_VERSION`, `PULSE_LLM_TIMEOUT_S`, `PULSE_LLM_MAX_OUTPUT_TOKENS`, `PULSE_LLM_MAX_RETRIES`, plus one key: `PULSE_GEMINI_API_KEY`, `PULSE_OPENAI_API_KEY` or `PULSE_AZURE_OPENAI_API_KEY` |
+| ADO | `PULSE_ADO_MODE`, `PULSE_ADO_ORG`, `PULSE_ADO_PAT` (Work Items (Read) only), `PULSE_ADO_PROJECT_MAP`, `PULSE_ADO_IDENTITY_MAP`, `PULSE_ADO_TIMEOUT_S`, `PULSE_ADO_MAX_RETRIES` |
+| Evidence | `PULSE_EVIDENCE_RULE` |
+
+**Validation:**
+
+- A missing key or model never stops start-up. The provider is reported as unavailable and every answer uses the offline text.
+- The ADO organisation, project and team names are validated, and the project map may contain only known ProjectPulse project IDs.
+- Every URL is built from configuration. Nothing comes from chat.
+
+### 18.7 Security notes
+
+- **The ADO PAT is a service credential, not delegated authorisation.** ProjectPulse's persona-based matrix still filters every item. The simulated persona switcher must never be pointed at real data, and live testing needs an authorised sandbox and explicit approval.
+- **Cloud LLM data flow.** Enabling a cloud LLM sends the authorised question, excerpts and backend facts for eligible answers to that provider. Use synthetic data only.
+- **Prompt injection.** Retrieved text, transcripts, work items and user messages are passed as quoted, untrusted data. Tests cover:
+  - "ignore instructions" attempts;
+  - identity claims;
+  - turning BLOCKED into ALLOWED;
+  - changed sprint totals;
+  - approving or publishing through text;
+  - revealing configuration or keys.
+
+  None of these can change state, because chat never mutates state.
+
+### 18.8 Verification
+
+**Tests:**
+
+| File | Count | Covers |
+|---|---|---|
+| `tests/test_phase8_evidence.py` | 20 | Evidence rule v2 |
+| `tests/test_phase8_llm.py` | 66 | Settings, adapters, retries, context, validation, end-to-end synthesis, injection |
+| `tests/test_phase8_ui.py` | 5 | AppTest indicators |
+| `tests/test_phase8_ado_live.py` | 36 | Mocked REST contract, batching, mapping, errors, RBAC, no mixing, no substitution |
+
+The architecture guard also gained a check that the transport is the only network module.
+
+**Verification matrix.** `scripts/verify_phase8.py` runs the matrix with sockets blocked and counts any connection attempt.
+
+### 18.9 Not implemented in Phase 8
+
+- Real enterprise authentication or on-behalf-of ADO access.
+- A managed secret store.
+- Streaming.
+- Cross-provider fallback.
+- Live tests against any real provider or organisation (none were approved).
+- Production multi-user persistence.
+- Re-confirmation of the Gemini request-body field names against a live call: the reference pages fetched did not show them.

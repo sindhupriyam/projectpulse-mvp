@@ -1,6 +1,6 @@
 # ProjectPulse
 
-> **Status:** Phase 7: an enterprise chat interface, a familiar corporate-assistant shell over all four capabilities. It builds on Phase 6 (Pre-KT & Handover Accelerator with a human-in-the-loop knowledge loop), Phase 5 (Sprint Pulse over a **mock** ADO adapter), Phase 4 (Navigator and local hybrid retrieval), Phase 3 (Export Gatekeeper) and the Phase 2 core. Prototype; all four core capabilities are available offline. Sprint data is synthetic mock data, never live Azure DevOps data. KT transcripts are synthetic records: there is no Teams integration, speech-to-text, e-mail or notification. **All demo content is synthetic and fictional. Policies are fictional demo policies, not real corporate policy or legal guidance.**
+> **Status:** Phase 8 (awaiting approval): an IDF-weighted evidence rule (v2), **optional** grounded LLM wording (Gemini, OpenAI or Azure OpenAI; off by default and validated, with offline fallback) and an **optional** read-only live Azure DevOps adapter (mock by default; verified against mocked HTTP only). Phase 7 provides an enterprise chat interface, a familiar corporate-assistant shell over all four capabilities. It builds on Phase 6 (Pre-KT & Handover Accelerator with a human-in-the-loop knowledge loop), Phase 5 (Sprint Pulse over a **mock** ADO adapter), Phase 4 (Navigator and local hybrid retrieval), Phase 3 (Export Gatekeeper) and the Phase 2 core. Prototype; all four core capabilities are available offline. Sprint data is synthetic mock data unless the optional live adapter is explicitly configured; live and mock data are never mixed. KT transcripts are synthetic records: there is no Teams integration, speech-to-text, e-mail or notification. **All demo content is synthetic and fictional. Policies are fictional demo policies, not real corporate policy or legal guidance.**
 
 ProjectPulse is a project-aware, role-aware intelligence assistant. It is designed as a modular **skill** for an existing enterprise AI assistant, not as a standalone chatbot. A command such as `/pulse_project_1` selects a project and loads only the context the current (simulated) role is authorised to see.
 
@@ -10,7 +10,7 @@ ProjectPulse is a project-aware, role-aware intelligence assistant. It is design
 |---|---|---|---|
 | A | Lifecycle, SOP & RACI Navigator | Structured RACI and approval-authority lookups; SOP procedures as ordered steps with responsible roles, approvals, escalation and linked records; architecture, lifecycle and governance answers from authorised documents, with citations. Reading a procedure never grants access or performs an action. | ✅ Phase 4 |
 | B | Export Control & Data Exchange Gatekeeper | Deterministic rules (Data_Tier, Source_Region, Target_Region) → `ALLOWED`, `APPROVAL_REQUIRED` or `BLOCKED`, with policy citation, anonymisation requirements and approver. An LLM can never override the decision. Simulated approval requests (check → request → designated approver; nothing is ever transferred). | ✅ Phase 3 |
-| C | Azure DevOps Sprint Pulse | Deterministic sprint metrics, role-aware workload views, dependency chains, blocker analysis with approval and escalation evidence, rule-based risk indicators and a Factory Lead portfolio. Read-only; mock ADO adapter by default (no live API calls). | ✅ Phase 5 |
+| C | Azure DevOps Sprint Pulse | Deterministic sprint metrics, role-aware workload views, dependency chains, blocker analysis with approval and escalation evidence, rule-based risk indicators and a Factory Lead portfolio. Read-only; mock ADO adapter by default. Optional read-only live adapter (REST 7.1) in Phase 8. | ✅ Phase 5, 8 |
 | D | Pre-KT & Handover Accelerator | Role-aware 14-section onboarding package, learning paths, KT walkthroughs, gotchas and unresolved questions (segment-level citations), Day-1 checklist with explicit self-service progress, three-question readiness self-check, knowledge-gap detection, deterministic expert routing, a simulated expert response and **human-approved**, restricted publication into the knowledge base | ✅ Phase 6 |
 
 Demo projects (fictional): **Project Phoenix: Customer Churn Analytics** (Sprint 14), **Project Atlas: Supply Chain Forecasting** and **Project Orion: Field Service Portal**.
@@ -24,6 +24,7 @@ Demo roles (simulated, not real authentication): Data Engineer, Data Scientist, 
 - **Backend access control.** Role and project filtering happens before retrieval, not in the wording of the response.
 - **Local retrieval only.** BM25 is the guaranteed baseline. Optional semantic and hybrid retrieval use a small local ONNX model; queries and documents never leave the machine, and nothing is downloaded unless you run the download script.
 - **Optional integrations stay isolated.** Live Azure DevOps and LLM providers are opt-in through environment variables. No credentials are ever stored in the repo.
+- **The LLM only rewords.** Decisions, metrics, RACI, citations and actions come from deterministic services. Generated text is validated and replaced by the offline answer on any failure, and each answer says how it was produced.
 
 ## Requirements
 
@@ -142,6 +143,34 @@ Views follow the approved matrix: Data Engineer and Data Scientist see their own
 
 Every state change is an explicit typed action with confirmation (`PulseSession.update_onboarding_item`, `submit_quiz`, `submit_knowledge_gap`, `respond_to_knowledge_gap`, `review_knowledge_gap`). Chat text never submits, completes, approves or publishes. The single approver (the Tech Lead is both the expert and the only KB approver) is an **approved simulated MVP exception**: production needs independent review. Runtime records live in the git-ignored `data/runtime/` folder; this is not production storage.
 
+## Optional: grounded LLM wording and live Azure DevOps (Phase 8)
+
+Both are **off by default**, and neither is needed for the demo. Configure them only through your own environment; `.env.example` lists every variable with placeholders.
+
+```bash
+# Grounded LLM wording (one provider; the key comes from your environment, never from git or chat)
+export PULSE_LLM_PROVIDER=openai            # or gemini | azure_openai
+export PULSE_LLM_MODEL=your-model-name      # Azure: your deployment name, plus PULSE_LLM_ENDPOINT
+export PULSE_OPENAI_API_KEY=...             # PULSE_GEMINI_API_KEY / PULSE_AZURE_OPENAI_API_KEY
+
+# Read-only live Azure DevOps (authorised sandbox only; PAT scope: Work Items (Read))
+export PULSE_ADO_MODE=live PULSE_ADO_ORG=your-org PULSE_ADO_PAT=...
+export PULSE_ADO_PROJECT_MAP='{"PRJ-PHX": {"project": "Sandbox Project", "team": "Sandbox Team"}}'
+```
+
+- **LLM wording.** It only rewords answers that were already authorised and decided. Its output is validated: citations, record IDs, numbers, names, action claims and decision contradictions. Any failure uses the offline answer. Each answer is labelled "offline deterministic", "LLM-assisted (grounded)" or "offline fallback (reason)".
+- **Missing keys.** A missing key never blocks start-up.
+- **What a cloud provider receives.** Enabling one sends the authorised question, excerpts and backend facts for eligible answers to that provider. Use synthetic data only.
+- **Live ADO.** It reads only: the current iteration, WIQL on its path, and work items in batches of at most 200. It never writes. Failures are reported, never replaced by mock data.
+- **Authorisation.** The PAT is a service credential, not per-user authorisation. ProjectPulse's simulated personas still filter every item.
+
+Verify everything offline with the network blocked:
+
+```bash
+python scripts/verify_phase8.py             # verification matrix; fails on any network attempt
+python scripts/evaluate_evidence.py         # evidence rule v1 vs v2 on all evaluation sets
+```
+
 ## Using the core from Python
 
 ```python
@@ -186,13 +215,14 @@ src/projectpulse/models.py   Typed domain models
 src/projectpulse/skill.py    PulseSkill facade: the single entry point for UI / host assistant
 src/projectpulse/handover_facade.py  Phase 6 facade methods (chat read-only; explicit typed actions)
 src/projectpulse/core/       Commands, identity, access control, retrieval, intent, aggregates, session
-src/projectpulse/llm/        Provider protocol + deterministic OfflineTemplateProvider (default)
+src/projectpulse/llm/        Provider protocol, OfflineTemplateProvider (default); Phase 8: settings, transport (only
+                             network module), providers, context assembly, validation, grounded synthesis
 src/projectpulse/data/       Schema parser, loader, validator, repository, overlay.py (approved runtime KB entries; internal)
 src/projectpulse/services/   compliance.py (export engine), export_params.py, approvals.py, navigator.py (Phase 4),
                              sprint.py, sprint_analytics.py, sprint_params.py (Phase 5), handover.py, kt_analysis.py,
                              onboarding.py, readiness.py, knowledge_gaps.py, knowledge_base.py (Phase 6)
 src/projectpulse/core/embeddings.py  Optional local ONNX encoder (never downloads)
-src/projectpulse/integrations/ado/  ADO client protocol + MockADOClient (default); live adapter not implemented
+src/projectpulse/integrations/ado/  ADO client protocol, MockADOClient (default), LiveADOClient (optional, read-only)
 ui/                          Phase 7 presentation only: theme.py (tokens, CSS), shell.py (header, sidebar, workspace,
                              helper menu, composer, footer), components.py, workflows.py, conversations.py, commands.py
 data/global/                 Roles, employees, demo personas, permission matrix (generated)
@@ -200,9 +230,10 @@ data/projects/<slug>/        Per-project synthetic knowledge base (generated)
 data/fixtures/               Knowledge-gap fixtures, NOT searchable (generated)
 data/runtime/                Simulated approvals, progress, quiz attempts, gap requests, approved KB entries (git-ignored)
 models/                      Optional local embedding model (git-ignored; created by the download script)
-eval/                        Labelled retrieval evaluation questions (original 55, held-out 24, domain probe 13)
+eval/                        Labelled retrieval evaluation questions (original 55, held-out 24, domain probe 13,
+                             Phase 8 held-out 36)
 scripts/                     Data builder, validator, matrix renderer, pulse_demo.py, evaluate_retrieval.py,
-                             download_embedding_model.py; synthetic_content/ authoring
+                             evaluate_evidence.py, verify_phase8.py, download_embedding_model.py; synthetic_content/
 tests/                       pytest suite (incl. negative validation tests)
 docs/                        mvp_spec.md (spec and architecture), ui_design_spec.md (Phase 7 UI), handoff.md (status),
                              ui_screenshots/ (rendered UI, synthetic data)
@@ -210,7 +241,8 @@ docs/                        mvp_spec.md (spec and architecture), ui_design_spec
 
 ## Documentation
 
-- [docs/mvp_spec.md](docs/mvp_spec.md): functionality, architecture, roadmap, RBAC matrix v1.1, the Phase 2 core, the Phase 3 gatekeeper, the Phase 4 Navigator and retrieval, Phase 5 Sprint Pulse and the Phase 6 handover and knowledge loop (§16)
+- [docs/mvp_spec.md](docs/mvp_spec.md): functionality, architecture, roadmap, RBAC matrix v1.1, the Phase 2 core, the Phase 3 gatekeeper, the Phase 4 Navigator and retrieval, Phase 5 Sprint Pulse and the Phase 6 handover and knowledge loop (§16), the Phase 7 UI (§17) and Phase 8 (§18)
+- [docs/phase8_plan.md](docs/phase8_plan.md) and [docs/phase8_evaluation.md](docs/phase8_evaluation.md): Phase 8 plan, implementation status and measured evidence-rule results
 - [docs/ui_design_spec.md](docs/ui_design_spec.md): Phase 7 UI design, wireframes, tokens, Streamlit limitations, backend mapping and verification
 - [docs/handoff.md](docs/handoff.md): current status, verification results and next steps
 - [CLAUDE.md](CLAUDE.md): engineering instructions for the AI pair-programmer
