@@ -67,6 +67,8 @@ class Action(str, Enum):
     SUBMIT_KNOWLEDGE_GAP = "submit_knowledge_gap"
     APPROVE_KB_UPDATE = "approve_kb_update"
     TAKE_QUIZ = "take_quiz"
+    # Phase 6 (approved, matrix v1.1): explicit self-service update of one's OWN onboarding checklist.
+    UPDATE_OWN_ONBOARDING_PROGRESS = "update_own_onboarding_progress"
 
 
 class SummaryStrategy(str, Enum):
@@ -171,6 +173,10 @@ class AccessMeta:
     resource: str
     summary_id: str | None = None
     restricted_terms: tuple[str, ...] = ()
+    # Record-level allow-list of role IDs (Phase 6). Empty = no record-level restriction.
+    # It can only NARROW the resource grants, never widen them. Used for approved runtime
+    # knowledge entries whose visibility is derived from their restricted source records.
+    allowed_role_ids: tuple[str, ...] = ()
 
     REFS: ClassVar[dict[str, str]] = {"summary_id": "record"}
 

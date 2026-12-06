@@ -25,8 +25,11 @@ and retrieval modes (bm25 | semantic | hybrid, with an honest BM25 fallback).
 Phase 5 implements Azure DevOps Sprint Pulse (``services/sprint.py``) over the
 provider-neutral ADO adapter (``integrations/ado``, mock by default): deterministic
 metrics, role-aware workload, dependency graph and blocker chains. It is read-only.
-Handover remains a placeholder: it returns ``NOT_IMPLEMENTED`` with authorised
-evidence and citations, and never claims analysis it did not make.
+Phase 6 implements the Pre-KT & Handover Accelerator and the human-in-the-loop
+knowledge loop (``handover_facade.py`` + ``services/handover.py``, ``onboarding.py``,
+``readiness.py``, ``knowledge_gaps.py``, ``knowledge_base.py``). Approved knowledge
+entries are served through ``data/overlay.py`` with record-level visibility.
+Chat stays read-only; every state change is an explicit typed action.
 """
 
 from __future__ import annotations
@@ -52,8 +55,13 @@ from projectpulse.core.intent import IntentResult, IntentRouter
 from projectpulse.core.embeddings import MODEL_NAME, load_encoder
 from projectpulse.core.evidence import SCORE_KIND, EvidenceAssessment, assess
 from projectpulse.core.retrieval import RETRIEVAL_MODES, RetrievalConfig, RetrievalResult, RetrievalService
+from pathlib import Path
+
+from projectpulse.core.runtime_store import JsonRecordStore
+from projectpulse.data.overlay import KnowledgeOverlay
 from projectpulse.data.paths import runtime_root
 from projectpulse.data.repository import KnowledgeRepository
+from projectpulse.handover_facade import HandoverFacadeMixin
 from projectpulse.llm.base import Evidence, RenderPayload, TextProvider
 from projectpulse.models import Action, Citation, ExportDecision
 from projectpulse.services.approvals import (
@@ -76,6 +84,11 @@ from projectpulse.services.export_params import parse_export_parameters
 from projectpulse.services.navigator import NavigatorAnswer, NavigatorService
 from projectpulse.integrations.ado.client import build_ado_client
 from projectpulse.services.sprint import SprintAnswer, SprintPulseService
+from projectpulse.services.handover import HandoverService
+from projectpulse.services.knowledge_base import KnowledgeBaseService
+from projectpulse.services.knowledge_gaps import KnowledgeGapService
+from projectpulse.services.onboarding import OnboardingProgressService
+from projectpulse.services.readiness import ReadinessQuizService
 
 _ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.:\-]{0,63}$")
 
@@ -110,9 +123,10 @@ CAPABILITIES: tuple[Capability, ...] = (
                ("sprints", "work_items", "releases", "risks_issues")),
     Capability("handover", Intent.HANDOVER, "Pre-KT & Handover Accelerator",
                "KT walkthroughs, pipeline gotchas, Day-1 checklist, readiness quiz and knowledge-gap ping.",
-               "Phase 6",
+               "Phase 6 (available)",
                ("handover.transcripts", "handover.transcripts.compliance", "handover.walkthrough",
-                "onboarding.checklists", "onboarding.progress", "handover.quiz", "knowledge_gap"),
+                "onboarding.checklists", "onboarding.progress", "handover.quiz", "handover.quiz_results",
+                "knowledge_gap", "kb.entries"),
                ("transcripts", "onboarding_checklists", "onboarding_progress", "kb_entries", "glossary",
                 "architecture_docs", "incidents")),
 )
@@ -124,16 +138,15 @@ _ACTION_RESOURCES = {
     ("deployment.approval", Action.APPROVE), ("deployment.approval", Action.REQUEST_APPROVAL),
     ("handover.quiz", Action.TAKE_QUIZ), ("knowledge_gap", Action.SUBMIT_KNOWLEDGE_GAP),
     ("kb.entries", Action.APPROVE_KB_UPDATE),
+    ("onboarding.progress", Action.UPDATE_OWN_ONBOARDING_PROGRESS),
 }
+_HANDOVER_ACTION_RESOURCES = {"handover.quiz", "knowledge_gap", "kb.entries", "onboarding.progress"}
 _ACTION_WORKFLOW = {
     "deployment.approval": ("Deployment approval workflow", "a later phase"),
-    "handover.quiz": ("Readiness quiz", "Phase 6"),
-    "knowledge_gap": ("Knowledge-gap ping", "Phase 6"),
-    "kb.entries": ("Knowledge-base approval", "Phase 6"),
 }
 
 
-class PulseSkill:
+class PulseSkill(HandoverFacadeMixin):
     def __init__(self, repo: KnowledgeRepository | None = None, provider: TextProvider | None = None,
                  retrieval_config: RetrievalConfig | None = None,
                  retrieval: RetrievalService | None = None, approvals_path=None, clock: Clock | None = None,
@@ -141,7 +154,14 @@ class PulseSkill:
         """``encoder``: optional embedding encoder (tests inject a fake). Otherwise, when the
         configured mode is semantic or hybrid, the local model is loaded IF it is already
         on disk; nothing is ever downloaded. Mode ``bm25`` never loads a model."""
-        self._repo = repo or KnowledgeRepository.load()
+        base = repo or KnowledgeRepository.load()
+        runtime_dir = Path(approvals_path).parent if approvals_path else runtime_root()
+        if isinstance(base, KnowledgeOverlay):
+            self._repo = base
+        else:
+            # Baseline synthetic KB + validated, APPROVED runtime knowledge entries (Phase 6).
+            self._repo = KnowledgeOverlay(base, JsonRecordStore(runtime_dir / "knowledge_entries.json",
+                                                                "knowledge_entries"))
         self._identities = IdentityResolver(self._repo)
         self._access = AccessControlService(self._repo)
         if retrieval is None:
@@ -167,6 +187,20 @@ class PulseSkill:
         self._compliance = ComplianceService(self._repo, self._access, clock=clock)
         store = ApprovalStore(approvals_path or (runtime_root() / "export_approvals.json"))
         self._approvals = ApprovalService(self._repo, self._access, self._compliance, store, clock=clock)
+        # Phase 6: handover, onboarding, readiness and the human-in-the-loop knowledge loop.
+        self._onboarding = OnboardingProgressService(
+            self._repo, self._access, JsonRecordStore(runtime_dir / "onboarding_progress.json", "onboarding_progress"),
+            clock=clock)
+        self._quiz = ReadinessQuizService(
+            self._repo, self._access, self._retrieval,
+            JsonRecordStore(runtime_dir / "quiz_attempts.json", "quiz_attempts"), clock=clock)
+        self._kb = KnowledgeBaseService(self._repo, self._repo._store or JsonRecordStore(
+            runtime_dir / "knowledge_entries.json", "knowledge_entries"), self._retrieval)
+        self._gaps = KnowledgeGapService(
+            self._repo, self._access, self._retrieval, self._navigator, self._kb,
+            JsonRecordStore(runtime_dir / "knowledge_gap_requests.json", "knowledge_gap_requests"), clock=clock)
+        self._handover_svc = HandoverService(self._repo, self._access, self._retrieval, self._onboarding,
+                                             self._sprints, self._gaps)
 
     # ------------------------------------------------------------------ #
     # Persona helpers for the session layer and the demo role switcher
@@ -354,12 +388,18 @@ class PulseSkill:
         if ir.intent is Intent.NAVIGATOR:
             return self._navigate(identity, pid, text, rid, mode)
         if ir.intent is Intent.HANDOVER:
-            cap = _CAP_BY_INTENT[ir.intent]
-            result = self._retrieval.search(identity, pid, text, collections=cap.collections, mode=mode)
-            return self._not_implemented(cap, pid, text, _gated(result, text), rid)
+            return self._handover(identity, pid, text, rid, mode)
         # GENERAL_KNOWLEDGE: retrieval ranks; the shared evidence gate decides whether to answer.
         result = self._retrieval.search(identity, pid, text, mode=mode)
-        return self._evidence_response(Intent.GENERAL_KNOWLEDGE, pid, text, result, rid, assess(result.hits, text))
+        resp = self._evidence_response(Intent.GENERAL_KNOWLEDGE, pid, text, result, rid, assess(result.hits, text))
+        semantic_only = resp.status is ResponseStatus.SUCCESS and \
+            set(resp.data.get("evidence_gate", {}).get("bases", [])) == {"semantic"}
+        if resp.status is ResponseStatus.NO_EVIDENCE or semantic_only:
+            # Phase 6: classify the miss (or related-only material) and, for a genuine or possible gap,
+            # SUGGEST the explicit action. Never auto-send; nothing is recorded.
+            resp = _replace(resp, data={**resp.data, "knowledge_gap": self._gap_info(identity, pid, text, result,
+                                                                                    mode)})
+        return resp
 
     # -- navigator (Phase 4) ------------------------------------------------ #
 
@@ -403,6 +443,8 @@ class PulseSkill:
                                  data={"action": action.value}, error_code="ACTION_NOT_PERMITTED")
         if resource == "export.approval":
             return self._export_action_by_chat(identity, pid, ir, rid, text)
+        if resource in _HANDOVER_ACTION_RESOURCES:
+            return self._handover_action_by_chat(identity, pid, resource, action, rid, text)
         name, phase = _ACTION_WORKFLOW[resource]
         return PulseResponse(
             ResponseStatus.NOT_IMPLEMENTED, intent,

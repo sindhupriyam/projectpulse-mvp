@@ -4,7 +4,7 @@
   "notice": "SYNTHETIC DEMO DATA. All people, projects, systems, policies and documents are fictional and created for the ProjectPulse prototype. This is not real corporate information, policy or legal guidance.",
   "records": [
     {
-      "version": "1.0",
+      "version": "1.1",
       "status": "APPROVED",
       "principles": [
         "Deny by default: a role not listed for a resource has no access.",
@@ -15,7 +15,9 @@
         "Aggregate access exposes counts and statuses only. Never document text, transcripts, individual quiz results or detailed work items.",
         "Individual results (quiz, onboarding progress) are visible to the individual and their authorised People Manager. Leads see aggregates only.",
         "Action permissions are independent of read permissions: requesting approval never grants approval, and no read permission grants deployment or data-transfer authority.",
-        "Taking the quiz (take_quiz) is separate from reading individual or aggregate quiz results."
+        "Taking the quiz (take_quiz) is separate from reading individual or aggregate quiz results.",
+        "Updating onboarding progress (update_own_onboarding_progress) applies only to the caller's own checklist and is never implied by a read permission.",
+        "Record-level restrictions (access.allowed_role_ids, classification) can only narrow a resource grant, never widen it. Approved runtime knowledge entries inherit the readers of their restricted source records."
       ],
       "resources": [
         {
@@ -1187,39 +1189,50 @@
           "summary_fields": [],
           "grants": {
             "ROLE-DE": [
-              "read_own"
+              "read_own",
+              "update_own_onboarding_progress"
             ],
             "ROLE-DS": [
-              "read_own"
+              "read_own",
+              "update_own_onboarding_progress"
             ],
             "ROLE-FSD": [
-              "read_own"
+              "read_own",
+              "update_own_onboarding_progress"
             ],
             "ROLE-UX": [
-              "read_own"
+              "read_own",
+              "update_own_onboarding_progress"
             ],
             "ROLE-PA": [
-              "read_own"
+              "read_own",
+              "update_own_onboarding_progress"
             ],
             "ROLE-PO": [
-              "read_own"
+              "read_own",
+              "update_own_onboarding_progress"
             ],
             "ROLE-CO": [
-              "read_own"
+              "read_own",
+              "update_own_onboarding_progress"
             ],
             "ROLE-DL": [
               "read_own",
+              "update_own_onboarding_progress",
               "read_aggregate"
             ],
             "ROLE-TL": [
               "read_own",
+              "update_own_onboarding_progress",
               "read_aggregate"
             ],
             "ROLE-PM": [
               "read_direct_reports"
             ]
           },
-          "notes": []
+          "notes": [
+            "update_own_onboarding_progress (v1.1, approved in Phase 6): an explicit, confirmed update of ONE item of the caller's OWN checklist. It never applies to another employee; People Managers can view direct reports' progress but not change it."
+          ]
         },
         {
           "id": "handover.quiz",

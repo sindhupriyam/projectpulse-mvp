@@ -22,9 +22,9 @@ def test_ui_does_not_import_unfiltered_repository():
 def _core_files():
     """Domain, data, core services, LLM interface, config and the PulseSkill facade."""
     src = ROOT / "src/projectpulse"
-    return [src / "models.py", src / "skill.py", src / "config.py",
+    return [src / "models.py", src / "skill.py", src / "config.py", src / "handover_facade.py",
             *sorted((src / "data").rglob("*.py")), *sorted((src / "core").rglob("*.py")),
-            *sorted((src / "llm").rglob("*.py"))]
+            *sorted((src / "llm").rglob("*.py")), *sorted((src / "services").rglob("*.py"))]
 
 
 def test_domain_and_data_layers_do_not_import_streamlit():

@@ -81,13 +81,12 @@ def test_portfolio_scope():
 # --------------------------------------------------------------------------- #
 
 
-@pytest.mark.parametrize("text,intent", [
-    ("What should I learn on my first day?", Intent.HANDOVER),
-])
-def test_capabilities_are_honest_placeholders(skill, text, intent):
-    r = ask(skill, text)
-    assert r.status is ResponseStatus.NOT_IMPLEMENTED and r.intent is intent and r.error_code == "NOT_IMPLEMENTED"
-    assert "not implemented yet" in r.message and "No analysis has been performed" in r.message
+def test_handover_is_no_longer_a_placeholder(skill):
+    # Phase 6: the Handover placeholder was replaced by the Pre-KT & Handover Accelerator.
+    # (Previously asserted NOT_IMPLEMENTED; the honesty checks are kept.)
+    r = ask(skill, "What should I learn on my first day?")
+    assert r.status is ResponseStatus.SUCCESS and r.intent is Intent.HANDOVER and r.error_code is None
+    assert "not implemented" not in r.message.lower() and r.data["recorded"] is False
     for word in ("ALLOWED", "BLOCKED", "APPROVAL_REQUIRED"):
         assert word not in r.message
 
@@ -153,11 +152,12 @@ def test_response_to_dict_is_json_serialisable(skill):
     ("PER-PHX-PA", "Approve this deployment", ResponseStatus.ACCESS_DENIED),
     ("PER-PHX-CO", "Approve this deployment", ResponseStatus.ACCESS_DENIED),
     ("PER-PHX-FSD", "request approval for the production deployment", ResponseStatus.NOT_IMPLEMENTED),
-    ("PER-PHX-DE", "I want to take the quiz", ResponseStatus.NOT_IMPLEMENTED),
+    # Phase 6: handover actions by chat now explain and offer the typed action; still never recorded.
+    ("PER-PHX-DE", "I want to take the quiz", ResponseStatus.SUCCESS),
     ("PER-PHX-PM", "I want to take the quiz", ResponseStatus.ACCESS_DENIED),
-    ("PER-PHX-TL", "approve the KB update", ResponseStatus.NOT_IMPLEMENTED),
+    ("PER-PHX-TL", "approve the KB update", ResponseStatus.SUCCESS),
     ("PER-PHX-PA", "approve the KB update", ResponseStatus.ACCESS_DENIED),
-    ("PER-PHX-PA", "raise a knowledge gap about salt rotation", ResponseStatus.NOT_IMPLEMENTED),
+    ("PER-PHX-PA", "raise a knowledge gap about salt rotation", ResponseStatus.SUCCESS),
     ("PER-PHX-TL", "raise a knowledge gap about salt rotation", ResponseStatus.ACCESS_DENIED),
 ])
 def test_actions_are_permission_checked_and_never_recorded(skill, persona, text, status):
@@ -171,7 +171,7 @@ def test_actions_are_permission_checked_and_never_recorded(skill, persona, text,
         assert r.error_code == "ACTION_NOT_PERMITTED"
         assert not r.citations
     elif status is ResponseStatus.SUCCESS:
-        # Export approval by chat: explained, never recorded (explicit action required).
+        # Export / handover actions by chat: explained, never recorded (explicit action required).
         assert r.data["recorded"] is False and r.data["explicit_action_required"] is True
         assert "Nothing was" in r.message
     else:

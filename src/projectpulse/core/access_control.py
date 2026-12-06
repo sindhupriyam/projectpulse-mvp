@@ -164,6 +164,10 @@ class AccessControlService:
         if res is None:
             return RecordAccess(View.NONE, Reason.UNKNOWN_RESOURCE)
         granted = set(res.grants.get(identity.role_id, ()))
+        # Record-level allow-list (Phase 6): narrows the resource grant, never widens it.
+        # Denied before any view is chosen, so not even a summary or field view is served.
+        if record.access.allowed_role_ids and identity.role_id not in record.access.allowed_role_ids:
+            return RecordAccess(View.NONE, Reason.NO_GRANT)
 
         # Personal records: only the subject, or the subject's actual manager.
         if record.sensitivity is Sensitivity.PERSONAL:

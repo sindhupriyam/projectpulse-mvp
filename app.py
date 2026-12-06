@@ -1,4 +1,4 @@
-"""ProjectPulse developer preview (Phases 3-5).
+"""ProjectPulse developer preview (Phases 3-6).
 
 A deliberately plain Streamlit harness for testing the backend as capabilities
 land. It is NOT the Phase 7 interface. Rules it follows:
@@ -61,8 +61,23 @@ SPRINT_EXAMPLES = (
     "Compare Sprint 13 and Sprint 14",
     "Which projects have blocked work?",
 )
+HANDOVER_EXAMPLES = (
+    "I am new to this project. Where should I start?",
+    "Prepare me for my first KT session",
+    "Generate my Day-1 checklist",
+    "Explain the data pipeline architecture",
+    "What technical gotchas should I know?",
+    "Summarise the relevant KT sessions",
+    "Give me a readiness quiz",
+    "Show my onboarding progress",
+    "Show my direct reports' onboarding progress",
+    "What knowledge gaps remain unresolved?",
+    "After the quarterly tokenisation salt rotation, how do we keep historical customer tokens in the IN feature "
+    "store joinable without re-identifying anyone outside the EU?",
+)
 # Order kept stable for existing widget keys: new groups are appended.
-EXAMPLES = OTHER_EXAMPLES[:1] + EXPORT_EXAMPLES + NAVIGATOR_EXAMPLES + OTHER_EXAMPLES[1:] + SPRINT_EXAMPLES
+EXAMPLES = (OTHER_EXAMPLES[:1] + EXPORT_EXAMPLES + NAVIGATOR_EXAMPLES + OTHER_EXAMPLES[1:] + SPRINT_EXAMPLES
+            + HANDOVER_EXAMPLES)
 MODE_LABEL = {"bm25": "BM25 (lexical)", "semantic": "Semantic (local embeddings)", "hybrid": "Hybrid (BM25 + semantic)",
               "structured_lookup": "Structured lookup (no ranking)"}
 FALLBACK_REASON = {"EMBEDDING_MODEL_UNAVAILABLE": "embedding model unavailable",
@@ -351,6 +366,221 @@ def render_request_action(session: PulseSession, action: dict, key: str) -> None
             st.rerun()
 
 
+# --------------------------------------------------------------------------- #
+# Phase 6: handover, onboarding, readiness quiz and the knowledge loop
+# --------------------------------------------------------------------------- #
+
+
+def _kt_card(t: dict) -> None:
+    with st.container(border=True):
+        if t.get("view") == "SUMMARY":
+            st.write(f"**{t['title']}** `{t['record_id']}` · pre-sanitised summary")
+            st.write(t["summary"])
+            return
+        st.write(f"**{t['title']}** `{t['transcript_id']}` · {t['meeting_date']} · synthetic transcript")
+        st.caption(f"Objective: {t['objective']}")
+        for label, key in (("Walkthrough", "walkthrough"), ("Decisions", "decisions"), ("Gotchas", "gotchas"),
+                           ("Failure scenarios", "failure_scenarios"), ("Actions", "actions")):
+            if t.get(key):
+                st.markdown(f"*{label}*  \n" + "  \n".join(f"- {x['text']} `{x['segment']}`" for x in t[key]))
+        if t.get("qa"):
+            st.markdown("*Q&A*  \n" + "  \n".join(
+                f"- Q: {q['question']} `{q['question_segment']}`  \n  A: "
+                + " ".join(a["text"] for a in q["answers"]) for q in t["qa"]))
+        for q in t.get("unresolved_questions", []):
+            st.warning(f"Unresolved: {q['question']} `{q['question_segment']}`. {q['note']}")
+        if t.get("recommended_reading"):
+            st.caption("Referenced: " + ", ".join(t["recommended_reading"]))
+
+
+def _gotcha_cards(items: list) -> None:
+    for g in items:
+        with st.container(border=True):
+            st.write(f"**{g.get('title') or 'KT gotcha'}** `{g['record_id']}`"
+                     + (f" `{g['segment']}`" if g.get("segment") else ""))
+            st.write(g["text"])
+            for lesson in g.get("lessons", []):
+                st.caption(f"Lesson: {lesson}")
+
+
+def _learning(steps: list) -> None:
+    for s in steps:
+        mat = ", ".join(f"{m['title']} `{m['record_id']}`" for m in s["material"]) or s["note"]
+        st.markdown(f"{s['order']}. **{s['step']}**: {mat}")
+
+
+def render_handover(h: dict) -> None:
+    kind = h["kind"]
+    st.markdown(f"**{h['headline']}**")
+    if kind == "PACKAGE":
+        for sec in h["sections"]:
+            icon = "✅" if sec["status"] == "AVAILABLE" else "▫️"
+            with st.expander(f"{icon} {sec['title']}", expanded=sec["key"] in ("objectives", "checklist")):
+                c = sec["content"]
+                if sec["status"] != "AVAILABLE":
+                    st.caption(sec.get("note") or "Not available.")
+                elif sec["key"] == "kt_sessions":
+                    for t in c:
+                        _kt_card(t)
+                elif sec["key"] == "gotchas":
+                    _gotcha_cards(c)
+                elif sec["key"] == "learning":
+                    _learning(c)
+                elif sec["key"] == "architecture":
+                    for d in c:
+                        st.markdown(f"- **{d['title']}** `{d['record_id']}` ({d['view'].lower()})")
+                elif sec["key"] == "checklist":
+                    st.dataframe([{"Day": i["day"], "Item": i["text"], "Done": i["completed"]}
+                                  for i in c["items"]], hide_index=True, width="stretch")
+                elif sec["key"] == "governance":
+                    st.dataframe([{"Approval": g["approval_type"], "Approver": g["approver"],
+                                   "SLA (h, target)": g["sla_hours"], "Reference": g["reference_id"]} for g in c],
+                                 hide_index=True, width="stretch")
+                elif sec["key"] == "citations":
+                    st.caption(", ".join(c))
+                else:
+                    st.json(c, expanded=False)
+    elif kind == "WALKTHROUGH":
+        for d in h["walkthrough"]:
+            with st.expander(f"{d['title']} `{d['record_id']}`"):
+                for sct in d.get("sections", []):
+                    st.markdown(f"**{sct['heading']}**: {sct['body']}")
+                if not d.get("sections"):
+                    st.write(d.get("decision") or d["text"])
+    elif kind == "GOTCHAS":
+        _gotcha_cards(h["gotchas"])
+    elif kind in ("KT_SUMMARY", "KT_PREP"):
+        for t in h["kt_sessions"]:
+            _kt_card(t)
+        if h.get("recommended_reading"):
+            st.markdown("**Recommended reading:** " + ", ".join(
+                f"{r['title']} `{r['record_id']}`" for r in h["recommended_reading"]))
+    elif kind == "LEARNING_PATH":
+        _learning(h["learning"])
+
+
+def render_onboarding(session: PulseSession, ob: dict, can_update: bool, key: str, latest: bool) -> None:
+    if ob.get("level") == "AGGREGATE":
+        st.info(ob.get("note") or f"{ob['tracked_joiners']} tracked joiners · mean completion "
+                f"{ob['mean_completion_pct']}% · {ob['fully_complete']} fully complete (aggregate only)")
+        return
+    for p in ob.get("progress", []):
+        st.markdown(f"**{p['employee']}** · {p['title']} · {p['completed']}/{p['total']} complete")
+        st.dataframe([{"Item": i["item_id"], "Day": i["day"], "Task": i["text"], "Done": i["completed"]}
+                      for i in p["items"]], hide_index=True, width="stretch")
+        if can_update and latest:
+            with st.form(f"ob-{key}"):
+                st.write("**Explicit action: update ONE item of your own checklist (simulated record)**")
+                item = st.selectbox("Item", [i["item_id"] for i in p["items"]])
+                done = st.radio("Set to", ["complete", "not complete"], horizontal=True) == "complete"
+                ok = st.checkbox("I confirm this update")
+                if st.form_submit_button("Update item"):
+                    set_notice(session, session.update_onboarding_item(item, done, confirm=ok))
+                    session.ask("Show my onboarding progress")
+                    st.rerun()
+
+
+def render_quiz(session: PulseSession, quiz: dict, key: str, latest: bool) -> None:
+    st.caption(quiz["notice"])
+    if not latest:
+        return
+    with st.form(f"quiz-{key}"):
+        answers = {}
+        for q in quiz["questions"]:
+            labels = [f"{c['key']}. {c['text']}" for c in q["choices"]]
+            pick = st.radio(q["text"], labels, index=None, key=f"{key}-{q['question_id']}")
+            answers[q["question_id"]] = pick.split(".")[0] if pick else ""
+        ok = st.checkbox("I confirm I want to submit these answers")
+        if st.form_submit_button("Submit answers"):
+            resp = session.submit_quiz(quiz["quiz_id"], answers, confirm=ok)
+            set_notice(session, resp)
+            st.session_state.quiz_feedback = (scope_key(session), resp.data.get("quiz_result"),
+                                              [c.record_id for c in resp.citations])
+            st.rerun()
+
+
+def render_quiz_feedback(session: PulseSession) -> None:
+    fb = st.session_state.get("quiz_feedback")
+    if not fb or fb[0] != scope_key(session) or not fb[1]:
+        return
+    res = fb[1]
+    with st.container(border=True):
+        st.subheader(f"Readiness self-check result: {res['score']}/{res['total']}")
+        st.caption(res["notice"])
+        for f in res["feedback"]:
+            mark = "✅" if f["correct"] else "❌"
+            st.markdown(f"{mark} {f['text']}  \nYour answer {f['your_answer']}; correct {f['correct_answer']} "
+                        f"({f['correct_text']}). {f['explanation']}  \nSources: {', '.join(f['sources'])}")
+
+
+def render_gap_action(session: PulseSession, gap: dict, key: str) -> None:
+    st.info(gap["note"])
+    action = gap.get("suggested_action")
+    if gap["category"] in ("KNOWLEDGE_GAP", "POSSIBLE_GAP") and action:
+        with st.form(f"gap-{key}"):
+            st.write("**Explicit simulated action: submit a knowledge-gap request**")
+            st.caption("Nothing is sent automatically. No Teams message, e-mail or notification is sent.")
+            ok = st.checkbox("I confirm I want to submit this question")
+            if st.form_submit_button("Submit knowledge-gap request"):
+                set_notice(session, session.submit_knowledge_gap(action["question"], confirm=ok))
+                st.rerun()
+
+
+def render_knowledge_loop(session: PulseSession) -> None:
+    resp = session.knowledge_gap_requests()
+    if resp.status is not ResponseStatus.SUCCESS:
+        return
+    kg = resp.data["knowledge_gaps"]
+    reqs = kg.get("requests") or []
+    if not reqs and not kg.get("aggregate"):
+        return
+    st.subheader("Simulated knowledge-gap workflow")
+    st.caption("Local demo records only (data/runtime/). Expert responses come from synthetic fixtures; nothing is "
+               "published without a human reviewer's explicit approval.")
+    if kg.get("aggregate"):
+        st.write("Requests by state (aggregate): " + ", ".join(f"{k} {v}" for k, v in kg["aggregate"]["by_state"].items()
+                                                               if v))
+    for r in reqs:
+        rid = r["request_id"]
+        with st.container(border=True):
+            st.write(f"**{rid}** · {r['state']} · {r.get('topic')} · requested by {r.get('requester') or '-'} · "
+                     f"expert {r.get('expert') or 'none found'}")
+            st.caption(r.get("question", ""))
+            if r.get("published_entry_id"):
+                st.success(f"Approved and published as {r['published_entry_id']}.")
+            if r.get("rejection_reason"):
+                st.caption(f"Rejected: {r['rejection_reason']}")
+            if r["state"] == "AWAITING_EXPERT" and r.get("expert") and "proposal" not in r:
+                if st.button("Release simulated expert response (designated expert only)", key=f"rsp-{rid}"):
+                    set_notice(session, session.respond_to_knowledge_gap(rid, confirm=True))
+                    st.rerun()
+            p = r.get("proposal")
+            if p:
+                st.markdown(f"**Proposed {p['entry_id']}** ({p['classification']}): {p['answer']}")
+                vr = r["visibility_review"]
+                st.caption(f"Derived readers: {', '.join(vr['allowed_roles'])} · excluded: "
+                           f"{', '.join(vr['excluded_roles']) or 'none'} · {vr['summary_only_roles_receive']}")
+                if r["state"] == "PENDING_REVIEW" and resp.data["can_review"]:
+                    if r.get("separation_of_duties") == "MVP_EXCEPTION_SINGLE_APPROVER":
+                        st.warning("Simulated MVP exception: the responding expert is also the only authorised "
+                                   "approver. Production would require independent review.")
+                    with st.form(f"rev-{rid}"):
+                        roles = st.multiselect("Confirm readers (may be narrowed, never widened)",
+                                               vr["allowed_role_ids"], default=vr["allowed_role_ids"])
+                        reason = st.text_input("Reason (required to reject)")
+                        ok = st.checkbox("I have reviewed the proposed content and its visibility")
+                        c1, c2 = st.columns(2)
+                        if c1.form_submit_button("Approve and publish"):
+                            set_notice(session, session.review_knowledge_gap(
+                                rid, approve=True, content_hash=p["content_hash"], confirmed_role_ids=roles,
+                                confirm=ok))
+                            st.rerun()
+                        if c2.form_submit_button("Reject"):
+                            set_notice(session, session.review_knowledge_gap(rid, approve=False, reason=reason,
+                                                                             confirm=ok))
+                            st.rerun()
+
+
 def render_response(session: PulseSession, resp, key: str, latest: bool) -> None:
     st.markdown(f"{STATUS_STYLE.get(resp.status.value, '')} `{resp.status.value}` · {resp.intent.value}")
     card = resp.data.get("export_decision") if resp.data else None
@@ -370,8 +600,26 @@ def render_response(session: PulseSession, resp, key: str, latest: bool) -> None
         render_sprint(sprint)
         with st.expander("Text answer"):
             st.markdown(resp.message.replace("\n", "  \n"))
+    elif resp.data and resp.data.get("handover") and resp.status is ResponseStatus.SUCCESS:
+        render_handover(resp.data["handover"])
     else:
         st.markdown(resp.message.replace("\n", "  \n"))
+    data = resp.data or {}
+    if data.get("onboarding") and resp.status is ResponseStatus.SUCCESS:
+        render_onboarding(session, data["onboarding"], data.get("can_update_own", False), key, latest)
+    if data.get("quiz") and resp.status is ResponseStatus.SUCCESS:
+        render_quiz(session, data["quiz"], key, latest)
+    if data.get("quiz_results"):
+        qr = data["quiz_results"]
+        if qr.get("attempts"):
+            st.dataframe(qr["attempts"], hide_index=True, width="stretch")
+        elif qr.get("level") == "AGGREGATE" and not qr.get("suppressed"):
+            st.info(f"{qr['people']} people · mean best score {qr['mean_best_score']} · {qr['passed']} at or above "
+                    "the pass mark (aggregate only)")
+    if data.get("knowledge_gap") and resp.status in (ResponseStatus.NO_EVIDENCE, ResponseStatus.SUCCESS) \
+            and data["knowledge_gap"].get("category") in ("KNOWLEDGE_GAP", "POSSIBLE_GAP", "OFF_TOPIC",
+                                                             "NOT_PERMITTED", "ALREADY_REQUESTED") and latest:
+        render_gap_action(session, data["knowledge_gap"], key)
     render_retrieval_caption(resp.data.get("retrieval") if resp.data else None)
     if resp.clarification and resp.clarification.options:
         st.caption("Options: " + ", ".join(resp.clarification.options))
@@ -475,12 +723,13 @@ with st.sidebar:
 
     st.divider()
     st.markdown("**Commands:** `/pulse` · `/pulse_project_1` · `/pulse_project_2` · `/pulse_project_3`")
-    for title, group in (("Sprint Pulse examples (mock ADO)", SPRINT_EXAMPLES),
+    for title, group in (("Handover & onboarding examples", HANDOVER_EXAMPLES),
+                         ("Sprint Pulse examples (mock ADO)", SPRINT_EXAMPLES),
                          ("Navigator examples", NAVIGATOR_EXAMPLES), ("Export examples", EXPORT_EXAMPLES),
                          ("Other", OTHER_EXAMPLES)):
         st.markdown(f"**{title}**")
         for q in group:
-            if st.button(q, key=f"ex-{EXAMPLES.index(q)}", use_container_width=True):
+            if st.button(q, key=f"ex-{EXAMPLES.index(q)}", width="stretch"):
                 st.session_state.pending_question = q
                 st.rerun()
 
@@ -496,7 +745,9 @@ for idx, turn in enumerate(history):
         render_response(session, turn.response, key=f"{scope_key(session)}-{idx}", latest=idx == len(history) - 1)
 
 if session.active_project_id:
+    render_quiz_feedback(session)
     render_approvals(session)
+    render_knowledge_loop(session)
 
 question = st.chat_input("Ask a question or type /pulse")
 if not question:

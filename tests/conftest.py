@@ -103,3 +103,41 @@ def ask(skill, text: str, persona: str = "PER-PHX-DE", project: str | None = "PR
     """One stateless facade call."""
     from projectpulse.core.contracts import PulseRequest, RequestContext
     return skill.handle(PulseRequest(text), RequestContext("s-test", rid, persona, project))
+
+
+# --------------------------------------------------------------------------- #
+# Phase 6 helpers (handover, onboarding, quiz, knowledge loop)
+# --------------------------------------------------------------------------- #
+
+GAP_QUESTION = ("After the quarterly tokenisation salt rotation, how do we keep historical customer tokens in the "
+                "IN feature store joinable without re-identifying anyone outside the EU?")
+
+
+def fresh_skill(tmp_path, repo=None, encoder=None, **kw):
+    """A PulseSkill with its OWN runtime directory (gap requests, KB entries, progress, quiz attempts)."""
+    from projectpulse.skill import PulseSkill
+    rt = tmp_path / "rt"
+    rt.mkdir(exist_ok=True)
+    return PulseSkill(repo, approvals_path=rt / "export_approvals.json", clock=lambda: FIXED_NOW,
+                      encoder=encoder, **kw)
+
+
+def ctx(persona: str = "PER-PHX-DE", project: str | None = "PRJ-PHX", rid: str = "r-1"):
+    from projectpulse.core.contracts import RequestContext
+    return RequestContext("s-test", rid, persona, project)
+
+
+def gap_to_pending(skill, question: str = GAP_QUESTION):
+    """Karthik submits; Vikram releases the simulated response. Returns (request_id, content_hash)."""
+    sub = skill.submit_knowledge_gap(ctx("PER-PHX-DE"), question, confirm=True)
+    assert sub.data["outcome"] == "SUBMITTED", sub.message
+    rid = sub.data["knowledge_gap_request"]["request_id"]
+    rsp = skill.respond_to_knowledge_gap(ctx("PER-PHX-TL"), rid, confirm=True)
+    assert rsp.data["outcome"] == "RESPONSE_RECORDED", rsp.message
+    req = rsp.data["knowledge_gap_request"]
+    return rid, req["proposal"]["content_hash"], req
+
+
+def approve_gap(skill, rid: str, content_hash: str, roles=("ROLE-DE", "ROLE-PA", "ROLE-TL")):
+    return skill.review_knowledge_gap(ctx("PER-PHX-TL"), rid, approve=True, content_hash=content_hash,
+                                      confirmed_role_ids=list(roles), confirm=True)

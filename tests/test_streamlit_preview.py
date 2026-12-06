@@ -87,11 +87,13 @@ def test_clarification_is_shown_not_guessed(app):
     assert "**ALLOWED**" not in text and "**APPROVAL_REQUIRED**" not in text and "**BLOCKED**" not in text
 
 
-def test_not_implemented_capability_is_honest(app):
-    _ask(app, "What should I learn on my first day?")          # Handover is still a placeholder (Phase 6)
+def test_handover_capability_is_available(app):
+    # Phase 6: Handover is no longer a placeholder (this test asserted NOT_IMPLEMENTED until Phase 5).
+    _ask(app, "What should I learn on my first day?")
     text = _all_text(app)
-    assert "NOT_IMPLEMENTED" in text
-    assert "not implemented yet" in text
+    assert "NOT_IMPLEMENTED" not in text and "not implemented yet" not in text
+    for bad in FORBIDDEN_UI_TEXT:
+        assert bad not in text
 
 
 def test_unauthorised_persona_gets_generic_denial_without_reasons(app):

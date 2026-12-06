@@ -61,8 +61,10 @@ RULES: dict[Intent, tuple[re.Pattern[str], ...]] = {
     Intent.HANDOVER: _R(
         r"\bkt\b", r"\bknowledge\s+transfer\b", r"\bhandover\b", r"\bonboard", r"\bfirst\s+(day|week)\b",
         r"\bday[\s-]?1\b", r"\bchecklist\b", r"\bquiz\b", r"\breadiness\b", r"\blearn\b", r"\bnew\s+joiner\b",
-        r"\bknowledge[\s-]gap\b", r"\bgotchas?\b", r"\btranscripts?\b", r"\bask\s+the\s+tech\s+lead\b",
+        r"\bknowledge[\s-]gaps?\b", r"\bgotchas?\b", r"\btranscripts?\b", r"\bask\s+the\s+tech\s+lead\b",
         r"\b(explain|walk\s*(me\s+)?through|walkthrough|how\s+does)\b.*\b(pipeline|architecture|design)\b",
+        r"\bnew\s+to\s+(this|the)\s+(project|team)\b", r"\bwhere\s+(should|do)\s+i\s+start\b",
+        r"\bdirect[\s-]reports?\b.*\b(onboarding|progress)\b", r"\bonboarding\s+progress\b",
     ),
 }
 
@@ -80,7 +82,11 @@ _APPROVE_RE = re.compile(r"^\s*(please\s+)?(approve|authori[sz]e|grant|sign\s+of
 _REQUEST_RE = re.compile(r"\b(request|raise|submit)\b.*\bapproval\b", re.I)
 _QUIZ_RE = re.compile(r"\b(take|start|do|begin)\b.*\bquiz\b", re.I)
 _GAP_RE = re.compile(r"\b(raise|submit|log|create)\b.*\bknowledge[\s-]gap\b|\bask\s+the\s+tech\s+lead\b|\bping\b", re.I)
-_KB_APPROVE_RE = re.compile(r"\bapprove\b.*\b(kb|knowledge[\s-]base)\b", re.I)
+_KB_APPROVE_RE = re.compile(r"\bapprove\b.*\b(kb|knowledge[\s-]base|knowledge\s+entry|entry)\b|"
+                            r"\bpublish\b.*\b(response|answer|entry|kb|knowledge)\b|"
+                            r"\b(add|move|copy)\b.*\bknowledge\s+entry\b|"
+                            r"\bmake\b.*\bentry\b.*\bvisible\b", re.I)
+_PROGRESS_RE = re.compile(r"\b(mark|tick|check\s+off|set)\b.*\b(checklist|onboarding)\b", re.I)
 _PORTFOLIO_RE = re.compile(r"\bportfolio\b|\bacross\s+(all\s+)?(my\s+)?projects\b|\ball\s+(my\s+)?projects\b|"
                            r"\bother\s+projects\b|\bwhich\s+projects\b", re.I)
 
@@ -115,7 +121,7 @@ class IntentRouter:
             # An explicit action phrase pins the intent that owns the resource.
             owner = {"export.approval": Intent.EXPORT_GATEKEEPER, "deployment.approval": Intent.NAVIGATOR,
                      "handover.quiz": Intent.HANDOVER, "knowledge_gap": Intent.HANDOVER,
-                     "kb.entries": Intent.HANDOVER}[resource]
+                     "kb.entries": Intent.HANDOVER, "onboarding.progress": Intent.HANDOVER}[resource]
             scores[owner] += 3
 
         ordered = tuple(sorted(((i.value, s) for i, s in scores.items() if s), key=lambda x: (-x[1], x[0])))
@@ -149,6 +155,8 @@ class IntentRouter:
                 return Action.REQUEST_APPROVAL, "export.approval"
             if deploy_ctx:
                 return Action.REQUEST_APPROVAL, "deployment.approval"
+        if _PROGRESS_RE.search(text):
+            return Action.UPDATE_OWN_ONBOARDING_PROGRESS, "onboarding.progress"
         if _QUIZ_RE.search(text):
             return Action.TAKE_QUIZ, "handover.quiz"
         if _GAP_RE.search(text):

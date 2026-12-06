@@ -90,3 +90,31 @@ def test_preview_offers_mode_selection_when_model_present(monkeypatch):
     at.chat_input[0].set_value("Where does the feature store live?").run()
     assert "Retrieval: BM25 (lexical)" in " ".join(c.value for c in at.caption)
     st.cache_resource.clear()
+
+
+# --------------------------------------------------------------------------- #
+# Phase 6: the flagship knowledge loop with REAL hybrid retrieval
+# --------------------------------------------------------------------------- #
+
+def test_phase6_flagship_with_real_hybrid_retrieval(encoder, tmp_path):
+    """In hybrid mode the salt-rotation question finds only RELATED material (semantic); gap detection
+    classes it POSSIBLE_GAP, the loop runs, and after approval KB-PHX-014 is cited for authorised roles only."""
+    from conftest import GAP_QUESTION, approve_gap, ctx, fresh_skill, gap_to_pending
+    from projectpulse.core.contracts import PulseRequest, ResponseStatus
+    sk = fresh_skill(tmp_path, encoder=encoder)
+    before = sk.handle(PulseRequest(GAP_QUESTION, retrieval_mode="hybrid"), ctx())
+    assert before.data["retrieval"]["mode_used"] == "hybrid"
+    assert before.data["knowledge_gap"]["category"] in ("POSSIBLE_GAP", "KNOWLEDGE_GAP")
+    assert not any(c.record_id == "KB-PHX-014" for c in before.citations)
+    rid, h, _ = gap_to_pending(sk)
+    pending = sk.handle(PulseRequest(GAP_QUESTION, retrieval_mode="hybrid"), ctx())
+    assert not any(c.record_id == "KB-PHX-014" for c in pending.citations)
+    approve_gap(sk, rid, h)
+    for persona in ("PER-PHX-DE", "PER-PHX-PA", "PER-PHX-TL"):
+        r = sk.handle(PulseRequest(GAP_QUESTION, retrieval_mode="hybrid"), ctx(persona))
+        assert r.status is ResponseStatus.SUCCESS and r.citations[0].record_id == "KB-PHX-014"
+    for persona in ("PER-PHX-FSD", "PER-PHX-UX", "PER-PHX-DS", "PER-PHX-PO"):
+        for mode in ("hybrid", "semantic"):
+            r = sk.handle(PulseRequest(GAP_QUESTION, retrieval_mode=mode), ctx(persona))
+            assert not any(c.record_id == "KB-PHX-014" for c in r.citations)
+            assert "phx_rekey_backfill" not in r.message

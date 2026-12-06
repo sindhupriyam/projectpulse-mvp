@@ -107,6 +107,42 @@ class PulseSession:
     def export_approval_requests(self) -> PulseResponse:
         return self._skill.export_approval_requests(self.context())
 
+    # -- Phase 6: handover and knowledge loop (explicit typed actions) ----- #
+    # Identity and project always come from this session's context, never from parameters.
+
+    def handover_package(self) -> PulseResponse:
+        return self._skill.handover_package(self.context())
+
+    def onboarding_progress(self, scope: str = "own") -> PulseResponse:
+        return self._skill.onboarding_progress(self.context(), scope)
+
+    def update_onboarding_item(self, item_id: str, completed: bool, *, confirm: bool = False) -> PulseResponse:
+        return self._skill.update_onboarding_item(self.context(), item_id, completed, confirm=confirm)
+
+    def readiness_quiz(self) -> PulseResponse:
+        return self._skill.readiness_quiz(self.context())
+
+    def submit_quiz(self, quiz_id: str, answers: dict, *, confirm: bool = False) -> PulseResponse:
+        return self._skill.submit_quiz(self.context(), quiz_id, answers, confirm=confirm)
+
+    def quiz_results(self) -> PulseResponse:
+        return self._skill.quiz_results(self.context())
+
+    def submit_knowledge_gap(self, question: str, *, confirm: bool = False) -> PulseResponse:
+        return self._skill.submit_knowledge_gap(self.context(), question, confirm=confirm)
+
+    def respond_to_knowledge_gap(self, request_id: str, *, confirm: bool = False) -> PulseResponse:
+        return self._skill.respond_to_knowledge_gap(self.context(), request_id, confirm=confirm)
+
+    def review_knowledge_gap(self, request_id: str, *, approve: bool, content_hash: str = "",
+                             confirmed_role_ids=None, reason: str = "", confirm: bool = False) -> PulseResponse:
+        return self._skill.review_knowledge_gap(self.context(), request_id, approve=approve,
+                                                content_hash=content_hash, confirmed_role_ids=confirmed_role_ids,
+                                                reason=reason, confirm=confirm)
+
+    def knowledge_gap_requests(self) -> PulseResponse:
+        return self._skill.knowledge_gap_requests(self.context())
+
     # -- switching -------------------------------------------------------- #
 
     def select_persona(self, persona_id: str) -> None:

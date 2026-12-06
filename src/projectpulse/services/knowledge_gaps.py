@@ -13,10 +13,13 @@ submits, responds, approves or publishes anything.
 
 Detection extends the shared evidence gate (``core/evidence.py``). Categories,
 in order: RETRIEVAL_UNAVAILABLE, AMBIGUOUS, ANSWERED, OFF_TOPIC, NOT_PERMITTED,
-ALREADY_REQUESTED, KNOWLEDGE_GAP. A retrieval miss alone never creates a
-request: detection only SUGGESTS the explicit ``submit_knowledge_gap`` action.
-Transcript segments that only ask or defer a question are not treated as
-answers. Detection output never names records the caller cannot see.
+ALREADY_REQUESTED, POSSIBLE_GAP, KNOWLEDGE_GAP. A retrieval miss alone never
+creates a request: detection only SUGGESTS the explicit ``submit_knowledge_gap``
+action. Not treated as answers: transcript segments that only ask or defer a
+question, and risk/issue tracker records. ANSWERED needs LEXICAL support (exact
+ID or topic-term coverage); support from semantic similarity alone means
+related material was found, not an answer (POSSIBLE_GAP; submission allowed).
+Detection output never names records the caller cannot see.
 
 Routing is deterministic and project-scoped: (1) the single Accountable person
 of the best-matching RACI activities (structured RACI only), else (2) the
@@ -44,8 +47,8 @@ from typing import Callable
 from projectpulse.core.access_control import AccessControlService
 from projectpulse.core.evidence import MIN_DOMAIN_COVERAGE, assess, topic_terms
 from projectpulse.core.identity import Identity
-from projectpulse.data.overlay import RUNTIME_KB_RESOURCE, forbidden_content
-from projectpulse.models import Action, Classification, Sensitivity, Transcript
+from projectpulse.data.overlay import RUNTIME_KB_RESOURCE, derive_visibility, forbidden_content
+from projectpulse.models import Action, RiskIssue, Sensitivity, Transcript
 from projectpulse.services.kt_analysis import unresolved_seqs
 
 MAX_QUESTION_CHARS = 500
@@ -53,7 +56,6 @@ MAX_REASON_CHARS = 500
 EQUIVALENT_JACCARD = 0.5
 SIMULATION_NOTICE = ("Simulated workflow on synthetic data. No Teams message, e-mail or notification was sent, and "
                      "nothing is published without a human reviewer's approval.")
-_CLASS_ORDER = [Classification.INTERNAL, Classification.CONFIDENTIAL, Classification.RESTRICTED]
 _SENS_ORDER = [Sensitivity.STANDARD, Sensitivity.PII_RELATED, Sensitivity.EXPORT_CONTROLLED]
 
 
@@ -64,7 +66,11 @@ class GapCategory(str, Enum):
     OFF_TOPIC = "OFF_TOPIC"
     NOT_PERMITTED = "NOT_PERMITTED"
     ALREADY_REQUESTED = "ALREADY_REQUESTED"
+    POSSIBLE_GAP = "POSSIBLE_GAP"          # only semantically related material: not a direct answer
     KNOWLEDGE_GAP = "KNOWLEDGE_GAP"
+
+
+SUBMITTABLE = {GapCategory.KNOWLEDGE_GAP, GapCategory.POSSIBLE_GAP}
 
 
 class GapState(str, Enum):
@@ -96,7 +102,7 @@ class GapOutcome(str, Enum):
     SELF_APPROVAL = "SELF_APPROVAL"
     SEPARATION_OF_DUTIES = "SEPARATION_OF_DUTIES"
     STALE_PROPOSAL = "STALE_PROPOSAL"
-    VISIBILITY_NOT_ACKNOWLEDGED = "VISIBILITY_NOT_ACKNOWLEDGED"
+    VISIBILITY_NOT_CONFIRMED = "VISIBILITY_NOT_CONFIRMED"
     REASON_REQUIRED = "REASON_REQUIRED"
     INVALID_ENTRY = "INVALID_ENTRY"
     DUPLICATE_KNOWLEDGE = "DUPLICATE_KNOWLEDGE"
@@ -169,24 +175,32 @@ class KnowledgeGapService:
             if len(acc) == 1:
                 emp = acc.pop()
                 return {"employee_id": emp, "name": names.get(emp, emp), "role": roles.get(members[emp]),
-                        "basis": "RACI_ACCOUNTABLE", "source_ids": sorted(a.id for a in tied)}
+                        "basis": "RACI_ACCOUNTABLE", "source_ids": sorted(a.id for a in tied),
+                        "topic": " / ".join(sorted({a.activity for a in tied}))}
         approvers = sorted(e for e, r in members.items()
                            if Action.APPROVE_KB_UPDATE in self._access.resource(RUNTIME_KB_RESOURCE).grants.get(r, ()))
         if len(approvers) == 1:
             emp = approvers[0]
             return {"employee_id": emp, "name": names.get(emp, emp), "role": roles.get(members[emp]),
-                    "basis": "KB_APPROVER", "source_ids": [self._repo.manifest(pid).id]}
+                    "basis": "KB_APPROVER", "source_ids": [self._repo.manifest(pid).id], "topic": None}
         return None
 
     # ------------------------------------------------------------------ #
     # Detection (read-only; never creates a request)
     # ------------------------------------------------------------------ #
 
-    def _answers(self, identity: Identity, pid: str, question: str, hits) -> bool:
-        """The shared gate, except that transcript segments which only ask or defer do not count."""
-        kept = []
-        for h in assess(hits, question).supported:
+    def _answers(self, identity: Identity, pid: str, question: str, hits) -> str | None:
+        """How the evidence supports ``question``: ``"LEXICAL"`` (exact ID or topic-term coverage),
+        ``"SEMANTIC_ONLY"`` (similarity alone: related material, not an answer) or None.
+
+        The shared gate decides support; on top of it, transcript segments that only ask or defer a
+        question and risk/issue tracker records (they record that a problem exists) never count."""
+        gate = assess(hits, question)
+        kinds = set()
+        for h, basis in zip(gate.supported, gate.bases):
             rec = self._repo.get(h.citation.record_id)
+            if isinstance(rec, RiskIssue):
+                continue
             if isinstance(rec, Transcript) and h.citation.section:
                 try:
                     seq = int(h.citation.section.split()[1])
@@ -194,8 +208,8 @@ class KnowledgeGapService:
                     seq = -1
                 if seq in unresolved_seqs(rec):
                     continue
-            kept.append(h)
-        return bool(kept)
+            kinds.add("SEMANTIC_ONLY" if basis == "semantic" else "LEXICAL")
+        return "LEXICAL" if "LEXICAL" in kinds else ("SEMANTIC_ONLY" if kinds else None)
 
     def assess(self, identity: Identity, pid: str, question: str, *, mode: str | None = None,
                hits=None) -> GapAssessment:
@@ -212,7 +226,8 @@ class KnowledgeGapService:
             return GapAssessment(GapCategory.AMBIGUOUS, domain_coverage=coverage,
                                  note="The question is too short to tell what is missing. Add the system, process "
                                       "or step you mean.")
-        if self._answers(identity, pid, question, hits):
+        support = self._answers(identity, pid, question, hits)
+        if support == "LEXICAL":
             return GapAssessment(GapCategory.ANSWERED, domain_coverage=coverage,
                                  note="Authorised project evidence already covers this question.")
         if coverage is not None and coverage < MIN_DOMAIN_COVERAGE:
@@ -227,11 +242,16 @@ class KnowledgeGapService:
             return GapAssessment(GapCategory.ALREADY_REQUESTED, domain_coverage=coverage,
                                  note="An equivalent knowledge-gap request is already open on this project.")
         expert = self.route(identity, pid, question)
+        related = support == "SEMANTIC_ONLY"
         return GapAssessment(
-            GapCategory.KNOWLEDGE_GAP, expert=self._public_expert(expert), domain_coverage=coverage,
+            GapCategory.POSSIBLE_GAP if related else GapCategory.KNOWLEDGE_GAP, expert=self._public_expert(expert),
+            domain_coverage=coverage,
             suggested_action={"action": "submit_knowledge_gap", "question": question, "requires_confirmation": True,
                               "auto_send": False},
-            note="No authorised evidence answers this. You can explicitly submit a knowledge-gap request"
+            note=("Only related material was found (by semantic similarity); no authorised source answers this "
+                  "directly. If it does not answer your question, you can explicitly submit a knowledge-gap request"
+                  if related else
+                  "No authorised evidence answers this. You can explicitly submit a knowledge-gap request")
                  + (f"; it would be routed to {expert['name']} ({expert['role']})." if expert else
                     "; no designated expert was found in the project records, so a reviewer would need to assign one."))
 
@@ -262,7 +282,7 @@ class KnowledgeGapService:
         gap = self.assess(identity, pid, question, mode=mode)
         if gap.category is GapCategory.ALREADY_REQUESTED:
             return GapResult(GapOutcome.ALREADY_REQUESTED)
-        if gap.category is not GapCategory.KNOWLEDGE_GAP:
+        if gap.category not in SUBMITTABLE:
             return GapResult(GapOutcome.NOT_A_GAP, data={"gap": gap.as_dict()})
         expert = self.route(identity, pid, question)
         now = self._now()
@@ -280,7 +300,7 @@ class KnowledgeGapService:
                              "note": f"Routed by {expert['basis']} ({', '.join(expert['source_ids'])})."})
             rec = {"request_id": f"KGR-{pid.removeprefix('PRJ-')}-{n:04d}", "project_id": pid,
                    "requester_id": identity.employee_id, "question": question,
-                   "topic": sorted(topic_terms(question)), "expert_id": expert["employee_id"] if expert else None,
+                   "topic": (expert or {}).get("topic") or "General project knowledge", "expert_id": expert["employee_id"] if expert else None,
                    "routing": {k: expert[k] for k in ("basis", "source_ids")} if expert else
                    {"basis": "NONE", "source_ids": []},
                    "evidence": {"category": gap.category.value, "domain_coverage": gap.domain_coverage},
@@ -313,7 +333,8 @@ class KnowledgeGapService:
         members = self._members(pid)
         context = [self._repo.get(i) for i in fixture.context_record_ids]
         context = [c for c in context if c is not None and c.project_id == pid]
-        cls = max((c.classification for c in context), key=_CLASS_ORDER.index, default=Classification.INTERNAL)
+        vis = derive_visibility(self._repo.base if hasattr(self._repo, "base") else self._repo, pid,
+                                [c.id for c in context], [rec["question"], fixture.response.text])
         sens = max((c.sensitivity for c in context if c.sensitivity in _SENS_ORDER), key=_SENS_ORDER.index,
                    default=Sensitivity.STANDARD)
         eid = fixture.proposed_kb_entry_id
@@ -321,8 +342,9 @@ class KnowledgeGapService:
             "id": eid, "project_id": pid, "synthetic": True,
             "source": {"system": "PROJECT_KB", "document_id": eid, "title": rec["question"],
                        "locator": f"sim://kb/{m.slug}/kb-entries/{eid}"},
-            "classification": cls.value, "sensitivity": sens.value,
-            "access": {"resource": RUNTIME_KB_RESOURCE, "summary_id": None, "restricted_terms": []},
+            "classification": vis.classification.value, "sensitivity": sens.value,
+            "access": {"resource": RUNTIME_KB_RESOURCE, "summary_id": None, "restricted_terms": [],
+                       "allowed_role_ids": list(vis.allowed_role_ids)},
             "owner_role_id": members.get(fixture.response.responder_id, "ROLE-TL"),
             "owner_id": fixture.response.responder_id, "version": "1.0",
             "created_at": fixture.response.responded_at, "updated_at": fixture.response.responded_at,
@@ -373,31 +395,25 @@ class KnowledgeGapService:
     # -- review ------------------------------------------------------------ #
 
     def visibility_review(self, pid: str, rec: dict) -> dict:
-        """Which roles could read the published entry, compared with the restricted context it draws on."""
-        res = self._access.resource(RUNTIME_KB_RESOURCE)
-        provisioned = set(self._members(pid).values())
-        readers = sorted(r for r, acts in res.grants.items() if Action.READ_FULL in acts and r in provisioned)
-        context_readers = None
-        for cid in (rec.get("proposal") or {}).get("related_ids", []):
-            c = self._repo.get(cid)
-            if c is None or c.classification is Classification.INTERNAL:
-                continue
-            cres = self._access.resource(c.access.resource)
-            rs = {r for r, acts in cres.grants.items() if Action.READ_FULL in acts} if cres else set()
-            context_readers = rs if context_readers is None else context_readers | rs
-        widened = sorted(set(readers) - context_readers) if context_readers is not None else []
+        """The derived (conservative) visibility of the proposal, for the reviewer to confirm."""
+        p = rec.get("proposal") or {}
+        vis = derive_visibility(self._repo.base if hasattr(self._repo, "base") else self._repo, pid,
+                                p.get("related_ids", []), [p.get("question", ""), p.get("answer", "")])
         roles = {r.id: r.name for r in self._repo.roles.values()}
-        return {"resource": RUNTIME_KB_RESOURCE, "readers": [roles.get(r, r) for r in readers],
-                "summary_only_roles_receive": "nothing (no pre-sanitised summary exists for this entry)",
-                "widened_roles": [roles.get(r, r) for r in widened],
-                "requires_acknowledgement": bool(widened),
-                "note": ("Publishing under kb.entries lets these roles read it, although they cannot read the "
-                         "restricted context records it draws on: " + ", ".join(roles.get(r, r) for r in widened)
-                         + ". Confirm the answer itself contains nothing restricted.") if widened else
-                        "No role gains access beyond the restricted context records' readers."}
+        return {"resource": RUNTIME_KB_RESOURCE, "classification": vis.classification.value,
+                "allowed_role_ids": list(vis.allowed_role_ids),
+                "allowed_roles": [roles.get(r, r) for r in vis.allowed_role_ids],
+                "excluded_roles": [roles.get(r, r) for r in vis.excluded_role_ids],
+                "content_sources": list(vis.content_sources), "context_only": list(vis.context_only),
+                "summary_only_roles_receive": "nothing (no pre-sanitised summary exists for this entry; a "
+                                              "sanitised version would have to be a separately reviewed record)",
+                "rule": "Readers = roles provisioned on the project with read_full on kb.entries, narrowed to the "
+                        "read_full readers of every content source (related records and records referenced in "
+                        "the answer) and to roles that may see each context-only tracker record. It can only "
+                        "narrow. Confirm it with confirmed_role_ids; you may narrow it further, never widen it."}
 
     def decide(self, identity: Identity, pid: str, request_id: str, *, approve: bool, content_hash: str = "",
-               acknowledge_visibility: bool = False, reason: str = "", confirm: bool) -> GapResult:
+               confirmed_role_ids=None, reason: str = "", confirm: bool) -> GapResult:
         """Human review. Approval publishes through the KB service; rejection records a reason."""
         if not self._access.check(identity, pid, RUNTIME_KB_RESOURCE, Action.APPROVE_KB_UPDATE).allowed:
             return GapResult(GapOutcome.NOT_PERMITTED)
@@ -425,21 +441,29 @@ class KnowledgeGapService:
         if sod == "REQUIRED_OTHER_APPROVER":
             return GapResult(GapOutcome.SEPARATION_OF_DUTIES)
         review = self.visibility_review(pid, rec)
-        if review["requires_acknowledgement"] and not acknowledge_visibility:
-            return GapResult(GapOutcome.VISIBILITY_NOT_ACKNOWLEDGED, data={"visibility_review": review})
+        derived = set(review["allowed_role_ids"])
+        confirmed = sorted({str(r) for r in confirmed_role_ids}) if isinstance(confirmed_role_ids, (list, tuple, set)) \
+            else []
+        if not derived or not confirmed or not set(confirmed) <= derived \
+                or set(proposal["access"]["allowed_role_ids"]) != derived:
+            # Explicit validation: the reviewer must confirm a non-empty subset of the derived readers.
+            return GapResult(GapOutcome.VISIBILITY_NOT_CONFIRMED, data={"visibility_review": review})
         if self._duplicate_knowledge(pid, proposal):
             return GapResult(GapOutcome.DUPLICATE_KNOWLEDGE)
-        entry = dict(proposal, approved_by_id=identity.employee_id, approved_on=now[:10], updated_at=now)
+        entry = dict(proposal, approved_by_id=identity.employee_id, approved_on=now[:10], updated_at=now,
+                     access=dict(proposal["access"], allowed_role_ids=confirmed))
         code = self._kb.validate(entry)
         if code != "OK":
             return GapResult(GapOutcome.INVALID_ENTRY, data={"validation": code})
         decision = {"decision": "APPROVED", "by": identity.employee_id, "at": now, "reason": reason or None,
                     "content_hash": rec["content_hash"], "separation_of_duties": sod,
-                    "visibility_acknowledged": review["widened_roles"] if review["requires_acknowledgement"] else []}
+                    "responder_id": (rec.get("response") or {}).get("responder_id"),
+                    "confirmed_role_ids": confirmed, "classification": proposal["classification"]}
         pub = self._kb.publish(entry, {"request_id": request_id, "approved_by_id": identity.employee_id,
                                        "approved_at": now, "content_hash": rec["content_hash"],
                                        "separation_of_duties": sod,
-                                       "visibility_acknowledged": decision["visibility_acknowledged"]})
+                                       "responder_id": decision["responder_id"],
+                                       "confirmed_role_ids": confirmed})
         if not pub.ok:
             return GapResult(GapOutcome.INVALID_ENTRY if pub.code != "STORE_ERROR" else GapOutcome.STORE_ERROR,
                              data={"validation": pub.code})
@@ -459,8 +483,11 @@ class KnowledgeGapService:
         others = [e for e, r in self._members(pid).items()
                   if e not in (rec["expert_id"], rec["requester_id"])
                   and Action.APPROVE_KB_UPDATE in res.grants.get(r, ())]
-        # With another approver on the project, the expert may not approve their own answer.
-        return "REQUIRED_OTHER_APPROVER" if others else "NOT_AVAILABLE"
+        # With another approver on the project, the expert may not approve their own answer. Without one,
+        # the approved SYNTHETIC-MVP exception applies (expert == sole approver; the response and the
+        # approval stay separate explicit actions and are recorded separately). Production needs
+        # independent review.
+        return "REQUIRED_OTHER_APPROVER" if others else "MVP_EXCEPTION_SINGLE_APPROVER"
 
     def _duplicate_knowledge(self, pid: str, proposal: dict) -> bool:
         for e in self._repo.collection(pid, "kb_entries"):

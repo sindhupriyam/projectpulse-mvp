@@ -14,6 +14,7 @@ CODES = {
     "read_full": "RF", "read_summary": "RS", "read_own": "RO", "read_direct_reports": "RD",
     "read_aggregate": "RA", "execute_check": "EX", "request_approval": "RQ", "approve": "AP",
     "submit_knowledge_gap": "KG", "approve_kb_update": "AK", "take_quiz": "TQ",
+    "update_own_onboarding_progress": "UO",
 }
 ORDER = ["DE", "DS", "FSD", "UX", "PA", "DL", "PO", "PM", "FL", "TL", "CO"]
 

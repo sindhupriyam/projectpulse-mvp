@@ -13,10 +13,10 @@ Access (approved matrix v1.0, ``onboarding.checklists`` / ``onboarding.progress`
   Tech Lead), with groups smaller than ``MIN_AGG_GROUP`` suppressed.
 
 Changing progress is an explicit, confirmed action on ONE item of the caller's
-OWN checklist. Assumption (documented in docs/handoff.md): the matrix has no
-write action for progress, so updating one's own record is treated as part of
-``read_own`` self-service. No one, including a People Manager, can change
-another employee's progress. Asking about an item never marks it complete.
+OWN checklist and needs the dedicated ``update_own_onboarding_progress`` grant
+(matrix v1.1, approved in Phase 6); a read permission never implies it. No one,
+including a People Manager, can change another employee's progress: the action
+has no target-employee parameter at all. Asking about an item never marks it complete.
 """
 
 from __future__ import annotations
@@ -166,7 +166,8 @@ class OnboardingProgressService:
     def set_item(self, identity: Identity, pid: str, item_id: str, completed: bool, *,
                  confirm: bool) -> ProgressResult:
         """Mark ONE item of the caller's own checklist complete or incomplete (explicit, confirmed)."""
-        if Action.READ_OWN not in self._access.granted_actions(identity, pid, "onboarding.progress"):
+        if not self._access.check(identity, pid, "onboarding.progress",
+                                  Action.UPDATE_OWN_ONBOARDING_PROGRESS).allowed:
             return ProgressResult(ProgressOutcome.NOT_PERMITTED)
         checklist = self.checklist_for_role(identity, pid)
         if checklist is None:

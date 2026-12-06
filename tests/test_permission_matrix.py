@@ -34,7 +34,7 @@ def test_eleven_roles_including_tl_and_co(roles):
 
 def test_matrix_is_signed_off():
     m = KnowledgeRepository.load().permission_matrix
-    assert (m.version, m.status) == ("1.0", "APPROVED")
+    assert (m.version, m.status) == ("1.1", "APPROVED")   # v1.1: Phase 6 update_own_onboarding_progress
 
 
 def test_tech_lead_and_architect_are_distinct(matrix):

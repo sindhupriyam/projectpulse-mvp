@@ -5,13 +5,152 @@
 | | |
 |---|---|
 | Date | 2026-12-06 |
-| Branch | `feat/phase-5-sprint-pulse` (from `feat/phase-4-navigator-hybrid-rag` at `174029f`, because `main` is still at `4c727a0` without Phase 4; local commit only, **not pushed**) |
-| Phase | **5: Azure DevOps Sprint Pulse (mock ADO) + Phase 4 retrieval follow-ups: complete, awaiting review.** Phase 4 approved. |
-| Tests | 946 passed: the 730 Phase 4 tests (4 updated, explained below) and 216 new Phase 5 tests. `test_semantic_model.py` (5) runs only when the local model is installed and skips otherwise. |
-| Data validator | VALID, 0 issues; generator in sync (62 files); synthetic data unchanged in Phase 5 |
-| Permission matrix | v1.0 **APPROVED** and enforced (unchanged) |
+| Branch | `feat/phase-6-handover-knowledge-loop`, based on checkpoint `e0d8bf6` (the WIP checkpoint, which the user pushed to `origin/main`). The Phase 6 completion commit is **local only, not pushed, not merged, no PR**. |
+| Phase | **6: Pre-KT & Handover Accelerator and the human-in-the-loop knowledge loop: complete, awaiting review.** Phase 5 approved at `b8ef279`. |
+| Tests | **1136 passed** with the local model installed. With no model: **1130 passed, 6 skipped** (all in `test_semantic_model.py`). The baseline was 946; 6 existing tests were updated (explained below) and 190 tests were added. |
+| Data validator | VALID, 0 issues; generator in sync (62 files) |
+| Permission matrix | **v1.1**: the v1.0 approved matrix plus the user-approved `update_own_onboarding_progress` (UO) amendment (spec §9.7) |
 
 ---
+
+## Session 7: Phase 6 (Pre-KT handover and the knowledge loop)
+
+Resumed from the partial Phase 6 work in WIP checkpoint `e0d8bf6`. That checkpoint already contained:
+- the readiness quiz, KT analysis, KB service and runtime overlay;
+- the domain-coverage evidence gate (spec §13.9);
+- the first version of the knowledge-gap service, which had not yet been run.
+
+That work was inspected, tested and fixed (the governance sort bug in `readiness.py`; tri-state `_answers`), then completed.
+
+### Decisions approved by the user this session
+
+- **Separation of duties (MVP exception).** Vikram Menon (Tech Lead) is both the designated expert and the authorised KB approver.
+  - Expert response and approval remain separate explicit actions, and the pending-review state is kept.
+  - `expert_id` and `approver_id` are recorded separately, with `separation_of_duties = MVP_EXCEPTION_SINGLE_APPROVER`.
+  - The UI and docs state that production needs independent review.
+  - No other role gained approval rights.
+- **KB visibility is not widened by publishing.** Record-level `allowed_role_ids` narrows the matrix grant only. `derive_visibility` takes the intersection of the source records' `read_full` readers, so KB-PHX-014 is visible to **DE, PA and TL** (RESTRICTED). It is not visible to DS, DL, FSD or UX, nor to roles without KB `read_full`.
+  - The approver must confirm the visible roles, which must be a subset of the derived readers.
+  - The overlay rejects widened visibility (`VISIBILITY_WIDENED`) and lowered classification (`CLASSIFICATION_LOWERED`) on every load.
+  - No new permission was needed: the existing `approve_kb_update` and `kb.entries` grants were sufficient.
+- **Self-service onboarding progress.** The new narrow action `update_own_onboarding_progress` (UO) is matrix v1.1 (spec §9.7).
+  - It is explicit and typed, with `confirm=True`.
+  - The service checks identity, membership and item ownership.
+  - The People Manager can view but not modify, and nobody can write another person's progress.
+
+### Completed
+
+- `models.py`: `Action.UPDATE_OWN_ONBOARDING_PROGRESS`, `AccessMeta.allowed_role_ids`.
+- `scripts/synthetic_content/global_data.py`: matrix v1.1 (the UO grants and two new principles), regenerated. `render_rbac_matrix.py` knows UO.
+- `core/access_control.py`: record-level role narrowing in `record_access` (it applies to search, citations, traversal and warm-up, because they all go through it).
+- `data/overlay.py`: `derive_visibility` / `Visibility`, the visibility and classification checks, and the related-record check before the visibility check.
+- `services/onboarding.py`: `set_item` requires UO.
+- `services/knowledge_gaps.py`: POSSIBLE_GAP (semantic-only support), `visibility_review`, `confirmed_role_ids`, separation-of-duties recording, RACI activity topics.
+- `services/handover.py` (new): 14-section onboarding package, role learning paths (11 roles plus a generic path), architecture walkthrough, KT summaries and preparation, gotchas, unresolved questions.
+- `handover_facade.py` (new): `HandoverFacadeMixin` with the typed actions:
+  - `handover_package`, `onboarding_progress`, `update_onboarding_item`;
+  - `readiness_quiz`, `submit_quiz`, `quiz_results`;
+  - `submit_knowledge_gap`, `respond_to_knowledge_gap`, `review_knowledge_gap`, `knowledge_gap_requests`.
+
+  Chat only explains (`recorded=False`).
+- `skill.py`:
+  - HANDOVER is wired (no longer a placeholder), with the KB overlay over the repository.
+  - The general path attaches `knowledge_gap` info when there is NO_EVIDENCE or only semantic support.
+- `core/intent.py`: handover, gap, progress and KB-publish phrasings.
+- `core/session.py`: Phase 6 wrappers.
+- `app.py`:
+  - Cards: package, KT, gotchas, learning path, checklist (an explicit update form; view-only for PM), quiz (no answers before submission; explicit submit with confirmation), and gap submission.
+  - Expert release button (designated expert only).
+  - Review form (role multiselect, approve or reject), with the MVP-exception warning.
+- `scripts/pulse_demo.py`: scenarios 29–33 (the 15-step flagship, role-aware handover, checklist and quiz privacy, adversarial prompts, offline without the model).
+- Docs: README, CLAUDE.md §8.1, spec v0.7 (§9 v1.1, §9.7, §13.9, §16).
+
+### Changes to existing tests (necessary, explained)
+
+| Test | Change | Why |
+|---|---|---|
+| `test_intent_and_facade.py` placeholder test | renamed to `test_handover_is_no_longer_a_placeholder` | Handover is implemented; every capability is now real |
+| `test_intent_and_facade.py` "actions never record" rows | 3 Handover-action rows: NOT_IMPLEMENTED → SUCCESS | chat now explains the explicit action; the body still asserts `recorded` is never true |
+| `test_streamlit_preview.py` not-implemented test | became `test_handover_capability_is_available` | no capability is a placeholder any more |
+| `test_permission_matrix.py::test_matrix_is_signed_off` | version `1.0` → `1.1` | the approved UO amendment |
+| `test_architecture_guard.py` | guards now also scan `handover_facade.py` and `services/` | scope widened; nothing relaxed |
+| `test_semantic_model.py` | added `test_phase6_flagship_with_real_hybrid_retrieval` | the flagship must also hold with the real model |
+
+`conftest.py` gained shared helpers (`GAP_QUESTION`, `fresh_skill`, `ctx`, `gap_to_pending`, `approve_gap`). No security assertion was weakened.
+
+### New tests (189 in new files, plus 1 in `test_semantic_model.py`)
+
+- `test_phase6_infrastructure.py`:
+  - record-level narrowing never widens;
+  - `derive_visibility` (KB-PHX-014 → DE, PA, TL; RiskIssue records are context-only; broken or cross-project references give no readers);
+  - overlay validation codes, including visibility widening, classification lowering, forbidden content and a tampered store;
+  - KT deferral and unresolved segments; publish, refresh and withdraw.
+- `test_phase6_onboarding_quiz.py`:
+  - UO checks for own items, others' items, PM, FL, non-members and unknown items, plus typed values and `confirm`;
+  - the quiz is built from structured records, with no answers before submission;
+  - privacy (employee and PM individual; TL, DL and PA aggregate; others denied); the "not a performance assessment" label.
+- `test_phase6_knowledge_loop.py`:
+  - the gap categories, including POSSIBLE_GAP, deferred transcripts and RiskIssue records;
+  - routing; every state transition; a designated-expert-only response;
+  - the content hash, the visibility-confirmation subset check, self-approval and duplicate blocks, MVP-exception recording, rejection;
+  - pending content never appears in search;
+  - positive and negative KB-PHX-014 access by role (search, citations, `open_citation`, traversal, warm-up);
+  - chat never mutates state; adversarial prompts.
+- `test_phase6_handover.py`: the 14 sections, role learning paths, Factory Lead denial, project isolation, and the **15-step flagship**.
+- `test_streamlit_handover.py` (6): package, KT and gotcha cards; quiz before and after submission; the checklist form; the view-only PM; the full knowledge loop in the UI.
+
+### Verification results
+
+- `python scripts/build_synthetic_data.py --check` → In sync: 62 files.
+- `python scripts/validate_data.py` → VALID, 0 issues.
+- `pytest` → **1136 passed** (about 110 s, model installed). With `PULSE_EMBEDDING_MODEL_DIR` pointing at an empty directory: **1130 passed, 6 skipped**.
+- `python scripts/pulse_demo.py` (all 33 scenarios, with a temporary `PULSE_RUNTIME_DIR`) → exit 0; nothing written to `data/runtime/`.
+- Flagship, hybrid mode with the real model:
+  1. Before approval, the salt-rotation question gives POSSIBLE_GAP (related material, not an answer) and leaks none of the hidden-fixture fingerprints.
+  2. Submission is routed to Vikram Menon (RACI Accountable).
+  3. While the request is pending, a repeat question gives ALREADY_REQUESTED.
+  4. Approval publishes KB-PHX-014 with readers DE, PA and TL.
+  5. After approval, Karthik's first citation is KB-PHX-014.
+  6. The FSD gets no KB-PHX-014 hit, and `open_citation` returns SOURCE_UNAVAILABLE.
+- With BM25 or no model, step 1 is NO_EVIDENCE with KNOWLEDGE_GAP.
+- `python scripts/evaluate_retrieval.py --dataset all`: original and held-out sets unchanged. On the domain-probe set (13), Hit@5 is 0.667 / 0.500 / 0.833 (bm25 / semantic / hybrid), gated abstention 0.71 / 0.71 / 0.57, false abstention 0.500 / 0.167 / 0.167, and 0 leaks (spec §13.9).
+- Streamlit: `/_stcore/health` ok, HTTP 200; the AppTest suites pass.
+
+### Commands (run from `/workspaces/projectpulse-mvp` with `source .venv/bin/activate`)
+
+```bash
+python scripts/build_synthetic_data.py --check
+python scripts/validate_data.py
+pytest
+PULSE_EMBEDDING_MODEL_DIR=/tmp/empty pytest       # offline, no model
+python scripts/evaluate_retrieval.py --dataset all
+PULSE_RUNTIME_DIR=/tmp/pulse-rt python scripts/pulse_demo.py 29 30 31 32 33
+python -m streamlit run app.py --server.address 0.0.0.0 --server.port 8501
+```
+
+### Design decisions and deviations
+
+- **POSSIBLE_GAP** was added because, with the real model, semantic-only support (ADR-PHX-004 and SOP-PII-01 at cosine 0.49–0.55) passed the shared gate. The gate was **not** retuned. Instead, gap detection treats semantic-only support as related material, so submission is allowed. Only lexical support counts as an answer.
+- The Factory Lead is denied the onboarding package; FL is aggregate-only by the matrix.
+- Visibility derivation is conservative (an intersection). A wider audience needs a separately reviewed, sanitised record; none was created.
+- An FSD may submit a duplicate gap for an entry they cannot see. This is deliberate: refusing it would reveal that the entry exists.
+- Expert responses are synthetic fixtures released by the designated expert; there is no free-text authoring or Teams messaging.
+
+### Limitations
+
+- Domain-probe failures remain: P-PHX-01, P-ATL-01, P-ORN-02 (off-domain questions pass) and P-ORN-04 (false abstention). The robust fix (rarity-weighted coverage) is deferred; it would change the approved lexical rule.
+- In hybrid mode, flagship steps 6 and 10 show POSSIBLE_GAP rather than NO_EVIDENCE.
+- The single-approver separation of duties is an MVP exception only.
+- Runtime stores are single-process JSON files. The persona selector is a simulation, not authentication.
+- There is no Teams, SharePoint write-back, live ADO or live LLM, and nothing is published autonomously.
+- History: the WIP checkpoint `e0d8bf6` was pushed to `origin/main` by the user before this session; this session pushed nothing.
+
+### Next steps (awaiting approval)
+
+1. Review Phase 6 on `feat/phase-6-handover-knowledge-loop`; push or merge only on explicit approval.
+2. Decide on the domain-probe fix (rarity-weighted coverage, or an off-domain classifier).
+3. Optionally create separately reviewed, sanitised KB summaries for roles excluded from KB-PHX-014.
+4. Independent KB review (a second approver) before any production use.
 
 ## Session 6: Phase 5 (Sprint Pulse) and Phase 4 follow-ups
 

@@ -154,6 +154,7 @@ _A = {
     "RF": "read_full", "RS": "read_summary", "RO": "read_own", "RD": "read_direct_reports",
     "RA": "read_aggregate", "EX": "execute_check", "RQ": "request_approval", "AP": "approve",
     "KG": "submit_knowledge_gap", "AK": "approve_kb_update", "TQ": "take_quiz",
+    "UO": "update_own_onboarding_progress",
 }
 
 
@@ -173,6 +174,8 @@ PRINCIPLES = [
     "Individual results (quiz, onboarding progress) are visible to the individual and their authorised People Manager. Leads see aggregates only.",
     "Action permissions are independent of read permissions: requesting approval never grants approval, and no read permission grants deployment or data-transfer authority.",
     "Taking the quiz (take_quiz) is separate from reading individual or aggregate quiz results.",
+    "Updating onboarding progress (update_own_onboarding_progress) applies only to the caller's own checklist and is never implied by a read permission.",
+    "Record-level restrictions (access.allowed_role_ids, classification) can only narrow a resource grant, never widen it. Approved runtime knowledge entries inherit the readers of their restricted source records.",
 ]
 
 # (id, category, description, strategy, summary_fields, grants, notes)
@@ -277,7 +280,9 @@ RESOURCES: list[tuple[str, str, str, str, list[str], dict[str, list[str]], list[
      _g(DE="RF", DS="RF", FSD="RF", UX="RF", PA="RF", DL="RF", PO="RF", TL="RF", CO="RF", PM="RF"), []),
     ("onboarding.progress", "handover", "Individual onboarding progress (PERSONAL).",
      "NONE", [],
-     _g(DE="RO", DS="RO", FSD="RO", UX="RO", PA="RO", PO="RO", CO="RO", DL="RO RA", TL="RO RA", PM="RD"), []),
+     _g(DE="RO UO", DS="RO UO", FSD="RO UO", UX="RO UO", PA="RO UO", PO="RO UO", CO="RO UO", DL="RO UO RA",
+        TL="RO UO RA", PM="RD"),
+     ["update_own_onboarding_progress (v1.1, approved in Phase 6): an explicit, confirmed update of ONE item of the caller's OWN checklist. It never applies to another employee; People Managers can view direct reports' progress but not change it."]),
     ("handover.quiz", "handover", "Three-question readiness quiz.",
      "NONE", [], _g(DE="TQ", DS="TQ", FSD="TQ", UX="TQ"), []),
     ("handover.quiz_results", "handover", "Readiness quiz results (PERSONAL).",
@@ -301,7 +306,7 @@ RESOURCES: list[tuple[str, str, str, str, list[str], dict[str, list[str]], list[
 
 def permission_matrix() -> list[dict[str, Any]]:
     return [{
-        "version": "1.0",
+        "version": "1.1",
         "status": "APPROVED",
         "principles": PRINCIPLES,
         "resources": [
