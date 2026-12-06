@@ -40,3 +40,6 @@ data/runtime/*
 .DS_Store
 Thumbs.db
 .idea/
+
+# Optional local embedding model (downloaded explicitly; never committed)
+models/

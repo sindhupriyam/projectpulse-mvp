@@ -3,8 +3,8 @@
 
 Usage (from the repository root, with the venv active):
 
-    python scripts/pulse_demo.py             # run all eleven scenarios
-    python scripts/pulse_demo.py 9 10        # run selected scenarios
+    python scripts/pulse_demo.py             # run all fifteen scenarios
+    python scripts/pulse_demo.py 12 13 14 15 # Phase 4 Navigator and retrieval modes
     python scripts/pulse_demo.py --json      # print full JSON responses
 
 Scenarios 1-8 are the Phase 2 core-layer demonstrations. Scenarios 5 and 9-11
@@ -12,7 +12,12 @@ show the Phase 3 export gatekeeper: real deterministic decisions, the simulated
 approval workflow and role-aware disclosure. The demo writes simulated approval
 records to a throwaway temporary directory, never to data/runtime/.
 
-Sprint Pulse, Lifecycle/RACI navigation and Handover remain placeholders
+Scenarios 12-15 show the Phase 4 Navigator (structured RACI, procedures,
+approvals, role-aware projection, cross-project isolation) and retrieval modes.
+The demo uses the configured retrieval mode (default hybrid, falling back to
+BM25 without the optional local model) and prints the mode actually used.
+
+Sprint Pulse and Handover remain placeholders
 (status NOT_IMPLEMENTED). All people, projects, policies and decisions are
 synthetic; nothing here is legal or export-control guidance.
 """
@@ -70,6 +75,25 @@ def _print(resp) -> None:
             print(f"    controls: {card['required_controls']}")
     for a in (resp.data or {}).get("available_actions", []):
         print(f"    available action: {a['action']} (explicit; not triggered by chat)")
+    nav = (resp.data or {}).get("navigator")
+    if nav:
+        print(f"    NAVIGATOR {nav['answer_type']} basis={nav['basis']}")
+        proc = nav.get("procedure")
+        if proc:
+            rel = [st["n"] for st in proc["steps"] if st["relevant"]]
+            print(f"    procedure {proc['record_id']}: {len(proc['steps'])} steps, relevant {rel}, "
+                  f"approval {proc['approval']}")
+        for v in nav.get("raci", [])[:2]:
+            print(f"    raci {v['activity_id']} {v['activity']}: "
+                  + "; ".join(f"{a['letter']} {a['person']}" for a in v["assignments"]))
+        for a in nav.get("approvals", []):
+            print(f"    approval {a['approval_type']}: {a['approver']} {a['sla_hours']}h ref={a['reference_id']}")
+        for n in nav.get("notes", []):
+            print(f"    note: {n[:110]}")
+    info = (resp.data or {}).get("retrieval")
+    if info:
+        fb = f" (fallback from {info['mode_requested']}: {info['fallback_reason']})" if info.get("fallback") else ""
+        print(f"    retrieval: {info['mode_used']}{fb}")
     for key in ("blockers", "parameters", "decision", "projects", "permitted", "recorded", "outcome"):
         if key in resp.data and not (key == "projects" and resp.intent.value == "PROJECT_HELP"):
             print(f"    data.{key} = {json.dumps(resp.data[key])}")
@@ -142,7 +166,7 @@ def s7(skill):
 
 
 def s8(skill):
-    heading(8, "Capability requests return the right intent and an honest not-yet-implemented status")
+    heading(8, "Capability routing: Navigator and Export answer; Sprint Pulse and Handover are honest placeholders")
     s = PulseSession(skill, session_id="demo8")
     for q in ("Who approves production deployments?", "Can I transfer Tier 3 data from EU to IN?",
               "Why is ADO #4018 blocked?",  # export (above) is live from Phase 3; the rest are placeholders "What should I learn on my first day?",
@@ -189,7 +213,59 @@ def s11(skill):
         show(PulseSession(skill, persona, f"demo11-{persona}"), "Can I transfer Tier 3 data from EU to India?")
 
 
-SCENARIOS = (s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11)
+NAV_QUESTIONS = (
+    "What is the process for deploying to production?",
+    "Who signs off a production release?",
+    "How do I request access to the test environment?",
+    "What does SOP-REL-04 say?",
+    "What happens when a deployment fails?",
+    "What is the escalation process?",
+    "What checks are required before releasing a pipeline?",
+    "Who is accountable for data quality?",
+    "Who should I consult about feature engineering?",
+    "Who needs to be informed about a release?",
+    "What are my responsibilities as a Data Engineer?",
+    "Where does the feature store live?",
+    "What are the project objectives?",
+    "Who won the football match last night?",
+)
+
+
+def s12(skill):
+    heading(12, "Navigator: lifecycle, SOP, RACI and approval questions (Karthik S., Data Engineer, Phoenix)")
+    s = PulseSession(skill, session_id="demo12")
+    for q in NAV_QUESTIONS:
+        show(s, q)
+
+
+def s13(skill):
+    heading(13, "Navigator role-aware projection: same question, approved permissions only")
+    for persona in ("PER-PHX-DE", "PER-PHX-TL", "PER-PHX-PO", "PER-PHX-FL", "PER-PHX-PM"):
+        show(PulseSession(skill, persona, f"demo13-{persona}"), "What is the process for deploying to production?")
+    show(PulseSession(skill, "PER-PHX-PM", "demo13-pm2"), "What does SOP-REL-04 say?")
+
+
+def s14(skill):
+    heading(14, "Navigator cross-project isolation: each project answers from its own documents")
+    for persona in ("PER-PHX-TL", "PER-ATL-TL", "PER-ORN-TL"):
+        s = PulseSession(skill, persona, f"demo14-{persona}")
+        show(s, "What is the process for deploying to production?")
+        show(s, "Who approves production deployments?")
+    show(PulseSession(skill, "PER-ATL-TL", "demo14-x"), "What does SOP-REL-04 say?")
+
+
+def s15(skill):
+    heading(15, "Retrieval modes: the response always reports the mode actually used")
+    status = skill.retrieval_status()
+    print(f"\n    retrieval status: {status}")
+    s = PulseSession(skill, session_id="demo15")
+    for mode in status["available_modes"] if status["semantic_available"] else ["bm25", "hybrid"]:
+        s.retrieval_mode = mode
+        print(f"\n  -- requested mode: {mode}")
+        show(s, "Who do I go to when something is stuck and nobody is fixing it?")
+
+
+SCENARIOS = (s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15)
 
 
 def main() -> int:
@@ -199,7 +275,7 @@ def main() -> int:
     parser.add_argument("--json", action="store_true", help="print full JSON responses")
     args = parser.parse_args()
     AS_JSON = args.json
-    print("ProjectPulse offline demo (Phases 2-3). SYNTHETIC DATA; simulated personas (not real authentication).")
+    print("ProjectPulse offline demo (Phases 2-4). SYNTHETIC DATA; simulated personas (not real authentication).")
     with tempfile.TemporaryDirectory(prefix="pulse-demo-") as tmp:
         skill = PulseSkill(approvals_path=Path(tmp) / "export_approvals.json")
         for n in args.scenarios or range(1, len(SCENARIOS) + 1):

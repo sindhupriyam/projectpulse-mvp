@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import shutil
 from pathlib import Path
 from typing import Any, Callable
@@ -11,6 +12,11 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
+
+# The main suite is deterministic and must not depend on the optional embedding
+# model being installed: BM25 everywhere unless a test injects an encoder
+# (fake encoder unit tests) or opts in explicitly (tests/test_semantic_model.py).
+os.environ["PULSE_RETRIEVAL_MODE"] = "bm25"
 
 
 @pytest.fixture(scope="session")

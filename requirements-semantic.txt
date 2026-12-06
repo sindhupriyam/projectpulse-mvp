@@ -1,0 +1,11 @@
+# OPTIONAL local semantic retrieval (Phase 4). Not needed for the default BM25 mode.
+# CPU-only: ONNX Runtime runs the all-MiniLM-L6-v2 ONNX export. No torch, no CUDA.
+#   pip install -r requirements-semantic.txt
+#   python scripts/download_embedding_model.py        # explicit, one-time model download (~90 MB)
+# After the download, semantic and hybrid retrieval run fully offline.
+# tokenizers pulls in huggingface_hub transitively; ProjectPulse never calls it
+# (the tokenizer is loaded from a local file).
+-r requirements.txt
+numpy>=1.26
+onnxruntime>=1.17,<2
+tokenizers>=0.15,<1

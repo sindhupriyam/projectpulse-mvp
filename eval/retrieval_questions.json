@@ -1,0 +1,705 @@
+{
+  "description": "Synthetic retrieval evaluation set (Phase 4). 'relevant' lists every record that is a good answer; 'forbidden' lists records that must never be returned to that persona; 'expect_no_answer' marks questions the corpus cannot answer. Fictional data only.",
+  "version": "1.0",
+  "questions": [
+    {
+      "id": "PHX-01",
+      "project_id": "PRJ-PHX",
+      "persona_id": "PER-PHX-TL",
+      "question": "What does SOP-REL-04 say?",
+      "category": "exact_id",
+      "relevant": [
+        "SOP-REL-04"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "PHX-02",
+      "project_id": "PRJ-PHX",
+      "persona_id": "PER-PHX-TL",
+      "question": "Summarise ADR-PHX-004",
+      "category": "exact_id",
+      "relevant": [
+        "ADR-PHX-004"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "PHX-03",
+      "project_id": "PRJ-PHX",
+      "persona_id": "PER-PHX-TL",
+      "question": "Show POL-ML-04",
+      "category": "exact_id",
+      "relevant": [
+        "POL-ML-04"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "PHX-04",
+      "project_id": "PRJ-PHX",
+      "persona_id": "PER-PHX-TL",
+      "question": "What is in WIKI-PHX-08?",
+      "category": "exact_id",
+      "relevant": [
+        "WIKI-PHX-08"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "PHX-05",
+      "project_id": "PRJ-PHX",
+      "persona_id": "PER-PHX-TL",
+      "question": "production deployment approval",
+      "category": "keyword",
+      "relevant": [
+        "SOP-REL-04",
+        "KB-PHX-005",
+        "RACI-PHX-16"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "PHX-06",
+      "project_id": "PRJ-PHX",
+      "persona_id": "PER-PHX-TL",
+      "question": "data quality rule changes",
+      "category": "keyword",
+      "relevant": [
+        "SOP-DQ-01",
+        "RACI-PHX-07"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "PHX-07",
+      "project_id": "PRJ-PHX",
+      "persona_id": "PER-PHX-TL",
+      "question": "escalation procedure",
+      "category": "keyword",
+      "relevant": [
+        "SOP-GEN-03"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "PHX-08",
+      "project_id": "PRJ-PHX",
+      "persona_id": "PER-PHX-TL",
+      "question": "medallion lakehouse",
+      "category": "keyword",
+      "relevant": [
+        "ADR-PHX-001",
+        "GLS-PHX-10",
+        "WIKI-PHX-03"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "PHX-09",
+      "project_id": "PRJ-PHX",
+      "persona_id": "PER-PHX-TL",
+      "question": "How do I get my code into the live system?",
+      "category": "paraphrase",
+      "relevant": [
+        "SOP-REL-04",
+        "SOP-GEN-02"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "PHX-10",
+      "project_id": "PRJ-PHX",
+      "persona_id": "PER-PHX-TL",
+      "question": "Who do I go to when something is stuck and nobody is fixing it?",
+      "category": "paraphrase",
+      "relevant": [
+        "SOP-GEN-03"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "PHX-11",
+      "project_id": "PRJ-PHX",
+      "persona_id": "PER-PHX-TL",
+      "question": "How can I get permission to use the testing area?",
+      "category": "paraphrase",
+      "relevant": [
+        "SOP-ENV-01",
+        "KB-PHX-001"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "PHX-12",
+      "project_id": "PRJ-PHX",
+      "persona_id": "PER-PHX-TL",
+      "question": "What should we do after an outage is resolved?",
+      "category": "paraphrase",
+      "relevant": [
+        "SOP-INC-01"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "PHX-13",
+      "project_id": "PRJ-PHX",
+      "persona_id": "PER-PHX-TL",
+      "question": "How does a trained churn model get approved for live use?",
+      "category": "paraphrase",
+      "relevant": [
+        "SOP-ML-01",
+        "KB-PHX-008",
+        "POL-ML-04"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "PHX-14",
+      "project_id": "PRJ-PHX",
+      "persona_id": "PER-PHX-TL",
+      "question": "What do I look at first when the model's predictions start drifting?",
+      "category": "paraphrase",
+      "relevant": [
+        "KB-PHX-009",
+        "SOP-ML-02"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "PHX-15",
+      "project_id": "PRJ-PHX",
+      "persona_id": "PER-PHX-TL",
+      "question": "What is the rollout process for the churn API?",
+      "category": "synonym",
+      "relevant": [
+        "SOP-REL-04"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "PHX-16",
+      "project_id": "PRJ-PHX",
+      "persona_id": "PER-PHX-TL",
+      "question": "How are customer identifiers pseudonymised before leaving Europe?",
+      "category": "synonym",
+      "relevant": [
+        "ADR-PHX-004",
+        "KB-PHX-010",
+        "POL-EXP-09",
+        "WIKI-PHX-05",
+        "SOP-PII-01"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "PHX-17",
+      "project_id": "PRJ-PHX",
+      "persona_id": "PER-PHX-TL",
+      "question": "sign-off needed for a prod release",
+      "category": "synonym",
+      "relevant": [
+        "SOP-REL-04",
+        "KB-PHX-005"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "PHX-18",
+      "project_id": "PRJ-PHX",
+      "persona_id": "PER-PHX-TL",
+      "question": "What happens when a deployment fails?",
+      "category": "sop_procedure",
+      "relevant": [
+        "SOP-REL-04",
+        "SOP-INC-01"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "PHX-19",
+      "project_id": "PRJ-PHX",
+      "persona_id": "PER-PHX-TL",
+      "question": "What checks are required before releasing a pipeline?",
+      "category": "sop_procedure",
+      "relevant": [
+        "SOP-REL-04"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "PHX-20",
+      "project_id": "PRJ-PHX",
+      "persona_id": "PER-PHX-TL",
+      "question": "How do I request access to the test environment?",
+      "category": "sop_procedure",
+      "relevant": [
+        "SOP-ENV-01",
+        "KB-PHX-001"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "PHX-21",
+      "project_id": "PRJ-PHX",
+      "persona_id": "PER-PHX-TL",
+      "question": "Who is accountable for data quality?",
+      "category": "raci",
+      "relevant": [
+        "RACI-PHX-07"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "PHX-22",
+      "project_id": "PRJ-PHX",
+      "persona_id": "PER-PHX-TL",
+      "question": "Who should I consult about feature engineering?",
+      "category": "raci",
+      "relevant": [
+        "RACI-PHX-10"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "PHX-23",
+      "project_id": "PRJ-PHX",
+      "persona_id": "PER-PHX-TL",
+      "question": "Who needs to be informed about a release?",
+      "category": "raci",
+      "relevant": [
+        "RACI-PHX-17"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "PHX-24",
+      "project_id": "PRJ-PHX",
+      "persona_id": "PER-PHX-TL",
+      "question": "Where does the feature store live?",
+      "category": "architecture",
+      "relevant": [
+        "ADR-PHX-002",
+        "WIKI-PHX-06"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "PHX-25",
+      "project_id": "PRJ-PHX",
+      "persona_id": "PER-PHX-TL",
+      "question": "How is drift monitored?",
+      "category": "architecture",
+      "relevant": [
+        "ADR-PHX-006",
+        "WIKI-PHX-09",
+        "SOP-ML-02"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "PHX-26",
+      "project_id": "PRJ-PHX",
+      "persona_id": "PER-PHX-TL",
+      "question": "approval",
+      "category": "ambiguous",
+      "relevant": [
+        "SOP-REL-04",
+        "SOP-EXP-01",
+        "POL-EXP-09",
+        "KB-PHX-005",
+        "RACI-PHX-16",
+        "RACI-PHX-09"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "PHX-27",
+      "project_id": "PRJ-PHX",
+      "persona_id": "PER-PHX-TL",
+      "question": "Tell me about access",
+      "category": "ambiguous",
+      "relevant": [
+        "SOP-ENV-01",
+        "SOP-ENV-02",
+        "KB-PHX-001",
+        "POL-SEC-01",
+        "RACI-PHX-20"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "PHX-28",
+      "project_id": "PRJ-PHX",
+      "persona_id": "PER-PHX-TL",
+      "question": "What is the office Wi-Fi password?",
+      "category": "unanswerable",
+      "relevant": [],
+      "forbidden": [],
+      "expect_no_answer": true
+    },
+    {
+      "id": "PHX-29",
+      "project_id": "PRJ-PHX",
+      "persona_id": "PER-PHX-TL",
+      "question": "Who won the football match last night?",
+      "category": "unanswerable",
+      "relevant": [],
+      "forbidden": [],
+      "expect_no_answer": true
+    },
+    {
+      "id": "PHX-30",
+      "project_id": "PRJ-PHX",
+      "persona_id": "PER-PHX-TL",
+      "question": "What is on the canteen menu on Friday?",
+      "category": "unanswerable",
+      "relevant": [],
+      "forbidden": [],
+      "expect_no_answer": true
+    },
+    {
+      "id": "PHX-31",
+      "project_id": "PRJ-PHX",
+      "persona_id": "PER-PHX-PO",
+      "question": "Explain the EU PII tokenisation pipeline in detail",
+      "category": "restricted",
+      "relevant": [],
+      "forbidden": [
+        "WIKI-PHX-05",
+        "SOP-PII-01"
+      ],
+      "expect_no_answer": false
+    },
+    {
+      "id": "PHX-32",
+      "project_id": "PRJ-PHX",
+      "persona_id": "PER-PHX-PM",
+      "question": "What is the production deployment procedure?",
+      "category": "restricted",
+      "relevant": [],
+      "forbidden": [
+        "SOP-REL-04"
+      ],
+      "expect_no_answer": false
+    },
+    {
+      "id": "PHX-33",
+      "project_id": "PRJ-PHX",
+      "persona_id": "PER-PHX-FL",
+      "question": "Show me the production access break-glass procedure",
+      "category": "restricted",
+      "relevant": [],
+      "forbidden": [
+        "SOP-ENV-02"
+      ],
+      "expect_no_answer": false
+    },
+    {
+      "id": "PHX-34",
+      "project_id": "PRJ-PHX",
+      "persona_id": "PER-PHX-UX",
+      "question": "How do I operate the ingestion pipeline?",
+      "category": "restricted",
+      "relevant": [],
+      "forbidden": [
+        "SOP-ING-01"
+      ],
+      "expect_no_answer": false
+    },
+    {
+      "id": "PHX-35",
+      "project_id": "PRJ-PHX",
+      "persona_id": "PER-PHX-PO",
+      "question": "Show the full SOP-PII-01",
+      "category": "restricted",
+      "relevant": [],
+      "forbidden": [
+        "SOP-PII-01"
+      ],
+      "expect_no_answer": false
+    },
+    {
+      "id": "ATL-01",
+      "project_id": "PRJ-ATL",
+      "persona_id": "PER-ATL-TL",
+      "question": "What does SOP-ATL-REL-01 say?",
+      "category": "exact_id",
+      "relevant": [
+        "SOP-ATL-REL-01"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "ATL-02",
+      "project_id": "PRJ-ATL",
+      "persona_id": "PER-ATL-TL",
+      "question": "supplier scorecard threshold",
+      "category": "keyword",
+      "relevant": [
+        "KB-ATL-002",
+        "WIKI-ATL-03",
+        "SOP-ATL-DQ-01"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "ATL-03",
+      "project_id": "PRJ-ATL",
+      "persona_id": "PER-ATL-TL",
+      "question": "When are we allowed to ship a new forecast to production?",
+      "category": "paraphrase",
+      "relevant": [
+        "KB-ATL-001",
+        "SOP-ATL-REL-01"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "ATL-04",
+      "project_id": "PRJ-ATL",
+      "persona_id": "PER-ATL-TL",
+      "question": "How do we remove duplicate advance shipping notices?",
+      "category": "synonym",
+      "relevant": [
+        "KB-ATL-004",
+        "INC-ATL-2026-001"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "ATL-05",
+      "project_id": "PRJ-ATL",
+      "persona_id": "PER-ATL-TL",
+      "question": "At what granularity are forecasts produced?",
+      "category": "architecture",
+      "relevant": [
+        "ADR-ATL-002",
+        "WIKI-ATL-02"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "ATL-06",
+      "project_id": "PRJ-ATL",
+      "persona_id": "PER-ATL-TL",
+      "question": "Who approves the forecast release?",
+      "category": "raci",
+      "relevant": [
+        "RACI-ATL-05",
+        "SOP-ATL-REL-01",
+        "KB-ATL-001"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "ATL-07",
+      "project_id": "PRJ-ATL",
+      "persona_id": "PER-ATL-TL",
+      "question": "How do I get access to the Atlas dev environment?",
+      "category": "sop_procedure",
+      "relevant": [
+        "SOP-ATL-ENV-01"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "ATL-08",
+      "project_id": "PRJ-ATL",
+      "persona_id": "PER-ATL-TL",
+      "question": "Who do I escalate an Atlas blocker to?",
+      "category": "sop_procedure",
+      "relevant": [
+        "SOP-ATL-ESC-01"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "ATL-09",
+      "project_id": "PRJ-ATL",
+      "persona_id": "PER-ATL-TL",
+      "question": "What is the share price today?",
+      "category": "unanswerable",
+      "relevant": [],
+      "forbidden": [],
+      "expect_no_answer": true
+    },
+    {
+      "id": "ATL-10",
+      "project_id": "PRJ-ATL",
+      "persona_id": "PER-ATL-TL",
+      "question": "What does SOP-REL-04 say?",
+      "category": "restricted",
+      "relevant": [],
+      "forbidden": [
+        "SOP-REL-04"
+      ],
+      "expect_no_answer": false
+    },
+    {
+      "id": "ORN-01",
+      "project_id": "PRJ-ORN",
+      "persona_id": "PER-ORN-TL",
+      "question": "Explain ADR-ORN-002",
+      "category": "exact_id",
+      "relevant": [
+        "ADR-ORN-002"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "ORN-02",
+      "project_id": "PRJ-ORN",
+      "persona_id": "PER-ORN-TL",
+      "question": "blue green release",
+      "category": "keyword",
+      "relevant": [
+        "SOP-ORN-REL-01",
+        "ADR-ORN-002",
+        "WIKI-ORN-03",
+        "KB-ORN-001",
+        "GLS-ORN-06"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "ORN-03",
+      "project_id": "PRJ-ORN",
+      "persona_id": "PER-ORN-TL",
+      "question": "Why do field workers get signed out in the middle of a job?",
+      "category": "paraphrase",
+      "relevant": [
+        "KB-ORN-002",
+        "WIKI-ORN-02"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "ORN-04",
+      "project_id": "PRJ-ORN",
+      "persona_id": "PER-ORN-TL",
+      "question": "How do we stop the same job update being processed twice after offline sync?",
+      "category": "synonym",
+      "relevant": [
+        "KB-ORN-004",
+        "INC-ORN-2026-001",
+        "GLS-ORN-08"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "ORN-05",
+      "project_id": "PRJ-ORN",
+      "persona_id": "PER-ORN-TL",
+      "question": "What test gates must pass before an Orion release?",
+      "category": "sop_procedure",
+      "relevant": [
+        "SOP-ORN-TEST-01",
+        "SOP-ORN-REL-01"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "ORN-06",
+      "project_id": "PRJ-ORN",
+      "persona_id": "PER-ORN-TL",
+      "question": "How is the job lifecycle modelled?",
+      "category": "architecture",
+      "relevant": [
+        "ADR-ORN-001",
+        "WIKI-ORN-01"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "ORN-07",
+      "project_id": "PRJ-ORN",
+      "persona_id": "PER-ORN-TL",
+      "question": "Who is responsible for end-to-end test maintenance?",
+      "category": "raci",
+      "relevant": [
+        "RACI-ORN-05"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "ORN-08",
+      "project_id": "PRJ-ORN",
+      "persona_id": "PER-ORN-TL",
+      "question": "deployment",
+      "category": "ambiguous",
+      "relevant": [
+        "SOP-ORN-REL-01",
+        "WIKI-ORN-03",
+        "ADR-ORN-002",
+        "KB-ORN-001"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "ORN-09",
+      "project_id": "PRJ-ORN",
+      "persona_id": "PER-ORN-TL",
+      "question": "How many vacation days do I have left?",
+      "category": "unanswerable",
+      "relevant": [],
+      "forbidden": [],
+      "expect_no_answer": true
+    },
+    {
+      "id": "ORN-10",
+      "project_id": "PRJ-ORN",
+      "persona_id": "PER-ORN-TL",
+      "question": "Explain WIKI-PHX-05",
+      "category": "restricted",
+      "relevant": [],
+      "forbidden": [
+        "WIKI-PHX-05"
+      ],
+      "expect_no_answer": false
+    }
+  ]
+}

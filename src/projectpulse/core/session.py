@@ -42,6 +42,8 @@ class PulseSession:
         self._counter = 0
         self._history: dict[tuple[str, str | None], list[Turn]] = {}
         self.last_response: PulseResponse | None = None
+        #: Optional ranking preference (bm25 | semantic | hybrid). Grants nothing; None = configured default.
+        self.retrieval_mode: str | None = None
 
     # -- state ---------------------------------------------------------- #
 
@@ -62,12 +64,16 @@ class PulseSession:
     # -- turns ---------------------------------------------------------- #
 
     def ask(self, text: str) -> PulseResponse:
-        resp = self._skill.handle(PulseRequest(text), self.context())
+        resp = self._skill.handle(PulseRequest(text, self.retrieval_mode), self.context())
         if resp.active_project_id != self._active_project_id:
             self._set_project(resp.active_project_id)
         self._history.setdefault((self._persona_id, self._active_project_id), []).append(Turn(text, resp))
         self.last_response = resp
         return resp
+
+    def prepare_retrieval(self) -> dict:
+        """Explicitly warm the semantic index for the current persona's authorised corpus."""
+        return self._skill.prepare_retrieval(self.context())
 
     def open_citation(self, record_id: str) -> PulseResponse:
         return self._skill.open_citation(record_id, self.context())

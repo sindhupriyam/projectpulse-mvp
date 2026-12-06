@@ -35,6 +35,20 @@ class OfflineTemplateProvider:
             else:
                 lines.append("Further policy detail cannot be displayed for your role.")
             return "\n".join(lines)
+        if payload.kind == "navigator":
+            # Arranges backend-built, authorised facts and extracts; adds nothing of its own.
+            f = payload.facts
+            lines = [f.get("headline", ""), "", f.get("basis_label", "")]
+            for key, title in (("steps", "Steps"), ("raci", "RACI"), ("approvals", "Approval authority"),
+                               ("responsibilities", "Your RACI assignments"), ("escalation", "Escalation"),
+                               ("notes", "Important")):
+                if f.get(key):
+                    lines += ["", f"{title}:", f[key]]
+            if payload.evidence and f.get("answer_type") in ("DOCUMENT", "PROCEDURE", "SUMMARY_ONLY"):
+                lines += ["", "Supporting evidence:"]
+                lines += [f"- {e.title} [{e.record_id}]: {e.snippet}" for e in payload.evidence[:3]]
+            lines += ["", "Assembled by the offline template provider from the records above; no LLM was used."]
+            return "\n".join(lines).strip()
         if payload.kind == "facts":
             return "\n".join(f"{k}: {v}" for k, v in payload.facts.items())
         return payload.facts.get("message", "")

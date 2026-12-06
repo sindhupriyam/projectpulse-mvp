@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| Version | 0.4 (Phase 3) |
-| Status | Architecture approved. **Permission matrix v1.0 signed off and enforced.** Phase 2 core implemented. **Phase 3: Export Control & Data Exchange Gatekeeper implemented** (deterministic engine, simulated approval workflow, Streamlit developer preview). Navigator, Sprint Pulse and Handover remain placeholders until Phases 4–6. |
+| Version | 0.5 (Phase 4) |
+| Status | Architecture approved. **Permission matrix v1.0 signed off and enforced.** Phase 2 core implemented. Phase 3 Export Control & Data Exchange Gatekeeper implemented and approved. **Phase 4: Lifecycle, SOP & RACI Navigator and local semantic/hybrid retrieval implemented** (§13–§14). Sprint Pulse and Handover remain placeholders until Phases 5–6. |
 | Data | Synthetic and fictional only. Policies are fictional demo policies, not real corporate policy or legal guidance. |
 
 ---
@@ -92,8 +92,8 @@ Phases 3–6 replace the capability placeholders at step 8. The compliance `Deci
 
 ```
 projectpulse-mvp/
-├── app.py                         Streamlit placeholder (Phase 0, unchanged)
-├── pyproject.toml  requirements.txt  requirements-dev.txt  .env.example  .gitignore
+├── app.py                         Streamlit developer preview (Phases 3-4; final UI in Phase 7)
+├── pyproject.toml  requirements.txt  requirements-dev.txt  requirements-semantic.txt (optional)  .env.example  .gitignore
 ├── .streamlit/config.toml         telemetry off
 ├── README.md  CLAUDE.md
 ├── docs/  mvp_spec.md  handoff.md
@@ -105,7 +105,9 @@ projectpulse-mvp/
 │   │   ├── contracts.py           PulseRequest, RequestContext, PulseResponse, Intent, ResponseStatus
 │   │   ├── identity.py            simulated identity resolution (NOT authentication)
 │   │   ├── access_control.py      resource/action RBAC + record-level rules
-│   │   ├── retrieval.py           authorised-corpus BM25 retrieval, citation re-open
+│   │   ├── retrieval.py           authorised corpus, section-aware chunks, modes, traversal, citation re-open
+│   │   ├── ranking.py             BM25Ranker, SemanticRetriever, HybridRetriever (RRF)
+│   │   ├── embeddings.py          optional local ONNX MiniLM encoder + in-memory cache (never downloads)
 │   │   ├── aggregates.py          aggregate-only and team-level projections, FL portfolio
 │   │   ├── commands.py            /pulse command parsing
 │   │   ├── intent.py              deterministic intent router
@@ -113,19 +115,24 @@ projectpulse-mvp/
 │   │   └── text.py                normalisation, stemming, synonyms, identifiers
 │   ├── llm/  base.py  offline.py  provider protocol + OfflineTemplateProvider
 │   ├── data/  schema.py  loader.py  validation.py  repository.py  paths.py   (internal, unfiltered)
-│   ├── services/  integrations/ado/                (later phases)
+│   ├── services/  compliance · export_params · approvals (Phase 3) · navigator (Phase 4)
+│   ├── integrations/ado/                           (later phases)
 ├── ui/                            (Phase 7)
 ├── data/                          GENERATED, do not edit by hand
 │   ├── global/    roles · employees · personas · permission_matrix
 │   ├── projects/  phoenix/ · atlas/ · orion/   (manifest + 18 collections each)
 │   ├── fixtures/  knowledge_gaps.json   (NOT searchable)
 │   └── runtime/   (git-ignored)
+├── models/                        optional local embedding model (git-ignored)
+├── eval/retrieval_questions.json  55 labelled retrieval questions
 ├── scripts/
 │   ├── synthetic_content/  common · global_data · phoenix · atlas · orion · gaps · build
 │   ├── build_synthetic_data.py    regenerate data/ (or --check)
 │   ├── validate_data.py           validate data/
 │   ├── render_rbac_matrix.py      print §9.4 table from the matrix
-│   └── pulse_demo.py              offline Phase 2 demo (8 scenarios)
+│   ├── pulse_demo.py              offline demo (15 scenarios)
+│   ├── evaluate_retrieval.py      BM25 / semantic / hybrid evaluation
+│   └── download_embedding_model.py  explicit model download + offline --verify
 └── tests/
 ```
 
@@ -374,8 +381,8 @@ Allow-listed fields: `risks` → id, kind, title, status, impact · `releases` �
 | **0. Scaffold** | venv, layout, requirements, docs, placeholder app | ✅ |
 | **1. Data and domain** | Models, schema, three synthetic projects, repository, validator, negative tests | ✅ |
 | **2. Core** | Commands, identity, project context, RBAC enforcement, authorised retrieval, intent routing, citations, offline provider, PulseSkill facade, session isolation | ✅ |
-| **3. Compliance gatekeeper** | Deterministic decision service, frozen `ComplianceDecision`, parameter extraction, role-aware projection, citations, simulated approval workflow, Streamlit developer preview, hybrid-RAG extension points | ✅ (awaiting review) |
-| **4. Navigator** | SDLC, SOP, RACI, environment and escalation Q&A with citations; deployment approval request | Next |
+| **3. Compliance gatekeeper** | Deterministic decision service, frozen `ComplianceDecision`, parameter extraction, role-aware projection, citations, simulated approval workflow, Streamlit developer preview, hybrid-RAG extension points | ✅ approved |
+| **4. Navigator + hybrid RAG** | SDLC, SOP, RACI, approvals, environment and escalation Q&A with citations; section-aware chunking; local semantic and hybrid retrieval; bounded authorised traversal; retrieval evaluation | ✅ (awaiting review). The deployment approval **request** workflow is deferred (§14.6). |
 | **5. Sprint Pulse** | Mock ADO client, blockers, dependency chains, grouping | |
 | **6. Handover** | Walkthrough, gotchas, checklist, quiz, gap ping, KB approval workflow | |
 | **7. Streamlit UI** | Sidebar, history, search, favourites, switches, discovery, cards | |
@@ -446,7 +453,9 @@ Reason codes are internal. Users see one of a few generic messages, which never 
 6. **Summary units** contain only the `Summary` text and are cited by the summary's own opaque ID and `sim://summary/<project>/<SUM-id>` locator. For a RESTRICTED parent the title is generic and the parent's ID is not indexed at all. For a non-restricted parent the parent's ID is matchable (so "What does SOP-REL-04 say?" finds its summary), but it never appears in the citation.
 7. `open(record_id)` re-runs membership and `record_access`. A summary opens only its own text. A record whose view is SUMMARY is never opened by its own ID.
 
-**Limitations.** Lexical only: no semantic similarity beyond the synonym table. Long records (for example SOPs with many steps) are penalised by BM25 length normalisation, so a short glossary entry can outrank them on keyword-only queries. IDF is computed per persona and project, so scores are not comparable across personas. The corpus is rebuilt on every request (no cache), which is fine at this data size.
+**Phase 4 update.** Units are now section-aware chunks with full metadata, and ranking is pluggable by mode (§13). Steps 1, 2 and 4–7 are unchanged.
+
+**Limitations (BM25 mode).** Lexical only: no semantic similarity beyond the synonym table. Long records (for example SOPs with many steps) are penalised by BM25 length normalisation, so a short glossary entry can outrank them on keyword-only queries. IDF is computed per persona and project, so scores are not comparable across personas. The corpus is rebuilt on every request (no cache), which is fine at this data size.
 
 ### 11.4 Summary-only and aggregate access
 
@@ -544,19 +553,141 @@ A plain Streamlit harness over `PulseSession`, not the Phase 7 UI. Synthetic ban
 
 The generator no longer emits vault paths, key or salt names, a break-glass group name, an internal staging-file path or client-registration identifiers. Affected SOPs, wiki pages, KT segments and an incident were rewritten generically (for example "a keyed HMAC-SHA256 in an EU-region managed key vault") with their versions bumped. The validator now rejects vault paths, credential-like identifiers and internal file paths anywhere in `data/`.
 
-## 13. Hybrid RAG status
+## 13. Retrieval: chunking, semantic and hybrid modes (Phase 4)
 
-Before Phase 3 none of this existed; retrieval was BM25 only. Phase 3 adds **interfaces only** (no embedding model, no new dependency):
+### 13.1 Modes
 
-| Item | Status |
+| Mode | Ranking | Needs |
+|---|---|---|
+| `bm25` | Okapi BM25 (§11.3) | nothing; always available (guaranteed baseline) |
+| `semantic` | cosine similarity of local embeddings, `min_similarity` 0.35 | optional model |
+| `hybrid` (default) | Reciprocal Rank Fusion (k = 60) of BM25 and semantic; exact-ID bonus kept | optional model |
+
+`PULSE_RETRIEVAL_MODE` sets the default (an unknown value is a configuration error). `PulseRequest.retrieval_mode` is a per-request preference only. If the encoder is unavailable (`DEPENDENCIES_MISSING`, `MODEL_FILES_MISSING`, `LOAD_FAILED` or `DISABLED_BY_CONFIGURATION`), the request runs in BM25 mode. `RetrievalResult` and every response's `data.retrieval` report `mode_requested`, `mode_used` and `fallback_reason`. Structured Navigator answers report `structured_lookup`. Similarity scores appear on hits only when a semantic mode actually ran.
+
+### 13.2 Encoder (`core/embeddings.py`)
+
+- Model: sentence-transformers **all-MiniLM-L6-v2**, official ONNX export, pinned revision `1110a243fdf4706b3f48f1d95db1a4f5529b4d41`, 384 dimensions, Apache-2.0.
+- Runtime: `onnxruntime` (CPU provider only) + `tokenizers`; mean pooling over the attention mask, L2 normalisation, truncation at 256 tokens, length-sorted batches of 16. No torch, no CUDA.
+- Sizes (measured): model files 90.9 MB (`model.onnx` 90.4 MB); `pip install -r requirements-semantic.txt` added ~119 MB to the venv (onnxruntime 27.8 MB wheel, tokenizers 3.4 MB, plus transitive huggingface_hub, hf-xet, httpx, fsspec, filelock, PyYAML, tqdm, flatbuffers). The estimate before installation was ~80 MB; the transitive packages account for the difference and are never called.
+- **No automatic download.** Only `scripts/download_embedding_model.py` downloads (HTTPS from the Hugging Face hub, revision pinned, SHA-256 manifest, atomic writes). `--verify` checks the hashes offline. Start-up and retrieval make no network calls (tested).
+- Location: `PULSE_EMBEDDING_MODEL_DIR` or `models/all-MiniLM-L6-v2` (git-ignored).
+- Cache: in-memory, keyed by SHA-256(model + text), stores vectors only, per process, never persisted (persisted embeddings could be partially inverted). The first semantic query embeds the authorised corpus of that view (~7–12 s for Phoenix on a 2-CPU Codespace); later queries take ~20–40 ms. The preview offers an explicit "Prepare semantic index" button.
+
+### 13.3 Security boundary
+
+Every strategy receives only the per-request authorised units (§11.3, step 2), and `search` keeps only units it handed over, so a strategy cannot widen results. The embedding cache is keyed by text content. A vector can be reused across personas only for identical authorised text, and nothing is returned except through the authorised unit list, so the cache cannot leak. The hidden knowledge-gap fixtures are never units. Summary-only views embed only the pre-sanitised summary text. Retrieval has no connection to `services/compliance.py`, so export decisions are untouched.
+
+### 13.4 Section-aware chunking and metadata
+
+| Source | Chunks |
 |---|---|
-| Provider-neutral retrieval interface | ✅ `RankingStrategy` protocol (`core/ranking.py`): `rank(units, query, config) → [(unit, score, exact)]` |
-| BM25 baseline | ✅ `BM25Ranker` (unchanged default) |
-| `SemanticRetriever` extension point | ✅ cosine similarity over an injected `Encoder`; refuses to construct without one; none ships |
-| `HybridRetriever` extension point | ✅ Reciprocal Rank Fusion (k = 60) over any strategies; defaults to BM25 only; exact-ID bonus preserved |
-| Authorised relationship traversal | ✅ `RetrievalService.related()`: starts only from a FULL-view record, re-authorises every neighbour, same project only, summary neighbours contribute their summary and are not expanded, at most 3 hops |
-| Shared security boundary | ✅ `RetrievalService.search` builds the authorised corpus first and keeps only units it handed to the strategy, so no strategy can inject, alter or widen results (contract-tested with a malicious strategy) |
-| Embedding model / vector store | ❌ deliberately not implemented |
+| SOP | "Purpose and scope", "Procedure" (all steps, in order) |
+| Policy | "Policy statement", "Requirements" |
+| Architecture / wiki | one per section heading |
+| KT transcript | one per segment |
+| ADR, KB entry, glossary, RACI, release, incident, data contract, risk, work item | one per record (structured fields) |
+| Manifest | overview, governance, team |
+| Summary view | the summary text only |
 
-A future encoder plugs in as `RetrievalService(repo, access, ranker=HybridRetriever([BM25Ranker(), SemanticRetriever(encoder)]))`. Embeddings must be computed over the per-request authorised units (or a per-view index), never over unfiltered content.
+Each `Unit` carries a stable chunk ID (`<record>#<n>`), `parent_id`, `project_id`, `source_system`, `source_version`, `section`, `classification` (`SUMMARY` for summary views), `access_resource` and `related_ids` (FULL views only). A chunk never mixes records, so it never mixes permissions.
 
+### 13.5 Authorised traversal
+
+`RetrievalService.related(identity, project, record, max_hops ≤ 3, limit, reverse, collections)` follows `related_ids` forwards and, with `reverse=True`, backwards (an incoming-link index). It starts only from a FULL-view record, re-authorises every neighbour, stays in the project, ignores self, unknown and cross-project links, visits each record once (cycle-safe), and does not expand summary neighbours. Covered pairs: SOP↔RACI, SOP↔releases and incidents, architecture↔ADR, incident↔KB, data contract↔architecture, policy↔procedures. No graph database.
+
+### 13.6 Evaluation (`scripts/evaluate_retrieval.py`, `eval/retrieval_questions.json`)
+
+55 labelled questions: Phoenix 35, Atlas 10, Orion 10. Categories: exact ID, keyword, paraphrase, synonym, SOP procedure, RACI, architecture, ambiguous, unanswerable and restricted (forbidden records). The script uses the real authorised `RetrievalService`, top 5, threshold 0.35, RRF k = 60. Measured on this Codespace:
+
+| Mode | Hit@5 | Recall@5 | P@5 | MRR | Abstention (5 unanswerable) | Forbidden-record leaks | Mean ms | p95 ms |
+|---|---|---|---|---|---|---|---|---|
+| bm25 | 0.860 | 0.669 | 0.274 | 0.655 | 0.60 | 0 | 21 | 36 |
+| semantic | 0.907 | 0.728 | 0.288 | 0.709 | 1.00 | 0 | 41 | 82 |
+| hybrid | **0.930** | **0.788** | **0.326** | **0.784** | 0.60 | 0 | 21 | 35 |
+
+Cold first semantic query (embedding the corpus): 7.2–12 s.
+
+| Category (Hit@5 / MRR) | bm25 | semantic | hybrid |
+|---|---|---|---|
+| exact_id (6) | 1.00 / 1.00 | 1.00 / 1.00 | 1.00 / 1.00 |
+| keyword (6) | 1.00 / 1.00 | 1.00 / 0.92 | 1.00 / 1.00 |
+| paraphrase (8) | 0.75 / 0.59 | 0.62 / 0.46 | 0.75 / 0.75 |
+| synonym (5) | 1.00 / 0.28 | 0.80 / 0.50 | 0.80 / 0.43 |
+| sop_procedure (6) | 1.00 / 0.79 | 1.00 / 0.87 | 1.00 / 1.00 |
+| raci (5) | 0.60 / 0.50 | 1.00 / 0.74 | 1.00 / 0.72 |
+| architecture (4) | 0.50 / 0.21 | 1.00 / 0.51 | 1.00 / 0.49 |
+| ambiguous (3) | 1.00 / 0.67 | 1.00 / 0.61 | 1.00 / 0.67 |
+
+**Where each mode loses.**
+- BM25 misses PHX-10, PHX-12, PHX-21, PHX-23, PHX-24 and ATL-05, and answers 2 of 5 unanswerable questions (PHX-29, ATL-09).
+- Semantic alone misses PHX-09, PHX-10, PHX-12 and PHX-15, and is worse than BM25 on paraphrase (0.62 vs 0.75).
+- **Hybrid is worse than BM25 on synonym hit rate** (0.80 vs 1.00). It loses PHX-15, "rollout process for the churn API", because a confident semantic ranking outvotes BM25's synonym match. It also inherits BM25's 2 non-abstentions.
+- Also outside the eval set: for Orion's "What is the process for deploying to production?", hybrid dropped SOP-ORN-REL-01 from the top 5. The Navigator now anchors deployment-procedure questions on the governance reference (§14.2), so it no longer depends on similarity.
+- PHX-10 ("Who do I go to when something is stuck") and PHX-12 ("after an outage") are missed by every mode.
+
+**Threshold sweep (hybrid).** 0.20 → Hit@5 0.953 and MRR 0.790, but abstention 0.00. 0.30 → 0.953, 0.779 and 0.40. 0.35 → 0.930, 0.784 and 0.60. 0.40–0.50 lowers recall. Chosen: **0.35**, which keeps two of three unanswerable abstentions at a cost of one hit.
+
+**Defaults set from these results:** `hybrid` (best Hit@5, Recall@5, P@5 and MRR, with latency similar to BM25 once warm), falling back to `bm25`. Semantic-only is offered but not the default. Zero forbidden-record leaks in every mode. A CI floor (`tests/test_retrieval_eval.py`) checks BM25 Hit@5 ≥ 0.83, MRR ≥ 0.62 and zero leaks.
+
+### 13.7 Not used
+
+FAISS, ChromaDB, LangChain, LlamaIndex and any vector database or external embedding API. At this scale (≤ 350 units per view), an exact NumPy dot product takes milliseconds, so no approximate index is needed.
+
+## 14. Phase 4: Lifecycle, SOP & RACI Navigator (implemented)
+
+### 14.1 Flow
+
+`PulseSkill._dispatch` → intent NAVIGATOR → `NavigatorService.answer(identity, project, question, mode)` → `NavigatorAnswer` → the offline `navigator` template → `PulseResponse` (`data.navigator`, `data.retrieval`, citations). Deterministic routing, first match wins:
+
+1. **Role responsibilities** ("what are my responsibilities"): RACI activities where the caller's persona (or a role named in the question, as a filter) holds a letter.
+2. **"Who" + RACI letter** (responsible, accountable, consult, inform): activity matching uses IDF-weighted overlap on activity **names only**. If the top two scores are within a 0.85 ratio, the answer is CLARIFICATION with the real candidate activities. Letters come from the RACI record.
+3. **Approval authority** ("who approves / signs off"): the manifest `governance` entry with the best term overlap, giving the approver, role, SLA, scope and the reference document. The reference ID is shown only if the caller may cite it.
+4. **Documents**: authorised retrieval over the Navigator collections (SOPs, policies, architecture, ADRs, RACI, KB, glossary, releases, incidents, data contracts, manifest).
+
+### 14.2 Document answers
+
+- **Exact IDs.** A named ID must match an authorised unit exactly. Otherwise the answer is INSUFFICIENT_EVIDENCE, with the same message as for a non-existent ID, so existence never leaks.
+- **Support check.** A hit counts only if it is an exact match, covers ≥ 50% of the question's topic terms, or has semantic similarity ≥ 0.45. If no hit qualifies, the answer is INSUFFICIENT_EVIDENCE ("I won't guess").
+- **Shape preference.** This re-orders supported hits only: overview → manifest, procedural → SOPs, architecture → architecture docs and ADRs.
+- **Deployment anchor.** For procedural questions about deploying or releasing (not access questions), the SOP named by the manifest's `PRODUCTION_DEPLOYMENT` governance reference goes first. It is fetched by exact ID through the normal authorised search and used only when the caller has a FULL view. Summary-only roles fall through to their summary.
+- **SOP with FULL view** → PROCEDURE (basis STRUCTURED_DATA):
+  - ordered steps; the steps matching the question's distinctive terms are highlighted;
+  - approver and SLA from the SOP;
+  - RACI activities that link to the SOP (reverse traversal, re-authorised);
+  - the escalation lines of the project's escalation SOP that concern this topic;
+  - related records (bounded traversal).
+- **SUMMARY view** → SUMMARY_ONLY, with the pre-sanitised summary and a note that detailed steps are unavailable to this role.
+- **Other records** → DOCUMENT (basis RETRIEVED_EVIDENCE), using the record's allow-listed fields.
+- **Notes.** `ACCESS_NOTE` ("reading this procedure does not grant access…") and `DEPLOY_NOTE` ("ProjectPulse does not execute deployments or submit deployment approvals…") are attached by topic.
+
+### 14.3 Answer types and bases
+
+| Answer type | Status | Basis |
+|---|---|---|
+| RACI, ROLE_RESPONSIBILITIES, APPROVAL, PROCEDURE | SUCCESS | STRUCTURED_DATA |
+| DOCUMENT | SUCCESS | RETRIEVED_EVIDENCE |
+| SUMMARY_ONLY | SUCCESS | PRE_SANITISED_SUMMARY |
+| INSUFFICIENT_EVIDENCE | NO_EVIDENCE | NONE |
+| CLARIFICATION | CLARIFICATION_REQUIRED | NONE |
+
+The offline template labels the basis and ends with "Assembled by the offline template provider from the records above; no LLM was used." Every citation is re-opened through `RetrievalService.open` (re-authorised) before it is emitted.
+
+### 14.4 Role-aware behaviour (approved matrix, unchanged)
+
+| Persona (Phoenix) | "What is the process for deploying to production?" |
+|---|---|
+| Data Engineer, Tech Lead | PROCEDURE: SOP-REL-04, 6 steps, RACI-PHX-16, escalation, linked releases and incidents |
+| Product Owner, Factory Lead | SUMMARY_ONLY: the pre-sanitised release summary; no steps |
+| People Manager | no `sop.release` access, so a non-procedural document (glossary); "What does SOP-REL-04 say?" → INSUFFICIENT_EVIDENCE |
+| Atlas Tech Lead / Orion Tech Lead | their own SOP-ATL-REL-01 (Kenji Watanabe, 12h) / SOP-ORN-REL-01 (Liam O'Connor, 24h); Phoenix IDs are not found |
+
+### 14.5 Preview
+
+`app.py` adds Navigator example questions, step cards, RACI, approval and responsibility tables, escalation, related records, notes, a retrieval caption (mode used and any fallback reason), a sidebar mode selector and a "Prepare semantic index" button when the model is installed. Otherwise it shows a "BM25 · semantic and hybrid unavailable" notice. The preview still uses only `PulseSession`.
+
+### 14.6 Deferred
+
+- The **deployment approval request** workflow is not implemented. The Navigator explains who approves and how, and states that it submits nothing. A later phase can add it through the Phase 3 explicit-action pattern.
+- "Release" questions without a clear Navigator or Sprint signal may get an intent clarification.
+- The Phase 2 general-evidence path (GENERAL_KNOWLEDGE intent) does not apply the Navigator support check, so off-topic questions can list weak lexical matches. This is unchanged from Phase 2.

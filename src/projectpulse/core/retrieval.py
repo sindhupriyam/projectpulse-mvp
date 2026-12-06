@@ -19,6 +19,18 @@ matching (a non-restricted parent's ID is matchable, so asking for SOP-REL-04
 finds its authorised summary). A FIELDS view contributes only allow-listed
 fields.
 
+Retrieval modes (Phase 4): ``bm25`` (default, always available), ``semantic``
+and ``hybrid`` (BM25 + semantic, Reciprocal Rank Fusion). Semantic modes need
+the optional local embedding model; without it the service falls back to BM25
+and REPORTS the mode actually used (``RetrievalResult.mode_used``). Every mode
+ranks the same authorised units, and the shared boundary below applies to all.
+
+Chunks: architecture-doc sections, transcript segments, SOP overview and
+procedure, policy statement and requirements, and whole records elsewhere.
+Each ``Unit`` carries its chunk metadata (stable chunk ID, parent record,
+project, source system and version, section, classification, access resource
+and, for FULL views only, related IDs). A chunk never mixes records.
+
 Ranking: Okapi BM25 (k1=1.5, b=0.75) computed over the authorised corpus only,
 so even term statistics never include unauthorised documents. Exact
 identifiers in the question (SOP-REL-04, ADO #4015) boost the matching unit
@@ -80,17 +92,28 @@ class AccessDeniedError(Exception):
         self.reason = reason
 
 
+RETRIEVAL_MODES = ("bm25", "semantic", "hybrid")
+
+
 @dataclass(frozen=True)
 class RetrievalConfig:
     top_k: int = 5
     min_score: float = 1.0
     k1: float = 1.5
     b: float = 0.75
+    mode: str = "bm25"                     # bm25 | semantic | hybrid
+    semantic_min_similarity: float = 0.35  # calibrated with scripts/evaluate_retrieval.py
+    rrf_k: int = 60
 
 
 @dataclass(frozen=True)
 class Unit:
-    """One rankable piece of AUTHORISED content."""
+    """One rankable chunk of AUTHORISED content, with its chunk metadata.
+
+    ``key`` is the stable chunk ID (``<record>#<n>``). ``parent_id`` is the
+    record a user may cite (for a summary view: the Summary's own ID, never a
+    restricted parent's). ``related_ids`` is filled for FULL views only.
+    """
 
     key: str
     collection: str
@@ -99,6 +122,14 @@ class Unit:
     citation: Citation
     identifiers: frozenset[str]
     terms: tuple[str, ...] = field(compare=False, default=())
+    parent_id: str = ""
+    project_id: str = ""
+    source_system: str = ""
+    source_version: str = ""
+    section: str | None = None
+    classification: str = ""
+    access_resource: str = ""
+    related_ids: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -109,6 +140,7 @@ class Hit:
     view: View
     collection: str
     exact_match: bool
+    semantic_similarity: float | None = None   # set only when a semantic mode actually ran
 
 
 @dataclass(frozen=True)
@@ -116,6 +148,9 @@ class RetrievalResult:
     hits: tuple[Hit, ...]
     query_identifiers: frozenset[str]
     authorised_units: int
+    mode_requested: str = "bm25"
+    mode_used: str = "bm25"
+    fallback_reason: str | None = None
 
 
 # --------------------------------------------------------------------------- #
@@ -165,13 +200,64 @@ class BM25Ranker:
 
 class RetrievalService:
     def __init__(self, repo: KnowledgeRepository, access: AccessControlService,
-                 ranker: BM25Ranker | None = None, config: RetrievalConfig | None = None):
+                 ranker=None, config: RetrievalConfig | None = None, encoder=None,
+                 encoder_unavailable_reason: str | None = None):
+        """``ranker``: a custom strategy (used as-is for every search).
+        ``encoder``: an optional local embedding encoder for semantic/hybrid
+        modes; ``None`` means those modes fall back to BM25."""
         self._repo = repo
         self._access = access
+        self._custom_ranker = ranker
         self._ranker = ranker or BM25Ranker()
         self._config = config or RetrievalConfig()
+        self._encoder = encoder
+        self._encoder_reason = encoder_unavailable_reason or (None if encoder else "EMBEDDING_MODEL_UNAVAILABLE")
+        self._strategies: dict[str, object] = {}
         self._names = {e.id: e.display_name for e in repo.employees.values()}
         self._roles = {r.id: r.name for r in repo.roles.values()}
+        # Reverse links (record -> same-project records that list it in related_ids),
+        # used only by authorised traversal; holds IDs, never content.
+        self._incoming: dict[str, tuple[str, ...]] = {}
+        incoming: dict[str, list[str]] = {}
+        for pid in repo.project_ids():
+            for cname in RETRIEVABLE_COLLECTIONS:
+                if cname == "manifest":
+                    continue
+                for rec in repo.collection(pid, cname):
+                    for target in rec.related_ids:
+                        incoming.setdefault(target, []).append(rec.id)
+        self._incoming = {k: tuple(sorted(set(v))) for k, v in incoming.items()}
+
+    # -- modes ------------------------------------------------------------ #
+
+    @property
+    def semantic_available(self) -> bool:
+        return self._encoder is not None
+
+    @property
+    def encoder_unavailable_reason(self) -> str | None:
+        return None if self._encoder is not None else self._encoder_reason
+
+    @property
+    def default_mode(self) -> str:
+        return self._config.mode if self._config.mode in RETRIEVAL_MODES else "bm25"
+
+    def _strategy(self, mode: str | None) -> tuple[object, str, str, str | None]:
+        """-> (strategy, mode_requested, mode_used, fallback_reason). Never raises for a bad mode."""
+        if self._custom_ranker is not None:
+            name = getattr(self._custom_ranker, "name", "custom")
+            return self._custom_ranker, name, name, None
+        requested = mode if mode in RETRIEVAL_MODES else self.default_mode
+        if requested == "bm25":
+            return self._ranker, requested, "bm25", None
+        if self._encoder is None:
+            return self._ranker, requested, "bm25", self._encoder_reason
+        if requested not in self._strategies:
+            from projectpulse.core.ranking import HybridRetriever, SemanticRetriever   # avoid import cycle
+            semantic = SemanticRetriever(self._encoder, min_similarity=self._config.semantic_min_similarity)
+            self._strategies[requested] = semantic if requested == "semantic" else \
+                HybridRetriever([self._ranker, semantic], k=self._config.rrf_k)
+        return self._strategies[requested], requested, requested, None
 
     # Step 3-5: authorised corpus
     def authorised_units(self, identity: Identity, project_id: str,
@@ -190,7 +276,8 @@ class RetrievalService:
         return units
 
     def search(self, identity: Identity | None, project_id: str | None, query: str, *,
-               collections: Iterable[str] | None = None, top_k: int | None = None) -> RetrievalResult:
+               collections: Iterable[str] | None = None, top_k: int | None = None,
+               mode: str | None = None) -> RetrievalResult:
         # Steps 1-2: identity + membership, before touching any content.
         decision = self._access.membership(identity, project_id)
         if identity is None or not decision.allowed:
@@ -198,12 +285,14 @@ class RetrievalService:
         query = (query or "")[:MAX_QUERY_CHARS]
         k = max(1, min(top_k or self._config.top_k, MAX_TOP_K))
         units = self.authorised_units(identity, project_id, collections)
-        ranked = self._ranker.rank(units, query, self._config)
+        strategy, requested, used, fallback = self._strategy(mode)
+        ranked = strategy.rank(units, query, self._config)
         # Shared security boundary for every ranking strategy: keep only the
         # exact Unit objects that were handed in (no injected or altered units).
         handed_in = {id(u) for u in units}
         ranked = [r for r in ranked if id(r[0]) in handed_in]
         hits: list[Hit] = []
+        picked: list[Unit] = []
         seen_records: set[str] = set()
         seen_text: set[str] = set()
         for unit, score, exact in ranked:
@@ -214,9 +303,16 @@ class RetrievalService:
             seen_records.add(rid)
             seen_text.add(norm)
             hits.append(Hit(unit.citation, _clip(unit.text), round(score, 4), unit.view, unit.collection, exact))
+            picked.append(unit)
             if len(hits) >= k:
                 break
-        return RetrievalResult(tuple(hits), identifiers(query), len(units))
+        if hits and used in ("semantic", "hybrid") and self._encoder is not None:
+            from projectpulse.core.ranking import _similarities   # cached vectors; no new content
+            vecs = self._encoder.encode([query] + [f"{u.citation.title}. {u.text}" for u in picked])
+            sims = _similarities(vecs[0], vecs[1:])
+            hits = [Hit(h.citation, h.snippet, h.score, h.view, h.collection, h.exact_match, round(sim, 4))
+                    for h, sim in zip(hits, sims)]
+        return RetrievalResult(tuple(hits), identifiers(query), len(units), requested, used, fallback)
 
     def open(self, identity: Identity | None, project_id: str | None, record_id: str) -> Unit | None:
         """Re-authorise and return the content behind a citation, or None.
@@ -251,7 +347,8 @@ class RetrievalService:
                     _with_section(first.citation, None), first.identifiers, first.terms)
 
     def related(self, identity: Identity | None, project_id: str | None, record_id: str, *,
-                max_hops: int = 1, limit: int = 10) -> tuple[Hit, ...]:
+                max_hops: int = 1, limit: int = 10, reverse: bool = False,
+                collections: Iterable[str] | None = None) -> tuple[Hit, ...]:
         """Authorised relationship traversal over ``related_ids`` (design, Phase 3).
 
         * Starts only from a record the caller may read in FULL. Links are never
@@ -262,7 +359,14 @@ class RetrievalService:
           their existence is not revealed.
         * Neighbours with a SUMMARY view contribute their summary unit only, and
           are not expanded further.
+        * ``reverse=True`` also follows incoming links (records in the same
+          project that list this one), e.g. SOP -> the RACI activities citing it.
+        * Bounded (at most 3 hops, ``limit`` hits) and cycle-safe (every record
+          is visited at most once).
+        * ``collections`` optionally restricts which neighbour collections are
+          returned (traversal still passes only through authorised records).
         """
+        wanted = set(collections) if collections else None
         if not self._access.membership(identity, project_id).allowed:
             return ()
         start = self._repo.get(record_id)
@@ -276,7 +380,8 @@ class RetrievalService:
         for _hop in range(max(0, min(max_hops, 3))):
             nxt = []
             for rec in frontier:
-                for rid in rec.related_ids:
+                links = tuple(rec.related_ids) + (self._incoming.get(rec.id, ()) if reverse else ())
+                for rid in links:
                     if rid in seen:
                         continue
                     seen.add(rid)
@@ -286,13 +391,16 @@ class RetrievalService:
                     access = self._access.record_access(identity, project_id, nb)
                     if access.view is View.NONE:
                         continue
-                    units = self._units(self._collection_of(nb), nb, access)
+                    if access.view is View.FULL:
+                        nxt.append(nb)
+                    cname = self._collection_of(nb)
+                    if wanted is not None and cname not in wanted:
+                        continue
+                    units = self._units(cname, nb, access)
                     if not units:
                         continue
                     u = units[0]
                     hits.append(Hit(u.citation, _clip(u.text), 0.0, u.view, u.collection, False))
-                    if access.view is View.FULL:
-                        nxt.append(nb)
                     if len(hits) >= limit:
                         return tuple(hits)
             frontier = nxt
@@ -316,7 +424,14 @@ class RetrievalService:
     def _make(self, cname: str, rec: Record, view: View, text: str, citation: Citation,
               ids: Iterable[str], idx: int = 0) -> Unit:
         terms = tuple(tokens(f"{citation.title}\n{text}"))
-        return Unit(f"{citation.record_id}#{idx}", cname, view, text, citation, frozenset(ids), terms)
+        full = view is View.FULL
+        return Unit(f"{citation.record_id}#{idx}", cname, view, text, citation, frozenset(ids), terms,
+                    parent_id=citation.record_id, project_id=citation.project_id,
+                    source_system=citation.source_system.value, source_version=citation.version,
+                    section=citation.section,
+                    classification=(rec.classification.value if full or view is View.FIELDS else "SUMMARY"),
+                    access_resource=rec.access.resource,
+                    related_ids=tuple(rec.related_ids) if full else ())
 
     def _summary_unit(self, parent: Record, summary) -> Unit:
         restricted = parent.classification is Classification.RESTRICTED
@@ -363,11 +478,13 @@ class RetrievalService:
                     mk(f"Team: {team}.", "Team", 2)]
         if isinstance(rec, SOP):
             appr = f" Approver: {n.get(rec.approver_id)}, SLA {rec.sla_hours} hours." if rec.approver_id else ""
-            return [mk(f"{rec.title}. Purpose: {rec.purpose} Scope: {rec.scope} Steps: "
-                       + " ".join(f"({i}) {s}" for i, s in enumerate(rec.steps, 1)) + appr, "Procedure")]
+            return [mk(f"{rec.title}. Purpose: {rec.purpose} Scope: {rec.scope}{appr}", "Purpose and scope", 0),
+                    mk(f"{rec.title}. Steps: " + " ".join(f"({i}) {s}" for i, s in enumerate(rec.steps, 1)),
+                       "Procedure", 1)]
         if isinstance(rec, Policy):
             appr = f" Approver: {n.get(rec.approver_id)}, SLA {rec.sla_hours} hours." if rec.approver_id else ""
-            return [mk(f"{rec.title}. {rec.statement} Requirements: " + " ".join(rec.requirements) + appr, "Policy")]
+            return [mk(f"{rec.title}. {rec.statement}", "Policy statement", 0),
+                    mk(f"{rec.title}. Requirements: " + " ".join(rec.requirements) + appr, "Requirements", 1)]
         if isinstance(rec, ExportRule):
             appr = f" Approver: {n.get(rec.approver_id)}, SLA {rec.sla_hours} hours." if rec.approver_id else ""
             return [mk(f"Rule for tier {rec.data_tier} from {rec.source_region} to {rec.target_region}: "

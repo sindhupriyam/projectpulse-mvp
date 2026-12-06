@@ -82,7 +82,6 @@ def test_portfolio_scope():
 
 
 @pytest.mark.parametrize("text,intent", [
-    ("Who approves production deployments?", Intent.NAVIGATOR),
     ("What is blocking Sprint 14?", Intent.SPRINT_PULSE),
     ("What should I learn on my first day?", Intent.HANDOVER),
 ])
@@ -90,6 +89,18 @@ def test_capabilities_are_honest_placeholders(skill, text, intent):
     r = ask(skill, text)
     assert r.status is ResponseStatus.NOT_IMPLEMENTED and r.intent is intent and r.error_code == "NOT_IMPLEMENTED"
     assert "not implemented yet" in r.message and "No analysis has been performed" in r.message
+    for word in ("ALLOWED", "BLOCKED", "APPROVAL_REQUIRED"):
+        assert word not in r.message
+
+
+def test_navigator_is_no_longer_a_placeholder(skill):
+    # Phase 4: the Navigator placeholder was replaced by the structured Navigator.
+    r = ask(skill, "Who approves production deployments?")
+    assert r.status is ResponseStatus.SUCCESS and r.intent is Intent.NAVIGATOR and r.error_code is None
+    nav = r.data["navigator"]
+    assert nav["answer_type"] == "APPROVAL" and nav["basis"] == "STRUCTURED_DATA"
+    assert nav["approvals"][0]["approver"] == "Vikram Menon" and nav["approvals"][0]["sla_hours"] == 24
+    assert "not implemented" not in r.message.lower()
     for word in ("ALLOWED", "BLOCKED", "APPROVAL_REQUIRED"):
         assert word not in r.message
 
@@ -120,7 +131,7 @@ def test_response_to_dict_is_json_serialisable(skill):
     r = ask(skill, "What does SOP-REL-04 say?")
     d = r.to_dict()
     json.dumps(d)
-    assert d["status"] == "NOT_IMPLEMENTED" and d["intent"] == "NAVIGATOR" and d["request_id"] == "r-1"
+    assert d["status"] == "SUCCESS" and d["intent"] == "NAVIGATOR" and d["request_id"] == "r-1"
     c = d["citations"][0]
     assert {"record_id", "title", "source_system", "locator", "project_id", "version", "section"} <= set(c)
 

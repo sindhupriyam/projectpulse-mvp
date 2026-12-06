@@ -167,3 +167,49 @@ def test_app_never_imports_unfiltered_data_layer():
     source = Path(APP).read_text(encoding="utf-8")
     assert "projectpulse.data" not in source
     assert "json.load" not in source and "open(" not in source
+
+
+# --------------------------------------------------------------------------- #
+# Phase 4: Navigator rendering and retrieval-mode indicator
+# --------------------------------------------------------------------------- #
+
+def test_navigator_procedure_renders_step_cards_and_citations(app):
+    _ask(app, "What is the process for deploying to production?")
+    text = _all_text(app)
+    assert "Procedure: Production Deployment Approval" in text
+    assert sum("**Step " in m.value for m in app.markdown) == 6
+    assert "does not execute deployments" in text
+    assert "Retrieval: BM25" in text                          # suite runs in BM25; the caption says so
+    assert any("Citations" in e.label for e in app.expander)
+
+
+def test_navigator_raci_table_renders(app):
+    _ask(app, "Who is accountable for data quality?")
+    assert app.table, "expected a RACI table"
+    assert "Vikram Menon" in str(app.table[0].value)
+    assert "Structured lookup" in _all_text(app)
+
+
+def test_sidebar_reports_bm25_and_why_semantic_is_unavailable(app):
+    text = _all_text(app)
+    assert "Retrieval: **BM25**" in text and "BM25 is the offline baseline" in text
+    assert not app.radio                                          # no mode selector without the model
+
+
+def test_people_manager_sees_no_production_steps(app):
+    _persona(app, "PER-PHX-PM")
+    _ask(app, "What is the process for deploying to production?")
+    assert sum("**Step " in m.value for m in app.markdown) == 0
+    assert "Procedure: Production Deployment Approval" not in _all_text(app)
+
+
+def test_product_owner_sees_summary_only(app):
+    _persona(app, "PER-PHX-PO")
+    _ask(app, "What is the process for deploying to production?")
+    text = _all_text(app)
+    assert "summary access only" in text.lower() and "**Step " not in text
+
+
+def test_navigator_example_buttons_exist(app):
+    labels = [b.label for b in app.button]
+    assert "Who approves production deployments?" in labels and "What does SOP-REL-04 say?" in labels

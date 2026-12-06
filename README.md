@@ -1,6 +1,6 @@
 # ProjectPulse
 
-> **Status:** Phase 3 (deterministic Export Control & Data Exchange Gatekeeper, simulated approval workflow and a Streamlit developer preview, on top of the Phase 2 core). Prototype. The other three capabilities are honest placeholders until Phases 4–6. **All demo content is synthetic and fictional. Policies are fictional demo policies, not real corporate policy or legal guidance.**
+> **Status:** Phase 4 (Lifecycle, SOP & RACI Navigator with local BM25 / semantic / hybrid retrieval, on top of the Phase 3 Export Gatekeeper and the Phase 2 core). Prototype. Sprint Pulse and Handover are honest placeholders until Phases 5–6. **All demo content is synthetic and fictional. Policies are fictional demo policies, not real corporate policy or legal guidance.**
 
 ProjectPulse is a project-aware, role-aware intelligence assistant. It is designed as a modular **skill** for an existing enterprise AI assistant, not as a standalone chatbot. A command such as `/pulse_project_1` selects a project and loads only the context the current (simulated) role is authorised to see.
 
@@ -8,7 +8,7 @@ ProjectPulse is a project-aware, role-aware intelligence assistant. It is design
 
 | # | Capability | What it does | Status |
 |---|---|---|---|
-| A | Lifecycle, SOP & RACI Navigator | Answers SDLC, SOP, RACI, environment-access and escalation questions, with source citations | Phase 4 |
+| A | Lifecycle, SOP & RACI Navigator | Structured RACI and approval-authority lookups; SOP procedures as ordered steps with responsible roles, approvals, escalation and linked records; architecture, lifecycle and governance answers from authorised documents, with citations. Reading a procedure never grants access or performs an action. | ✅ Phase 4 |
 | B | Export Control & Data Exchange Gatekeeper | Deterministic rules (Data_Tier, Source_Region, Target_Region) → `ALLOWED`, `APPROVAL_REQUIRED` or `BLOCKED`, with policy citation, anonymisation requirements and approver. An LLM can never override the decision. Simulated approval requests (check → request → designated approver; nothing is ever transferred). | ✅ Phase 3 |
 | C | Azure DevOps Sprint Pulse | Sprint items, owners, states, story points, blockers and dependencies. Mock data by default. | Phase 5 |
 | D | Pre-KT & Handover Accelerator | KT transcript → architecture walkthrough, gotchas, Day-1 checklist, 3-question quiz, knowledge-gap ping, approved KB updates | Phase 6 |
@@ -22,6 +22,7 @@ Demo roles (simulated, not real authentication): Data Engineer, Data Scientist, 
 - **Offline first.** Runs without an internet connection or an LLM API key. The default provider is a deterministic `OfflineTemplateProvider`.
 - **Business logic outside the UI.** Streamlit only renders. All logic lives in `src/projectpulse/` behind a single skill facade.
 - **Backend access control.** Role and project filtering happens before retrieval, not in the wording of the response.
+- **Local retrieval only.** BM25 is the guaranteed baseline. Optional semantic and hybrid retrieval use a small local ONNX model; queries and documents never leave the machine, and nothing is downloaded unless you run the download script.
 - **Optional integrations stay isolated.** Live Azure DevOps and LLM providers are opt-in through environment variables. No credentials are ever stored in the repo.
 
 ## Requirements
@@ -40,6 +41,18 @@ pip install -r requirements-dev.txt # runtime + test dependencies
 cp .env.example .env                # optional; defaults already work offline
 ```
 
+### Optional: local semantic retrieval
+
+Without this step the app runs in BM25 mode and says so. To enable `semantic` and `hybrid` retrieval:
+
+```bash
+pip install -r requirements-semantic.txt          # onnxruntime + tokenizers (CPU only, no torch); ~120 MB in the venv
+python scripts/download_embedding_model.py         # explicit one-time download of all-MiniLM-L6-v2 (ONNX, ~91 MB) into models/ (git-ignored)
+python scripts/download_embedding_model.py --verify   # offline SHA-256 check against MODEL_MANIFEST.json
+```
+
+After the download everything runs offline. The app never downloads a model at start-up. Configure with `PULSE_RETRIEVAL_MODE` (`hybrid` by default, or `bm25` or `semantic`) and `PULSE_EMBEDDING_MODEL_DIR` (see `.env.example`). If the model or its dependencies are missing, retrieval falls back to BM25, and every response reports the mode actually used.
+
 > On Debian or Ubuntu, if `python3.12 -m venv` fails with `ensurepip` missing, run `sudo apt-get install python3.12-venv`.
 >
 > Streamlit usage telemetry is disabled in `.streamlit/config.toml` (`gatherUsageStats = false`), because this is an offline enterprise prototype.
@@ -47,17 +60,19 @@ cp .env.example .env                # optional; defaults already work offline
 ## Run
 
 ```bash
-# Streamlit developer preview (Phase 3; not the final Phase 7 interface)
+# Streamlit developer preview (Phases 3-4; not the final Phase 7 interface)
 python -m streamlit run app.py --server.address 0.0.0.0 --server.port 8501
 
-python scripts/pulse_demo.py           # offline demo: 11 scenarios, no UI
-python scripts/pulse_demo.py 9 10 11   # Phase 3: decisions, approval flow, role-aware disclosure
+python scripts/pulse_demo.py              # offline demo: 15 scenarios, no UI
+python scripts/pulse_demo.py 9 10 11      # Phase 3: decisions, approval flow, role-aware disclosure
+python scripts/pulse_demo.py 12 13 14 15  # Phase 4: Navigator, role-aware answers, cross-project, retrieval modes
+python scripts/evaluate_retrieval.py      # BM25 vs semantic vs hybrid on 55 labelled questions
 python scripts/pulse_demo.py 5 --json  # one scenario, full JSON responses
 ```
 
 In Codespaces, open the **Ports** tab and open the forwarded port 8501 (or use the URL Streamlit prints).
 
-The developer preview has a synthetic-data banner, an offline indicator, a simulated persona selector, an authorised-project selector, `/pulse` command hints, example questions, export decision cards, citations and explicit simulated approval controls. It talks only to `PulseSkill` through `PulseSession`.
+The developer preview has a synthetic-data banner, an offline indicator, a simulated persona selector, an authorised-project selector, `/pulse` command hints, example questions, export decision cards, Navigator step cards and RACI tables, citations, explicit simulated approval controls and a retrieval-mode indicator (with a mode selector when the local model is installed). It talks only to `PulseSkill` through `PulseSession`.
 
 ### Export gatekeeper in one minute
 
@@ -70,7 +85,19 @@ The developer preview has a synthetic-data banner, an offline indicator, a simul
 
 The decision is an exact lookup of one project rule and is made before any text is generated. Unknown combinations, invalid input and misconfigured rules are `BLOCKED`. `ALLOWED` is not a real authorisation, and `APPROVAL_REQUIRED` is never presented as granted.
 
-Approval requests are **explicit simulated actions** (a button in the preview, or `PulseSession.submit_export_approval` / `decide_export_approval`). Typing "approve" in chat never changes state. Only the designated Compliance Officer for the project can approve or reject. Records are local JSON in the git-ignored `data/runtime/` folder (override with `PULSE_RUNTIME_DIR`). No notifications are sent and no data is transferred.
+Approval requests are **explicit simulated actions** (a button in the preview, or `PulseSession.submit_export_approval` / `decide_export_approval`). Typing "approve" in chat never changes state. Only the designated Compliance Officer for the project can approve or reject. Records are local JSON in the git-ignored `data/runtime/` folder (override with `PULSE_RUNTIME_DIR`). No notifications are sent and no data is transferred. The JSON store suits a single local process only; it is not suitable for a production multi-worker deployment.
+
+### Navigator in one minute
+
+| Ask (as Karthik S., Phoenix) | Answer |
+|---|---|
+| "Who approves production deployments?" | Vikram Menon (Tech Lead), 24-hour SLA, SOP-REL-04 (structured governance data) |
+| "Who is accountable for data quality?" | A: Vikram Menon, from RACI-PHX-07 (structured RACI, never generated) |
+| "What is the process for deploying to production?" | SOP-REL-04 as 6 ordered steps, linked RACI, escalation route, and a note that ProjectPulse never deploys |
+| "How do I request access to the test environment?" | SOP-ENV-01 steps, plus "reading this procedure does not grant access" |
+| "Where does the feature store live?" | ADR-PHX-002 (retrieved evidence, cited) |
+
+The same deployment question gives a pre-sanitised summary to the Product Owner and Factory Lead, and no restricted procedure to the People Manager. Atlas and Orion answer from their own SOPs and approvers.
 
 ## Using the core from Python
 
@@ -89,7 +116,8 @@ Every request passes through `PulseSkill.handle(request, context)`: context vali
 ## Test
 
 ```bash
-pytest                    # full suite, offline (includes a no-network test)
+pytest                    # full suite, offline; pinned to BM25 so it never needs the model
+                          # tests/test_semantic_model.py runs only if the local model is installed
 ```
 
 ## Synthetic data
@@ -116,21 +144,25 @@ src/projectpulse/skill.py    PulseSkill facade: the single entry point for UI / 
 src/projectpulse/core/       Commands, identity, access control, retrieval, intent, aggregates, session
 src/projectpulse/llm/        Provider protocol + deterministic OfflineTemplateProvider (default)
 src/projectpulse/data/       Schema parser, loader, validator, repository (internal, unfiltered)
-src/projectpulse/services/   compliance.py (export engine), export_params.py (parameter extraction), approvals.py
+src/projectpulse/services/   compliance.py (export engine), export_params.py, approvals.py, navigator.py (Phase 4)
+src/projectpulse/core/embeddings.py  Optional local ONNX encoder (never downloads)
 src/projectpulse/integrations/  Optional live connectors (later phases)
 ui/                          Streamlit presentation components
 data/global/                 Roles, employees, demo personas, permission matrix (generated)
 data/projects/<slug>/        Per-project synthetic knowledge base (generated)
 data/fixtures/               Knowledge-gap fixtures, NOT searchable (generated)
 data/runtime/                Simulated approval records and later local state (git-ignored)
-scripts/                     Data builder, validator, matrix renderer, pulse_demo.py; synthetic_content/ authoring
+models/                      Optional local embedding model (git-ignored; created by the download script)
+eval/                        Labelled retrieval evaluation questions
+scripts/                     Data builder, validator, matrix renderer, pulse_demo.py, evaluate_retrieval.py,
+                             download_embedding_model.py; synthetic_content/ authoring
 tests/                       pytest suite (incl. negative validation tests)
 docs/                        mvp_spec.md (spec and architecture), handoff.md (status)
 ```
 
 ## Documentation
 
-- [docs/mvp_spec.md](docs/mvp_spec.md): functionality, architecture, roadmap, RBAC matrix v1.0, the Phase 2 core and the Phase 3 gatekeeper
+- [docs/mvp_spec.md](docs/mvp_spec.md): functionality, architecture, roadmap, RBAC matrix v1.0, the Phase 2 core, the Phase 3 gatekeeper and the Phase 4 Navigator and retrieval
 - [docs/handoff.md](docs/handoff.md): current status, verification results and next steps
 - [CLAUDE.md](CLAUDE.md): engineering instructions for the AI pair-programmer
 

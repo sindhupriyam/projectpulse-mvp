@@ -36,9 +36,16 @@ class ResponseStatus(str, Enum):
 
 @dataclass(frozen=True)
 class PulseRequest:
-    """A user turn. ``text`` is UNTRUSTED: it is never interpreted as configuration."""
+    """A user turn. ``text`` is UNTRUSTED: it is never interpreted as configuration.
+
+    ``retrieval_mode`` is an optional host-side preference (bm25 | semantic |
+    hybrid) set by the UI, never parsed from text. It changes ranking only; it
+    grants nothing. Unknown values are ignored (the configured default is used),
+    and the response reports the mode actually used.
+    """
 
     text: str
+    retrieval_mode: str | None = None
 
 
 @dataclass(frozen=True)

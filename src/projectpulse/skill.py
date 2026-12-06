@@ -19,8 +19,10 @@ Secure sequence for every request (each step fails closed):
 
 Phase 3 implements the Export Control & Data Exchange Gatekeeper
 (``services/compliance.py``, deterministic) and its simulated approval workflow
-(``services/approvals.py``; explicit actions only, never from chat text). The
-other three capabilities remain placeholders: they return ``NOT_IMPLEMENTED``
+(``services/approvals.py``; explicit actions only, never from chat text).
+Phase 4 implements the Lifecycle, SOP & RACI Navigator (``services/navigator.py``)
+and retrieval modes (bm25 | semantic | hybrid, with an honest BM25 fallback).
+Sprint Pulse and Handover remain placeholders: they return ``NOT_IMPLEMENTED``
 with authorised evidence and citations, and never claim analysis or decisions
 they did not make.
 """
@@ -30,7 +32,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from projectpulse.config import build_provider
+from projectpulse.config import build_provider, retrieval_mode
 from projectpulse.core.access_control import AccessControlService, public_denial_message
 from projectpulse.core.aggregates import ProjectionService
 from projectpulse.core.commands import CommandKind, CommandRouter
@@ -45,7 +47,8 @@ from projectpulse.core.contracts import (
 )
 from projectpulse.core.identity import Identity, IdentityError, IdentityResolver, PersonaOption
 from projectpulse.core.intent import IntentResult, IntentRouter
-from projectpulse.core.retrieval import RetrievalConfig, RetrievalResult, RetrievalService
+from projectpulse.core.embeddings import MODEL_NAME, load_encoder
+from projectpulse.core.retrieval import RETRIEVAL_MODES, RetrievalConfig, RetrievalResult, RetrievalService
 from projectpulse.data.paths import runtime_root
 from projectpulse.data.repository import KnowledgeRepository
 from projectpulse.llm.base import Evidence, RenderPayload, TextProvider
@@ -67,6 +70,7 @@ from projectpulse.services.compliance import (
     project_decision,
 )
 from projectpulse.services.export_params import parse_export_parameters
+from projectpulse.services.navigator import NavigatorAnswer, NavigatorService
 
 _ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.:\-]{0,63}$")
 
@@ -85,7 +89,7 @@ class Capability:
 CAPABILITIES: tuple[Capability, ...] = (
     Capability("navigator", Intent.NAVIGATOR, "Lifecycle, SOP & RACI Navigator",
                "Processes, roles and responsibilities, environment access and escalation, with citations.",
-               "Phase 4",
+               "Phase 4 (available)",
                ("sop.general", "sop.engineering", "sop.release", "env.nonprod", "env.prod", "sop.data_handling",
                 "raci", "escalation", "architecture", "architecture.restricted", "policy.general", "glossary"),
                ("manifest", "sops", "raci", "policies", "architecture_docs", "decision_records", "glossary",
@@ -116,7 +120,7 @@ _ACTION_RESOURCES = {
     ("kb.entries", Action.APPROVE_KB_UPDATE),
 }
 _ACTION_WORKFLOW = {
-    "deployment.approval": ("Deployment approval workflow", "Phase 4"),
+    "deployment.approval": ("Deployment approval workflow", "a later phase"),
     "handover.quiz": ("Readiness quiz", "Phase 6"),
     "knowledge_gap": ("Knowledge-gap ping", "Phase 6"),
     "kb.entries": ("Knowledge-base approval", "Phase 6"),
@@ -126,11 +130,27 @@ _ACTION_WORKFLOW = {
 class PulseSkill:
     def __init__(self, repo: KnowledgeRepository | None = None, provider: TextProvider | None = None,
                  retrieval_config: RetrievalConfig | None = None,
-                 retrieval: RetrievalService | None = None, approvals_path=None, clock: Clock | None = None):
+                 retrieval: RetrievalService | None = None, approvals_path=None, clock: Clock | None = None,
+                 encoder=None):
+        """``encoder``: optional embedding encoder (tests inject a fake). Otherwise, when the
+        configured mode is semantic or hybrid, the local model is loaded IF it is already
+        on disk; nothing is ever downloaded. Mode ``bm25`` never loads a model."""
         self._repo = repo or KnowledgeRepository.load()
         self._identities = IdentityResolver(self._repo)
         self._access = AccessControlService(self._repo)
-        self._retrieval = retrieval or RetrievalService(self._repo, self._access, config=retrieval_config)
+        if retrieval is None:
+            cfg = retrieval_config or RetrievalConfig(mode=retrieval_mode())
+            reason = None
+            if encoder is None:
+                if cfg.mode == "bm25":
+                    reason = "DISABLED_BY_CONFIGURATION"
+                else:
+                    encoder, status = load_encoder()
+                    reason = status.reason
+            retrieval = RetrievalService(self._repo, self._access, config=cfg, encoder=encoder,
+                                         encoder_unavailable_reason=reason)
+        self._retrieval = retrieval
+        self._navigator = NavigatorService(self._repo, self._access, self._retrieval)
         self._projections = ProjectionService(self._repo, self._access)
         self._commands = CommandRouter(self._repo)
         self._intents = IntentRouter()
@@ -155,6 +175,29 @@ class PulseSkill:
     @property
     def provider_name(self) -> str:
         return getattr(self._provider, "name", "unknown")
+
+    def retrieval_status(self) -> dict:
+        """What retrieval can actually do here (for the UI indicator). Reveals no content."""
+        available = self._retrieval.semantic_available
+        return {"default_mode": self._retrieval.default_mode,
+                "effective_default": self._retrieval.default_mode if available else "bm25",
+                "semantic_available": available,
+                "available_modes": list(RETRIEVAL_MODES) if available else ["bm25"],
+                "unavailable_reason": None if available else self._retrieval.encoder_unavailable_reason,
+                "model": MODEL_NAME if available else None}
+
+    def prepare_retrieval(self, context: RequestContext) -> dict:
+        """Explicitly warm the embedding cache for the caller's AUTHORISED corpus (UI shows a spinner).
+        Does nothing in BM25 mode or without the model. Returns no content."""
+        try:
+            identity = self._identities.resolve(context.persona_id)
+        except IdentityError:
+            return {"prepared": False}
+        pid = context.active_project_id
+        if not self._retrieval.semantic_available or not self._access.membership(identity, pid).allowed:
+            return {"prepared": False}
+        self._retrieval.search(identity, pid, "warm up", mode="semantic", top_k=1)
+        return {"prepared": True}
 
     def authorised_projects(self, persona_id: str) -> tuple[dict, ...]:
         """Projects the persona may select (empty for an unknown persona)."""
@@ -196,6 +239,8 @@ class PulseSkill:
             return self._invalid(rid, "QUERY_TOO_LONG",
                                  f"Messages are limited to {MAX_QUERY_CHARS} characters.", context.active_project_id)
 
+        mode = getattr(request, "retrieval_mode", None)
+        mode = mode if mode in RETRIEVAL_MODES else None
         # 4. commands
         cmd = self._commands.parse(text)
         if cmd.kind is CommandKind.DISCOVERY:
@@ -212,10 +257,10 @@ class PulseSkill:
                                      follow_ups=("/pulse",), error_code="PROJECT_NOT_AUTHORISED")
             if not cmd.remainder:
                 return self._project_selected(identity, cmd.project_id, rid)
-            return self._question(identity, cmd.project_id, cmd.remainder, rid, selected=True)
+            return self._question(identity, cmd.project_id, cmd.remainder, rid, selected=True, mode=mode)
 
         # 5-10. ordinary question
-        return self._question(identity, context.active_project_id, cmd.remainder, rid, selected=False)
+        return self._question(identity, context.active_project_id, cmd.remainder, rid, selected=False, mode=mode)
 
     def open_citation(self, record_id: str, context: RequestContext) -> PulseResponse:
         """Re-open a cited source, re-authorising against the CURRENT persona and project."""
@@ -242,7 +287,7 @@ class PulseSkill:
     # ------------------------------------------------------------------ #
 
     def _question(self, identity: Identity, project_id: str | None, text: str, rid: str, *,
-                  selected: bool) -> PulseResponse:
+                  selected: bool, mode: str | None = None) -> PulseResponse:
         intent = self._intents.classify(text)
         if intent.intent is Intent.PROJECT_HELP and not intent.requested_action:
             return self._discovery(identity, rid, self._revalidated(identity, project_id))
@@ -258,14 +303,15 @@ class PulseSkill:
             return PulseResponse(ResponseStatus.ACCESS_DENIED, intent.intent, public_denial_message(), rid, None,
                                  follow_ups=("/pulse",), error_code="PROJECT_NOT_AUTHORISED")
 
-        resp = self._dispatch(identity, project_id, text, intent, rid)
+        resp = self._dispatch(identity, project_id, text, intent, rid, mode)
         if selected:
             data = dict(resp.data)
             data["project_selected"] = project_id
             resp = _replace(resp, data=data)
         return resp
 
-    def _dispatch(self, identity: Identity, pid: str, text: str, ir: IntentResult, rid: str) -> PulseResponse:
+    def _dispatch(self, identity: Identity, pid: str, text: str, ir: IntentResult, rid: str,
+                  mode: str | None = None) -> PulseResponse:
         # Explicit action requests are permission-checked first, independent of reads.
         if ir.requested_action is not None and ir.action_resource is not None:
             return self._action(identity, pid, ir, rid, text)
@@ -287,13 +333,43 @@ class PulseSkill:
             return self._export(identity, pid, text, ir, rid)
         if ir.intent is Intent.SPRINT_PULSE:
             return self._sprint(identity, pid, text, ir, rid)
-        if ir.intent in (Intent.NAVIGATOR, Intent.HANDOVER):
+        if ir.intent is Intent.NAVIGATOR:
+            return self._navigate(identity, pid, text, rid, mode)
+        if ir.intent is Intent.HANDOVER:
             cap = _CAP_BY_INTENT[ir.intent]
-            result = self._retrieval.search(identity, pid, text, collections=cap.collections)
+            result = self._retrieval.search(identity, pid, text, collections=cap.collections, mode=mode)
             return self._not_implemented(cap, pid, text, result, rid)
         # GENERAL_KNOWLEDGE
-        result = self._retrieval.search(identity, pid, text)
+        result = self._retrieval.search(identity, pid, text, mode=mode)
         return self._evidence_response(Intent.GENERAL_KNOWLEDGE, pid, text, result, rid)
+
+    # -- navigator (Phase 4) ------------------------------------------------ #
+
+    _NAV_STATUS = {"INSUFFICIENT_EVIDENCE": ResponseStatus.NO_EVIDENCE,
+                   "CLARIFICATION": ResponseStatus.CLARIFICATION_REQUIRED}
+
+    def _navigate(self, identity: Identity, pid: str, text: str, rid: str, mode: str | None) -> PulseResponse:
+        ans = self._navigator.answer(identity, pid, text, mode=mode)
+        name = self._repo.manifest(pid).name
+        payload = RenderPayload("navigator", name, capability=_CAP_BY_INTENT[Intent.NAVIGATOR].title, question=text,
+                                evidence=tuple(Evidence(h.citation.title, h.citation.record_id, h.snippet)
+                                               for h in ans.evidence),
+                                facts=_navigator_facts(ans))
+        retrieval = ans.retrieval or {"mode_requested": None, "mode_used": "structured_lookup", "fallback": False,
+                                      "fallback_reason": None}
+        if "fallback" not in retrieval:
+            retrieval = {**retrieval, "fallback": retrieval["mode_used"] != retrieval["mode_requested"]}
+        status = self._NAV_STATUS.get(ans.answer_type, ResponseStatus.SUCCESS)
+        return PulseResponse(
+            status, Intent.NAVIGATOR, self._provider.render(payload), rid, pid,
+            data={"navigator": {"answer_type": ans.answer_type, "basis": ans.basis, "headline": ans.headline,
+                                "notes": list(ans.notes), **ans.payload},
+                  "retrieval": retrieval},
+            citations=ans.citations,
+            clarification=(Clarification("Which activity do you mean?", ans.clarification_options)
+                           if ans.clarification_options else None),
+            error_code={"INSUFFICIENT_EVIDENCE": "INSUFFICIENT_EVIDENCE",
+                        "CLARIFICATION": "AMBIGUOUS_ACTIVITY"}.get(ans.answer_type))
 
     # -- capabilities -------------------------------------------------- #
 
@@ -556,13 +632,14 @@ class PulseSkill:
         if not result.hits:
             return PulseResponse(ResponseStatus.NO_EVIDENCE, intent,
                                  self._provider.render(RenderPayload("no_evidence", name, question=text)), rid, pid,
-                                 data={"evidence_count": 0})
+                                 data={"evidence_count": 0, "retrieval": _retrieval_info(result)})
         payload = RenderPayload("evidence", name, question=text, evidence=_evidence(result))
         return PulseResponse(ResponseStatus.SUCCESS, intent, self._provider.render(payload), rid, pid,
                              data={"evidence_count": len(result.hits),
                                    "hits": [{"record_id": h.citation.record_id, "score": h.score,
                                              "view": h.view.value, "exact_match": h.exact_match}
-                                            for h in result.hits]},
+                                            for h in result.hits],
+                                   "retrieval": _retrieval_info(result)},
                              citations=_citations(result))
 
     def _discovery(self, identity: Identity, rid: str, active: str | None) -> PulseResponse:
@@ -625,6 +702,50 @@ def _citations(result: RetrievalResult) -> tuple[Citation, ...]:
 
 def _evidence(result: RetrievalResult) -> tuple[Evidence, ...]:
     return tuple(Evidence(h.citation.title, h.citation.record_id, h.snippet) for h in result.hits)
+
+
+_BASIS_LABEL = {
+    "STRUCTURED_DATA": "Structured answer from project records (deterministic lookup).",
+    "RETRIEVED_EVIDENCE": "Answer extracted from authorised project documents.",
+    "PRE_SANITISED_SUMMARY": "Pre-sanitised summary (your role has summary access only).",
+    "NONE": "Insufficient authorised evidence.",
+}
+
+
+def _navigator_facts(ans: NavigatorAnswer) -> dict[str, str]:
+    """Backend-built, already-authorised strings for the provider. The provider only arranges them."""
+    p = ans.payload
+    facts = {"answer_type": ans.answer_type, "basis_label": _BASIS_LABEL[ans.basis], "headline": ans.headline}
+    proc = p.get("procedure")
+    if proc:
+        facts["steps"] = "\n".join(f"{st['n']}. {st['text']}" + ("  <- relevant" if st["relevant"] else "")
+                                   for st in proc["steps"])
+    if p.get("raci"):
+        facts["raci"] = "\n".join(
+            f"{v['activity']} ({v['phase']}): " + "; ".join(f"{a['letter']} {a['person']} ({a['role']})"
+                                                           for a in v["assignments"])
+            for v in p["raci"])
+    if p.get("approvals"):
+        facts["approvals"] = "\n".join(f"{a['approval_type'].replace('_', ' ').capitalize()}: {a['approver']} "
+                                       f"({a['approver_role']}), {a['sla_hours']}-hour SLA"
+                                       + (f", {a['reference_id']}" if a["reference_id"] else "")
+                                       for a in p["approvals"])
+    if p.get("responsibilities"):
+        facts["responsibilities"] = "\n".join(
+            f"{k} ({_LETTER[k]}): " + ", ".join(x["activity"] for x in v) for k, v in p["responsibilities"].items())
+    if p.get("escalation"):
+        facts["escalation"] = "\n".join(f"- {e['text']} [{e['source_id']}]" for e in p["escalation"])
+    if ans.notes:
+        facts["notes"] = "\n".join(f"- {n}" for n in ans.notes)
+    return facts
+
+
+_LETTER = {"R": "Responsible", "A": "Accountable", "C": "Consulted", "I": "Informed"}
+
+
+def _retrieval_info(result: RetrievalResult) -> dict:
+    return {"mode_requested": result.mode_requested, "mode_used": result.mode_used,
+            "fallback": result.mode_used != result.mode_requested, "fallback_reason": result.fallback_reason}
 
 
 def _replace(resp: PulseResponse, **changes) -> PulseResponse:

@@ -4,14 +4,108 @@
 
 | | |
 |---|---|
-| Date | 2026-12-05 |
-| Branch | `feat/phase-3-export-gatekeeper` (from `feat/phase-2-core-intelligence` at `78914c8`; local commits only, **not pushed**) |
-| Phase | **3: Export Control & Data Exchange Gatekeeper: complete, awaiting review.** Phase 4 not started. |
-| Tests | 557 passed: the 389 Phase 2 tests (a few updated, explained below), 4 new validator cases and 164 new Phase 3 tests |
-| Data validator | VALID, 0 issues; generator in sync (62 files) |
+| Date | 2026-12-06 |
+| Branch | `feat/phase-4-navigator-hybrid-rag` (from `main` at `4c727a0`; local commit only, **not pushed**) |
+| Phase | **4: Lifecycle, SOP & RACI Navigator + local hybrid retrieval: complete, awaiting review.** Phase 5 not started. |
+| Tests | 730 passed: the 557 Phase 3 tests (3 updated, explained below) and 173 new Phase 4 tests. `test_semantic_model.py` (5) runs only when the local model is installed and skips otherwise. |
+| Data validator | VALID, 0 issues; generator in sync (62 files); synthetic data unchanged in Phase 4 |
 | Permission matrix | v1.0 **APPROVED** and enforced (unchanged) |
 
 ---
+
+## Session 5: Phase 4 (Navigator and hybrid RAG)
+
+### Completed
+
+- **Dependencies (approved option B, ONNX Runtime without torch).** `requirements-semantic.txt` adds numpy, onnxruntime and tokenizers on top of `requirements.txt`. Installed in `.venv`: +119 MB (the estimate was ~80 MB; the difference is transitive packages that are never called). Model: all-MiniLM-L6-v2 ONNX, revision `1110a243…`, 90.9 MB, in `models/` (git-ignored).
+- `scripts/download_embedding_model.py`: explicit download, pinned revision, SHA-256 manifest, `--verify` offline.
+- `core/embeddings.py`: `OnnxMiniLMEncoder` (CPU), `CachedEncoder` and `EmbeddingCache` (in-memory, hash-keyed, no text), `probe_encoder` and `load_encoder` (never download; return a reason when unavailable).
+- `core/retrieval.py`:
+  - modes `bm25`, `semantic` and `hybrid`, with fallback and honest mode reporting;
+  - section-aware SOP and policy chunks;
+  - chunk metadata;
+  - reverse and collection-filtered traversal.
+- `core/ranking.py`: NumPy similarity fast path.
+- `config.py`: `PULSE_RETRIEVAL_MODE`, default `hybrid`.
+- `services/navigator.py`:
+  - structured RACI, role responsibilities and approval authority;
+  - procedure answers (steps, RACI, escalation, related records);
+  - support check, exact-ID handling, summary-only path, access and deploy notes;
+  - deployment-SOP anchor from governance data.
+- `skill.py`:
+  - Navigator wired (no longer a placeholder);
+  - `retrieval_status()` and `prepare_retrieval()`;
+  - per-request mode preference;
+  - `data.retrieval` on evidence and Navigator responses.
+- `core/intent.py`: Navigator patterns, and SOP-, RACI-, ADR-, WIKI- and non-export POL- IDs route to the Navigator. Export policy IDs still route to the gatekeeper.
+- `llm/offline.py`: `navigator` template, which labels the basis and never claims an LLM.
+- `app.py`: Navigator rendering, retrieval caption, mode selector, prepare button, examples.
+- `eval/retrieval_questions.json` (55 questions) and `scripts/evaluate_retrieval.py`.
+- `scripts/pulse_demo.py`: scenarios 12–15 (Navigator, role projection, cross-project, modes). Scenario 8's heading now matches the routing.
+- New tests:
+
+  | File | Tests |
+  |---|---|
+  | `test_embeddings_and_modes.py` | 44 |
+  | `test_chunking_and_traversal.py` | 36 |
+  | `test_navigator.py` | 79 |
+  | `test_retrieval_eval.py` | 3 |
+  | `test_semantic_model.py` | 5, real model, skipped when absent |
+  | `test_streamlit_preview.py` | +6 |
+
+  Unit tests use a fake encoder. The suite is pinned to BM25 in `conftest.py`.
+
+### Changes to existing tests (necessary, explained)
+
+| Test | Change | Why |
+|---|---|---|
+| `test_intent_and_facade.py::test_capabilities_are_honest_placeholders` | Navigator row removed | Navigator is no longer a placeholder. Sprint Pulse and Handover rows are unchanged. |
+| new `test_navigator_is_no_longer_a_placeholder` | added | asserts a real structured answer |
+| JSON-serialisable response test | expects SUCCESS for the Navigator question | was NOT_IMPLEMENTED; serialisation assertions unchanged |
+| `conftest.py` | sets `PULSE_RETRIEVAL_MODE=bm25` at import | keeps the suite deterministic and independent of the model; real-model behaviour is tested separately |
+
+No security assertion was weakened.
+
+### Verification results
+
+- `python scripts/build_synthetic_data.py --check` → In sync: 62 files.
+- `python scripts/validate_data.py` → VALID, 0 issues.
+- `pytest` → 730 passed (about 54 s with the model installed; the 5 real-model tests skip without it).
+- `python scripts/evaluate_retrieval.py` → see spec §13.6. Hybrid: Hit@5 0.930, MRR 0.784, zero leaks. BM25: Hit@5 0.860, MRR 0.655.
+- `python scripts/pulse_demo.py 12 13 14 15` → 14 Navigator questions answered from structured data or cited evidence; role projection is DE/TL PROCEDURE, PO/FL SUMMARY_ONLY, PM no procedure; Atlas and Orion use their own SOPs and approvers; modes reported.
+- **Offline fallback:** `PULSE_EMBEDDING_MODEL_DIR=<empty dir> python scripts/pulse_demo.py 12 15` → `retrieval: bm25 (fallback from hybrid: MODEL_FILES_MISSING)`, with identical Navigator answers.
+- **Export regression:** `python scripts/pulse_demo.py 9 10 11` (without the model) → ALLOWED POL-EXP-03, APPROVAL_REQUIRED POL-EXP-09 (Ananya Rao, 48h), BLOCKED POL-EXP-11, Atlas POL-ATL-EXP-02 (Clara Dubois, 72h), and an approval flow identical to Phase 3. All Phase 3 gatekeeper tests pass.
+- `python -m streamlit run app.py --server.address 0.0.0.0 --server.port 8501` → `/_stcore/health` ok, page HTTP 200.
+- `git status` → `models/` and `data/runtime/` are ignored.
+
+### Commands (run from `/workspaces/projectpulse-mvp` with `source .venv/bin/activate`)
+
+```bash
+pip install -r requirements-semantic.txt && python scripts/download_embedding_model.py   # optional, once
+python scripts/build_synthetic_data.py --check
+python scripts/validate_data.py
+pytest
+python scripts/evaluate_retrieval.py            # add --sweep or --detail hybrid for more
+python scripts/pulse_demo.py 12 13 14 15
+python -m streamlit run app.py --server.address 0.0.0.0 --server.port 8501
+```
+
+### Design decisions and deviations
+
+- ONNX Runtime + tokenizers instead of sentence-transformers/torch (user decision). This avoids ~700 MB+ of torch and gives the same model and embeddings (mean pooling + L2 norm).
+- Embeddings are not persisted, which avoids inversion risk and stale caches. The cost is a 7–12 s cold first semantic query per process. Mitigated by the preview's "Prepare semantic index" button.
+- Default `hybrid`, chosen from the measured results (spec §13.6). Hybrid is not better everywhere (synonym hit rate 0.80 vs BM25 1.00).
+- The deployment-SOP anchor was added after the Orion demo showed hybrid ranking the access SOP above the release SOP. It uses manifest governance (structured data) and never widens a view.
+- The deployment approval **request** workflow (in the old roadmap) is deferred. The Navigator states that it submits nothing.
+- No FAISS, Chroma, LangChain, LlamaIndex or vector database (not needed at ≤ 350 units per view).
+
+### Limitations
+
+- The cold semantic index takes 7–12 s per process and view on a 2-CPU Codespace.
+- Paraphrases such as "who do I go to when something is stuck" are missed by every mode (PHX-10, PHX-12).
+- The Phase 2 general-evidence path lists weak lexical matches for off-topic questions (for example the football question). The Navigator path does not, because it applies a support check.
+- The approval store is a local JSON file: a single process only, not suitable for a production multi-worker deployment (unchanged from Phase 3).
+- The persona selector is a simulation, not authentication.
 
 ## Session 4: Phase 3 (export gatekeeper)
 
@@ -162,14 +256,17 @@ python scripts/pulse_demo.py            # or: python scripts/pulse_demo.py 3 --j
 
 ## Next steps
 
-1. Review the Phase 3 commit on `feat/phase-3-export-gatekeeper`. Push and open PRs only when approved.
-2. **Phase 4, after approval:** Lifecycle, SOP & RACI Navigator (SDLC, SOP, RACI, environment access and escalation answers with citations; deployment approval request through the same explicit-action pattern as Phase 3).
+1. Review the Phase 4 commit on `feat/phase-4-navigator-hybrid-rag`. Push and open a PR only when approved.
+2. **Phase 5, after approval:** Azure DevOps Sprint Pulse (mock client by default; blockers, dependency chains, grouping by role and assignee).
+3. Optional follow-ups: the deployment approval request workflow (Phase 3 explicit-action pattern); a support check on the general-evidence path.
 
 ## Open issues
 
 - Resolved: source redaction of the vault path and other sensitive-looking identifiers (Session 4).
 - Python 3.10 check is deferred to Phase 9.
 - Multi-process safety of the approval store (file lock or database) if the demo is ever served by several workers.
+- General-evidence path (Phase 2) answers off-topic questions with weak matches; consider applying the Navigator support check there.
+- Cold semantic-index time (7–12 s) per process.
 
 ---
 

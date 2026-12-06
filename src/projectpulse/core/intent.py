@@ -39,6 +39,12 @@ RULES: dict[Intent, tuple[re.Pattern[str], ...]] = {
         r"\bresponsib", r"\baccountab", r"\bescalat", r"\blifecycle\b", r"\bsdlc\b",
         r"\benvironment\s+access\b", r"\b(prod|production)\s+access\b", r"\baccess\s+to\s+(prod|production|dev|test)\b",
         r"\bprocedure\b", r"\bprocess\s+for\b", r"\brelease\s+process\b", r"\bdeploy(ment)?s?\b", r"\bpolicy\b",
+        # Phase 4 Navigator coverage
+        r"\bobjectives?\b", r"\bworkflow\b", r"\benvironments?\b", r"\bconsult(ed)?\b", r"\binformed\b",
+        r"\bon[\s-]?call\b", r"\breleas(e|es|ing)\b", r"\bincident\s+(response|management|process)\b",
+        r"\bpromot(e|ed|ion)\b", r"\bdecision\s+records?\b", r"\badrs?\b", r"\bwho\s+(handles|owns|does)\b",
+        r"^(?!.*\b(explain|walk\s*(me\s+)?through|walkthrough)\b).*\b(architecture|design)\b",
+        r"\bwhere\s+(does|do|is|are)\b.*\b(live|hosted|run|runs|stored)\b",
     ),
     Intent.SPRINT_PULSE: _R(
         r"\bsprint", r"\bblock(ed|er|ers|ing)\b", r"\bwork\s+items?\b", r"\bstory\s+points?\b", r"\bvelocity\b",
@@ -54,10 +60,11 @@ RULES: dict[Intent, tuple[re.Pattern[str], ...]] = {
 }
 
 ID_RULES: tuple[tuple[re.Pattern[str], Intent], ...] = (
-    (re.compile(r"^(SOP|RACI)-"), Intent.NAVIGATOR),
+    (re.compile(r"^(SOP|RACI|ADR|WIKI)-"), Intent.NAVIGATOR),
     (re.compile(r"^(POL-(EXP|ATL-EXP|ORN-DATA)|EXR)-"), Intent.EXPORT_GATEKEEPER),
     (re.compile(r"^(WI|SPR|REL)-"), Intent.SPRINT_PULSE),
     (re.compile(r"^(TR|CHK|KB)-"), Intent.HANDOVER),
+    (re.compile(r"^POL-(?!EXP|ATL-EXP|ORN-DATA)"), Intent.NAVIGATOR),   # non-export policies only
 )
 
 CAPABILITY_INTENTS = frozenset({Intent.NAVIGATOR, Intent.EXPORT_GATEKEEPER, Intent.SPRINT_PULSE, Intent.HANDOVER})

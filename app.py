@@ -1,4 +1,4 @@
-"""ProjectPulse developer preview (Phase 3).
+"""ProjectPulse developer preview (Phases 3-4).
 
 A deliberately plain Streamlit harness for testing the backend as capabilities
 land. It is NOT the Phase 7 interface. Rules it follows:
@@ -31,15 +31,33 @@ from projectpulse.core.contracts import ResponseStatus  # noqa: E402
 from projectpulse.core.session import PulseSession  # noqa: E402
 from projectpulse.skill import PulseSkill  # noqa: E402
 
-EXAMPLES = (
-    "/pulse",
+EXPORT_EXAMPLES = (
     "Can I transfer Tier 3 data from EU to India?",
     "Can I send T0 data from EU to IN?",
     "Is moving Tier 3 data from EU to US allowed?",
     "Can I send PII from EU to IN?",
-    "Who approves production deployments?",
-    "What is blocking Sprint 14?",
 )
+NAVIGATOR_EXAMPLES = (
+    "What is the process for deploying to production?",
+    "Who approves production deployments?",
+    "Who is accountable for data quality?",
+    "Who should I consult about feature engineering?",
+    "What are my responsibilities?",
+    "How do I request access to the test environment?",
+    "What happens when a deployment fails?",
+    "What does SOP-REL-04 say?",
+    "What is the escalation process?",
+    "Where does the feature store live?",
+)
+OTHER_EXAMPLES = ("/pulse", "What is blocking Sprint 14?")
+EXAMPLES = OTHER_EXAMPLES[:1] + EXPORT_EXAMPLES + NAVIGATOR_EXAMPLES + OTHER_EXAMPLES[1:]
+MODE_LABEL = {"bm25": "BM25 (lexical)", "semantic": "Semantic (local embeddings)", "hybrid": "Hybrid (BM25 + semantic)",
+              "structured_lookup": "Structured lookup (no ranking)"}
+FALLBACK_REASON = {"EMBEDDING_MODEL_UNAVAILABLE": "embedding model unavailable",
+                   "MODEL_FILES_MISSING": "embedding model not downloaded",
+                   "DEPENDENCIES_MISSING": "optional semantic dependencies not installed",
+                   "LOAD_FAILED": "embedding model failed to load",
+                   "DISABLED_BY_CONFIGURATION": "semantic retrieval disabled by configuration"}
 STATUS_STYLE = {
     "SUCCESS": "🟢", "NO_EVIDENCE": "⚪", "ACCESS_DENIED": "⛔", "CLARIFICATION_REQUIRED": "❓",
     "NOT_IMPLEMENTED": "🚧", "INVALID_REQUEST": "⚠️",
@@ -99,6 +117,71 @@ def render_decision_card(card: dict) -> None:
     st.caption(card["disclaimer"])
 
 
+def render_retrieval_caption(info: dict | None) -> None:
+    if not info:
+        return
+    used = info.get("mode_used")
+    text = f"Retrieval: {MODE_LABEL.get(used, used)}"
+    if info.get("fallback") and info.get("mode_requested"):
+        reason = FALLBACK_REASON.get(info.get("fallback_reason"), "semantic retrieval unavailable")
+        text += f" · fell back from {info['mode_requested']} ({reason})"
+    st.caption(text)
+
+
+def render_raci_table(view: dict) -> None:
+    st.markdown(f"**{view['activity']}** · phase {view['phase']}" +
+                (f" · showing {view['letter_filter']} only" if view.get("letter_filter") else ""))
+    st.table([{"RACI": f"{a['letter']} ({a['letter_name']})", "Role": a["role"], "Person": a["person"]}
+              for a in view["assignments"]])
+
+
+def render_navigator(nav: dict) -> None:
+    basis = {"STRUCTURED_DATA": "Structured answer from project records",
+             "RETRIEVED_EVIDENCE": "Extracted from authorised documents",
+             "PRE_SANITISED_SUMMARY": "Pre-sanitised summary (summary access only)",
+             "NONE": "Insufficient authorised evidence"}[nav["basis"]]
+    box = st.warning if nav["answer_type"] in ("INSUFFICIENT_EVIDENCE", "CLARIFICATION") else st.success
+    box(f"**{nav['headline']}**")
+    st.caption(f"{nav['answer_type'].replace('_', ' ').title()} · {basis}")
+    proc = nav.get("procedure")
+    if proc:
+        st.markdown(f"**Procedure: {proc['title']}** (`{proc['record_id']}` v{proc['version']})")
+        for step in proc["steps"]:
+            with st.container(border=True):
+                marker = " · **relevant to your question**" if step["relevant"] else ""
+                st.markdown(f"**Step {step['n']}**{marker}  \n{step['text']}")
+        if proc.get("approval"):
+            st.write(f"Approval: **{proc['approval']['approver']}**, {proc['approval']['sla_hours']}-hour SLA")
+    for a in nav.get("approvals", []):
+        st.table([{"Approval": a["approval_type"].replace("_", " ").title(), "Approver": a["approver"],
+                   "Role": a["approver_role"], "SLA (hours)": a["sla_hours"], "Reference": a["reference_id"] or "-"}])
+    for view in nav.get("raci", []):
+        render_raci_table(view)
+    resp = nav.get("responsibilities")
+    if resp:
+        st.markdown(f"**RACI assignments for the {nav['role']} role** (from {nav['role_source']})")
+        names = {"R": "Responsible", "A": "Accountable", "C": "Consulted", "I": "Informed"}
+        st.table([{"RACI": f"{k} ({names[k]})", "Activity": x["activity"], "Phase": x["phase"]}
+                  for k, v in resp.items() for x in v])
+    summary = nav.get("summary")
+    if summary:
+        st.info(summary["text"])
+    doc = nav.get("document")
+    if doc and doc.get("requirements"):
+        st.markdown("**Requirements**")
+        for r in doc["requirements"]:
+            st.write(f"- {r}")
+    if nav.get("escalation"):
+        st.markdown("**Escalation**")
+        for e in nav["escalation"]:
+            st.write(f"- {e['text']} (`{e['source_id']}`)")
+    if nav.get("related"):
+        st.caption("Related authorised records: " + ", ".join(f"{r['title']} ({r['record_id']})"
+                                                             for r in nav["related"]))
+    for note in nav.get("notes", []):
+        st.info(note)
+
+
 def render_request_action(session: PulseSession, action: dict, key: str) -> None:
     with st.form(f"req-{key}"):
         st.write("**Explicit simulated action: request approval**")
@@ -114,7 +197,14 @@ def render_response(session: PulseSession, resp, key: str, latest: bool) -> None
     card = resp.data.get("export_decision") if resp.data else None
     if card:
         render_decision_card(card)
-    st.markdown(resp.message.replace("\n", "  \n"))
+    nav = resp.data.get("navigator") if resp.data else None
+    if nav:
+        render_navigator(nav)
+        with st.expander("Text answer"):
+            st.markdown(resp.message.replace("\n", "  \n"))
+    else:
+        st.markdown(resp.message.replace("\n", "  \n"))
+    render_retrieval_caption(resp.data.get("retrieval") if resp.data else None)
     if resp.clarification and resp.clarification.options:
         st.caption("Options: " + ", ".join(resp.clarification.options))
     if resp.status is ResponseStatus.NOT_IMPLEMENTED:
@@ -171,6 +261,24 @@ st.warning("SYNTHETIC DEMO: all projects, people, policies and decisions are fic
 
 with st.sidebar:
     st.markdown(f"**Mode:** offline · provider `{skill.provider_name}` · no network calls")
+    status = skill.retrieval_status()
+    if status["semantic_available"]:
+        modes = status["available_modes"]
+        default = st.session_state.get("retrieval_mode") or status["default_mode"]
+        choice = st.radio("Retrieval mode", modes, index=modes.index(default), horizontal=True,
+                          format_func=lambda m: {"bm25": "BM25", "semantic": "Semantic", "hybrid": "Hybrid"}[m],
+                          key="retrieval_mode_radio")
+        st.session_state.retrieval_mode = choice
+        session.retrieval_mode = choice
+        st.caption(f"Local model `{status['model']}` · offline · default {status['default_mode']}")
+        if choice != "bm25" and st.button("Prepare semantic index", key="prep"):
+            with st.spinner("Embedding your authorised documents locally..."):
+                session.prepare_retrieval()
+    else:
+        session.retrieval_mode = None
+        reason = FALLBACK_REASON.get(status["unavailable_reason"], "semantic retrieval unavailable")
+        st.caption(f"Retrieval: **BM25** · semantic and hybrid unavailable ({reason}). "
+                   "BM25 is the offline baseline.")
     options = skill.persona_options()
     labels = {o.persona_id: o.label for o in options}
     ids = [o.persona_id for o in options]
@@ -195,11 +303,13 @@ with st.sidebar:
 
     st.divider()
     st.markdown("**Commands:** `/pulse` · `/pulse_project_1` · `/pulse_project_2` · `/pulse_project_3`")
-    st.markdown("**Example questions**")
-    for i, q in enumerate(EXAMPLES):
-        if st.button(q, key=f"ex-{i}", use_container_width=True):
-            st.session_state.pending_question = q
-            st.rerun()
+    for title, group in (("Navigator examples", NAVIGATOR_EXAMPLES), ("Export examples", EXPORT_EXAMPLES),
+                         ("Other", OTHER_EXAMPLES)):
+        st.markdown(f"**{title}**")
+        for q in group:
+            if st.button(q, key=f"ex-{EXAMPLES.index(q)}", use_container_width=True):
+                st.session_state.pending_question = q
+                st.rerun()
 
 notice = st.session_state.get("notice")
 if notice and notice[0] == scope_key(session):
@@ -220,7 +330,8 @@ if not question:
     question = st.session_state.pop("pending_question", None)
 if question:
     before = scope_key(session)
-    session.ask(question)
+    with st.spinner("Thinking (offline)..."):
+        session.ask(question)
     if scope_key(session) != before:
         st.session_state.notice = None
     st.rerun()

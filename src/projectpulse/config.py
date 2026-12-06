@@ -9,6 +9,10 @@ from projectpulse.llm.base import TextProvider
 from projectpulse.llm.offline import OfflineTemplateProvider
 
 SUPPORTED_PROVIDERS = ("offline",)
+RETRIEVAL_MODES = ("bm25", "semantic", "hybrid")
+#: Chosen from the Phase 4 evaluation (docs/mvp_spec.md §14): hybrid had the best
+#: Hit@5, Recall@5 and MRR. Without the optional model it falls back to BM25.
+DEFAULT_RETRIEVAL_MODE = "hybrid"
 
 
 def build_provider(env: Mapping[str, str] | None = None) -> TextProvider:
@@ -22,3 +26,17 @@ def build_provider(env: Mapping[str, str] | None = None) -> TextProvider:
     if name == "offline":
         return OfflineTemplateProvider()
     raise ValueError(f"Unsupported PULSE_LLM_PROVIDER {name!r}; supported: {', '.join(SUPPORTED_PROVIDERS)}")
+
+
+def retrieval_mode(env: Mapping[str, str] | None = None) -> str:
+    """``PULSE_RETRIEVAL_MODE``: bm25 | semantic | hybrid (default hybrid, BM25 fallback).
+
+    An unknown value is a configuration error (fail closed), like the provider.
+    Semantic modes never download anything; see scripts/download_embedding_model.py.
+    """
+    env = os.environ if env is None else env
+    mode = (env.get("PULSE_RETRIEVAL_MODE") or DEFAULT_RETRIEVAL_MODE).strip().lower()
+    if mode not in RETRIEVAL_MODES:
+        raise ValueError(f"Unsupported PULSE_RETRIEVAL_MODE {mode!r}; supported: {', '.join(RETRIEVAL_MODES)}")
+    return mode
+
