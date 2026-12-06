@@ -54,7 +54,7 @@ def test_mock_is_default_and_satisfies_protocol(repo):
     assert build_ado_client(repo, env={"PULSE_ADO_MODE": " MOCK "}).mode == "mock"
 
 
-@pytest.mark.parametrize("mode", ["live", "azure", "prod"])
+@pytest.mark.parametrize("mode", ["azure", "prod"])  # Phase 8C: "live" is now a supported mode (see test_phase8_ado_live.py)
 def test_live_and_unknown_modes_fail_closed(repo, mode):
     with pytest.raises(ValueError):
         build_ado_client(repo, env={"PULSE_ADO_MODE": mode})

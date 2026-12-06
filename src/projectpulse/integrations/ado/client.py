@@ -6,9 +6,11 @@ are envisaged:
 
 * ``MockADOClient`` (``integrations/ado/mock.py``), the default and the only
   adapter in this phase. It is backed by the synthetic repository.
-* A future ``LiveADOClient``. It is NOT implemented, and nothing in this
-  phase calls Azure DevOps. ``build_ado_client`` fails closed for
-  ``PULSE_ADO_MODE=live``.
+* ``LiveADOClient`` (``integrations/ado/live.py``, Phase 8C): optional and
+  read-only, over REST API 7.1. It is used only with ``PULSE_ADO_MODE=live``
+  and a validated configuration. An incomplete or invalid configuration
+  gives an ``UnavailableADOClient`` whose every call raises ``ADOUnavailable``
+  (no silent mock substitution).
 
 Contract every adapter must honour:
 
@@ -25,8 +27,8 @@ Contract every adapter must honour:
 * **Honest provenance.** ``mode`` is ``"mock"`` for synthetic data. Responses
   label mock data as mock and never present it as live Azure DevOps data.
 
-Future live adapter (Azure DevOps REST API 7.1), documented here for when it
-is approved:
+Live adapter (Azure DevOps REST API 7.1), implemented in Phase 8C in
+``integrations/ado/live.py``:
 
 1. Current iteration:
    ``GET {org}/{project}/{team}/_apis/work/teamsettings/iterations?$timeframe=current&api-version=7.1``.
@@ -158,8 +160,13 @@ class ADOClient(Protocol):
     def members(self, project_id: str) -> tuple[ADOMember, ...]: ...
 
 
-def build_ado_client(repo, env=None) -> ADOClient:
-    """``PULSE_ADO_MODE``: ``mock`` (default). ``live`` fails closed: it is not implemented in Phase 5."""
+def build_ado_client(repo, env=None, *, transport=None) -> ADOClient:
+    """``PULSE_ADO_MODE``: ``mock`` (default) or ``live`` (Phase 8C, read-only, explicit configuration).
+
+    ``live`` never falls back to mock: a missing or invalid configuration returns an ``UnavailableADOClient``
+    whose calls raise ``ADOUnavailable`` (Sprint Pulse reports it), so start-up still succeeds. An unknown
+    mode is rejected (fail closed).
+    """
     import os
 
     from projectpulse.integrations.ado.mock import MockADOClient
@@ -169,5 +176,10 @@ def build_ado_client(repo, env=None) -> ADOClient:
     if mode == "mock":
         return MockADOClient(repo)
     if mode == "live":
-        raise ValueError("PULSE_ADO_MODE=live is not implemented in this phase; use mock (the default).")
-    raise ValueError(f"Unsupported PULSE_ADO_MODE {mode!r}; supported: mock")
+        from projectpulse.integrations.ado.live import (ADOUnavailable, LiveADOClient, UnavailableADOClient,
+                                                        load_live_settings)
+        try:
+            return LiveADOClient(load_live_settings(env, repo), repo, transport)
+        except ADOUnavailable as e:
+            return UnavailableADOClient(e.reason)
+    raise ValueError(f"Unsupported PULSE_ADO_MODE {mode!r}; supported: mock, live")

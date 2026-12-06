@@ -700,7 +700,8 @@ class PulseSkill(HandoverFacadeMixin):
     _SPRINT_STATUS = {"CLARIFICATION": (ResponseStatus.CLARIFICATION_REQUIRED, "AMBIGUOUS_SPRINT"),
                       "NOT_FOUND": (ResponseStatus.NO_EVIDENCE, "NOT_FOUND"),
                       "READ_ONLY": (ResponseStatus.INVALID_REQUEST, "READ_ONLY"),
-                      "ACCESS_LIMITED": (ResponseStatus.ACCESS_DENIED, "ACTION_NOT_PERMITTED")}
+                      "ACCESS_LIMITED": (ResponseStatus.ACCESS_DENIED, "ACTION_NOT_PERMITTED"),
+                      "SOURCE_UNAVAILABLE": (ResponseStatus.NO_EVIDENCE, "ADO_UNAVAILABLE")}
 
     def _sprint(self, identity: Identity, pid: str, text: str, ir: IntentResult, rid: str) -> PulseResponse:
         """Sprint Pulse (Phase 5). Numbers, states and links come from the deterministic service; the
@@ -722,7 +723,8 @@ class PulseSkill(HandoverFacadeMixin):
                                  **ans.payload}}
         if ans.answer_type in ("OVERVIEW", "BLOCKERS"):
             sprint = ans.payload.get("sprint") or {}
-            if sprint.get("timeframe") == "current":
+            # Mock only: this projection reads the synthetic fixtures, so it is never mixed with live data.
+            if sprint.get("timeframe") == "current" and self._sprints.data_mode == "mock":
                 # Phase 2 team-level blocker projection, kept for compatibility (same access levels).
                 blockers = self._projections.blockers(identity, pid)
                 if blockers is not None:

@@ -38,6 +38,7 @@ from projectpulse.core.identity import Identity
 from projectpulse.core.retrieval import RetrievalService
 from projectpulse.data.repository import KnowledgeRepository
 from projectpulse.integrations.ado.client import ADOClient, ADOSprint, ADOWorkItem
+from projectpulse.integrations.ado.live import ADOUnavailable
 from projectpulse.models import SOP, Action, Citation, Summary
 from projectpulse.services.sprint_analytics import (
     NEAR_END_WORKING_DAYS,
@@ -49,6 +50,15 @@ from projectpulse.services.sprint_analytics import (
 from projectpulse.services.sprint_params import SprintQuery, parse_sprint_question
 
 MOCK_LABEL = "Mock Azure DevOps data (synthetic). This is not live Azure DevOps data."
+LIVE_LABEL = "Live Azure DevOps data (read-only)."
+UNAVAILABLE_REASON = {
+    "NOT_CONFIGURED": "live mode is not configured", "INVALID_CONFIGURATION": "the live configuration is invalid",
+    "PROJECT_NOT_MAPPED": "this project has no Azure DevOps mapping", "AUTH_FAILED": "authentication failed",
+    "NOT_FOUND": "the mapped project or team was not found", "RATE_LIMITED": "Azure DevOps rate limit",
+    "TIMEOUT": "the request timed out", "NETWORK": "network unavailable",
+    "SERVICE_UNAVAILABLE": "Azure DevOps is unavailable", "BAD_REQUEST": "the request was rejected",
+    "MALFORMED_RESPONSE": "unexpected response",
+}
 WORKLOAD_NOTE = ("Workload shows assigned work only. It is not a measure of individual performance or "
                  "productivity and must not be used as one.")
 OWNER_NOTE = ("An item's assignee is its owner in Azure DevOps. Ownership does not mean that person is "
@@ -126,6 +136,21 @@ class SprintPulseService:
     def answer(self, identity: Identity, pid: str, question: str) -> SprintAnswer:
         if not self._access.membership(identity, pid).allowed:          # before any discovery
             return SprintAnswer("ACCESS_LIMITED", "You are not authorised for that project.")
+        try:
+            return self._answer(identity, pid, question)
+        except ADOUnavailable as e:
+            return self._unavailable(e.reason)
+
+    def _unavailable(self, reason: str) -> SprintAnswer:
+        """Live source failed: say so. No mock, cached or partial data is substituted."""
+        why = UNAVAILABLE_REASON.get(reason, "Azure DevOps is unavailable")
+        return SprintAnswer("SOURCE_UNAVAILABLE",
+                            f"Live Azure DevOps data is unavailable ({why}). No mock or cached data was "
+                            "substituted, and nothing was changed.",
+                            {"data_source": self._source(), "unavailable_reason": reason},
+                            notes=("Mock mode (PULSE_ADO_MODE=mock) is the supported demo mode.",))
+
+    def _answer(self, identity: Identity, pid: str, question: str) -> SprintAnswer:
         q = parse_sprint_question(question)
         ctx = self._context(identity, pid)
         if q.kind == "MUTATION":
@@ -161,13 +186,20 @@ class SprintPulseService:
         for pid in identity.authorised_project_ids:
             if not self._access.check(identity, pid, "portfolio.aggregate", Action.READ_AGGREGATE).allowed:
                 continue
-            sprint = self._client.current_sprint(pid)
+            try:
+                sprint = self._client.current_sprint(pid)
+                items = list(self._client.sprint_items(pid, sprint.sprint_id)) if sprint else []
+                roles = self._role_of(pid)
+            except ADOUnavailable as e:
+                rows.append({"project_id": pid, "project_name": self._repo.manifest(pid).name, "sprint": None,
+                             "note": "live Azure DevOps data unavailable "
+                                     f"({UNAVAILABLE_REASON.get(e.reason, 'unavailable')})"})
+                continue
             if sprint is None:
                 rows.append({"project_id": pid, "project_name": self._repo.manifest(pid).name,
                              "sprint": None, "note": "current sprint could not be determined"})
                 continue
-            items = list(self._client.sprint_items(pid, sprint.sprint_id))
-            m = compute_metrics(items, self._role_of(pid))
+            m = compute_metrics(items, roles)
             rows.append({"project_id": pid, "project_name": self._repo.manifest(pid).name,
                          "sprint": sprint.name, "has_blocked_work": m.blocked_items > 0,
                          "metrics": m.as_dict(points=True, ids=False),
@@ -187,7 +219,11 @@ class SprintPulseService:
     # ------------------------------------------------------------------ #
 
     def _source(self) -> dict:
-        return {"mode": self._client.mode, "label": MOCK_LABEL if self._client.mode == "mock" else "Azure DevOps"}
+        """Provenance of every sprint answer: mock or live, never mixed, with the retrieval time."""
+        live = self._client.mode == "live"
+        when = getattr(self._client, "retrieved_at", None) if live else \
+            self._clock().isoformat(timespec="seconds")
+        return {"mode": self._client.mode, "label": LIVE_LABEL if live else MOCK_LABEL, "retrieved_at": when}
 
     def _context(self, identity: Identity, pid: str) -> _Ctx:
         acts = {r: self._access.granted_actions(identity, pid, f"sprint.{r}")
