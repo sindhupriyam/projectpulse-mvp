@@ -45,7 +45,7 @@ from enum import Enum
 from typing import Callable
 
 from projectpulse.core.access_control import AccessControlService
-from projectpulse.core.evidence import MIN_DOMAIN_COVERAGE, assess, topic_terms
+from projectpulse.core.evidence import MIN_DOMAIN_COVERAGE, SEMANTIC_BASES, assess, evidence_rule, topic_terms
 from projectpulse.core.identity import Identity
 from projectpulse.data.overlay import RUNTIME_KB_RESOURCE, derive_visibility, forbidden_content
 from projectpulse.models import Action, RiskIssue, Sensitivity, Transcript
@@ -197,7 +197,9 @@ class KnowledgeGapService:
         question and risk/issue tracker records (they record that a problem exists) never count."""
         gate = assess(hits, question)
         kinds = set()
-        for h, basis in zip(gate.supported, gate.bases):
+        # v2: semantically related, in-domain hits never answer; they make a POSSIBLE_GAP.
+        pairs = list(zip(gate.supported, gate.bases)) + [(h, "semantic") for h in gate.related]
+        for h, basis in pairs:
             rec = self._repo.get(h.citation.record_id)
             if isinstance(rec, RiskIssue):
                 continue
@@ -208,7 +210,9 @@ class KnowledgeGapService:
                     seq = -1
                 if seq in unresolved_seqs(rec):
                     continue
-            kinds.add("SEMANTIC_ONLY" if basis == "semantic" else "LEXICAL")
+            # Similarity-led support (v1 "semantic", v2 "semantic_corroborated") is related material, not a
+            # lexical answer: the question can still be a POSSIBLE_GAP.
+            kinds.add("SEMANTIC_ONLY" if basis in SEMANTIC_BASES else "LEXICAL")
         return "LEXICAL" if "LEXICAL" in kinds else ("SEMANTIC_ONLY" if kinds else None)
 
     def assess(self, identity: Identity, pid: str, question: str, *, mode: str | None = None,
@@ -217,7 +221,9 @@ class KnowledgeGapService:
         try:
             if hits is None:
                 hits = self._retrieval.search(identity, pid, question, mode=mode).hits
-            coverage = self._retrieval.domain_coverage(identity, pid, question)
+            # v2: IDF-weighted relevance over the caller's authorised corpus; v1: unweighted coverage.
+            coverage = (self._retrieval.domain_relevance(identity, pid, question) if evidence_rule() == "v2"
+                        else self._retrieval.domain_coverage(identity, pid, question))
         except Exception:                                   # noqa: BLE001 - never guess after a failure
             return GapAssessment(GapCategory.RETRIEVAL_UNAVAILABLE,
                                  note="Retrieval is temporarily unavailable. Nothing was concluded or recorded; "

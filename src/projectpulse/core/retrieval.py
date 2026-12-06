@@ -144,6 +144,11 @@ class Hit:
     # Share of the question's topic terms that occur anywhere in the caller's AUTHORISED corpus
     # for this search (Phase 6). Set together with ``semantic_similarity``; a number, never content.
     domain_coverage: float | None = None
+    # Phase 8 (evidence rule v2): IDF-weighted share of the question's topic terms found in THIS hit's
+    # title and text, and in the caller's whole authorised corpus. Weights come from the authorised
+    # corpus of this request only. Numbers, never content.
+    lexical_support: float | None = None
+    domain_relevance: float | None = None
 
 
 @dataclass(frozen=True)
@@ -154,6 +159,8 @@ class RetrievalResult:
     mode_requested: str = "bm25"
     mode_used: str = "bm25"
     fallback_reason: str | None = None
+    #: Phase 8: IDF-weighted project-domain relevance of the query over the authorised corpus.
+    domain_relevance: float | None = None
 
 
 # --------------------------------------------------------------------------- #
@@ -217,6 +224,7 @@ class RetrievalService:
         self._encoder_reason = encoder_unavailable_reason or (None if encoder else "EMBEDDING_MODEL_UNAVAILABLE")
         self._strategies: dict[str, object] = {}
         self._vocab_memo: dict[tuple, frozenset[str]] = {}   # unit text -> tokens (domain coverage only)
+        self._stats_memo: dict[tuple, tuple[int, dict[str, int]]] = {}   # authorised corpus -> (N, df)
         self._names = {e.id: e.display_name for e in repo.employees.values()}
         self._roles = {r.id: r.name for r in repo.roles.values()}
         # Reverse links (record -> same-project records that list it in related_ids),
@@ -349,7 +357,53 @@ class RetrievalService:
             cov = self._domain_coverage(units, query)
             hits = [Hit(h.citation, h.snippet, h.score, h.view, h.collection, h.exact_match, round(sim, 4), cov)
                     for h, sim in zip(hits, sims)]
-        return RetrievalResult(tuple(hits), identifiers(query), len(units), requested, used, fallback)
+        # Phase 8: weighted lexical support and domain relevance (authorised corpus statistics only).
+        from dataclasses import replace
+
+        from projectpulse.core.evidence import weighted_coverage
+        n, df = self._term_stats(units)
+        relevance = weighted_coverage(query, self._vocab_of(units), n, df)
+        hits = [replace(h, lexical_support=weighted_coverage(query, self._tokens_of(u), n, df,
+                                                           in_vocabulary_only=False),
+                        domain_relevance=relevance) for h, u in zip(hits, picked)]
+        return RetrievalResult(tuple(hits), identifiers(query), len(units), requested, used, fallback, relevance)
+
+    # -- Phase 8: authorised corpus statistics (numbers only, in memory) -------------------- #
+
+    def _tokens_of(self, u: Unit) -> frozenset[str]:
+        key = (u.citation.record_id, u.citation.version, u.text)
+        memo = self._vocab_memo
+        if key not in memo:
+            memo[key] = frozenset(tokens(f"{u.citation.title} {u.text}"))
+        return memo[key]
+
+    def _vocab_of(self, units: list[Unit]) -> frozenset[str]:
+        n, df = self._term_stats(units)
+        return frozenset(df)
+
+    def _term_stats(self, units: list[Unit]) -> tuple[int, dict[str, int]]:
+        """(N, document frequency per token) over exactly these units: the caller's authorised corpus."""
+        key = tuple((u.citation.record_id, u.citation.version, u.citation.section) for u in units)
+        cached = self._stats_memo.get(key)
+        if cached is None:
+            df: Counter = Counter()
+            for u in units:
+                df.update(self._tokens_of(u))
+            cached = (len(units), dict(df))
+            if len(self._stats_memo) > 64:            # bounded: one entry per distinct authorised corpus
+                self._stats_memo.clear()
+            self._stats_memo[key] = cached
+        return cached
+
+    def domain_relevance(self, identity: Identity | None, project_id: str | None, query: str) -> float | None:
+        """Phase 8: IDF-weighted domain relevance of ``query`` over the caller's authorised corpus
+        (None if not a member). A number only; reveals no content."""
+        if identity is None or not self._access.membership(identity, project_id).allowed:
+            return None
+        from projectpulse.core.evidence import weighted_coverage
+        units = self.authorised_units(identity, project_id)
+        n, df = self._term_stats(units)
+        return weighted_coverage(query, frozenset(df), n, df)
 
     def domain_coverage(self, identity: Identity | None, project_id: str | None, query: str) -> float | None:
         """Project-domain coverage of ``query`` over the caller's authorised corpus (None if not a member).

@@ -53,7 +53,8 @@ from projectpulse.core.contracts import (
 from projectpulse.core.identity import Identity, IdentityError, IdentityResolver, PersonaOption
 from projectpulse.core.intent import IntentResult, IntentRouter
 from projectpulse.core.embeddings import MODEL_NAME, load_encoder
-from projectpulse.core.evidence import SCORE_KIND, EvidenceAssessment, assess
+from projectpulse.core.evidence import (SCORE_KIND, SEMANTIC_BASES, EvidenceAssessment, Verdict, assess,
+                                       assess_result)
 from projectpulse.core.retrieval import RETRIEVAL_MODES, RetrievalConfig, RetrievalResult, RetrievalService
 from pathlib import Path
 
@@ -412,9 +413,9 @@ class PulseSkill(HandoverFacadeMixin):
             return self._handover(identity, pid, text, rid, mode)
         # GENERAL_KNOWLEDGE: retrieval ranks; the shared evidence gate decides whether to answer.
         result = self._retrieval.search(identity, pid, text, mode=mode)
-        resp = self._evidence_response(Intent.GENERAL_KNOWLEDGE, pid, text, result, rid, assess(result.hits, text))
+        resp = self._evidence_response(Intent.GENERAL_KNOWLEDGE, pid, text, result, rid, assess_result(result, text))
         semantic_only = resp.status is ResponseStatus.SUCCESS and \
-            set(resp.data.get("evidence_gate", {}).get("bases", [])) == {"semantic"}
+            set(resp.data.get("evidence_gate", {}).get("bases", [])) <= SEMANTIC_BASES
         if resp.status is ResponseStatus.NO_EVIDENCE or semantic_only:
             # Phase 6: classify the miss (or related-only material) and, for a genuine or possible gap,
             # SUGGEST the explicit action. Never auto-send; nothing is recorded.
@@ -728,9 +729,16 @@ class PulseSkill(HandoverFacadeMixin):
                            rid: str, gate: EvidenceAssessment) -> PulseResponse:
         name = self._repo.manifest(pid).name
         if gate.abstain:
-            # Weak lexical or fused-rank matches are not presented as an answer.
-            return PulseResponse(ResponseStatus.NO_EVIDENCE, intent,
-                                 self._provider.render(RenderPayload("no_evidence", name, question=text)), rid, pid,
+            # Weak lexical or fused-rank matches are not presented as an answer. Related-only material (v2)
+            # is listed as related, never as an answer, and never sent to a generative provider.
+            message = self._provider.render(RenderPayload("no_evidence", name, question=text))
+            if gate.verdict == Verdict.OUT_OF_DOMAIN:
+                message = (f"This question looks outside {name}'s project knowledge, so ProjectPulse has no "
+                           "authorised source for it.")
+            elif gate.related:
+                message += "\n\nRelated material that may not answer the question:\n" + "\n".join(
+                    f"- {h.citation.title} [{h.citation.record_id}]" for h in gate.related[:3])
+            return PulseResponse(ResponseStatus.NO_EVIDENCE, intent, message, rid, pid,
                                  data={"evidence_count": 0, "evidence_gate": gate.as_dict(),
                                        "retrieval": _retrieval_info(result)},
                                  error_code="INSUFFICIENT_EVIDENCE")

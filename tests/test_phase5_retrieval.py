@@ -46,12 +46,14 @@ class _Hit:
 
 
 def test_gate_bases():
-    assert support_basis(_Hit("anything", exact=True), "SOP-REL-04?") == "exact_id"
-    assert support_basis(_Hit("Production deployment approvals"), "Who approves production deployment?") \
-        == "term_coverage"
-    assert support_basis(_Hit("Unrelated", sim=MIN_SEMANTIC_SUPPORT), "zzz qqq") == "semantic"
-    assert support_basis(_Hit("Unrelated", sim=MIN_SEMANTIC_SUPPORT - 0.01), "zzz qqq") is None
-    assert support_basis(_Hit("Last mile logistics"), "Who won the last football match?") is None
+    # Phase 8: these assert the approved v1 rule, which stays selectable (PULSE_EVIDENCE_RULE=v1).
+    # The v2 equivalents are in tests/test_phase8_evidence.py.
+    assert support_basis(_Hit("anything", exact=True), "SOP-REL-04?", rule="v1") == "exact_id"
+    assert support_basis(_Hit("Production deployment approvals"), "Who approves production deployment?",
+                         rule="v1") == "term_coverage"
+    assert support_basis(_Hit("Unrelated", sim=MIN_SEMANTIC_SUPPORT), "zzz qqq", rule="v1") == "semantic"
+    assert support_basis(_Hit("Unrelated", sim=MIN_SEMANTIC_SUPPORT - 0.01), "zzz qqq", rule="v1") is None
+    assert support_basis(_Hit("Last mile logistics"), "Who won the last football match?", rule="v1") is None
 
 
 def test_gate_never_adds_hits():

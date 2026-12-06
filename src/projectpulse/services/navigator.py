@@ -329,6 +329,10 @@ class NavigatorService:
 
     @staticmethod
     def _supported(hit: Hit, question: str) -> bool:
+        # Structured route (Phase 8): a question shaped as a project-overview request is answered by the
+        # authorised project manifest itself, like an exact ID. It never applies to any other record.
+        if hit.collection == "manifest" and _OVERVIEW.search(question):
+            return True
         return support_basis(hit, question) is not None
 
     def _procedure(self, identity, pid, question, sop: SOP, top: Hit, evidence, notes, info) -> NavigatorAnswer:

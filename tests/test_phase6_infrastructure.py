@@ -228,10 +228,11 @@ def _hit(sim, cov, title="x", snippet="y"):
 def test_semantic_basis_requires_domain_coverage():
     assert MIN_DOMAIN_COVERAGE == MIN_TERM_COVERAGE == 0.5
     q = "what is the weather forecast for tomorrow"
-    assert support_basis(_hit(0.9, 0.2), q) is None
-    assert support_basis(_hit(0.9, 0.5), q) == "semantic"
-    assert support_basis(_hit(0.9, None), q) == "semantic"      # coverage unknown: unchanged behaviour
-    assert support_basis(_hit(0.3, 1.0), q) is None             # similarity still required
+    # Phase 8: the approved v1 rule (still selectable); v2 never accepts similarity alone (test_phase8_evidence).
+    assert support_basis(_hit(0.9, 0.2), q, rule="v1") is None
+    assert support_basis(_hit(0.9, 0.5), q, rule="v1") == "semantic"
+    assert support_basis(_hit(0.9, None), q, rule="v1") == "semantic"      # coverage unknown: unchanged behaviour
+    assert support_basis(_hit(0.3, 1.0), q, rule="v1") is None             # similarity still required
 
 
 def test_domain_coverage_is_per_caller_and_reveals_no_content(repo, access, ident):

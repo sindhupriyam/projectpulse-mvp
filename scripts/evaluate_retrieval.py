@@ -63,7 +63,8 @@ from projectpulse.data.repository import KnowledgeRepository  # noqa: E402
 DATASET = ROOT / "eval" / "retrieval_questions.json"
 HELDOUT = ROOT / "eval" / "heldout_questions.json"
 PROBE = ROOT / "eval" / "domain_probe_questions.json"
-DATASETS = {"original": DATASET, "heldout": HELDOUT, "probe": PROBE}
+PHASE8 = ROOT / "eval" / "phase8_heldout_questions.json"     # Phase 8 held-out set (written before tuning)
+DATASETS = {"original": DATASET, "heldout": HELDOUT, "probe": PROBE, "phase8": PHASE8}
 K = 5
 
 
@@ -207,7 +208,7 @@ def main() -> int:
     ap.add_argument("--sweep", action="store_true", help="sweep the semantic similarity threshold")
     ap.add_argument("--detail", choices=RETRIEVAL_MODES, help="print per-question ranks for one mode")
     ap.add_argument("--threshold", type=float, default=None)
-    ap.add_argument("--dataset", choices=("original", "heldout", "probe", "both", "all"),
+    ap.add_argument("--dataset", choices=("original", "heldout", "probe", "phase8", "both", "all"),
                     default="original", help="both = original + heldout; all = original + heldout + probe")
     ap.add_argument("--no-cold", action="store_true", help="skip the cold-start measurement")
     args = ap.parse_args()
