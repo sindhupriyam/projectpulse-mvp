@@ -5,11 +5,73 @@
 | | |
 |---|---|
 | Date | 2026-12-06 |
-| Branch | `feat/phase-6-handover-knowledge-loop`, based on checkpoint `e0d8bf6` (the WIP checkpoint, which the user pushed to `origin/main`). The Phase 6 completion commit is **local only, not pushed, not merged, no PR**. |
-| Phase | **6: Pre-KT & Handover Accelerator and the human-in-the-loop knowledge loop: complete, awaiting review.** Phase 5 approved at `b8ef279`. |
-| Tests | **1136 passed** with the local model installed. With no model: **1130 passed, 6 skipped** (all in `test_semantic_model.py`). The baseline was 946; 6 existing tests were updated (explained below) and 190 tests were added. |
-| Data validator | VALID, 0 issues; generator in sync (62 files) |
-| Permission matrix | **v1.1**: the v1.0 approved matrix plus the user-approved `update_own_onboarding_progress` (UO) amendment (spec §9.7) |
+| Branch | `feat/phase-7-enterprise-ui`, based on the Phase 6 commit `bd551b0` (`feat/phase-6-handover-knowledge-loop`). The Phase 7 commit is **local only, not pushed, not merged, no PR**. |
+| Phase | **7: ProjectPulse Assist enterprise UI: complete, awaiting review.** Phase 6 is also still awaiting review. |
+| Tests | **1179 passed** with the local model installed (1136 + 43 new). With no model: **1173 passed, 6 skipped** (all in `test_semantic_model.py`). |
+| Data validator | VALID, 0 issues; generator in sync |
+| Permission matrix | **v1.1** (unchanged in Phase 7) |
+
+---
+
+## Session 8: Phase 7 (ProjectPulse Assist enterprise UI)
+
+Instructions arrived as two pasted blocks: a design-first approach (plan, wireframes, tokens, limitations, backend mapping, session-state plan, then stages 1–8 and refinement) and a design override (a familiar corporate-assistant layout: blue header, grey sidebar, white workspace, bottom composer with a two-column `/pulse` helper menu, footer). No screenshots or design assets were supplied. The "original Phase 7 textual spec" referred to in the override was **not included** in the message, so the work followed the override plus the roadmap row and CLAUDE.md.
+
+### Completed
+
+- `docs/ui_design_spec.md` (new): inspection, layout hierarchy, five text wireframes, tokens and dimensions, interaction states, Streamlit limitations and alternatives, component-to-backend mapping, session state and isolation, stages, verification.
+- `.streamlit/config.toml`: `[theme]` and `[theme.sidebar]` tokens (Segoe UI stack, 14 px base, 4 px radii).
+- `ui/` (new): `theme.py`, `conversations.py`, `commands.py`, `components.py`, `workflows.py`, `shell.py`, `assets/sparkle.svg`. `app.py` rewritten as a thin composition of these.
+- Backend (read-only additions only):
+  - `PulseSkill.command_catalogue(context)` and `PulseSession.command_catalogue()`: the helper menu's data, built from the same `_discovery` as `/pulse`; records no turn.
+  - `KnowledgeGapService.view` adds `can_respond` (designated expert while AWAITING_EXPERT). A presentation hint; the action still enforces it.
+- Interface:
+  - Header with an original glyph and wordmark; circular avatar opening a profile menu (simulated persona, authorised project, retrieval mode, offline status).
+  - Sidebar: search, Favourites, Chats (persona- and project-scoped), New Chat at the bottom; no persona or developer controls.
+  - Workspace: context strip (project, role, retrieval mode, synthetic badge), user turns right, assistant left under a compact "ProjectPulse" heading, `Sources:` pills that open re-authorised evidence, copy / favourite / retry actions.
+  - Composer: plus (opens the helper, never an uploader), input, send. Helper: filter, "Available Commands", details pane with how-to, what-it-does, role-filtered examples, Activate and Close.
+  - Capability components inside messages: decision card, navigator steps and RACI, sprint metrics and chart, handover package sections, KT cards, gotchas.
+  - Workflows (typed, confirmed actions): export approval request and decision, checklist update, quiz, knowledge-gap submit / release / review, in a "Workflow items" expander.
+  - Footer: About, Data & access, Demo limitations (popovers; no external links, no copyright).
+- Docs: README (The interface), CLAUDE.md (§8.1 Phase 7 UI rules, §11 layout note), mvp_spec v0.8 (§4, roadmap, §17).
+
+### Tests
+
+- New: `tests/test_phase7_shell_model.py` (22) and `tests/test_phase7_ui.py` (21 AppTest).
+- Updated for the new layout (no behaviour weakened):
+  - `test_streamlit_preview.py` (6 assertions): commands and examples are reached through the helper menu; status labels are now "Clarification needed" and "Access denied"; the SOP-REL-04 citation is checked in `Sources:` rather than a "Citations" expander; POL-EXP-09 must be absent from the sources on denial.
+  - `test_streamlit_sprint.py` (1): sprint examples are listed in the helper.
+  - `test_streamlit_handover.py` (1): "No authorised evidence" label.
+
+### Verification
+
+- Generator in sync (62 files); validator VALID, 0 issues.
+- pytest: 1179 passed with the model; 1173 passed, 6 skipped with `PULSE_EMBEDDING_MODEL_DIR` pointing at an empty directory.
+- `scripts/pulse_demo.py` with a temporary `PULSE_RUNTIME_DIR`: exit 0. Streamlit `/_stcore/health`: ok. `data/runtime/` untouched.
+- Screenshots at 1280 and 1440 px in `docs/ui_screenshots/`: empty conversation, normal conversation, helper open, project command selected, export, sprint, handover, knowledge-gap workflow (submit, expert release, review), profile menu, collapsed sidebar. Synthetic personas only.
+- Network check during the screenshot run: zero external requests (the icon font is bundled with Streamlit).
+- The screenshot tooling (Playwright and Chromium) lived in a scratch virtualenv only; it is not a project dependency.
+
+### Design decisions and deviations
+
+- Layout pattern only: wordmark, glyph and copy are original; no third-party logos; the footer states that this is a synthetic prototype, not an integration.
+- The helper **activates** a command (sends it) instead of inserting text into the composer: Streamlit cannot set the chat input's value.
+- Copy uses a code box with Streamlit's own copy button; there is no clipboard API without custom components.
+- The sidebar collapses fully (Streamlit has no icon rail); an expand control is pinned under the header.
+- Chats are kept in the browser session only (in memory), never persisted.
+- `st.html` receives only static CSS and the static header; user text is Markdown-escaped.
+
+### Limitations
+
+- Desktop-first; below 1200 px the panes narrow but there is no mobile layout.
+- CSS relies on Streamlit `data-testid` attributes and `st-key-*` classes, which can change between Streamlit versions (pinned at 1.68 in this environment).
+- Chat history is lost on browser refresh.
+
+### Next steps (awaiting approval)
+
+1. Review Phase 6 (`bd551b0`) and Phase 7 on `feat/phase-7-enterprise-ui`; push or merge only on explicit approval.
+2. Supply the original Phase 7 textual spec if it contains requirements beyond the design override, so they can be checked.
+3. Phase 8: optional LLM provider adapters and the live ADO client (off by default).
 
 ---
 

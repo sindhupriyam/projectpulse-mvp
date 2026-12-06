@@ -251,6 +251,27 @@ class PulseSkill(HandoverFacadeMixin):
             return False
         return self._retrieval.semantic_ready(identity, context.active_project_id)
 
+    def command_catalogue(self, context: RequestContext) -> dict:
+        """Read-only command discovery for the UI helper menu (Phase 7).
+
+        Returns the same membership- and role-filtered data as ``/pulse``, without
+        recording a turn: ``/pulse`` plus one entry per AUTHORISED project command,
+        each with the capabilities this persona's role is granted there. An unknown
+        persona gets an empty catalogue. Nothing here grants access; selecting a
+        command still goes through ``handle``.
+        """
+        try:
+            identity = self._identities.resolve(context.persona_id)
+        except IdentityError:
+            return {"persona": None, "commands": []}
+        projects = self._discovery(identity, context.request_id, None).data["projects"]
+        role = self._repo.roles[identity.role_id].name
+        commands = [{"command": "/pulse", "kind": "DISCOVERY", "project_id": None, "name": "ProjectPulse",
+                     "role": role, "capabilities": []}]
+        commands += [{"command": p["command"], "kind": "PROJECT", "project_id": p["project_id"], "name": p["name"],
+                      "role": p["role"], "capabilities": p["capabilities"]} for p in projects]
+        return {"persona": {"display_name": identity.display_name, "role": role}, "commands": commands}
+
     def authorised_projects(self, persona_id: str) -> tuple[dict, ...]:
         """Projects the persona may select (empty for an unknown persona)."""
         try:

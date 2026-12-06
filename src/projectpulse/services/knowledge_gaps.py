@@ -534,7 +534,11 @@ class KnowledgeGapService:
              "expert": names.get(rec["expert_id"]) if rec["expert_id"] else None,
              "routing_basis": rec["routing"]["basis"], "created_at": rec["created_at"],
              "updated_at": rec["updated_at"], "history": [{k: h[k] for k in ("state", "at")} for h in rec["history"]],
-             "simulated": True, "notice": SIMULATION_NOTICE}
+             "simulated": True, "notice": SIMULATION_NOTICE,
+             # Presentation hint only (Phase 7): the UI shows the release control to the designated expert alone.
+             # respond() still enforces this independently.
+             "can_respond": identity.employee_id == rec["expert_id"]
+             and rec["state"] == GapState.AWAITING_EXPERT.value}
         if rec["state"] == GapState.APPROVED.value:
             v["published_entry_id"] = rec["proposed_entry_id"]
         if rec["state"] == GapState.REJECTED.value and rec.get("decision"):

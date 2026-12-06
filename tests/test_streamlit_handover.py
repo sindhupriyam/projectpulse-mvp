@@ -73,7 +73,7 @@ def test_people_manager_progress_view_has_no_update_form(app):
 def test_full_knowledge_loop_in_the_ui(app):
     at = _ask(app, GAP_QUESTION)
     text = _all_text(at)
-    assert "NO_EVIDENCE" in text and "routed to Vikram Menon" in text
+    assert "No authorised evidence" in text and "routed to Vikram Menon" in text   # Phase 7: readable status badge
     assert not any(f in text for f in FINGERPRINTS)
     next(c for c in at.checkbox if "submit this question" in c.label).check()
     _form_button(at, "Submit knowledge-gap request").click().run()

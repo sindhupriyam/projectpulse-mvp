@@ -1,4 +1,4 @@
-"""Smoke tests for the Phase 3 Streamlit developer preview (app.py).
+"""Smoke tests for the Streamlit app (app.py): Phase 3 preview tests, kept for the Phase 7 shell.
 
 Uses Streamlit's headless AppTest runner: no browser, no server, no network.
 The approval store goes to a temp dir via PULSE_RUNTIME_DIR (conftest).
@@ -48,18 +48,35 @@ def _persona(at, persona_id):
     return at
 
 
+def _open_helper(at, command_index=None):
+    """Phase 7: examples and commands live in the helper menu (opened with the composer's + button)."""
+    at.button(key="plus").click().run()
+    assert not at.exception
+    if command_index is not None:
+        next(b for b in at.button if b.key in (f"cmd_{command_index}", f"cmdsel_{command_index}")).click().run()
+        assert not at.exception
+    return at
+
+
+def _sources(at) -> list[str]:
+    """Record IDs shown in the Sources rows (Phase 7 replaced the Citations expander)."""
+    return [o for bg in at.get("button_group") for o in bg.options]
+
+
 def test_preview_launches_with_banner_and_offline_indicator(app):
     text = _all_text(app)
     assert "ProjectPulse" in text
     assert "SYNTHETIC DEMO" in text
     assert "offline" in text and "no network calls" in text
     assert app.selectbox(key="persona_select").value == "PER-PHX-DE"
-    assert any("/pulse_project_1" in m.value for m in app.markdown)
+    _open_helper(app)
+    assert any("/pulse_project_1" in b.label for b in app.button)      # Phase 7: commands are in the helper menu
 
 
 def test_pulse_command_and_example_question(app):
     _ask(app, "/pulse")
     assert not app.exception
+    _open_helper(app, command_index=1)        # Phase 7: examples are shown under the project command
     app.button(key="ex-1").click().run()      # "Can I transfer Tier 3 data from EU to India?"
     text = _all_text(app)
     assert "APPROVAL_REQUIRED" in text
@@ -83,7 +100,7 @@ def test_three_decision_cards(app, question, status):
 def test_clarification_is_shown_not_guessed(app):
     _ask(app, "Can I send PII from EU to IN?")
     text = _all_text(app)
-    assert "CLARIFICATION_REQUIRED" in text
+    assert "Clarification needed" in text                    # Phase 7: status shown as a readable badge
     assert "**ALLOWED**" not in text and "**APPROVAL_REQUIRED**" not in text and "**BLOCKED**" not in text
 
 
@@ -100,8 +117,9 @@ def test_unauthorised_persona_gets_generic_denial_without_reasons(app):
     _persona(app, "PER-PHX-UX")
     _ask(app, "Can I transfer Tier 3 data from EU to India?")
     text = _all_text(app)
-    assert "ACCESS_DENIED" in text
+    assert "Access denied" in text                            # Phase 7: status shown as a readable badge
     assert "**APPROVAL_REQUIRED**" not in text and "POL-EXP-09" not in text
+    assert "POL-EXP-09" not in _sources(app)
     for bad in FORBIDDEN_UI_TEXT:
         assert bad not in text
 
@@ -182,7 +200,7 @@ def test_navigator_procedure_renders_step_cards_and_citations(app):
     assert sum("**Step " in m.value for m in app.markdown) == 6
     assert "does not execute deployments" in text
     assert "Retrieval: BM25" in text                          # suite runs in BM25; the caption says so
-    assert any("Citations" in e.label for e in app.expander)
+    assert "SOP-REL-04" in _sources(app)                      # Phase 7: Sources row (was a Citations expander)
 
 
 def test_navigator_raci_table_renders(app):
@@ -213,5 +231,6 @@ def test_product_owner_sees_summary_only(app):
 
 
 def test_navigator_example_buttons_exist(app):
+    _open_helper(app, command_index=1)
     labels = [b.label for b in app.button]
     assert "Who approves production deployments?" in labels and "What does SOP-REL-04 say?" in labels

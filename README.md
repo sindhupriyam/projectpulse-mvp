@@ -1,6 +1,6 @@
 # ProjectPulse
 
-> **Status:** Phase 6 (Pre-KT & Handover Accelerator with a human-in-the-loop knowledge loop, on top of Phase 5 Sprint Pulse over a **mock** ADO adapter, the Phase 4 Navigator and local hybrid retrieval, the Phase 3 Export Gatekeeper and the Phase 2 core). Prototype; all four core capabilities are available offline. Sprint data is synthetic mock data, never live Azure DevOps data. KT transcripts are synthetic records: there is no Teams integration, speech-to-text, e-mail or notification. **All demo content is synthetic and fictional. Policies are fictional demo policies, not real corporate policy or legal guidance.**
+> **Status:** Phase 7: an enterprise chat interface, a familiar corporate-assistant shell over all four capabilities. It builds on Phase 6 (Pre-KT & Handover Accelerator with a human-in-the-loop knowledge loop), Phase 5 (Sprint Pulse over a **mock** ADO adapter), Phase 4 (Navigator and local hybrid retrieval), Phase 3 (Export Gatekeeper) and the Phase 2 core. Prototype; all four core capabilities are available offline. Sprint data is synthetic mock data, never live Azure DevOps data. KT transcripts are synthetic records: there is no Teams integration, speech-to-text, e-mail or notification. **All demo content is synthetic and fictional. Policies are fictional demo policies, not real corporate policy or legal guidance.**
 
 ProjectPulse is a project-aware, role-aware intelligence assistant. It is designed as a modular **skill** for an existing enterprise AI assistant, not as a standalone chatbot. A command such as `/pulse_project_1` selects a project and loads only the context the current (simulated) role is authorised to see.
 
@@ -60,7 +60,7 @@ After the download everything runs offline. The app never downloads a model at s
 ## Run
 
 ```bash
-# Streamlit developer preview (Phases 3-6; not the final Phase 7 interface)
+# ProjectPulse Assist: the Phase 7 enterprise chat interface (Streamlit)
 python -m streamlit run app.py --server.address 0.0.0.0 --server.port 8501
 
 python scripts/pulse_demo.py              # offline demo: 33 scenarios, no UI
@@ -77,7 +77,20 @@ python scripts/pulse_demo.py 5 --json  # one scenario, full JSON responses
 
 In Codespaces, open the **Ports** tab and open the forwarded port 8501 (or use the URL Streamlit prints).
 
-The developer preview has a synthetic-data banner, an offline indicator, a simulated persona selector, an authorised-project selector, `/pulse` command hints, example questions, export decision cards, Navigator step cards and RACI tables, Sprint Pulse cards (metrics, state chart, workload table, blocker cards, dependency-chain diagram, risk indicators, clearly labelled mock-data source), handover cards (onboarding package sections, KT and gotcha cards, learning path, checklist with an explicit update form, quiz with explicit submission and feedback afterwards, knowledge-gap action, workflow status and review controls), citations, explicit simulated approval controls and a retrieval-mode indicator (with a mode selector when the local model is installed). It talks only to `PulseSkill` through `PulseSession`.
+### The interface
+
+![ProjectPulse Assist: a Navigator answer](docs/ui_screenshots/02_normal_conversation_1440.png)
+
+ProjectPulse Assist is laid out like a familiar corporate AI assistant, because ProjectPulse is meant to become a skill inside one. The branding is original and neutral; this prototype is not an official integration with any assistant product.
+
+- **Header:** a full-width blue bar with the ProjectPulse Assist wordmark and a circular avatar. The avatar opens the profile menu: the simulated persona, the active (authorised) project, retrieval settings and offline status.
+- **Sidebar:** search, collapsible **Favourites** and **Chats** with highlighted selection, and **New Chat** at the bottom. History, search and favourites are functional and scoped to the current persona and project. Chats are kept in this browser session only.
+- **Workspace:** a compact context strip (project, role, retrieval mode, synthetic-data badge); right-aligned questions; left-aligned answers headed "ProjectPulse". Capability components appear inline: decision cards, procedures and RACI tables, sprint metrics, chart and dependency chains, and handover sections. Each answer has a **Sources** row, where opening a source re-authorises it for the current persona, and copy, favourite and retry icons. Retry re-sends the question only; it never repeats an action.
+- **Composer:** **+** opens the two-column **helper command menu**. It lists `/pulse` and only the persona's authorised `/pulse_project_n` commands, with a "Type / to filter" search, details, "How to use", "What it does", role-appropriate examples and an Activate button. Send submits to the `PulseSkill` facade.
+- **Footer:** version, plus **About**, **Data & access** and **Demo limitations** panels.
+- **Workflows:** explicit, confirmed forms for approval requests, checklist updates, the readiness quiz and knowledge-gap submission. Approver and expert controls appear only for the designated person.
+
+The design, wireframes, tokens, Streamlit limitations and the component-to-backend mapping are in [docs/ui_design_spec.md](docs/ui_design_spec.md); screenshots at 1280 px and 1440 px are in [docs/ui_screenshots/](docs/ui_screenshots/). The UI talks only to `PulseSkill` through `PulseSession` and makes no external network requests.
 
 ### Export gatekeeper in one minute
 
@@ -90,7 +103,7 @@ The developer preview has a synthetic-data banner, an offline indicator, a simul
 
 The decision is an exact lookup of one project rule and is made before any text is generated. Unknown combinations, invalid input and misconfigured rules are `BLOCKED`. `ALLOWED` is not a real authorisation, and `APPROVAL_REQUIRED` is never presented as granted.
 
-Approval requests are **explicit simulated actions** (a button in the preview, or `PulseSession.submit_export_approval` / `decide_export_approval`). Typing "approve" in chat never changes state. Only the designated Compliance Officer for the project can approve or reject. Records are local JSON in the git-ignored `data/runtime/` folder (override with `PULSE_RUNTIME_DIR`). No notifications are sent and no data is transferred. The JSON store suits a single local process only; it is not suitable for a production multi-worker deployment.
+Approval requests are **explicit simulated actions** (a form in the UI, or `PulseSession.submit_export_approval` / `decide_export_approval`). Typing "approve" in chat never changes state. Only the designated Compliance Officer for the project can approve or reject. Records are local JSON in the git-ignored `data/runtime/` folder (override with `PULSE_RUNTIME_DIR`). No notifications are sent and no data is transferred. The JSON store suits a single local process only; it is not suitable for a production multi-worker deployment.
 
 ### Navigator in one minute
 
@@ -168,7 +181,7 @@ It contains 3 projects (Phoenix, Atlas, Orion), 11 roles, 37 fictional employees
 ## Repository layout
 
 ```
-app.py                       Streamlit developer preview (final UI in Phase 7)
+app.py                       Streamlit entry point: ProjectPulse Assist (Phase 7)
 src/projectpulse/models.py   Typed domain models
 src/projectpulse/skill.py    PulseSkill facade: the single entry point for UI / host assistant
 src/projectpulse/handover_facade.py  Phase 6 facade methods (chat read-only; explicit typed actions)
@@ -180,7 +193,8 @@ src/projectpulse/services/   compliance.py (export engine), export_params.py, ap
                              onboarding.py, readiness.py, knowledge_gaps.py, knowledge_base.py (Phase 6)
 src/projectpulse/core/embeddings.py  Optional local ONNX encoder (never downloads)
 src/projectpulse/integrations/ado/  ADO client protocol + MockADOClient (default); live adapter not implemented
-ui/                          Streamlit presentation components
+ui/                          Phase 7 presentation only: theme.py (tokens, CSS), shell.py (header, sidebar, workspace,
+                             helper menu, composer, footer), components.py, workflows.py, conversations.py, commands.py
 data/global/                 Roles, employees, demo personas, permission matrix (generated)
 data/projects/<slug>/        Per-project synthetic knowledge base (generated)
 data/fixtures/               Knowledge-gap fixtures, NOT searchable (generated)
@@ -190,12 +204,14 @@ eval/                        Labelled retrieval evaluation questions (original 5
 scripts/                     Data builder, validator, matrix renderer, pulse_demo.py, evaluate_retrieval.py,
                              download_embedding_model.py; synthetic_content/ authoring
 tests/                       pytest suite (incl. negative validation tests)
-docs/                        mvp_spec.md (spec and architecture), handoff.md (status)
+docs/                        mvp_spec.md (spec and architecture), ui_design_spec.md (Phase 7 UI), handoff.md (status),
+                             ui_screenshots/ (rendered UI, synthetic data)
 ```
 
 ## Documentation
 
 - [docs/mvp_spec.md](docs/mvp_spec.md): functionality, architecture, roadmap, RBAC matrix v1.1, the Phase 2 core, the Phase 3 gatekeeper, the Phase 4 Navigator and retrieval, Phase 5 Sprint Pulse and the Phase 6 handover and knowledge loop (§16)
+- [docs/ui_design_spec.md](docs/ui_design_spec.md): Phase 7 UI design, wireframes, tokens, Streamlit limitations, backend mapping and verification
 - [docs/handoff.md](docs/handoff.md): current status, verification results and next steps
 - [CLAUDE.md](CLAUDE.md): engineering instructions for the AI pair-programmer
 

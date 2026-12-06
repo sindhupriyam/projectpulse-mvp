@@ -104,6 +104,10 @@ class PulseSession:
     def decide_export_approval(self, request_id: str, approve: bool, note: str = "") -> PulseResponse:
         return self._skill.decide_export_approval(self.context(), request_id, approve, note)
 
+    def command_catalogue(self) -> dict:
+        """Authorised ``/pulse`` commands for the helper menu (read-only; records no turn)."""
+        return self._skill.command_catalogue(self.context())
+
     def export_approval_requests(self) -> PulseResponse:
         return self._skill.export_approval_requests(self.context())
 

@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Version | 0.7 (Phase 6) |
+| Version | 0.8 (Phase 7) |
 | Status | Architecture approved. **Permission matrix v1.0 signed off and enforced.** Phase 2 core implemented. Phase 3 Export Control & Data Exchange Gatekeeper implemented and approved. Phase 4 Navigator and local semantic/hybrid retrieval implemented and approved (§13–§14). Phase 5 Azure DevOps Sprint Pulse over a mock ADO adapter implemented and approved (§15). **Phase 6: Pre-KT & Handover Accelerator and the human-in-the-loop knowledge loop implemented** (§16), with permission matrix **v1.1** (§9.7) and the domain-coverage evidence condition (§13.9). |
 | Data | Synthetic and fictional only. Policies are fictional demo policies, not real corporate policy or legal guidance. |
 
@@ -31,7 +31,7 @@ It is built as a **skill for an existing enterprise AI assistant**. The Streamli
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│ UI layer (Streamlit): app.py (dev preview, P3) + ui/ (P7)   │
+│ UI layer (Streamlit): app.py + ui/ (Phase 7)                │
 │  sidebar: history/search/favourites, project + role switch  │
 │  chat, composer, /pulse discovery, status cards, citations  │
 └──────────────────────────┬──────────────────────────────────┘
@@ -92,11 +92,11 @@ Phases 3–6 replace the capability placeholders at step 8. The compliance `Deci
 
 ```
 projectpulse-mvp/
-├── app.py                         Streamlit developer preview (Phases 3-4; final UI in Phase 7)
+├── app.py                         ProjectPulse Assist: Streamlit enterprise chat UI (Phase 7)
 ├── pyproject.toml  requirements.txt  requirements-dev.txt  requirements-semantic.txt (optional)  .env.example  .gitignore
-├── .streamlit/config.toml         telemetry off
+├── .streamlit/config.toml         telemetry off; theme tokens (Phase 7)
 ├── README.md  CLAUDE.md
-├── docs/  mvp_spec.md  handoff.md
+├── docs/  mvp_spec.md  handoff.md  ui_design_spec.md  ui_screenshots/ (1280 and 1440 px)
 ├── src/projectpulse/
 │   ├── models.py                  typed domain models (frozen dataclasses)
 │   ├── skill.py                   PulseSkill facade (Phase 2)
@@ -117,7 +117,14 @@ projectpulse-mvp/
 │   ├── data/  schema.py  loader.py  validation.py  repository.py  paths.py   (internal, unfiltered)
 │   ├── services/  compliance · export_params · approvals (Phase 3) · navigator (Phase 4)
 │   ├── integrations/ado/                           (later phases)
-├── ui/                            (Phase 7)
+├── ui/                            Phase 7 presentation only (never imports projectpulse.data)
+│   ├── theme.py                   tokens, scoped CSS, static header
+│   ├── conversations.py           ConversationStore: one PulseSession per chat, persona/project scoped
+│   ├── commands.py                helper-menu model from PulseSkill.command_catalogue; EXAMPLES (stable order)
+│   ├── components.py              capability renderers (decision, navigator, sprint, handover); md_escape
+│   ├── workflows.py               typed, confirmed actions: approvals, checklist, quiz, knowledge gaps
+│   ├── shell.py                   header, profile, sidebar, workspace, composer, helper menu, footer
+│   └── assets/sparkle.svg
 ├── data/                          GENERATED, do not edit by hand
 │   ├── global/    roles · employees · personas · permission_matrix
 │   ├── projects/  phoenix/ · atlas/ · orion/   (manifest + 18 collections each)
@@ -398,7 +405,7 @@ Allow-listed fields: `risks` → id, kind, title, status, impact · `releases` �
 | **4. Navigator + hybrid RAG** | SDLC, SOP, RACI, approvals, environment and escalation Q&A with citations; section-aware chunking; local semantic and hybrid retrieval; bounded authorised traversal; retrieval evaluation | ✅ approved. The deployment approval **request** workflow is deferred (§14.6). |
 | **5. Sprint Pulse** | Provider-neutral ADO client + mock adapter, deterministic metrics, role-aware views, dependency graph, blocker analysis, rule-based risk indicators, Factory Lead portfolio, preview card; retrieval follow-ups (evidence gate, cache isolation, held-out evaluation) | ✅ approved. Live ADO adapter deferred to Phase 8. |
 | **6. Handover** | 14-section onboarding package, role learning paths, KT processing, gotchas, checklist and self-service progress, readiness quiz, gap detection, expert routing, simulated expert response, human approval, restricted KB publication, retrieval refresh, preview cards; domain-coverage gate condition | ✅ (awaiting review) |
-| **7. Streamlit UI** | Sidebar, history, search, favourites, switches, discovery, cards | |
+| **7. Streamlit UI** | Enterprise chat shell: header and profile menu, sidebar history/search/favourites, workspace, composer, two-column `/pulse` helper menu, capability components, interactive workflows, footer; read-only `command_catalogue`; `can_respond` hint; regression tests and screenshots (§17) | ✅ (awaiting review) |
 | **8. Optional integrations** | LLM provider adapters, live ADO client (off by default) | |
 | **9. Hardening** | End-to-end demo script, docs, fresh-clone check, Python 3.10 check | |
 
@@ -560,7 +567,7 @@ check (execute_check) → request (request_approval, controls acknowledged) → 
 
 ### 12.6 Developer preview (`app.py`)
 
-A plain Streamlit harness over `PulseSession`, not the Phase 7 UI. Synthetic banner, offline indicator, persona selector, authorised-project selector, `/pulse` hints, example questions, chat, decision cards, citations, clarification options, an explicit request form (controls checkbox) and approve/reject buttons for the designated approver. History is isolated per (persona, project). It never imports the data layer and never shows raw response objects, error codes or denial reasons. Launch: `python -m streamlit run app.py --server.address 0.0.0.0 --server.port 8501`.
+*Superseded in Phase 7 by ProjectPulse Assist (§17); kept as history.* A plain Streamlit harness over `PulseSession`, not the Phase 7 UI. Synthetic banner, offline indicator, persona selector, authorised-project selector, `/pulse` hints, example questions, chat, decision cards, citations, clarification options, an explicit request form (controls checkbox) and approve/reject buttons for the designated approver. History is isolated per (persona, project). It never imports the data layer and never shows raw response objects, error codes or denial reasons. Launch: `python -m streamlit run app.py --server.address 0.0.0.0 --server.port 8501`.
 
 ### 12.7 Source redaction (Phase 2 follow-up)
 
@@ -983,4 +990,30 @@ Handover questions route to sub-views (package, KT prep, KT summary, walkthrough
 
 ### 16.8 Not implemented in Phase 6
 
-Real Teams messaging or transcription, SharePoint write-back, e-mail or notifications, real authentication, live ADO or LLM providers, autonomous publication, expert-authored free-text responses (only the synthetic fixture), revocation workflow UI, multi-process storage, and the final Phase 7 UI.
+Real Teams messaging or transcription, SharePoint write-back, e-mail or notifications, real authentication, live ADO or LLM providers, autonomous publication, expert-authored free-text responses (only the synthetic fixture), revocation workflow UI, multi-process storage, and the final UI (delivered in Phase 7, §17).
+
+## 17. Phase 7: ProjectPulse Assist enterprise UI (implemented)
+
+The design, wireframes, tokens, Streamlit limitations, backend mapping and session-state plan are in [`ui_design_spec.md`](ui_design_spec.md); screenshots at 1280 and 1440 px are in `docs/ui_screenshots/`. The layout follows a familiar corporate-assistant pattern; the wordmark ("ProjectPulse Assist"), glyph and copy are original, and nothing implies an official integration.
+
+### 17.1 Principles
+
+- Presentation only. `app.py` and `ui/` never import `projectpulse.data`, never decide or filter, and reach the backend only through `PulseSession`.
+- One `PulseSession` per conversation (`ui/conversations.ConversationStore`). Listing, search and favourites are scoped to the current persona and active project; other personas' chats are never listed, searched or opened. Switching project in a non-empty chat opens a new one; a denied switch changes nothing.
+- Only working controls. No uploaders, feedback, download or export controls. Retry re-sends question text only; forms and actions are never replayed, and retry is hidden for commands.
+- `st.html` receives only the static `css()` and `header_html()`; user text is Markdown-escaped; `unsafe_allow_html` is never used. The icon font is served locally and the UI makes no external requests.
+
+### 17.2 Backend additions
+
+| Addition | Purpose | Safety |
+|---|---|---|
+| `PulseSkill.command_catalogue(context)` / `PulseSession.command_catalogue()` | Feeds the helper menu: `/pulse` plus one entry per authorised project with role and capabilities | Read-only, records no turn; same membership- and role-filtered data as `/pulse`; unknown persona → empty |
+| `can_respond` in `KnowledgeGapService.view` | Shows the "Release simulated expert response" control only to the designated expert while AWAITING_EXPERT | Presentation hint only; `respond_to_knowledge_gap` still enforces the rule |
+
+### 17.3 Tests
+
+`tests/test_phase7_shell_model.py` (22: store, isolation, project switch, catalogue, helper filter, examples, suggestions, `can_respond`) and `tests/test_phase7_ui.py` (21 AppTest: shell regions, no unsafe or fake controls, helper, history and favourites, cross-persona isolation, sources re-authorised, retry never repeats an action, escaped text, role-gated workflow controls). Earlier AppTest suites were updated for the new layout (commands and examples now live in the helper menu; status badges use plain-language labels).
+
+### 17.4 Not implemented in Phase 7
+
+Persistent chat history (chats live in the browser session only), inserting a command into the composer (the helper activates it instead), clipboard copy (a code box with Streamlit's copy button), a collapsed icon rail (the sidebar collapses fully), real authentication, live integrations and mobile layouts.

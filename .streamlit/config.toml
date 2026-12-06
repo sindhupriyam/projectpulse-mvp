@@ -5,3 +5,23 @@ gatherUsageStats = false
 
 [server]
 headless = true
+
+# Phase 7 design tokens (docs/ui_design_spec.md §4); ui/theme.py adds the scoped layout CSS.
+[theme]
+base = "light"
+primaryColor = "#0055B8"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F5F6F8"
+textColor = "#333333"
+linkColor = "#0055B8"
+borderColor = "#D5DAE1"
+font = "'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif"
+baseFontSize = 14
+baseRadius = "4px"
+buttonRadius = "4px"
+showWidgetBorder = true
+
+[theme.sidebar]
+backgroundColor = "#F5F6F8"
+secondaryBackgroundColor = "#FFFFFF"
+borderColor = "#D5DAE1"

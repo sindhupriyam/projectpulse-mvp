@@ -197,6 +197,17 @@ The permission matrix lives in `data/global/permission_matrix.json`, and `docs/m
 - **Quiz privacy:** quizzes are generated from structured records (governance, RACI), and answers are never sent before submission. Individual results go only to the employee and their People Manager. TL, DL and PA see aggregates (groups with fewer than 2 people are merged). A quiz is a readiness self-check, not a performance assessment.
 - **Runtime stores** (git-ignored, under `PULSE_RUNTIME_DIR` or `data/runtime/`, single process): `knowledge_entries.json`, `knowledge_gap_requests.json`, `onboarding_progress.json` and `quiz_attempts.json`. Tests use temp directories.
 - **Phase 6 modules:** `services/handover.py` (14-section package, role learning paths), `services/kt_analysis.py`, `services/onboarding.py`, `services/readiness.py`, `services/knowledge_gaps.py`, `services/knowledge_base.py`, `data/overlay.py` and `handover_facade.py` (a `PulseSkill` mixin of typed actions).
+- **Phase 7 UI (`app.py`, `ui/`; design in `docs/ui_design_spec.md`):**
+  - Presentation only. It never imports `projectpulse.data`, never decides or filters, and talks to the backend only through `PulseSession`.
+  - Each conversation owns one `PulseSession` (`ui/conversations.ConversationStore`). History, search and favourites cover only the current persona and active project, and other personas' chats are never listed, searched or opened. A thread never mixes projects: switching project in a non-empty chat opens a new one.
+  - The helper menu lists only `PulseSkill.command_catalogue(context)`: read-only, records no turn, and returns the same membership- and role-filtered data as `/pulse`. Never add aliases or fake host commands.
+  - Retry re-sends question text only; forms and actions are never replayed.
+  - Show only working controls. Approve and reject need `can_decide`/`can_review`, and releasing an expert response needs the per-request `can_respond` hint; the backend still enforces all three.
+  - Sources open through `open_citation` (re-authorised).
+  - `st.html` receives only the static `css()` and `header_html()`. User text is Markdown-escaped (`md_escape`). Never use `unsafe_allow_html`.
+  - No uploaders, feedback, download or export controls.
+  - CSS targets only `data-testid` attributes and `st-key-*` classes. Never set a font on `*`: it breaks the icon font.
+  - Keep the `ex-N` example order (`ui/commands.EXAMPLES`) stable.
 
 ## 9. Commands and Project Selection
 
@@ -239,6 +250,8 @@ Include:
 - Structured status cards and citations.
 
 Use original neutral enterprise branding. Do not copy Rolls-Royce or AiRR Assist logos or claim that the prototype is officially integrated.
+
+The Phase 7 layout is a familiar corporate-assistant shell: a blue header, a light-grey sidebar, a white workspace, a bottom composer with a two-column `/pulse` helper menu, and a compact footer. It reproduces a layout pattern only. The wordmark ("ProjectPulse Assist"), glyph and copy are original. The design reference, tokens, limitations and backend mapping are in `docs/ui_design_spec.md`, and screenshots are in `docs/ui_screenshots/`.
 
 ## 12. Development Workflow
 

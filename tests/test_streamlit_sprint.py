@@ -6,7 +6,7 @@ import pytest
 
 pytest.importorskip("streamlit")
 
-from test_streamlit_preview import FORBIDDEN_UI_TEXT, _all_text, _ask, _persona, app  # noqa: E402,F401
+from test_streamlit_preview import FORBIDDEN_UI_TEXT, _all_text, _ask, _open_helper, _persona, app  # noqa: E402,F401
 
 NAMES = ("Priya", "Rahul", "Karthik", "Ananya", "Vikram")
 
@@ -66,6 +66,7 @@ def test_read_only_request_in_ui(app):
 
 
 def test_sprint_examples_listed(app):
+    _open_helper(app, command_index=1)                        # Phase 7: examples are in the helper menu
     assert any("Sprint Pulse examples" in str(m.value) for m in app.markdown) or \
         any("Sprint Pulse examples" in str(getattr(e, "label", "")) for e in app.get("expander"))
 
