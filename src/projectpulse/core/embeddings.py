@@ -15,11 +15,26 @@ Rules this module follows:
   lazily; if either (or the model files) is missing, ``probe_encoder`` says why
   and the caller falls back to BM25.
 * **No external service.** Text never leaves the process.
-* **Cache isolation.** ``EmbeddingCache`` maps SHA-256(model, text) to a
-  vector. It stores no text, no record IDs and no access metadata, and it is
-  only ever filled with, and queried for, units that were already authorised
-  for the caller. A vector is useless without the text, which the caller must
-  already be authorised to read.
+* **Cache isolation** (reviewed in Phase 5):
+
+  - *Permission:* the cache is only ever filled with, and queried for, units
+    that ``RetrievalService`` already authorised for the caller. A cached
+    vector is never a retrieval candidate on its own: results come only from
+    the caller's authorised unit list, so a vector computed for persona A
+    cannot surface text persona B may not read.
+  - *Project:* keys are namespaced by project
+    (SHA-256(model, project, text)), so vectors are never shared across
+    projects, even for identical text.
+  - *Data version:* keys include the exact text (title + chunk). An edited
+    record produces a new key; a stale vector can never be returned for
+    changed content.
+  - *Identity:* vectors carry no persona or record IDs; reuse inside a
+    project happens only for identical text that the second caller is
+    authorised to read (it is in their own authorised unit list).
+  - *Queries are never cached* (``encode_query``): user questions leave no
+    trace in process memory and cannot be probed through cache timing.
+  - It stores no text, no record IDs and no access metadata, is bounded, is
+    per process and is never persisted.
 """
 
 from __future__ import annotations
@@ -99,22 +114,42 @@ class EmbeddingCache:
 
 
 class CachedEncoder:
-    """Wraps any encoder with an ``EmbeddingCache``. Only uncached texts are encoded."""
+    """Wraps any encoder with an ``EmbeddingCache``. Only uncached texts are encoded.
 
-    def __init__(self, encoder, model_key: str):
+    ``encode`` caches document vectors; ``encode_query`` never caches. Use
+    ``scoped(project_id)`` to get a project-namespaced view of the cache.
+    """
+
+    def __init__(self, encoder, model_key: str, namespace: str = "", cache: EmbeddingCache | None = None):
         self._encoder = encoder
-        self.cache = EmbeddingCache(model_key)
+        self.cache = cache if cache is not None else EmbeddingCache(model_key)   # an empty cache is falsy
+        self.namespace = namespace
         self.name = getattr(encoder, "name", "encoder")
 
+    def scoped(self, namespace: str) -> "CachedEncoder":
+        """Same model and storage; keys prefixed with ``namespace`` (a project ID)."""
+        return CachedEncoder(self._encoder, "", namespace=namespace, cache=self.cache)
+
+    def _k(self, text: str) -> str:
+        return f"{self.namespace}\x1f{text}"
+
     def encode(self, texts: Sequence[str]):
-        out = [self.cache.get(t) for t in texts]
+        out = [self.cache.get(self._k(t)) for t in texts]
         missing = [i for i, v in enumerate(out) if v is None]
         if missing:
             vectors = self._encoder.encode([texts[i] for i in missing])
             for i, v in zip(missing, vectors):
-                self.cache.put(texts[i], v)
+                self.cache.put(self._k(texts[i]), v)
                 out[i] = v
         return out
+
+    def encode_query(self, texts: Sequence[str]):
+        """Encode user questions WITHOUT caching them."""
+        return self._encoder.encode(list(texts))
+
+    def cached(self, texts: Sequence[str]) -> bool:
+        """True when every text already has a vector in this namespace (no encoding)."""
+        return all(self.cache.get(self._k(t)) is not None for t in texts)
 
 
 class OnnxMiniLMEncoder:

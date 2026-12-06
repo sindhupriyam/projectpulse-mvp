@@ -1,6 +1,6 @@
 # ProjectPulse
 
-> **Status:** Phase 4 (Lifecycle, SOP & RACI Navigator with local BM25 / semantic / hybrid retrieval, on top of the Phase 3 Export Gatekeeper and the Phase 2 core). Prototype. Sprint Pulse and Handover are honest placeholders until Phases 5–6. **All demo content is synthetic and fictional. Policies are fictional demo policies, not real corporate policy or legal guidance.**
+> **Status:** Phase 5 (Azure DevOps Sprint Pulse over a **mock** ADO adapter, on top of the Phase 4 Navigator and local hybrid retrieval, the Phase 3 Export Gatekeeper and the Phase 2 core). Prototype. Handover is an honest placeholder until Phase 6. Sprint data is synthetic mock data, never live Azure DevOps data. **All demo content is synthetic and fictional. Policies are fictional demo policies, not real corporate policy or legal guidance.**
 
 ProjectPulse is a project-aware, role-aware intelligence assistant. It is designed as a modular **skill** for an existing enterprise AI assistant, not as a standalone chatbot. A command such as `/pulse_project_1` selects a project and loads only the context the current (simulated) role is authorised to see.
 
@@ -10,7 +10,7 @@ ProjectPulse is a project-aware, role-aware intelligence assistant. It is design
 |---|---|---|---|
 | A | Lifecycle, SOP & RACI Navigator | Structured RACI and approval-authority lookups; SOP procedures as ordered steps with responsible roles, approvals, escalation and linked records; architecture, lifecycle and governance answers from authorised documents, with citations. Reading a procedure never grants access or performs an action. | ✅ Phase 4 |
 | B | Export Control & Data Exchange Gatekeeper | Deterministic rules (Data_Tier, Source_Region, Target_Region) → `ALLOWED`, `APPROVAL_REQUIRED` or `BLOCKED`, with policy citation, anonymisation requirements and approver. An LLM can never override the decision. Simulated approval requests (check → request → designated approver; nothing is ever transferred). | ✅ Phase 3 |
-| C | Azure DevOps Sprint Pulse | Sprint items, owners, states, story points, blockers and dependencies. Mock data by default. | Phase 5 |
+| C | Azure DevOps Sprint Pulse | Deterministic sprint metrics, role-aware workload views, dependency chains, blocker analysis with approval and escalation evidence, rule-based risk indicators and a Factory Lead portfolio. Read-only; mock ADO adapter by default (no live API calls). | ✅ Phase 5 |
 | D | Pre-KT & Handover Accelerator | KT transcript → architecture walkthrough, gotchas, Day-1 checklist, 3-question quiz, knowledge-gap ping, approved KB updates | Phase 6 |
 
 Demo projects (fictional): **Project Phoenix: Customer Churn Analytics** (Sprint 14), **Project Atlas: Supply Chain Forecasting** and **Project Orion: Field Service Portal**.
@@ -60,19 +60,21 @@ After the download everything runs offline. The app never downloads a model at s
 ## Run
 
 ```bash
-# Streamlit developer preview (Phases 3-4; not the final Phase 7 interface)
+# Streamlit developer preview (Phases 3-5; not the final Phase 7 interface)
 python -m streamlit run app.py --server.address 0.0.0.0 --server.port 8501
 
-python scripts/pulse_demo.py              # offline demo: 15 scenarios, no UI
+python scripts/pulse_demo.py              # offline demo: 28 scenarios, no UI
 python scripts/pulse_demo.py 9 10 11      # Phase 3: decisions, approval flow, role-aware disclosure
 python scripts/pulse_demo.py 12 13 14 15  # Phase 4: Navigator, role-aware answers, cross-project, retrieval modes
+python scripts/pulse_demo.py $(seq 16 28) # Phase 5: Sprint Pulse (mock ADO), role views, portfolio, Atlas/Orion
 python scripts/evaluate_retrieval.py      # BM25 vs semantic vs hybrid on 55 labelled questions
+python scripts/evaluate_retrieval.py --dataset both   # plus the 24-question held-out set
 python scripts/pulse_demo.py 5 --json  # one scenario, full JSON responses
 ```
 
 In Codespaces, open the **Ports** tab and open the forwarded port 8501 (or use the URL Streamlit prints).
 
-The developer preview has a synthetic-data banner, an offline indicator, a simulated persona selector, an authorised-project selector, `/pulse` command hints, example questions, export decision cards, Navigator step cards and RACI tables, citations, explicit simulated approval controls and a retrieval-mode indicator (with a mode selector when the local model is installed). It talks only to `PulseSkill` through `PulseSession`.
+The developer preview has a synthetic-data banner, an offline indicator, a simulated persona selector, an authorised-project selector, `/pulse` command hints, example questions, export decision cards, Navigator step cards and RACI tables, Sprint Pulse cards (metrics, state chart, workload table, blocker cards, dependency-chain diagram, risk indicators, clearly labelled mock-data source), citations, explicit simulated approval controls and a retrieval-mode indicator (with a mode selector when the local model is installed). It talks only to `PulseSkill` through `PulseSession`.
 
 ### Export gatekeeper in one minute
 
@@ -98,6 +100,18 @@ Approval requests are **explicit simulated actions** (a button in the preview, o
 | "Where does the feature store live?" | ADR-PHX-002 (retrieved evidence, cited) |
 
 The same deployment question gives a pre-sanitised summary to the Product Owner and Factory Lead, and no restricted procedure to the People Manager. Atlas and Orion answer from their own SOPs and approvers.
+
+### Sprint Pulse in one minute
+
+| Ask (as Karthik S., Phoenix) | Answer (mock ADO, synthetic) |
+|---|---|
+| "What is blocking Sprint 14?" | #4015 (Data Engineer) waits on Compliance Officer approval under POL-EXP-09 (Ananya Rao, documented 48 h SLA, a target, not a guaranteed unblock time); #4018 (Data Scientist) is blocked by #4015 |
+| "What is blocking ADO #4018?" | The chain #4018 ← #4015 ← POL-EXP-09 approval, with escalation route (SOP-GEN-03) and next actions |
+| "How is the current sprint progressing?" | 17 items (4 done, 8 in progress, 2 blocked, 3 to do), item completion 23.5 %; 6 of 57 points (10.5 %); 2 child-task estimates excluded to avoid double counting |
+| "What should the Data Engineering team resolve first?" | #4015, #4031, #4012, ordered by a documented rule (downstream impact, Blocked, priority) |
+| "Mark #4015 as Done" | Read-only: nothing changes. ProjectPulse never writes to Azure DevOps |
+
+Views follow the approved matrix: Data Engineer and Data Scientist see their own workload, the People Manager sees direct reports through allow-listed fields (no points, reasons or policy detail), the Factory Lead sees aggregates and a portfolio of explicitly authorised projects only, and the Compliance Officer sees allow-listed blocker fields only. Recording a simulated export approval never unblocks a work item. `PULSE_ADO_MODE=mock` is the default; `live` is not implemented and fails closed (see [docs/mvp_spec.md](docs/mvp_spec.md) §15 for the documented REST 7.1 plan).
 
 ## Using the core from Python
 
@@ -144,16 +158,17 @@ src/projectpulse/skill.py    PulseSkill facade: the single entry point for UI / 
 src/projectpulse/core/       Commands, identity, access control, retrieval, intent, aggregates, session
 src/projectpulse/llm/        Provider protocol + deterministic OfflineTemplateProvider (default)
 src/projectpulse/data/       Schema parser, loader, validator, repository (internal, unfiltered)
-src/projectpulse/services/   compliance.py (export engine), export_params.py, approvals.py, navigator.py (Phase 4)
+src/projectpulse/services/   compliance.py (export engine), export_params.py, approvals.py, navigator.py (Phase 4),
+                             sprint.py, sprint_analytics.py, sprint_params.py (Phase 5)
 src/projectpulse/core/embeddings.py  Optional local ONNX encoder (never downloads)
-src/projectpulse/integrations/  Optional live connectors (later phases)
+src/projectpulse/integrations/ado/  ADO client protocol + MockADOClient (default); live adapter not implemented
 ui/                          Streamlit presentation components
 data/global/                 Roles, employees, demo personas, permission matrix (generated)
 data/projects/<slug>/        Per-project synthetic knowledge base (generated)
 data/fixtures/               Knowledge-gap fixtures, NOT searchable (generated)
 data/runtime/                Simulated approval records and later local state (git-ignored)
 models/                      Optional local embedding model (git-ignored; created by the download script)
-eval/                        Labelled retrieval evaluation questions
+eval/                        Labelled retrieval evaluation questions (original 55 + held-out 24)
 scripts/                     Data builder, validator, matrix renderer, pulse_demo.py, evaluate_retrieval.py,
                              download_embedding_model.py; synthetic_content/ authoring
 tests/                       pytest suite (incl. negative validation tests)

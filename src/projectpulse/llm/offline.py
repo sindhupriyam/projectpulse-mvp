@@ -49,6 +49,17 @@ class OfflineTemplateProvider:
                 lines += [f"- {e.title} [{e.record_id}]: {e.snippet}" for e in payload.evidence[:3]]
             lines += ["", "Assembled by the offline template provider from the records above; no LLM was used."]
             return "\n".join(lines).strip()
+        if payload.kind == "sprint":
+            # Arranges backend-computed, authorised figures; it never computes or changes a number.
+            f = payload.facts
+            lines = []
+            for key, title in (("metrics", "Metrics"), ("blockers", "Blockers"), ("actions", "Recommended next "
+                                                                                             "actions"),
+                               ("risks", "Risk indicators (rule-based, not predictions)"), ("notes", "Notes")):
+                if f.get(key):
+                    lines += [f"{title}:", f[key], ""]
+            lines += [f.get("source", ""), "Computed deterministically by ProjectPulse; no LLM was used."]
+            return "\n".join(x for x in lines).strip()
         if payload.kind == "facts":
             return "\n".join(f"{k}: {v}" for k, v in payload.facts.items())
         return payload.facts.get("message", "")

@@ -34,6 +34,7 @@ from collections import Counter
 from dataclasses import dataclass, field
 
 from projectpulse.core.access_control import AccessControlService, View
+from projectpulse.core.evidence import QUESTION_WORDS, support_basis
 from projectpulse.core.identity import Identity
 from projectpulse.core.retrieval import Hit, RetrievalService
 from projectpulse.core.text import STOPWORDS, identifiers, tokens
@@ -54,10 +55,8 @@ NAV_COLLECTIONS = ("manifest", "sops", "raci", "policies", "architecture_docs", 
                    "kb_entries", "incidents", "data_contracts", "releases")
 MAX_HOPS = 1
 MAX_RELATED = 6
-#: Evidence is "sufficient" if it is an exact identifier match, covers enough of the
-#: question's content terms, or (semantic modes only) is similar enough.
-MIN_TERM_COVERAGE = 0.5
-MIN_SEMANTIC_SUPPORT = 0.45
+#: Evidence sufficiency is the shared rule in ``core/evidence.py`` (same thresholds
+#: for the Navigator and the general-knowledge path).
 AMBIGUITY_RATIO = 0.85
 
 LETTER_NAMES = {"R": "Responsible", "A": "Accountable", "C": "Consulted", "I": "Informed"}
@@ -92,11 +91,7 @@ _DEPLOY = re.compile(r"\bdeploy|\brelease|\brollout|\bgo[\s-]live|\bprod(uction)
 #: Narrower: the question is about shipping a change (not merely mentioning production).
 _SHIP = re.compile(r"\bdeploy|\breleas|\brollout|\bgo[\s-]live", re.I)
 #: Words that describe the question rather than its topic (ignored for matching and coverage).
-_GENERIC = frozenset(tokens(
-    "responsible accountable consult consulted inform informed need needs approve approves approval sign off "
-    "signs who which role person people team raci process procedure procedures step steps happen happens "
-    "required require requirement request what how tell show explain say document doc work works "
-    "my our role responsibilities duty duties do does own owns handle handles"))
+_GENERIC = QUESTION_WORDS
 _ACTIVITY_GENERIC = _GENERIC - frozenset(tokens("approve approval"))   # activities are often "... approval"
 
 
@@ -332,16 +327,9 @@ class NavigatorService:
         return next((h for h in found.hits if h.exact_match and h.view is View.FULL
                      and h.citation.record_id == ref), None)
 
-    def _supported(self, hit: Hit, question: str) -> bool:
-        if hit.exact_match:
-            return True
-        q = set(tokens(question)) - _GENERIC
-        if not q:
-            return False
-        coverage = len(q & set(tokens(f"{hit.citation.title} {hit.snippet}"))) / len(q)
-        if coverage >= MIN_TERM_COVERAGE:
-            return True
-        return hit.semantic_similarity is not None and hit.semantic_similarity >= MIN_SEMANTIC_SUPPORT
+    @staticmethod
+    def _supported(hit: Hit, question: str) -> bool:
+        return support_basis(hit, question) is not None
 
     def _procedure(self, identity, pid, question, sop: SOP, top: Hit, evidence, notes, info) -> NavigatorAnswer:
         steps = [{"n": i, "text": s, "relevant": i in _relevant_steps(question, sop.steps)}

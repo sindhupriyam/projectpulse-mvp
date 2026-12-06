@@ -107,8 +107,14 @@ class ProjectionService:
                 "by_state": dict(sorted(Counter(w.state.value for w in items).items())),
             }
             if self._may_aggregate(identity, project_id, "sprint.points"):
-                sec["points_total"] = sum(w.story_points or 0 for w in items)
-                sec["points_done"] = sum(w.story_points or 0 for w in items if w.state is WorkItemState.DONE)
+                # Estimation units only (Phase 5 rule): a child task's estimate is part of its parent's when the
+                # parent is in the same sprint, so it is not added again. Unestimated items are not zero.
+                ids = {w.id for w in items}
+                units = [w for w in items if not (w.parent_id and w.parent_id in ids)]
+                sec["points_total"] = sum(w.story_points for w in units if w.story_points is not None)
+                sec["points_done"] = sum(w.story_points for w in units
+                                         if w.story_points is not None and w.state is WorkItemState.DONE)
+                sec["unestimated_items"] = sum(w.story_points is None for w in units)
             sections["sprint"] = sec
         if self._may_aggregate(identity, project_id, "risks"):
             open_items = [r for r in self._repo.collection(project_id, "risks_issues") if r.status.lower() != "closed"]

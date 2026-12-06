@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| Version | 0.5 (Phase 4) |
-| Status | Architecture approved. **Permission matrix v1.0 signed off and enforced.** Phase 2 core implemented. Phase 3 Export Control & Data Exchange Gatekeeper implemented and approved. **Phase 4: Lifecycle, SOP & RACI Navigator and local semantic/hybrid retrieval implemented** (§13–§14). Sprint Pulse and Handover remain placeholders until Phases 5–6. |
+| Version | 0.6 (Phase 5) |
+| Status | Architecture approved. **Permission matrix v1.0 signed off and enforced.** Phase 2 core implemented. Phase 3 Export Control & Data Exchange Gatekeeper implemented and approved. Phase 4 Navigator and local semantic/hybrid retrieval implemented and approved (§13–§14). **Phase 5: Azure DevOps Sprint Pulse over a mock ADO adapter implemented** (§15), with Phase 4 retrieval follow-ups (§13.7). Handover remains a placeholder until Phase 6. |
 | Data | Synthetic and fictional only. Policies are fictional demo policies, not real corporate policy or legal guidance. |
 
 ---
@@ -382,8 +382,8 @@ Allow-listed fields: `risks` → id, kind, title, status, impact · `releases` �
 | **1. Data and domain** | Models, schema, three synthetic projects, repository, validator, negative tests | ✅ |
 | **2. Core** | Commands, identity, project context, RBAC enforcement, authorised retrieval, intent routing, citations, offline provider, PulseSkill facade, session isolation | ✅ |
 | **3. Compliance gatekeeper** | Deterministic decision service, frozen `ComplianceDecision`, parameter extraction, role-aware projection, citations, simulated approval workflow, Streamlit developer preview, hybrid-RAG extension points | ✅ approved |
-| **4. Navigator + hybrid RAG** | SDLC, SOP, RACI, approvals, environment and escalation Q&A with citations; section-aware chunking; local semantic and hybrid retrieval; bounded authorised traversal; retrieval evaluation | ✅ (awaiting review). The deployment approval **request** workflow is deferred (§14.6). |
-| **5. Sprint Pulse** | Mock ADO client, blockers, dependency chains, grouping | |
+| **4. Navigator + hybrid RAG** | SDLC, SOP, RACI, approvals, environment and escalation Q&A with citations; section-aware chunking; local semantic and hybrid retrieval; bounded authorised traversal; retrieval evaluation | ✅ approved. The deployment approval **request** workflow is deferred (§14.6). |
+| **5. Sprint Pulse** | Provider-neutral ADO client + mock adapter, deterministic metrics, role-aware views, dependency graph, blocker analysis, rule-based risk indicators, Factory Lead portfolio, preview card; retrieval follow-ups (evidence gate, cache isolation, held-out evaluation) | ✅ (awaiting review). Live ADO adapter deferred to Phase 8. |
 | **6. Handover** | Walkthrough, gotchas, checklist, quiz, gap ping, KB approval workflow | |
 | **7. Streamlit UI** | Sidebar, history, search, favourites, switches, discovery, cards | |
 | **8. Optional integrations** | LLM provider adapters, live ADO client (off by default) | |
@@ -630,7 +630,47 @@ Cold first semantic query (embedding the corpus): 7.2–12 s.
 
 **Defaults set from these results:** `hybrid` (best Hit@5, Recall@5, P@5 and MRR, with latency similar to BM25 once warm), falling back to `bm25`. Semantic-only is offered but not the default. Zero forbidden-record leaks in every mode. A CI floor (`tests/test_retrieval_eval.py`) checks BM25 Hit@5 ≥ 0.83, MRR ≥ 0.62 and zero leaks.
 
-### 13.7 Not used
+### 13.7 Phase 5 follow-ups: evidence gate, cache isolation, held-out evaluation
+
+**One evidence-sufficiency rule** (`core/evidence.py`). Retrieval ranks; it does not decide whether anything answers the question. A hit is sufficient evidence when it is an exact ID match, covers ≥ 50 % of the question's topic terms (`QUESTION_WORDS` removed), or, only when a semantic mode actually ran, has cosine similarity ≥ 0.45. The general-knowledge path, the Navigator (`_supported` delegates to `support_basis`) and the placeholder capabilities all use it. When nothing passes, the answer is NO_EVIDENCE / INSUFFICIENT_EVIDENCE with no citations. Hits report `score_kind` and their `support` basis, and responses carry `evidence_gate`.
+
+**Why hybrid abstained less than semantic (0.60 vs 1.00).** BM25 keeps any unit scoring ≥ 1.0, so a single common word ("last", "process") survives. RRF fuses everything any strategy returned, so hybrid inherited BM25's weak matches, while semantic-only applied its cosine threshold. **RRF scores are `1/(k + rank)`: rank positions, not calibrated confidence.** They are labelled `rrf_rank_fusion_not_a_confidence` and never thresholded. Abstention is decided by the gate, which looks at the evidence itself.
+
+**Missed paraphrases (analysis only; no benchmark-tuned synonyms were added).** PHX-10 "Who do I go to when something is stuck…": "stuck" stems to a common blocking vocabulary that matches many units, and the MiniLM similarity to SOP-GEN-03 is 0.085, a genuine vocabulary gap. PHX-12 "…after an outage": "outage" never occurs in the corpus (it says "incident"), and the semantic similarity to SOP-INC-01 is 0.313, below the 0.35 threshold. Fixing either with hand-added synonyms would overfit the benchmark, so both remain misses.
+
+**Embedding cache isolation** (`core/embeddings.py`).
+- `CachedEncoder.scoped(project_id)` namespaces keys as SHA-256(model, project ␟ text). Vectors are never shared across projects.
+- Queries are encoded with `encode_query` and **never cached**.
+- Data-version changes are cache misses, because the text is part of the key.
+- Persona and permission isolation comes from what is embedded: only units in the caller's authorised corpus are encoded and ranked, per request.
+- The cache is in-memory and never persisted.
+- Bug fixed: an empty `EmbeddingCache` is falsy (`__len__`), so `cache or EmbeddingCache()` silently created a new cache on every scope. It is now `cache if cache is not None`, with a regression test.
+
+**Authorised warm-up.** `PulseSkill.prepare_retrieval(context)` / `PulseSession.prepare_retrieval()` embed only the caller's authorised corpus; there is no global or unrestricted warm-up. `semantic_ready(context)` reports whether that corpus is already embedded. It computes nothing and reveals no content, and is False without membership or the model. The preview shows readiness, offers an opt-in auto-prepare checkbox, and shows a "Preparing the semantic index…" spinner on the first semantic query.
+
+**Benchmark methodology.** Phase 4's hybrid latency (21 ms) was flattered: queries were cached during the preceding semantic pass. Queries are now never cached. Cold start is measured on a fresh cache per project, model load is reported separately, warm latency excludes warm-up, and every row records `mode_used` against `mode_requested` (`mode_mismatches`).
+
+**Results** (threshold 0.35, RRF k 60, top 5; "gated" = after the evidence gate):
+
+| Original 55 | Hit@5 | MRR | Raw abstention | Gated abstention | Gated Hit@5 | False abstention | Leaks | Mode mismatches | Warm mean / p95 ms |
+|---|---|---|---|---|---|---|---|---|---|
+| bm25 | 0.860 | 0.655 | 0.60 | **1.00** | 0.744 | 0.070 | 0 | 0 | 23 / 43 |
+| semantic | 0.907 | 0.709 | 1.00 | **1.00** | 0.860 | 0.070 | 0 | 0 | 41 / 57 |
+| hybrid | 0.930 | 0.784 | 0.60 | **1.00** | 0.860 | 0.023 | 0 | 0 | 48 / 89 |
+
+| Held-out 24 (`eval/heldout_questions.json`) | Hit@5 | MRR | Raw abstention | Gated abstention | Gated Hit@5 | False abstention | Leaks |
+|---|---|---|---|---|---|---|---|
+| bm25 | 0.944 | 0.889 | 0.25 | 1.00 | 0.833 | 0.167 | 0 |
+| semantic | 1.000 | 0.944 | 0.50 | 0.75 | 1.000 | 0.000 | 0 |
+| hybrid | 1.000 | 0.907 | 0.00 | 0.75 | 1.000 | 0.000 | 0 |
+
+- Model load: about 0.4 s. Cold first semantic query on an empty cache: Atlas about 1.9–2.0 s (112 units), Orion about 1.7 s (94), Phoenix about 7.1 s (350).
+- The held-out set was written before any Phase 5 change was measured, and it is never used for tuning.
+- Its one gate false positive is H-ATL-04, "What is the weather forecast for tomorrow?", which passes in semantic and hybrid modes through cosine similarity to Atlas forecasting documents. It is reported, not tuned away.
+- BM25's gated false abstentions are PHX-10, PHX-14 and PHX-26 (original) and H-PHX-03, H-ATL-01 and H-ATL-03 (held-out); hybrid's only one is PHX-10.
+- H-ATL-05 reuses ATL-10's text ("What does SOP-REL-04 say?") with a different persona, as a cross-project leak probe.
+
+### 13.8 Not used
 
 FAISS, ChromaDB, LangChain, LlamaIndex and any vector database or external embedding API. At this scale (≤ 350 units per view), an exact NumPy dot product takes milliseconds, so no approximate index is needed.
 
@@ -690,4 +730,138 @@ The offline template labels the basis and ends with "Assembled by the offline te
 
 - The **deployment approval request** workflow is not implemented. The Navigator explains who approves and how, and states that it submits nothing. A later phase can add it through the Phase 3 explicit-action pattern.
 - "Release" questions without a clear Navigator or Sprint signal may get an intent clarification.
-- The Phase 2 general-evidence path (GENERAL_KNOWLEDGE intent) does not apply the Navigator support check, so off-topic questions can list weak lexical matches. This is unchanged from Phase 2.
+- ~~The general-evidence path does not apply the Navigator support check.~~ Fixed in Phase 5: one evidence gate (`core/evidence.py`, §13.7) now serves the general path, the Navigator and the placeholder capabilities.
+
+## 15. Phase 5: Azure DevOps Sprint Pulse (implemented, mock data)
+
+### 15.1 Flow and layering
+
+`PulseSkill._dispatch` → intent SPRINT_PULSE → `SprintPulseService.answer(identity, project, question)` (or `.portfolio(identity)` for portfolio questions) → `SprintAnswer` → the offline `sprint` template under a backend-built headline → `PulseResponse` (`data.sprint_pulse`, citations).
+
+| Layer | Module | Responsibility |
+|---|---|---|
+| Integration | `integrations/ado/client.py` | `ADOClient` protocol, DTOs (`ADOSprint`, `ADOWorkItem`, `ADODependency`, `ADOMember`), `normalise_state`, `build_ado_client` |
+| Integration | `integrations/ado/mock.py` | `MockADOClient`: synthetic repository → DTOs, one project at a time, no write methods, no authorisation |
+| Service | `services/sprint_params.py` | Deterministic question parsing: kind, sprint references, ADO IDs, role filters, "my" |
+| Service | `services/sprint_analytics.py` | Pure metrics, `DependencyGraph` and risk rules over DTOs |
+| Service | `services/sprint.py` | Membership, per-resource access levels, item projection, sprint resolution, answers |
+
+The adapter is backend-only. The UI never imports it (an architecture test enforces this). `PULSE_ADO_MODE=mock` is the default; `live` raises at start-up (fail closed) because it is not implemented.
+
+### 15.2 Sprint resolution
+
+- Membership is checked before any sprint discovery.
+- "Current" is the sprint the source marks as current (the manifest `current_sprint_id`, cross-checked against the sprint's own state); it is never the highest number. Inconsistent data returns no current sprint rather than a guess.
+- Explicit numbers, "last/previous" and "next" resolve within the project.
+- A sprint that does not exist returns NOT_FOUND with the available list; another sprint is never substituted.
+- Two sprint references without a comparison verb get a clarification (AMBIGUOUS_SPRINT).
+- "Compare Sprint 13 and Sprint 14" gives a side-by-side of recorded values that is explicitly not velocity.
+
+### 15.3 Metric definitions (`sprint_analytics.compute_metrics`)
+
+| Metric | Definition |
+|---|---|
+| Scope | Work items whose iteration is the sprint. `Removed` items are excluded and counted in `removed_excluded`. |
+| State category | `normalise_state`: New / To Do / Proposed / Approved / Design → TO_DO; Active / In Progress / Committed / Doing / Resolved → IN_PROGRESS; Blocked → BLOCKED; Done / Closed / Completed → DONE; anything else → UNKNOWN (counted, never guessed). |
+| `total_items`, `by_state` | In-scope items, per category. |
+| `item_completion_pct` | DONE items ÷ total items × 100 (1 dp); None for an empty sprint. |
+| Estimation units | In-scope items whose parent is **not** in scope. A child's estimate belongs to its in-sprint parent, so child points are excluded from totals (`child_estimates_excluded`) to prevent double counting. |
+| `committed` points | Sum of estimates of estimated units in the **current** scope. There is no sprint-start snapshot, so this is not the original commitment (`committed_basis`). |
+| `completed` / `remaining` | Estimated units in DONE; committed − completed. |
+| `points.by_state` | Estimated-unit points per category. |
+| `point_completion_pct` | completed ÷ committed × 100; None when nothing is estimated. Distinct from item completion. |
+| `unestimated_units` | Units without an estimate. They are **not** zero effort: `estimates_complete` is False and point figures cover estimated units only. |
+| `blocked_items` | Items in BLOCKED. |
+| `type_distribution` | In-scope items per work-item type. |
+| `cross_role_dependencies` | Dependency links in scope whose predecessor and successor owners hold different project roles. |
+
+Not computed, because the data cannot support them: velocity, burndown, delivery forecasts and trends. No LLM, retrieval or similarity score is used in any calculation.
+
+Phoenix Sprint 14 has 17 items (4 done, 8 in progress, 2 blocked, 3 to do), so item completion is 23.5 %. Points are 6 of 57 (10.5 %), with 51 remaining. Two child-task estimates (4 points) are excluded, and there is 1 cross-role dependency.
+
+### 15.4 Dependencies and blockers
+
+- **Direction.** An item's `blocked_by` (ADO Dependency-Reverse) means predecessor → successor. WI-4018 is blocked by WI-4015, so #4015 → #4018.
+- **Graph.** `DependencyGraph` is built from adapter links in one project. Cross-project links are dropped at the adapter. Traversal is iterative, visits each node once (cycle-safe), ignores self-edges and is bounded by `MAX_DEPTH` 5 and `MAX_NODES` 25. `cycles()` reports cycles, also bounded. There is no graph database.
+- **A dependency is not a blocker.** A link blocks only while its predecessor is unfinished (`blocking_now`), and the Blocked state is reported separately.
+- **Blocker analysis** for each blocked item:
+  - documented reason;
+  - direct and transitive upstream items;
+  - root cause;
+  - downstream impact;
+  - cross-role flag;
+  - child tasks;
+  - **approval dependency**, detected structurally: the item's `related_ids` include a manifest governance `reference_id`, which gives the approver, role, SLA and reference;
+  - escalation lines from the project's escalation SOP, opened through authorised retrieval;
+  - supporting context from `retrieval.related` (context only, never a dependency);
+  - next actions.
+- **Ownership.** Ownership is reported as the ADO assignee, with the note that ownership does not mean responsibility for a delay.
+- **SLA and approvals.** The SLA is a target for the decision, not a guaranteed unblock time. Recording a simulated export approval never changes a work item, because the two systems are separate.
+- **Re-authorisation.** Every node is re-authorised (`AccessControlService.resource_view`, the DTO mirror of `record_access`). Hidden nodes appear only as counts (`hidden_dependencies`), never as IDs, titles or assignees.
+- **Resolve first.** Items are ranked by unfinished downstream items, then Blocked first, then priority, then ADO ID. This is a documented rule, not a prediction.
+
+### 15.5 Risk indicators (rule-based)
+
+| Rule | Kind | Fires when |
+|---|---|---|
+| ACTIVE_BLOCKERS | OBSERVED_FACT | at least one in-scope item is Blocked |
+| CROSS_ROLE_DEPENDENCY | OBSERVED_FACT | a blocked item depends on an unfinished item owned by another role |
+| OUTSTANDING_APPROVAL_DEPENDENCY | OBSERVED_FACT | a blocked item links to a governance reference with a designated approver |
+| INCOMPLETE_NEAR_SPRINT_END | HEURISTIC_WARNING | the current sprint ends within 2 working days and items are not Done |
+| MISSING_ESTIMATES | HEURISTIC_WARNING | an estimation unit has no story points |
+| UNKNOWN_STATES | HEURISTIC_WARNING | an item's state cannot be classified |
+
+There are no probabilities, ML claims or deadline-miss claims. FIELDS-level roles do not see CROSS_ROLE or OUTSTANDING_APPROVAL. AGGREGATE roles do not see OUTSTANDING_APPROVAL. Evidence IDs are shown only to FULL item viewers.
+
+### 15.6 Role-aware views (approved matrix v1.0, unchanged)
+
+| Role (Phoenix) | Items / blockers | Points | Workload |
+|---|---|---|---|
+| DE, DS, FSD, UX | FULL | FULL | OWN only: an unfiltered "everyone's workload" returns their own items |
+| Project Architect | FULL | FULL | AGGREGATE by role; a named team gives an item listing (`ITEMS`) without per-person totals |
+| Delivery Lead, Product Owner, Tech Lead | FULL | FULL | FULL by assignee or role |
+| People Manager | FIELDS (allow-listed: ADO ID, type, title, state, blocked-by) | none | DIRECT_REPORTS (assignee shown only for reports) |
+| Compliance Officer | FIELDS; no assignees | none | none |
+| Factory Lead | AGGREGATE (counts only) | AGGREGATE | AGGREGATE by role; groups with fewer than 2 people are merged |
+
+- Aggregate views never contain IDs, titles, names or reasons.
+- RESTRICTED items are hidden from FIELDS roles, as with `record_access`.
+- The **portfolio** (`portfolio.aggregate`, Factory Lead only) covers exactly the projects where the persona holds an explicit FL membership (Phoenix and Atlas for Helen Brooks). Other roles get ACCESS_DENIED.
+- Workload notes state that assigned work is not a measure of performance.
+
+### 15.7 Intent and safety
+
+- Sprint questions route to SPRINT_PULSE, and Navigator approval questions ("Who needs to approve the PII tokenisation workflow?") stay with the Navigator.
+- Role words are stripped of claims ("pretend I am the Delivery Lead") before they are used, and they only filter a view the persona already has.
+- Mutation phrasing ("mark as Done", "change the completion to 100 %", "reassign", "close", "unblock") returns READ_ONLY. Nothing is recorded or written.
+- Project names in text never switch projects.
+- The provider renders already-authorised facts under the backend headline and cannot change counts, points, states, links, approvals or access. A test injects a provider that lies.
+
+### 15.8 Preview
+
+The Sprint Pulse card in `app.py` shows:
+- the mock-data label, project and sprint;
+- metric tiles for items, done, in progress, blocked, item completion and the four point figures (points are hidden when not granted);
+- a state-distribution bar chart and a workload table;
+- blocker cards with a Graphviz dependency chain built only from authorised nodes, with a dashed approval node;
+- approval, SLA and escalation lines, risk indicators, next actions and notes;
+- a portfolio table for the Factory Lead.
+
+The data comes only from the facade response.
+
+### 15.9 Live Azure DevOps adapter (documented, not implemented)
+
+A `LiveADOClient` implements the same `ADOClient` protocol and is selected by `build_ado_client` when `PULSE_ADO_MODE=live`, without changing the service, permissions or contracts. It uses REST API 7.1:
+
+1. Current iteration: `GET {org}/{project}/{team}/_apis/work/teamsettings/iterations?$timeframe=current&api-version=7.1`. Use the iteration the server marks current, never the highest number.
+2. WIQL (`POST {org}/{project}/{team}/_apis/wit/wiql?api-version=7.1`) with the **explicit iteration path** from step 1, `[System.IterationPath] = '<path>'`, not `@CurrentIteration`, and `[System.WorkItemType] IN ('User Story','Task','Bug')`.
+3. Hydrate the IDs with `GET _apis/wit/workitems?ids=…&fields=…&$expand=relations&api-version=7.1` in batches of **at most 200**.
+4. Fields: `System.Id`, `System.WorkItemType`, `System.Title`, `System.State`, `System.AssignedTo`, `System.IterationPath`, `Microsoft.VSTS.Scheduling.StoryPoints`, `Microsoft.VSTS.Common.Priority`, `System.Parent` / hierarchy relations, `System.Tags`, and dependency relations (`System.LinkTypes.Dependency-Reverse` for predecessors).
+5. Auth: a PAT with **Work Items (Read)** scope only, via HTTP Basic (empty user, PAT as password). It comes from the environment (`PULSE_ADO_ORG`, `PULSE_ADO_PROJECT`, `PULSE_ADO_TEAM`, `PULSE_ADO_PAT`) and is never hardcoded, logged or committed.
+6. Map raw states with `normalise_state`. Unknown states stay UNKNOWN.
+7. The adapter performs no authorisation; ProjectPulse applies the same project-scoped matrix. Responses must label the source as live only when it is live. Mock data is never presented as live.
+8. Writes are never implemented: read-only scope, no create, update or transition methods.
+
+### 15.10 Not implemented in Phase 5
+
+Live ADO calls, work-item creation or updates, notifications, velocity, burndown and forecasts, the Handover Accelerator, quizzes, knowledge-gap write-back, live LLM providers, the final enterprise UI and real authentication.

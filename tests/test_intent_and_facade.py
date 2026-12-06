@@ -82,7 +82,6 @@ def test_portfolio_scope():
 
 
 @pytest.mark.parametrize("text,intent", [
-    ("What is blocking Sprint 14?", Intent.SPRINT_PULSE),
     ("What should I learn on my first day?", Intent.HANDOVER),
 ])
 def test_capabilities_are_honest_placeholders(skill, text, intent):
@@ -91,6 +90,13 @@ def test_capabilities_are_honest_placeholders(skill, text, intent):
     assert "not implemented yet" in r.message and "No analysis has been performed" in r.message
     for word in ("ALLOWED", "BLOCKED", "APPROVAL_REQUIRED"):
         assert word not in r.message
+
+
+def test_sprint_pulse_is_no_longer_a_placeholder(skill):
+    # Phase 5: the Sprint placeholder was replaced by deterministic Sprint Pulse analytics.
+    r = ask(skill, "What is blocking Sprint 14?")
+    assert r.status is ResponseStatus.SUCCESS and r.intent is Intent.SPRINT_PULSE and r.error_code is None
+    assert r.data["sprint_pulse"]["answer_type"] == "BLOCKERS" and "not implemented" not in r.message
 
 
 def test_navigator_is_no_longer_a_placeholder(skill):

@@ -75,6 +75,10 @@ class PulseSession:
         """Explicitly warm the semantic index for the current persona's authorised corpus."""
         return self._skill.prepare_retrieval(self.context())
 
+    def semantic_ready(self) -> bool:
+        """Whether the first semantic query here will be fast (corpus already embedded)."""
+        return self._skill.semantic_ready(self.context())
+
     def open_citation(self, record_id: str) -> PulseResponse:
         return self._skill.open_citation(record_id, self.context())
 

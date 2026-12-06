@@ -88,7 +88,7 @@ def test_clarification_is_shown_not_guessed(app):
 
 
 def test_not_implemented_capability_is_honest(app):
-    _ask(app, "What is blocking Sprint 14?")
+    _ask(app, "What should I learn on my first day?")          # Handover is still a placeholder (Phase 6)
     text = _all_text(app)
     assert "NOT_IMPLEMENTED" in text
     assert "not implemented yet" in text

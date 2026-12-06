@@ -84,6 +84,17 @@ def _similarities(q, docs) -> list[float]:
     return [_cosine(q, d) for d in docs]
 
 
+def unit_text(u: Unit) -> str:
+    """The text a unit is embedded as (title + chunk text, as BM25 indexes it)."""
+    return f"{u.citation.title}. {u.text}"
+
+
+def encode_query(encoder, query: str):
+    """Query vector; uses the encoder's non-caching path when it has one."""
+    fn = getattr(encoder, "encode_query", None) or encoder.encode
+    return fn([query])[0]
+
+
 class SemanticRetriever:
     """Cosine similarity over vectors from an injected encoder (extension point)."""
 
@@ -99,8 +110,8 @@ class SemanticRetriever:
         if not units or not (query or "").strip():
             return []
         # Unit text is embedded with its title (as BM25 indexes it); vectors are cached by content hash.
-        vectors = self._encoder.encode([query] + [f"{u.citation.title}. {u.text}" for u in units])
-        q, docs = vectors[0], vectors[1:]
+        q = encode_query(self._encoder, query)
+        docs = self._encoder.encode([unit_text(u) for u in units])
         sims = _similarities(q, docs)
         exact = exact_matches(units, query)
         scored = []

@@ -242,7 +242,7 @@ class RetrievalService:
     def default_mode(self) -> str:
         return self._config.mode if self._config.mode in RETRIEVAL_MODES else "bm25"
 
-    def _strategy(self, mode: str | None) -> tuple[object, str, str, str | None]:
+    def _strategy(self, mode: str | None, project_id: str | None = None) -> tuple[object, str, str, str | None]:
         """-> (strategy, mode_requested, mode_used, fallback_reason). Never raises for a bad mode."""
         if self._custom_ranker is not None:
             name = getattr(self._custom_ranker, "name", "custom")
@@ -252,12 +252,31 @@ class RetrievalService:
             return self._ranker, requested, "bm25", None
         if self._encoder is None:
             return self._ranker, requested, "bm25", self._encoder_reason
-        if requested not in self._strategies:
+        key = (requested, project_id)
+        if key not in self._strategies:
             from projectpulse.core.ranking import HybridRetriever, SemanticRetriever   # avoid import cycle
-            semantic = SemanticRetriever(self._encoder, min_similarity=self._config.semantic_min_similarity)
-            self._strategies[requested] = semantic if requested == "semantic" else \
+            semantic = SemanticRetriever(self._scoped_encoder(project_id),
+                                         min_similarity=self._config.semantic_min_similarity)
+            self._strategies[key] = semantic if requested == "semantic" else \
                 HybridRetriever([self._ranker, semantic], k=self._config.rrf_k)
-        return self._strategies[requested], requested, requested, None
+        return self._strategies[key], requested, requested, None
+
+    def _scoped_encoder(self, project_id: str | None):
+        """Project-namespaced view of the embedding cache (vectors never shared across projects)."""
+        scoped = getattr(self._encoder, "scoped", None)
+        return scoped(project_id or "") if scoped else self._encoder
+
+    def semantic_ready(self, identity: Identity | None, project_id: str | None) -> bool:
+        """True when the caller's AUTHORISED corpus is already embedded (no first-query delay).
+        Computes nothing and reveals no content; False without the model or membership."""
+        if self._encoder is None or not self._access.membership(identity, project_id).allowed:
+            return False
+        enc = self._scoped_encoder(project_id)
+        cached = getattr(enc, "cached", None)
+        if cached is None:
+            return True                       # encoder without a cache: nothing to warm
+        from projectpulse.core.ranking import unit_text
+        return cached([unit_text(u) for u in self.authorised_units(identity, project_id)])
 
     # Step 3-5: authorised corpus
     def authorised_units(self, identity: Identity, project_id: str,
@@ -285,7 +304,7 @@ class RetrievalService:
         query = (query or "")[:MAX_QUERY_CHARS]
         k = max(1, min(top_k or self._config.top_k, MAX_TOP_K))
         units = self.authorised_units(identity, project_id, collections)
-        strategy, requested, used, fallback = self._strategy(mode)
+        strategy, requested, used, fallback = self._strategy(mode, project_id)
         ranked = strategy.rank(units, query, self._config)
         # Shared security boundary for every ranking strategy: keep only the
         # exact Unit objects that were handed in (no injected or altered units).
@@ -307,9 +326,9 @@ class RetrievalService:
             if len(hits) >= k:
                 break
         if hits and used in ("semantic", "hybrid") and self._encoder is not None:
-            from projectpulse.core.ranking import _similarities   # cached vectors; no new content
-            vecs = self._encoder.encode([query] + [f"{u.citation.title}. {u.text}" for u in picked])
-            sims = _similarities(vecs[0], vecs[1:])
+            from projectpulse.core.ranking import _similarities, encode_query, unit_text
+            enc = self._scoped_encoder(project_id)                # cached vectors; no new content
+            sims = _similarities(encode_query(enc, query), enc.encode([unit_text(u) for u in picked]))
             hits = [Hit(h.citation, h.snippet, h.score, h.view, h.collection, h.exact_match, round(sim, 4))
                     for h, sim in zip(hits, sims)]
         return RetrievalResult(tuple(hits), identifiers(query), len(units), requested, used, fallback)

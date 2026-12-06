@@ -104,9 +104,10 @@ def test_semantic_ranker_never_receives_restricted_candidates(repo, access, iden
     fake = FakeEncoder()
     s = svc(repo, access, CachedEncoder(fake, "fake"), mode="hybrid")
     who = ident(persona)
-    s.search(who, "PRJ-PHX", "tokenisation pipeline keys and production break-glass steps", top_k=10)
+    query = "tokenisation pipeline keys and production break-glass steps"
+    s.search(who, "PRJ-PHX", query, top_k=10)
     authorised = {f"{u.citation.title}. {u.text}" for u in s.authorised_units(who, "PRJ-PHX")}
-    seen = set(fake.seen[1:])                         # [0] is the query
+    seen = set(fake.seen) - {query}                   # the query is encoded too (uncached)
     assert seen and seen <= authorised
     # And nothing a FULL reader would see of restricted records leaks into the embedded texts.
     for rid in ("WIKI-PHX-05", "SOP-PII-01", "SOP-ENV-02"):
@@ -122,9 +123,11 @@ def test_shared_cache_holds_only_hashes_of_texts_each_persona_was_authorised_for
     s = svc(repo, access, ce, mode="semantic")
     po = ident("PER-PHX-PO")
     s.search(po, "PRJ-PHX", "deployment", top_k=5)
-    allowed = {ce.cache.key(f"{u.citation.title}. {u.text}") for u in s.authorised_units(po, "PRJ-PHX")}
-    allowed.add(ce.cache.key("deployment"))
+    # Phase 5: keys are project-namespaced and the query is never cached (stricter than Phase 4).
+    allowed = {ce.cache.key(f"PRJ-PHX\x1f{u.citation.title}. {u.text}") for u in s.authorised_units(po, "PRJ-PHX")}
     assert set(ce.cache.keys()) <= allowed
+    assert ce.cache.key("PRJ-PHX\x1fdeployment") not in ce.cache.keys() and ce.cache.key("deployment") not in \
+        ce.cache.keys()
 
 
 # --------------------------------------------------------------------------- #

@@ -195,3 +195,29 @@ class AccessControlService:
         # read_own / read_aggregate on non-personal records do not expose
         # individual records here: they are served by dedicated projections.
         return RecordAccess(View.NONE, Reason.NO_GRANT)
+
+    def resource_view(self, identity: Identity | None, project_id: str | None, *, owner_project_id: str,
+                      resource: str, classification: str, sensitivity: str = "STANDARD") -> RecordAccess:
+        """``record_access`` for adapter DTOs (for example ADO work items) that are not
+        repository records. The rules are the same: same project only, membership, a
+        resource grant, FIELDS only for non-RESTRICTED content, and personal data
+        never (DTOs carry no subject). Summary-record strategies do not apply, so they
+        give NONE."""
+        if owner_project_id != project_id:
+            return RecordAccess(View.NONE, Reason.CROSS_PROJECT)
+        member = self.membership(identity, project_id)
+        if not member.allowed:
+            return RecordAccess(View.NONE, member.reason)
+        res = self._resources.get(resource)
+        if res is None:
+            return RecordAccess(View.NONE, Reason.UNKNOWN_RESOURCE)
+        if sensitivity == Sensitivity.PERSONAL.value:
+            return RecordAccess(View.NONE, Reason.NOT_OWNER)
+        granted = set(res.grants.get(identity.role_id, ()))
+        if Action.READ_FULL in granted:
+            return RecordAccess(View.FULL, Reason.ALLOWED)
+        if Action.READ_SUMMARY in granted and res.summary_strategy is SummaryStrategy.FIELD_ALLOWLIST:
+            if classification == Classification.RESTRICTED.value:
+                return RecordAccess(View.NONE, Reason.NO_GRANT)
+            return RecordAccess(View.FIELDS, Reason.ALLOWED, fields=res.summary_fields)
+        return RecordAccess(View.NONE, Reason.NO_GRANT)

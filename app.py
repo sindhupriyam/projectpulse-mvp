@@ -1,4 +1,4 @@
-"""ProjectPulse developer preview (Phases 3-4).
+"""ProjectPulse developer preview (Phases 3-5).
 
 A deliberately plain Streamlit harness for testing the backend as capabilities
 land. It is NOT the Phase 7 interface. Rules it follows:
@@ -50,7 +50,19 @@ NAVIGATOR_EXAMPLES = (
     "Where does the feature store live?",
 )
 OTHER_EXAMPLES = ("/pulse", "What is blocking Sprint 14?")
-EXAMPLES = OTHER_EXAMPLES[:1] + EXPORT_EXAMPLES + NAVIGATOR_EXAMPLES + OTHER_EXAMPLES[1:]
+SPRINT_EXAMPLES = (
+    "How is the current sprint progressing?",
+    "Why is Rahul's work blocked?",
+    "What is blocking ADO #4018?",
+    "What is Priya currently working on?",
+    "What should the Data Engineering team resolve first?",
+    "What are my current tasks?",
+    "What dependencies exist between Data Engineering and Data Science?",
+    "Compare Sprint 13 and Sprint 14",
+    "Which projects have blocked work?",
+)
+# Order kept stable for existing widget keys: new groups are appended.
+EXAMPLES = OTHER_EXAMPLES[:1] + EXPORT_EXAMPLES + NAVIGATOR_EXAMPLES + OTHER_EXAMPLES[1:] + SPRINT_EXAMPLES
 MODE_LABEL = {"bm25": "BM25 (lexical)", "semantic": "Semantic (local embeddings)", "hybrid": "Hybrid (BM25 + semantic)",
               "structured_lookup": "Structured lookup (no ranking)"}
 FALLBACK_REASON = {"EMBEDDING_MODEL_UNAVAILABLE": "embedding model unavailable",
@@ -182,6 +194,153 @@ def render_navigator(nav: dict) -> None:
         st.info(note)
 
 
+STATE_ORDER = ("To Do", "In Progress", "Blocked", "Done", "Unknown")
+
+
+def _dot_label(text: str) -> str:
+    return str(text).replace("\\", " ").replace('"', "'")[:60]
+
+
+def render_dependency_chain(a: dict) -> None:
+    """Simple chain diagram from the AUTHORISED blocker analysis only (hidden items are never drawn)."""
+    nodes, edges = {}, []
+    item = a["item"]
+    chain = [n for n in a.get("upstream_chain", []) if n.get("ado_id")] + [item] + \
+        [n for n in a.get("downstream_impacted", []) if n.get("ado_id")]
+    for n in chain:
+        colour = {"BLOCKED": "#f8d7da", "DONE": "#d4edda", "IN_PROGRESS": "#fff3cd"}.get(n.get("state_category"),
+                                                                                         "#e2e3e5")
+        nodes[n["ado_id"]] = (f'"{n["ado_id"]}" [label="#{n["ado_id"]}\\n{_dot_label(n.get("title", ""))}\\n'
+                              f'{_dot_label(n.get("state", ""))}", style=filled, fillcolor="{colour}"]')
+    ids = [n["ado_id"] for n in chain]
+    edges += [f'"{x}" -> "{y}"' for x, y in zip(ids, ids[1:])]
+    ap = a.get("approval_dependency")
+    if ap:
+        root = (a.get("root_cause") or item)["ado_id"]
+        nodes["approval"] = (f'"approval" [label="Approval: {_dot_label(ap["approver_role"])}\\n'
+                             f'{_dot_label(ap["approver"])} (SLA {ap["sla_hours"]}h target)", shape=note]')
+        edges.append(f'"approval" -> "{root}" [style=dashed]')
+    if len(nodes) > 1:
+        st.graphviz_chart("digraph { rankdir=LR; node [shape=box, fontsize=10]; "
+                          + "; ".join(list(nodes.values()) + edges) + " }")
+    if a.get("hidden_dependencies"):
+        st.caption(f"{a['hidden_dependencies']} linked item(s) are not visible to your role and are not shown.")
+
+
+def render_sprint(sp: dict) -> None:
+    """Sprint Pulse card. Everything shown comes from the authorised facade response."""
+    src = sp.get("data_source") or {}
+    if src:
+        st.caption(f"🧪 {src.get('label', '')}")
+    sprint = sp.get("sprint") or {}
+    if sprint:
+        dates = f" · {sprint['start_date']} → {sprint['end_date']}" if sprint.get("start_date") else ""
+        st.markdown(f"**{sp.get('project', '')} · {sprint.get('name')}** ({sprint.get('timeframe')}){dates}")
+    m = sp.get("metrics")
+    if m:
+        st_ = m["by_state"]
+        cols = st.columns(5)
+        cols[0].metric("Work items", m["total_items"])
+        cols[1].metric("Done", st_["DONE"])
+        cols[2].metric("In progress", st_["IN_PROGRESS"])
+        cols[3].metric("Blocked", st_["BLOCKED"])
+        cols[4].metric("Item completion", f"{m['item_completion_pct']}%")
+        pts = m.get("points")
+        if pts:
+            c = st.columns(4)
+            c[0].metric("Points committed", pts["committed"])
+            c[1].metric("Points completed", pts["completed"])
+            c[2].metric("Points remaining", pts["remaining"])
+            c[3].metric("Point completion", f"{pts['point_completion_pct']}%")
+            if pts["child_estimates_excluded"]["items"]:
+                st.caption(f"{pts['child_estimates_excluded']['items']} child task estimate(s) excluded to avoid "
+                           f"double counting. Unestimated units: {pts['unestimated_units']}.")
+        else:
+            st.caption("Story points are not available to your role." if m["level"] == "FIELDS" else "")
+        chart = (sp.get("charts") or {}).get("state_distribution")
+        if chart:
+            import pandas as pd
+            st.bar_chart(pd.DataFrame({"Items": [chart.get(k, 0) for k in STATE_ORDER if k in chart]},
+                                      index=[k for k in STATE_ORDER if k in chart]))
+    wl = sp.get("workload")
+    if wl and wl.get("groups"):
+        st.markdown(f"**Workload** ({wl['level'].lower().replace('_', ' ')} view, by {wl['group_by']})")
+        rows = []
+        for g in wl["groups"]:
+            row = {"Group": g["label"]}
+            if "items" in g and isinstance(g["items"], list):
+                row.update(g.get("by_state", {}))
+                row["Items"] = ", ".join(f"#{i.get('ado_id')}" for i in g["items"])
+                if "points" in g:
+                    row["Points"] = g["points"]
+            else:
+                row.update({"Items": g.get("items"), "Open": g.get("open")})
+            rows.append(row)
+        st.dataframe(rows, hide_index=True, width="stretch")
+        st.caption(wl.get("note", ""))
+    b = sp.get("blockers")
+    if isinstance(b, dict):
+        if b.get("level") == "FULL":
+            for a in b.get("analyses", []):
+                it = a["item"]
+                with st.container(border=True):
+                    st.markdown(f"⛔ **#{it['ado_id']} {it['title']}** · {it['state']} · owner role "
+                                f"{it.get('owner_role')}")
+                    if a.get("documented_reason"):
+                        st.caption(f"Documented reason: {a['documented_reason']}")
+                    render_dependency_chain(a)
+                    ap = a.get("approval_dependency")
+                    if ap:
+                        st.markdown(f"Approval dependency: **{ap['approver']}** ({ap['approver_role']}), "
+                                    f"documented SLA {ap['sla_hours']}h"
+                                    + (f" · {ap['reference_id']}" if ap.get("reference_id") else ""))
+                        st.caption(ap["sla_note"])
+                    for e in a.get("escalation", [])[:2]:
+                        st.caption(f"Escalation ({e['source_id']}): {e['text']}")
+        elif b.get("level") == "FIELDS":
+            for n in b.get("items", []):
+                st.markdown(f"- #{n.get('ado_id')} {n.get('title')} · {n.get('state')}"
+                            + (f" · blocked by {', '.join(x for x in n.get('blocked_by', []) if x)}"
+                               if any(n.get("blocked_by", [])) else ""))
+            st.caption(b.get("note", ""))
+        elif b.get("level") == "AGGREGATE":
+            st.markdown(f"Blocked items (aggregate): **{b['blocked_count']}**")
+    for e in sp.get("items", []) or []:
+        if e.get("blocker"):
+            render_dependency_chain(e["blocker"])
+    if sp.get("resolve_first"):
+        st.dataframe([{"Item": f"#{r['item']['ado_id']}", "Title": r["item"]["title"], "Why": r["reason"]}
+                      for r in sp["resolve_first"]], hide_index=True, width="stretch")
+        st.caption(sp.get("rule", ""))
+    if sp.get("comparison"):
+        st.dataframe([{"Sprint": c["sprint"]["name"], "Items": c["metrics"]["total_items"],
+                       "Done": c["metrics"]["by_state"]["DONE"],
+                       "Points completed": (c["metrics"].get("points") or {}).get("completed"),
+                       "Points committed": (c["metrics"].get("points") or {}).get("committed")}
+                      for c in sp["comparison"]], hide_index=True, width="stretch")
+    if sp.get("risks"):
+        st.markdown("**Risk indicators** (rule-based, not predictions)")
+        st.dataframe([{"Indicator": r["id"], "Kind": r["kind"], "Count": r["count"],
+                       "Evidence": ", ".join(r.get("evidence", []))} for r in sp["risks"]],
+                     hide_index=True, width="stretch")
+    if sp.get("recommended_actions"):
+        st.markdown("**Recommended next actions**")
+        for x in sp["recommended_actions"]:
+            st.markdown(f"- {x}")
+    for n in sp.get("notes", []):
+        st.caption(n)
+
+
+def render_portfolio(data: dict) -> None:
+    st.caption("🧪 " + ((data.get("sprint_pulse") or {}).get("data_source") or {}).get("label", ""))
+    st.dataframe([{"Project": p["project_name"], "Sprint": p.get("sprint"),
+                   "Blocked work": p.get("has_blocked_work"),
+                   "Items": (p.get("metrics") or {}).get("total_items"),
+                   "Blocked": (p.get("metrics") or {}).get("blocked_items"),
+                   "Item completion %": (p.get("metrics") or {}).get("item_completion_pct")}
+                  for p in data.get("projects", [])], hide_index=True, width="stretch")
+
+
 def render_request_action(session: PulseSession, action: dict, key: str) -> None:
     with st.form(f"req-{key}"):
         st.write("**Explicit simulated action: request approval**")
@@ -198,8 +357,17 @@ def render_response(session: PulseSession, resp, key: str, latest: bool) -> None
     if card:
         render_decision_card(card)
     nav = resp.data.get("navigator") if resp.data else None
+    sprint = resp.data.get("sprint_pulse") if resp.data else None
     if nav:
         render_navigator(nav)
+        with st.expander("Text answer"):
+            st.markdown(resp.message.replace("\n", "  \n"))
+    elif sprint and resp.data.get("view") == "PORTFOLIO_AGGREGATE":
+        st.markdown(resp.message.split("\n\n")[0])
+        render_portfolio(resp.data)
+    elif sprint and resp.status is ResponseStatus.SUCCESS:
+        st.markdown(resp.message.split("\n\n")[0])
+        render_sprint(sprint)
         with st.expander("Text answer"):
             st.markdown(resp.message.replace("\n", "  \n"))
     else:
@@ -271,8 +439,12 @@ with st.sidebar:
         st.session_state.retrieval_mode = choice
         session.retrieval_mode = choice
         st.caption(f"Local model `{status['model']}` · offline · default {status['default_mode']}")
-        if choice != "bm25" and st.button("Prepare semantic index", key="prep"):
-            with st.spinner("Embedding your authorised documents locally..."):
+        ready = session.semantic_ready()
+        st.caption("Semantic index: ready" if ready else "Semantic index: not prepared yet (the first semantic "
+                   "query embeds your authorised documents, a few seconds)")
+        auto = st.checkbox("Prepare automatically for this persona and project", key="auto_warm", value=False)
+        if choice != "bm25" and not ready and (auto or st.button("Prepare semantic index", key="prep")):
+            with st.spinner("Embedding only the documents your persona may read, locally..."):
                 session.prepare_retrieval()
     else:
         session.retrieval_mode = None
@@ -303,7 +475,8 @@ with st.sidebar:
 
     st.divider()
     st.markdown("**Commands:** `/pulse` · `/pulse_project_1` · `/pulse_project_2` · `/pulse_project_3`")
-    for title, group in (("Navigator examples", NAVIGATOR_EXAMPLES), ("Export examples", EXPORT_EXAMPLES),
+    for title, group in (("Sprint Pulse examples (mock ADO)", SPRINT_EXAMPLES),
+                         ("Navigator examples", NAVIGATOR_EXAMPLES), ("Export examples", EXPORT_EXAMPLES),
                          ("Other", OTHER_EXAMPLES)):
         st.markdown(f"**{title}**")
         for q in group:
@@ -330,7 +503,10 @@ if not question:
     question = st.session_state.pop("pending_question", None)
 if question:
     before = scope_key(session)
-    with st.spinner("Thinking (offline)..."):
+    first_semantic = session.retrieval_mode in ("semantic", "hybrid") and not session.semantic_ready()
+    label = ("Preparing the semantic index for your authorised documents (first query only)..."
+             if first_semantic else "Thinking (offline)...")
+    with st.spinner(label):
         session.ask(question)
     if scope_key(session) != before:
         st.session_state.notice = None

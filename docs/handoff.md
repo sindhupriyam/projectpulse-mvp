@@ -5,13 +5,121 @@
 | | |
 |---|---|
 | Date | 2026-12-06 |
-| Branch | `feat/phase-4-navigator-hybrid-rag` (from `main` at `4c727a0`; local commit only, **not pushed**) |
-| Phase | **4: Lifecycle, SOP & RACI Navigator + local hybrid retrieval: complete, awaiting review.** Phase 5 not started. |
-| Tests | 730 passed: the 557 Phase 3 tests (3 updated, explained below) and 173 new Phase 4 tests. `test_semantic_model.py` (5) runs only when the local model is installed and skips otherwise. |
-| Data validator | VALID, 0 issues; generator in sync (62 files); synthetic data unchanged in Phase 4 |
+| Branch | `feat/phase-5-sprint-pulse` (from `feat/phase-4-navigator-hybrid-rag` at `174029f`, because `main` is still at `4c727a0` without Phase 4; local commit only, **not pushed**) |
+| Phase | **5: Azure DevOps Sprint Pulse (mock ADO) + Phase 4 retrieval follow-ups: complete, awaiting review.** Phase 4 approved. |
+| Tests | 946 passed: the 730 Phase 4 tests (4 updated, explained below) and 216 new Phase 5 tests. `test_semantic_model.py` (5) runs only when the local model is installed and skips otherwise. |
+| Data validator | VALID, 0 issues; generator in sync (62 files); synthetic data unchanged in Phase 5 |
 | Permission matrix | v1.0 **APPROVED** and enforced (unchanged) |
 
 ---
+
+## Session 6: Phase 5 (Sprint Pulse) and Phase 4 follow-ups
+
+### Completed: Part A, Phase 4 follow-ups (spec §13.7)
+
+- **One evidence gate** (`core/evidence.py`): exact ID, ≥ 50 % topic-term coverage, or cosine ≥ 0.45 only when semantic ran. It is used by the general path (which now abstains on off-topic questions such as the football question), the Navigator `_supported` and the placeholder capabilities. Hits report `score_kind` and `support`, and responses report `evidence_gate`.
+- **Hybrid vs semantic abstention explained.** RRF fuses BM25's weak single-word matches. RRF scores are rank positions, labelled `rrf_rank_fusion_not_a_confidence`, and are never thresholded.
+- **PHX-10 / PHX-12 analysed** (vocabulary gaps: "stuck", "outage"; semantic similarities 0.085 and 0.313). No benchmark-tuned synonyms were added.
+- **Held-out set** `eval/heldout_questions.json` (24 questions, written before measuring). The original 55 are unchanged. `evaluate_retrieval.py --dataset original|heldout|both`.
+- **Benchmark methodology fixed.**
+  - Queries are never cached; Phase 4's hybrid 21 ms was flattered by query vectors cached in the semantic pass.
+  - Cold start is measured on a fresh cache per project, and model load separately.
+  - Warm latency excludes warm-up.
+  - `mode_used` is recorded against `mode_requested`.
+- **Cache isolation.** Vectors are namespaced per project (`CachedEncoder.scoped`), queries are uncached, data versions are part of the key, and the cache is in-memory only.
+  - **Bug fixed:** an empty `EmbeddingCache` is falsy, so `cache or new` never shared the cache. A regression test was added.
+- **Authorised warm-up.** `semantic_ready(context)` on the skill and session; prepare and warm-up embed only the caller's authorised corpus. The preview shows readiness, an opt-in auto-prepare checkbox and a first-query loading spinner.
+- BM25 fallback and all security boundaries are unchanged. Deployment approval requests remain deferred.
+
+### Completed: Phase 5 Sprint Pulse (spec §15)
+
+- `integrations/ado/client.py`: `ADOClient` protocol, DTOs, `normalise_state`, and `build_ado_client` (`PULSE_ADO_MODE=mock` default; `live` and unknown values fail closed). The live REST 7.1 plan is documented in the docstring and in spec §15.9.
+- `integrations/ado/mock.py`: `MockADOClient`. Current sprint comes from the manifest, cross-checked with the sprint state (never the highest number). It drops cross-project links and has no write methods.
+- `services/sprint_analytics.py`: typed `SprintMetrics` (all metrics documented), bounded cycle-safe `DependencyGraph`, `RISK_RULES` and `working_days_left`.
+- `services/sprint_params.py`: deterministic question kinds, sprint, ADO ID and role references; claim stripping; mutation detection.
+- `services/sprint.py`: `SprintPulseService`, covering:
+  - membership before discovery;
+  - per-resource levels from the approved matrix;
+  - item projection through `AccessControlService.resource_view` (new; a DTO mirror of `record_access`);
+  - sprint resolution;
+  - overview, workload, blockers, item, dependencies, resolve-first, sprint list, comparison and portfolio answers;
+  - approval dependency from manifest governance, and escalation from the escalation SOP;
+  - risk indicators, notes and citations.
+- `skill.py`: Sprint Pulse wired (no longer a placeholder). Status mapping: CLARIFICATION → CLARIFICATION_REQUIRED, NOT_FOUND → NO_EVIDENCE, READ_ONLY → INVALID_REQUEST, ACCESS_LIMITED → ACCESS_DENIED. Portfolio goes through `ir.portfolio_scope`. The headline is backend-built and the provider cannot replace it.
+- `llm/offline.py`: `sprint` template. `core/intent.py`: Sprint and portfolio patterns. `core/aggregates.py`: points use estimation units only (no parent+child double count), plus `unestimated_items`.
+- `app.py`: Sprint Pulse card (metrics, state chart, workload table, blocker cards, Graphviz chain from authorised nodes, risks, next actions, mock label), portfolio table, Sprint example group (appended so existing `ex-` keys are unchanged), semantic readiness indicator.
+- `scripts/pulse_demo.py`: scenarios 16–28 (the 13 requested).
+
+### Changes to existing tests (necessary, explained)
+
+| Test | Change | Why |
+|---|---|---|
+| `test_intent_and_facade.py::test_capabilities_are_honest_placeholders` | Sprint row removed; new `test_sprint_pulse_is_no_longer_a_placeholder` | Sprint Pulse is implemented. The Handover row is unchanged. |
+| `test_streamlit_preview.py` not-implemented test | uses a Handover question ("What should I learn on my first day?") | the Sprint question now returns a real card |
+| `test_embeddings_and_modes.py` restricted-candidates test | excludes the query text from the encoded-text check | queries are now encoded uncached (via `encode_query`) |
+| `test_embeddings_and_modes.py` cache-keys test | expects project-namespaced keys and asserts the query is **never** cached | stronger than before |
+
+No security assertion was weakened.
+
+### New tests (216)
+
+- `test_sprint_analytics.py` (71): adapter (mock default, live fails closed, no write methods, no network, current sprint not the highest number, inconsistent data → None, history, project scoping, dependency direction); state normalisation (17 cases); metrics (Phoenix hand count, item vs point %, parent/child double counting, missing estimates ≠ 0, empty sprint, Removed and unknown states, cross-role count, no velocity or forecast); graph (direct and transitive, cycles, self-edges, depth and size bounds); risk rules; working days; question kinds, sprint references, claim stripping.
+- `test_sprint_pulse.py` (114):
+  - the Phoenix flagship questions and the POL-EXP-09 chain;
+  - SLA and separation notes; an approved simulated export leaves work items unchanged;
+  - metrics and chart, risks without probabilities, the near-end heuristic with a clock;
+  - sprint resolution: historical, previous, unknown, next, ambiguous, list, compare, another project's number, non-member;
+  - all 11 roles: FULL, FIELDS allow-list, CO without assignees, PM direct reports, OWN, FULL workload, aggregate without names, IDs or titles; FL aggregate, per-person denials, PA;
+  - portfolio from explicit memberships, and portfolio denials;
+  - Atlas and Orion; cross-project not-found identical to unknown; no project switch from text;
+  - stub adapter: restricted dependency metadata never disclosed to PM, CO or FL (7 questions × 3 roles); FULL reader parity with `record_access`; `resource_view` ≡ `record_access` for every Phoenix work item; missing estimates; dependency cycle;
+  - a lying provider cannot change data or headline;
+  - 7 mutation phrasings change nothing; the adversarial prompts; off-topic abstention;
+  - intent routing; Export and Navigator regressions; offline with no model and no network; the UI imports no adapter or service.
+- `test_phase5_retrieval.py` (23): gate bases, the gate never adds hits, the Navigator shares the gate, RRF label, off-topic abstention, semantic basis only when semantic ran; empty-cache sharing regression, namespace isolation, queries never cached, data-version misses; warm-up embeds only the authorised corpus; readiness per project and membership; facade prepare/ready; datasets preserved and distinct; held-out references valid; benchmark rows record mode used; cold start uses a fresh cache.
+- `test_streamlit_sprint.py` (8): overview card metrics, chart and mock label; blocker card with the DOT chain; PM card without points or reasons; FL aggregate without names; portfolio table; read-only; examples; Export and Navigator still render.
+
+### Verification results
+
+- `python scripts/build_synthetic_data.py --check` → In sync: 62 files.
+- `python scripts/validate_data.py` → VALID, 0 issues.
+- `pytest` → **946 passed** (about 66 s, model installed).
+- `python scripts/evaluate_retrieval.py --dataset both` → results in spec §13.7. Gated abstention is 1.00 in every mode on the original set; hybrid gated Hit@5 is 0.860 with false abstention 0.023; zero leaks; zero mode mismatches.
+- `python scripts/pulse_demo.py $(seq 16 28)` → all 13 Phase 5 scenarios behave as specified (see the completion report).
+- Offline: scenario 28 and `test_sprint_pulse_works_without_semantic_model` run with an empty model directory and sockets blocked → Sprint answers are identical, and retrieval reports `bm25 (fallback from hybrid: MODEL_FILES_MISSING)`.
+- Export and Navigator regressions: all Phase 3 and Phase 4 tests pass unchanged, plus new facade regressions.
+- Streamlit: `/_stcore/health` ok; the AppTest suites pass.
+
+### Commands (run from `/workspaces/projectpulse-mvp` with `source .venv/bin/activate`)
+
+```bash
+python scripts/build_synthetic_data.py --check
+python scripts/validate_data.py
+pytest
+python scripts/evaluate_retrieval.py --dataset both
+python scripts/pulse_demo.py $(seq 16 28)
+python -m streamlit run app.py --server.address 0.0.0.0 --server.port 8501
+```
+
+### Design decisions and deviations
+
+- The branch was cut from the Phase 4 branch, because `main` does not yet contain Phase 4.
+- `committed` points describe the current scope: the data has no sprint-start snapshot, so velocity, burndown and forecasts are not computed.
+- Approval dependencies are detected structurally (work-item `related_ids` ∩ manifest governance references), never from text or similarity.
+- Unfiltered workload requests follow `sprint.workload` exactly (OWN, DIRECT_REPORTS, AGGREGATE, FULL), even for roles with full item access. A named-team request from an item-FULL role is labelled `ITEMS` (an item listing without per-person totals).
+- Aggregate role groups with fewer than 2 people are merged, so aggregates never reveal one person's workload.
+- Read access to RESTRICTED work items follows `record_access`: `read_full` sees them, and FIELDS roles do not. The synthetic data has no RESTRICTED work items; this is tested through a stub adapter.
+- The Phase 2 compatibility `data.blockers` projection is kept on current-sprint overview and blocker answers.
+
+### Limitations
+
+- Mock data only; the live adapter is documented, not implemented.
+- `INCOMPLETE_NEAR_SPRINT_END` uses Mon–Fri working days without a holiday calendar.
+- Sprint question parsing is pattern-based. Unusual phrasings may fall back to OVERVIEW or ask for clarification.
+- Gate false positive: H-ATL-04 ("weather forecast") passes through semantic similarity with Atlas forecasting documents. BM25-only false abstention on held-out is 0.167.
+- PHX-10 and PHX-12 remain misses in every mode (vocabulary gaps).
+- The cold semantic index takes about 7 s for Phoenix on first use per process; prepare it explicitly or opt in to auto-prepare.
+- The persona selector is a simulation, not authentication. The approval store is single-process only.
 
 ## Session 5: Phase 4 (Navigator and hybrid RAG)
 
@@ -256,17 +364,18 @@ python scripts/pulse_demo.py            # or: python scripts/pulse_demo.py 3 --j
 
 ## Next steps
 
-1. Review the Phase 4 commit on `feat/phase-4-navigator-hybrid-rag`. Push and open a PR only when approved.
-2. **Phase 5, after approval:** Azure DevOps Sprint Pulse (mock client by default; blockers, dependency chains, grouping by role and assignee).
-3. Optional follow-ups: the deployment approval request workflow (Phase 3 explicit-action pattern); a support check on the general-evidence path.
+1. Review the Phase 5 commit on `feat/phase-5-sprint-pulse` (stacked on the Phase 4 commit). Push and open PRs only when approved: Phase 4 first, then Phase 5.
+2. **Phase 6, after approval:** Pre-KT & Handover Accelerator (walkthrough, gotchas, Day-1 checklist, quiz, knowledge-gap ping, KB approval workflow).
+3. Optional follow-ups: the deployment approval request workflow (Phase 3 explicit-action pattern); the live ADO adapter (Phase 8, spec §15.9); a holiday calendar for the near-end heuristic.
 
 ## Open issues
 
 - Resolved: source redaction of the vault path and other sensitive-looking identifiers (Session 4).
 - Python 3.10 check is deferred to Phase 9.
 - Multi-process safety of the approval store (file lock or database) if the demo is ever served by several workers.
-- General-evidence path (Phase 2) answers off-topic questions with weak matches; consider applying the Navigator support check there.
-- Cold semantic-index time (7–12 s) per process.
+- Resolved: the general-evidence path now uses the shared evidence gate (Session 6).
+- Cold semantic-index time (about 7 s for Phoenix) per process; mitigated by explicit or opt-in authorised warm-up.
+- Gate false positive H-ATL-04 (semantic similarity on "forecast"); do not tune on the held-out set. Revisit with more held-out data.
 
 ---
 

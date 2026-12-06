@@ -22,9 +22,11 @@ Phase 3 implements the Export Control & Data Exchange Gatekeeper
 (``services/approvals.py``; explicit actions only, never from chat text).
 Phase 4 implements the Lifecycle, SOP & RACI Navigator (``services/navigator.py``)
 and retrieval modes (bm25 | semantic | hybrid, with an honest BM25 fallback).
-Sprint Pulse and Handover remain placeholders: they return ``NOT_IMPLEMENTED``
-with authorised evidence and citations, and never claim analysis or decisions
-they did not make.
+Phase 5 implements Azure DevOps Sprint Pulse (``services/sprint.py``) over the
+provider-neutral ADO adapter (``integrations/ado``, mock by default): deterministic
+metrics, role-aware workload, dependency graph and blocker chains. It is read-only.
+Handover remains a placeholder: it returns ``NOT_IMPLEMENTED`` with authorised
+evidence and citations, and never claims analysis it did not make.
 """
 
 from __future__ import annotations
@@ -48,6 +50,7 @@ from projectpulse.core.contracts import (
 from projectpulse.core.identity import Identity, IdentityError, IdentityResolver, PersonaOption
 from projectpulse.core.intent import IntentResult, IntentRouter
 from projectpulse.core.embeddings import MODEL_NAME, load_encoder
+from projectpulse.core.evidence import SCORE_KIND, EvidenceAssessment, assess
 from projectpulse.core.retrieval import RETRIEVAL_MODES, RetrievalConfig, RetrievalResult, RetrievalService
 from projectpulse.data.paths import runtime_root
 from projectpulse.data.repository import KnowledgeRepository
@@ -71,6 +74,8 @@ from projectpulse.services.compliance import (
 )
 from projectpulse.services.export_params import parse_export_parameters
 from projectpulse.services.navigator import NavigatorAnswer, NavigatorService
+from projectpulse.integrations.ado.client import build_ado_client
+from projectpulse.services.sprint import SprintAnswer, SprintPulseService
 
 _ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.:\-]{0,63}$")
 
@@ -99,8 +104,9 @@ CAPABILITIES: tuple[Capability, ...] = (
                "Phase 3 (available)", ("export.check",), ("policies",)),
     Capability("sprint", Intent.SPRINT_PULSE, "Azure DevOps Sprint Pulse",
                "Sprint work items, owners, states, story points, blockers and dependencies (mock data).",
-               "Phase 5",
-               ("sprint.items", "sprint.blockers", "sprint.calendar", "portfolio.aggregate"),
+               "Phase 5 (available)",
+               ("sprint.items", "sprint.points", "sprint.blockers", "sprint.workload", "sprint.calendar",
+                "portfolio.aggregate"),
                ("sprints", "work_items", "releases", "risks_issues")),
     Capability("handover", Intent.HANDOVER, "Pre-KT & Handover Accelerator",
                "KT walkthroughs, pipeline gotchas, Day-1 checklist, readiness quiz and knowledge-gap ping.",
@@ -131,7 +137,7 @@ class PulseSkill:
     def __init__(self, repo: KnowledgeRepository | None = None, provider: TextProvider | None = None,
                  retrieval_config: RetrievalConfig | None = None,
                  retrieval: RetrievalService | None = None, approvals_path=None, clock: Clock | None = None,
-                 encoder=None):
+                 encoder=None, ado_client=None):
         """``encoder``: optional embedding encoder (tests inject a fake). Otherwise, when the
         configured mode is semantic or hybrid, the local model is loaded IF it is already
         on disk; nothing is ever downloaded. Mode ``bm25`` never loads a model."""
@@ -152,6 +158,9 @@ class PulseSkill:
         self._retrieval = retrieval
         self._navigator = NavigatorService(self._repo, self._access, self._retrieval)
         self._projections = ProjectionService(self._repo, self._access)
+        # Azure DevOps adapter: mock by default (PULSE_ADO_MODE); live fails closed in this phase.
+        self._ado = ado_client or build_ado_client(self._repo)
+        self._sprints = SprintPulseService(self._repo, self._access, self._retrieval, self._ado, clock=clock)
         self._commands = CommandRouter(self._repo)
         self._intents = IntentRouter()
         self._provider = provider or build_provider()
@@ -196,8 +205,17 @@ class PulseSkill:
         pid = context.active_project_id
         if not self._retrieval.semantic_available or not self._access.membership(identity, pid).allowed:
             return {"prepared": False}
+        # Embeds ONLY the caller's authorised units, in the project's own cache namespace.
         self._retrieval.search(identity, pid, "warm up", mode="semantic", top_k=1)
         return {"prepared": True}
+
+    def semantic_ready(self, context: RequestContext) -> bool:
+        """True when the caller's authorised corpus is already embedded (the UI skips the loading notice)."""
+        try:
+            identity = self._identities.resolve(context.persona_id)
+        except IdentityError:
+            return False
+        return self._retrieval.semantic_ready(identity, context.active_project_id)
 
     def authorised_projects(self, persona_id: str) -> tuple[dict, ...]:
         """Projects the persona may select (empty for an unknown persona)."""
@@ -338,10 +356,10 @@ class PulseSkill:
         if ir.intent is Intent.HANDOVER:
             cap = _CAP_BY_INTENT[ir.intent]
             result = self._retrieval.search(identity, pid, text, collections=cap.collections, mode=mode)
-            return self._not_implemented(cap, pid, text, result, rid)
-        # GENERAL_KNOWLEDGE
+            return self._not_implemented(cap, pid, text, _gated(result, text), rid)
+        # GENERAL_KNOWLEDGE: retrieval ranks; the shared evidence gate decides whether to answer.
         result = self._retrieval.search(identity, pid, text, mode=mode)
-        return self._evidence_response(Intent.GENERAL_KNOWLEDGE, pid, text, result, rid)
+        return self._evidence_response(Intent.GENERAL_KNOWLEDGE, pid, text, result, rid, assess(result.hits, text))
 
     # -- navigator (Phase 4) ------------------------------------------------ #
 
@@ -586,34 +604,51 @@ class PulseSkill:
             view.update(rule_id=r.rule_id, rule_version=r.rule_version, ruleset_version=r.ruleset_version)
         return view
 
+    _SPRINT_STATUS = {"CLARIFICATION": (ResponseStatus.CLARIFICATION_REQUIRED, "AMBIGUOUS_SPRINT"),
+                      "NOT_FOUND": (ResponseStatus.NO_EVIDENCE, "NOT_FOUND"),
+                      "READ_ONLY": (ResponseStatus.INVALID_REQUEST, "READ_ONLY"),
+                      "ACCESS_LIMITED": (ResponseStatus.ACCESS_DENIED, "ACTION_NOT_PERMITTED")}
+
     def _sprint(self, identity: Identity, pid: str, text: str, ir: IntentResult, rid: str) -> PulseResponse:
-        cap = _CAP_BY_INTENT[Intent.SPRINT_PULSE]
+        """Sprint Pulse (Phase 5). Numbers, states and links come from the deterministic service; the
+        provider only arranges already-authorised facts under a backend-built headline."""
         if ir.portfolio_scope:
-            portfolio = self._projections.portfolio(identity)
-            if portfolio is None:
+            ans = self._sprints.portfolio(identity)
+            if ans is None:
                 return PulseResponse(ResponseStatus.ACCESS_DENIED, Intent.SPRINT_PULSE,
                                      "Cross-project portfolio views are not available to your current role.", rid,
                                      pid, error_code="ACTION_NOT_PERMITTED")
-            data = {"view": "PORTFOLIO_AGGREGATE",
-                    "projects": [{"project_id": p.project_id, "project_name": p.project_name, **p.sections}
-                                 for p in portfolio.projects]}
-            facts = {p.project_name: _fmt_sections(p.sections) for p in portfolio.projects}
-            msg = ("Aggregate portfolio view (counts only) for the projects you are authorised on:\n"
-                   + self._provider.render(RenderPayload("facts", None, facts=facts)))
-            return PulseResponse(ResponseStatus.SUCCESS, Intent.SPRINT_PULSE, msg, rid, pid, data=data)
+            data = {"view": "PORTFOLIO_AGGREGATE", "projects": ans.payload["projects"],
+                    "sprint_pulse": {"answer_type": ans.answer_type, "headline": ans.headline,
+                                     "notes": list(ans.notes), "data_source": ans.payload["data_source"]}}
+            return PulseResponse(ResponseStatus.SUCCESS, Intent.SPRINT_PULSE, self._sprint_message(ans, pid), rid,
+                                 pid, data=data)
+        ans = self._sprints.answer(identity, pid, text)
+        status, code = self._SPRINT_STATUS.get(ans.answer_type, (ResponseStatus.SUCCESS, None))
+        data = {"sprint_pulse": {"answer_type": ans.answer_type, "headline": ans.headline, "notes": list(ans.notes),
+                                 **ans.payload}}
+        if ans.answer_type in ("OVERVIEW", "BLOCKERS"):
+            sprint = ans.payload.get("sprint") or {}
+            if sprint.get("timeframe") == "current":
+                # Phase 2 team-level blocker projection, kept for compatibility (same access levels).
+                blockers = self._projections.blockers(identity, pid)
+                if blockers is not None:
+                    data["blockers"] = {"level": blockers.level, "sprint": blockers.sprint,
+                                        "blocked_count": blockers.blocked_count,
+                                        "items": [dict(i) for i in blockers.items]}
+        message = public_denial_message() + " " + ans.headline if status is ResponseStatus.ACCESS_DENIED else \
+            self._sprint_message(ans, pid)
+        return PulseResponse(status, Intent.SPRINT_PULSE, message, rid, pid, data=data, citations=ans.citations,
+                             clarification=(Clarification("Which sprint do you mean?", ans.clarification_options)
+                                            if ans.clarification_options and status is not ResponseStatus.SUCCESS
+                                            else None),
+                             error_code=code)
 
-        blockers = self._projections.blockers(identity, pid)
-        result = self._retrieval.search(identity, pid, text, collections=cap.collections)
-        resp = self._not_implemented(cap, pid, text, result, rid)
-        data = dict(resp.data)
-        if blockers is not None:
-            data["blockers"] = {"level": blockers.level, "sprint": blockers.sprint,
-                                "blocked_count": blockers.blocked_count, "items": [dict(i) for i in blockers.items]}
-        else:
-            aggregate = self._projections.project_aggregate(identity, pid)
-            if aggregate is not None and "sprint" in aggregate.sections:
-                data["sprint_aggregate"] = aggregate.sections["sprint"]
-        return _replace(resp, data=data)
+    def _sprint_message(self, ans: SprintAnswer, pid: str) -> str:
+        payload = RenderPayload("sprint", self._repo.manifest(pid).name,
+                                capability=_CAP_BY_INTENT[Intent.SPRINT_PULSE].title, facts=_sprint_facts(ans))
+        # The headline is built in the backend and always leads; the provider cannot replace it.
+        return ans.headline + "\n\n" + self._provider.render(payload)
 
     # -- response builders ---------------------------------------------- #
 
@@ -627,20 +662,27 @@ class PulseSkill:
                              citations=_citations(result), error_code="NOT_IMPLEMENTED")
 
     def _evidence_response(self, intent: Intent, pid: str, text: str, result: RetrievalResult,
-                           rid: str) -> PulseResponse:
+                           rid: str, gate: EvidenceAssessment) -> PulseResponse:
         name = self._repo.manifest(pid).name
-        if not result.hits:
+        if gate.abstain:
+            # Weak lexical or fused-rank matches are not presented as an answer.
             return PulseResponse(ResponseStatus.NO_EVIDENCE, intent,
                                  self._provider.render(RenderPayload("no_evidence", name, question=text)), rid, pid,
-                                 data={"evidence_count": 0, "retrieval": _retrieval_info(result)})
-        payload = RenderPayload("evidence", name, question=text, evidence=_evidence(result))
+                                 data={"evidence_count": 0, "evidence_gate": gate.as_dict(),
+                                       "retrieval": _retrieval_info(result)},
+                                 error_code="INSUFFICIENT_EVIDENCE")
+        kept = _gated(result, text)
+        payload = RenderPayload("evidence", name, question=text, evidence=_evidence(kept))
+        kind = SCORE_KIND.get(result.mode_used, "custom")
         return PulseResponse(ResponseStatus.SUCCESS, intent, self._provider.render(payload), rid, pid,
-                             data={"evidence_count": len(result.hits),
-                                   "hits": [{"record_id": h.citation.record_id, "score": h.score,
+                             data={"evidence_count": len(kept.hits),
+                                   "hits": [{"record_id": h.citation.record_id, "score": h.score, "score_kind": kind,
+                                             "semantic_similarity": h.semantic_similarity, "support": b,
                                              "view": h.view.value, "exact_match": h.exact_match}
-                                            for h in result.hits],
+                                            for h, b in zip(kept.hits, gate.bases)],
+                                   "evidence_gate": gate.as_dict(),
                                    "retrieval": _retrieval_info(result)},
-                             citations=_citations(result))
+                             citations=_citations(kept))
 
     def _discovery(self, identity: Identity, rid: str, active: str | None) -> PulseResponse:
         projects = []
@@ -696,6 +738,12 @@ def _valid_id(value) -> bool:
     return isinstance(value, str) and bool(_ID_RE.match(value))
 
 
+def _gated(result: RetrievalResult, question: str) -> RetrievalResult:
+    """The same result with only the hits that pass the shared evidence gate."""
+    from dataclasses import replace
+    return replace(result, hits=assess(result.hits, question).supported)
+
+
 def _citations(result: RetrievalResult) -> tuple[Citation, ...]:
     return tuple(h.citation for h in result.hits)
 
@@ -743,6 +791,43 @@ def _navigator_facts(ans: NavigatorAnswer) -> dict[str, str]:
 _LETTER = {"R": "Responsible", "A": "Accountable", "C": "Consulted", "I": "Informed"}
 
 
+def _sprint_facts(ans: SprintAnswer) -> dict[str, str]:
+    """Already-authorised, already-computed strings for the provider (it only arranges them)."""
+    p, facts = ans.payload, {"answer_type": ans.answer_type}
+    src = p.get("data_source") or {}
+    facts["source"] = src.get("label", "")
+    m = p.get("metrics")
+    if m:
+        line = (f"Items: {m['total_items']} total; " + ", ".join(f"{k.replace('_', ' ').title()} {v}"
+                                                                for k, v in m["by_state"].items() if v)
+                + f". Item completion: {m['item_completion_pct']}%.")
+        if m.get("points"):
+            pt = m["points"]
+            line += (f" Story points (estimation units only): {pt['completed']} completed of {pt['committed']}, "
+                     f"{pt['remaining']} remaining ({pt['point_completion_pct']}%).")
+            if pt["child_estimates_excluded"]["items"]:
+                line += (f" {pt['child_estimates_excluded']['items']} child task estimate(s) excluded to avoid "
+                         "double counting.")
+        facts["metrics"] = line
+    b = p.get("blockers")
+    if isinstance(b, dict) and b.get("analyses"):
+        facts["blockers"] = "\n".join(
+            f"- #{a['item']['ado_id']} {a['item']['title']}: "
+            + (f"blocked by {', '.join('#' + str(x) for x in a['blocking_now'])}" if a["blocking_now"] else
+               (a["documented_reason"] or "reason not documented"))
+            + (f" | downstream: {', '.join('#' + str(d['ado_id']) for d in a['downstream_impacted'])}"
+               if a["downstream_impacted"] else "")
+            for a in b["analyses"])
+    for key, title in (("recommended_actions", "actions"),):
+        if p.get(key):
+            facts[title] = "\n".join(f"- {x}" for x in p[key])
+    if p.get("risks"):
+        facts["risks"] = "\n".join(f"- [{r['kind']}] {r['id']}: {r['rule']}" for r in p["risks"])
+    if ans.notes:
+        facts["notes"] = "\n".join(f"- {n}" for n in ans.notes)
+    return facts
+
+
 def _retrieval_info(result: RetrievalResult) -> dict:
     return {"mode_requested": result.mode_requested, "mode_used": result.mode_used,
             "fallback": result.mode_used != result.mode_requested, "fallback_reason": result.fallback_reason}
@@ -783,12 +868,3 @@ def _export_headline(view: dict, project_name: str) -> str:
     if view["basis"] == "RULE_MATCH":
         return f"BLOCKED: {route} is not permitted{policy}. No approval route exists."
     return (f"BLOCKED: no rule covers {route} in {project_name}. Unsupported combinations are blocked by default.")
-
-
-def _fmt_sections(sections: dict) -> str:
-    parts = []
-    for name, value in sections.items():
-        if isinstance(value, dict):
-            inner = ", ".join(f"{k}={v}" for k, v in value.items() if k not in ("note",))
-            parts.append(f"{name} ({inner})")
-    return "; ".join(parts)

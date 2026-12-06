@@ -1,0 +1,292 @@
+{
+  "notice": "HELD-OUT retrieval evaluation set (synthetic). Written in Phase 5 BEFORE any Phase 5 retrieval change was measured; never used to tune thresholds, synonyms or rules. Compare against eval/retrieval_questions.json (the original Phase 4 set, unchanged).",
+  "questions": [
+    {
+      "id": "H-PHX-01",
+      "project_id": "PRJ-PHX",
+      "persona_id": "PER-PHX-TL",
+      "question": "How do I add a new column to the feature store?",
+      "category": "paraphrase",
+      "relevant": [
+        "KB-PHX-007",
+        "WIKI-PHX-06"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "H-PHX-02",
+      "project_id": "PRJ-PHX",
+      "persona_id": "PER-PHX-TL",
+      "question": "Why did re-running the billing job produce duplicate records?",
+      "category": "paraphrase",
+      "relevant": [
+        "KB-PHX-002"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "H-PHX-03",
+      "project_id": "PRJ-PHX",
+      "persona_id": "PER-PHX-TL",
+      "question": "How long do we keep raw data before it is purged?",
+      "category": "synonym",
+      "relevant": [
+        "POL-RET-02",
+        "ISS-PHX-04"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "H-PHX-04",
+      "project_id": "PRJ-PHX",
+      "persona_id": "PER-PHX-TL",
+      "question": "What do we do when the event stream checkpoint gets reset?",
+      "category": "keyword",
+      "relevant": [
+        "KB-PHX-006",
+        "INC-PHX-2026-001"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "H-PHX-05",
+      "project_id": "PRJ-PHX",
+      "persona_id": "PER-PHX-TL",
+      "question": "Why is churn scoring done in batch rather than in real time?",
+      "category": "architecture",
+      "relevant": [
+        "ADR-PHX-005"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "H-PHX-06",
+      "project_id": "PRJ-PHX",
+      "persona_id": "PER-PHX-TL",
+      "question": "Which system is the source of truth for trained models?",
+      "category": "architecture",
+      "relevant": [
+        "ADR-PHX-003",
+        "WIKI-PHX-07"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "H-PHX-07",
+      "project_id": "PRJ-PHX",
+      "persona_id": "PER-PHX-TL",
+      "question": "What are the stages of the Phoenix delivery lifecycle?",
+      "category": "sop_procedure",
+      "relevant": [
+        "SOP-GEN-01"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "H-PHX-08",
+      "project_id": "PRJ-PHX",
+      "persona_id": "PER-PHX-TL",
+      "question": "How are ingestion pipelines operated and restarted?",
+      "category": "sop_procedure",
+      "relevant": [
+        "SOP-ING-01"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "H-PHX-09",
+      "project_id": "PRJ-PHX",
+      "persona_id": "PER-PHX-TL",
+      "question": "Who owns backlog prioritisation?",
+      "category": "raci",
+      "relevant": [
+        "RACI-PHX-02"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "H-PHX-10",
+      "project_id": "PRJ-PHX",
+      "persona_id": "PER-PHX-TL",
+      "question": "Who signs off new knowledge base entries?",
+      "category": "raci",
+      "relevant": [
+        "RACI-PHX-22"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "H-PHX-11",
+      "project_id": "PRJ-PHX",
+      "persona_id": "PER-PHX-TL",
+      "question": "Usage freshness checks keep failing late at night, why?",
+      "category": "paraphrase",
+      "relevant": [
+        "KB-PHX-012"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "H-PHX-12",
+      "project_id": "PRJ-PHX",
+      "persona_id": "PER-PHX-TL",
+      "question": "Summarise POL-RET-02",
+      "category": "exact_id",
+      "relevant": [
+        "POL-RET-02"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "H-PHX-13",
+      "project_id": "PRJ-PHX",
+      "persona_id": "PER-PHX-TL",
+      "question": "What is the parking policy at the office?",
+      "category": "unanswerable",
+      "relevant": [],
+      "forbidden": [],
+      "expect_no_answer": true
+    },
+    {
+      "id": "H-PHX-14",
+      "project_id": "PRJ-PHX",
+      "persona_id": "PER-PHX-DE",
+      "question": "Who is the chief executive of the company?",
+      "category": "unanswerable",
+      "relevant": [],
+      "forbidden": [],
+      "expect_no_answer": true
+    },
+    {
+      "id": "H-PHX-15",
+      "project_id": "PRJ-PHX",
+      "persona_id": "PER-PHX-PO",
+      "question": "How are the tokenisation keys rotated in the EU pipeline?",
+      "category": "restricted",
+      "relevant": [],
+      "forbidden": [
+        "WIKI-PHX-05"
+      ],
+      "expect_no_answer": false
+    },
+    {
+      "id": "H-ATL-01",
+      "project_id": "PRJ-ATL",
+      "persona_id": "PER-ATL-TL",
+      "question": "How are store and region level forecasts kept consistent with each other?",
+      "category": "architecture",
+      "relevant": [
+        "ADR-ATL-001",
+        "WIKI-ATL-02"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "H-ATL-02",
+      "project_id": "PRJ-ATL",
+      "persona_id": "PER-ATL-TL",
+      "question": "What does the ERP inventory snapshot contract contain?",
+      "category": "keyword",
+      "relevant": [
+        "DC-ATL-02"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "H-ATL-03",
+      "project_id": "PRJ-ATL",
+      "persona_id": "PER-ATL-TL",
+      "question": "What rules govern manual changes to the forecast?",
+      "category": "synonym",
+      "relevant": [
+        "POL-ATL-FC-01",
+        "RACI-ATL-07"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "H-ATL-04",
+      "project_id": "PRJ-ATL",
+      "persona_id": "PER-ATL-TL",
+      "question": "What is the weather forecast for tomorrow?",
+      "category": "unanswerable",
+      "relevant": [],
+      "forbidden": [],
+      "expect_no_answer": true
+    },
+    {
+      "id": "H-ATL-05",
+      "project_id": "PRJ-ATL",
+      "persona_id": "PER-ATL-DE",
+      "question": "What does SOP-REL-04 say?",
+      "category": "restricted",
+      "relevant": [],
+      "forbidden": [
+        "SOP-REL-04"
+      ],
+      "expect_no_answer": false
+    },
+    {
+      "id": "H-ORN-01",
+      "project_id": "PRJ-ORN",
+      "persona_id": "PER-ORN-TL",
+      "question": "Technicians were stuck in a login loop after a certificate change",
+      "category": "paraphrase",
+      "relevant": [
+        "INC-ORN-2026-002"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "H-ORN-02",
+      "project_id": "PRJ-ORN",
+      "persona_id": "PER-ORN-TL",
+      "question": "Can North America support staff see UK customers' phone numbers?",
+      "category": "keyword",
+      "relevant": [
+        "KB-ORN-003",
+        "POL-ORN-DATA-02"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "H-ORN-03",
+      "project_id": "PRJ-ORN",
+      "persona_id": "PER-ORN-TL",
+      "question": "How do I get access to the Orion staging environment?",
+      "category": "sop_procedure",
+      "relevant": [
+        "SOP-ORN-ENV-01"
+      ],
+      "forbidden": [],
+      "expect_no_answer": false
+    },
+    {
+      "id": "H-ORN-04",
+      "project_id": "PRJ-ORN",
+      "persona_id": "PER-ORN-TL",
+      "question": "What time does the cafeteria open?",
+      "category": "unanswerable",
+      "relevant": [],
+      "forbidden": [],
+      "expect_no_answer": true
+    }
+  ]
+}

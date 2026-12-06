@@ -11,16 +11,32 @@ Metrics (answerable questions, i.e. with relevant records):
   Recall@5  share of the listed relevant records found in the top 5
   P@5       relevant records in the top 5 / 5
   MRR       1 / rank of the first relevant record (0 if none)
-Unanswerable questions: abstention = no results at all.
+Unanswerable questions:
+  raw abstention    retrieval returned no hits at all
+  gated abstention  no hit passed the shared evidence gate (core/evidence.py),
+                    i.e. what the general path and the Navigator would do
+Answerable questions also report gated Hit@5 (a relevant hit that passes the
+gate) and the false-abstention rate (no hit passed the gate).
 Restricted questions: leaks = forbidden records returned (must be 0).
-Latency: mean and p95 per query with a warm embedding cache, plus the cold
-first-query time (which includes embedding the authorised corpus).
+Mode check: every row records the mode actually used; any mismatch with the
+requested mode is reported (never silently counted as semantic).
+Latency methodology (Phase 5):
+  * warm  per-query latency AFTER every corpus in the set has been embedded;
+          warm-up time is excluded. BM25 has no cache.
+  * cold  first semantic query against an EMPTY cache, measured per project
+          on a fresh cache (corpus embedding + query). Model load time is
+          reported separately and excluded from both.
+
+Datasets: ``--dataset original`` (eval/retrieval_questions.json, Phase 4,
+unchanged), ``--dataset heldout`` (eval/heldout_questions.json, written in
+Phase 5 before measuring, never used for tuning) or ``both``.
 
 Usage (from the repository root, venv active):
     python scripts/evaluate_retrieval.py                 # table
     python scripts/evaluate_retrieval.py --json          # machine-readable
     python scripts/evaluate_retrieval.py --sweep         # semantic threshold sweep
     python scripts/evaluate_retrieval.py --detail hybrid # per-question ranks for one mode
+    python scripts/evaluate_retrieval.py --dataset heldout
 """
 
 from __future__ import annotations
@@ -38,17 +54,20 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from projectpulse.core.access_control import AccessControlService  # noqa: E402
-from projectpulse.core.embeddings import load_encoder  # noqa: E402
+from projectpulse.core.embeddings import CachedEncoder, load_encoder  # noqa: E402
+from projectpulse.core.evidence import assess  # noqa: E402
 from projectpulse.core.identity import IdentityResolver  # noqa: E402
 from projectpulse.core.retrieval import RETRIEVAL_MODES, RetrievalConfig, RetrievalService  # noqa: E402
 from projectpulse.data.repository import KnowledgeRepository  # noqa: E402
 
 DATASET = ROOT / "eval" / "retrieval_questions.json"
+HELDOUT = ROOT / "eval" / "heldout_questions.json"
+DATASETS = {"original": DATASET, "heldout": HELDOUT}
 K = 5
 
 
 def load_questions(path: Path = DATASET) -> list[dict]:
-    return json.loads(path.read_text(encoding="utf-8"))["questions"]
+    return json.loads(Path(path).read_text(encoding="utf-8"))["questions"]
 
 
 def evaluate(service: RetrievalService, resolver: IdentityResolver, questions: list[dict], mode: str) -> dict:
@@ -61,7 +80,10 @@ def evaluate(service: RetrievalService, resolver: IdentityResolver, questions: l
         ids = [h.citation.record_id for h in res.hits]
         rel = set(q["relevant"])
         first = next((i for i, r in enumerate(ids, 1) if r in rel), None)
+        gated = [h.citation.record_id for h in assess(res.hits, q["question"]).supported]
         rows.append({"id": q["id"], "category": q["category"], "ids": ids, "ms": ms, "mode_used": res.mode_used,
+                     "mode_requested": mode, "gated_ids": gated, "gated_abstained": not gated,
+                     "gated_hit": bool(rel & set(gated)),
                      "answerable": bool(rel), "hit": first is not None, "rr": 1 / first if first else 0.0,
                      "recall": len(rel & set(ids)) / len(rel) if rel else None,
                      "precision": len(rel & set(ids)) / K if rel else None,
@@ -79,6 +101,10 @@ def summarise(result: dict) -> dict:
            "p@5": statistics.mean(r["precision"] for r in ans), "mrr": statistics.mean(r["rr"] for r in ans)}
     noans = [r for r in rows if r["expect_no_answer"]]
     out["abstention"] = sum(r["abstained"] for r in noans) / len(noans) if noans else None
+    out["gated_abstention"] = sum(r["gated_abstained"] for r in noans) / len(noans) if noans else None
+    out["gated_hit@5"] = statistics.mean(r["gated_hit"] for r in ans)
+    out["false_abstention"] = statistics.mean(r["gated_abstained"] for r in ans)
+    out["mode_mismatches"] = sum(r["mode_used"] != r["mode_requested"] for r in rows)
     out["leaks"] = sum(len(r["leaks"]) for r in rows)
     lat = sorted(r["ms"] for r in rows)
     out["latency_ms_mean"] = statistics.mean(lat)
@@ -97,18 +123,37 @@ def build(config: RetrievalConfig, encoder):
     return repo, RetrievalService(repo, access, config=config, encoder=encoder), IdentityResolver(repo)
 
 
-def run(threshold: float | None = None, modes=RETRIEVAL_MODES) -> tuple[list[dict], dict]:
+def cold_starts(cfg: RetrievalConfig, encoder, questions: list[dict]) -> dict:
+    """First semantic query per project on a FRESH, empty cache (one persona per project)."""
+    repo = KnowledgeRepository.load()
+    access = AccessControlService(repo)
+    resolver = IdentityResolver(repo)
+    base = getattr(encoder, "_encoder", encoder)            # the raw model, without the shared cache
+    out = {}
+    for pid in sorted({q["project_id"] for q in questions}):
+        persona = next(q["persona_id"] for q in questions if q["project_id"] == pid)
+        svc = RetrievalService(repo, access, config=cfg, encoder=CachedEncoder(base, "cold-measurement"))
+        t0 = time.perf_counter()
+        svc.search(resolver.resolve(persona), pid, "cold start probe", mode="semantic")
+        out[pid] = {"persona": persona, "ms": (time.perf_counter() - t0) * 1000,
+                    "units": len(svc.authorised_units(resolver.resolve(persona), pid))}
+    return out
+
+
+def run(threshold: float | None = None, modes=RETRIEVAL_MODES, dataset: str = "original",
+        measure_cold: bool = True) -> tuple[list[dict], dict]:
+    t_load = time.perf_counter()
     encoder, status = load_encoder()
+    load_ms = (time.perf_counter() - t_load) * 1000
     cfg = RetrievalConfig() if threshold is None else dataclasses.replace(RetrievalConfig(),
                                                                           semantic_min_similarity=threshold)
     _, service, resolver = build(cfg, encoder)
-    questions = load_questions()
-    cold = {}
+    questions = load_questions(DATASETS[dataset])
+    cold = {"model_load_ms": load_ms}
     if encoder is not None:
-        t0 = time.perf_counter()
-        service.search(resolver.resolve("PER-PHX-TL"), "PRJ-PHX", "warm up", mode="semantic")
-        cold["first_semantic_query_ms"] = (time.perf_counter() - t0) * 1000
-        for q in questions:                        # warm the cache for every persona/project corpus
+        if measure_cold:
+            cold["cold_start"] = cold_starts(cfg, encoder, questions)
+        for q in questions:                        # warm every persona/project corpus; excluded from latency
             service.search(resolver.resolve(q["persona_id"]), q["project_id"], "warm up", mode="semantic")
     results = []
     for mode in modes:
@@ -118,22 +163,25 @@ def run(threshold: float | None = None, modes=RETRIEVAL_MODES) -> tuple[list[dic
         results.append({"raw": evaluate(service, resolver, questions, mode)})
     meta = {"encoder_available": encoder is not None, "encoder_reason": status.reason,
             "semantic_min_similarity": cfg.semantic_min_similarity, "rrf_k": cfg.rrf_k, **cold,
-            "questions": len(questions)}
+            "questions": len(questions), "dataset": dataset}
     return results, meta
 
 
 def _table(summaries: list[dict], meta: dict) -> str:
-    lines = [f"Questions: {meta['questions']} · semantic threshold {meta['semantic_min_similarity']} · "
+    lines = [f"Dataset: {meta['dataset']} · Questions: {meta['questions']} · semantic threshold {meta['semantic_min_similarity']} · "
              f"RRF k={meta['rrf_k']} · encoder available: {meta['encoder_available']}"
              + (f" ({meta['encoder_reason']})" if meta["encoder_reason"] else ""), "",
-             "| Mode | Hit@5 | Recall@5 | P@5 | MRR | Abstention (unanswerable) | Leaks | Mean ms | p95 ms |",
-             "|---|---|---|---|---|---|---|---|---|"]
+             "| Mode | Hit@5 | Recall@5 | P@5 | MRR | Raw abstention | Gated abstention | Gated Hit@5 | "
+             "False abstention | Leaks | Mode mismatches | Warm mean ms | Warm p95 ms |",
+             "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for s in summaries:
         if "unavailable" in s:
-            lines.append(f"| {s['mode']} | unavailable ({s['unavailable']}) | | | | | | | |")
+            lines.append(f"| {s['mode']} | unavailable ({s['unavailable']}) |" + " |" * 11)
             continue
         lines.append(f"| {s['mode']} | {s['hit@5']:.3f} | {s['recall@5']:.3f} | {s['p@5']:.3f} | {s['mrr']:.3f} | "
-                     f"{s['abstention']:.2f} | {s['leaks']} | {s['latency_ms_mean']:.1f} | {s['latency_ms_p95']:.1f} |")
+                     f"{s['abstention']:.2f} | {s['gated_abstention']:.2f} | {s['gated_hit@5']:.3f} | "
+                     f"{s['false_abstention']:.3f} | {s['leaks']} | {s['mode_mismatches']} | "
+                     f"{s['latency_ms_mean']:.1f} | {s['latency_ms_p95']:.1f} |")
     cats = sorted({c for s in summaries if "by_category" in s for c in s["by_category"]})
     if cats:
         lines += ["", "| Category (Hit@5 / MRR) | " + " | ".join(s["mode"] for s in summaries if "by_category" in s)
@@ -145,9 +193,10 @@ def _table(summaries: list[dict], meta: dict) -> str:
                     v = s["by_category"].get(c)
                     cells.append(f"{v['hit@5']:.2f} / {v['mrr']:.2f} (n={v['n']})" if v else "-")
             lines.append(f"| {c} | " + " | ".join(cells) + " |")
-    if "first_semantic_query_ms" in meta:
-        lines += ["", f"Cold first semantic query (embeds one authorised corpus): "
-                      f"{meta['first_semantic_query_ms']:.0f} ms"]
+    lines += ["", f"Model load (excluded from latency): {meta['model_load_ms']:.0f} ms"]
+    for pid, c in (meta.get("cold_start") or {}).items():
+        lines.append(f"Cold first semantic query, empty cache, {pid} as {c['persona']} "
+                     f"({c['units']} authorised units): {c['ms']:.0f} ms")
     return "\n".join(lines)
 
 
@@ -157,25 +206,33 @@ def main() -> int:
     ap.add_argument("--sweep", action="store_true", help="sweep the semantic similarity threshold")
     ap.add_argument("--detail", choices=RETRIEVAL_MODES, help="print per-question ranks for one mode")
     ap.add_argument("--threshold", type=float, default=None)
+    ap.add_argument("--dataset", choices=("original", "heldout", "both"), default="original")
+    ap.add_argument("--no-cold", action="store_true", help="skip the cold-start measurement")
     args = ap.parse_args()
+    if args.dataset == "both" and not (args.sweep or args.detail):
+        for name in ("original", "heldout"):
+            results, meta = run(args.threshold, dataset=name, measure_cold=not args.no_cold)
+            print(_table([summarise(r["raw"]) if "raw" in r else r for r in results], meta), "\n")
+        return 0
+    dataset = "original" if args.dataset == "both" else args.dataset
     if args.sweep:
         for t in (0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5):
-            results, meta = run(t, modes=("semantic", "hybrid"))
+            results, meta = run(t, modes=("semantic", "hybrid"), dataset=dataset, measure_cold=False)
             for r in results:
                 if "raw" in r:
                     s = summarise(r["raw"])
                     print(f"threshold {t:.2f} {s['mode']:8} hit@5 {s['hit@5']:.3f} mrr {s['mrr']:.3f} "
                           f"p@5 {s['p@5']:.3f} abstention {s['abstention']:.2f} leaks {s['leaks']}")
         return 0
-    results, meta = run(args.threshold)
+    results, meta = run(args.threshold, dataset=dataset, measure_cold=not (args.no_cold or args.detail))
     summaries = [summarise(r["raw"]) if "raw" in r else r for r in results]
     if args.detail:
         raw = next(r["raw"] for r in results if "raw" in r and r["raw"]["mode"] == args.detail)
         for row in raw["rows"]:
-            ok = row["hit"] or (row["expect_no_answer"] and row["abstained"]) or \
+            ok = row["hit"] or (row["expect_no_answer"] and row["gated_abstained"]) or \
                 (row["category"] == "restricted" and not row["leaks"])
             mark = "ok " if ok else "-- "
-            print(f"{mark}{row['id']:7} {row['category']:13} rr={row['rr']:.2f} {row['ids']}"
+            print(f"{mark}{row['id']:8} {row['category']:13} rr={row['rr']:.2f} gated={row['gated_ids']} {row['ids']}"
                   + (f" LEAK {row['leaks']}" if row["leaks"] else ""))
         return 0
     if args.json:

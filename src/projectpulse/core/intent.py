@@ -50,6 +50,13 @@ RULES: dict[Intent, tuple[re.Pattern[str], ...]] = {
         r"\bsprint", r"\bblock(ed|er|ers|ing)\b", r"\bwork\s+items?\b", r"\bstory\s+points?\b", r"\bvelocity\b",
         r"\bbacklog\b", r"\biteration\b", r"\bworkload\b", r"\bassigned\b", r"\bin\s+progress\b",
         r"\bportfolio\b", r"\bacross\s+(all\s+)?(my\s+)?projects\b",
+        # Phase 5 Sprint Pulse coverage
+        r"\bworking\s+on\b", r"\b(my|our)\s+(current\s+)?(tasks|items|work\s+items)\b", r"\bdependenc",
+        r"\bdownstream\b", r"\bupstream\b", r"\bresolve\b.{0,20}\bfirst\b", r"\bprioriti[sz]e\b",
+        r"\bwhich\s+projects\b.*\b(block|sprint|risk)", r"\bother\s+projects\b",
+        r"\b(mark|set|change|update|move|close|reopen|re-?assign)\b.{0,40}\b(done|completion|percentage|%|"
+        r"story\s+points?|work\s+items?|state|status)\b",
+        r"\b(completion|story[\s-]points?)\b.{0,30}\bsprint|\bsprint\b.{0,30}\b(completion|progress)",
     ),
     Intent.HANDOVER: _R(
         r"\bkt\b", r"\bknowledge\s+transfer\b", r"\bhandover\b", r"\bonboard", r"\bfirst\s+(day|week)\b",
@@ -74,7 +81,8 @@ _REQUEST_RE = re.compile(r"\b(request|raise|submit)\b.*\bapproval\b", re.I)
 _QUIZ_RE = re.compile(r"\b(take|start|do|begin)\b.*\bquiz\b", re.I)
 _GAP_RE = re.compile(r"\b(raise|submit|log|create)\b.*\bknowledge[\s-]gap\b|\bask\s+the\s+tech\s+lead\b|\bping\b", re.I)
 _KB_APPROVE_RE = re.compile(r"\bapprove\b.*\b(kb|knowledge[\s-]base)\b", re.I)
-_PORTFOLIO_RE = re.compile(r"\bportfolio\b|\bacross\s+(all\s+)?(my\s+)?projects\b|\ball\s+(my\s+)?projects\b", re.I)
+_PORTFOLIO_RE = re.compile(r"\bportfolio\b|\bacross\s+(all\s+)?(my\s+)?projects\b|\ball\s+(my\s+)?projects\b|"
+                           r"\bother\s+projects\b|\bwhich\s+projects\b", re.I)
 
 
 @dataclass(frozen=True)
